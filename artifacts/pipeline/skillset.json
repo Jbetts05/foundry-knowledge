@@ -1,0 +1,307 @@
+{
+  "@odata.context": "https://srch-fiqgraph-05e3fa.search.windows.net/$metadata#skillsets/$entity",
+  "@odata.etag": "\"0x8DF554F9F7AE3AF\"",
+  "name": "ks-earnings-v1-skillset",
+  "description": "Skillset for knowledge source 'ks-earnings-v1'",
+  "skills": [
+    {
+      "@odata.type": "#Microsoft.Skills.Text.SplitSkill",
+      "name": "SplitSkill",
+      "description": "Split document content into chunks",
+      "context": "/document",
+      "defaultLanguageCode": "en",
+      "textSplitMode": "pages",
+      "maximumPageLength": 2000,
+      "pageOverlapLength": 200,
+      "maximumPagesToTake": 0,
+      "unit": "characters",
+      "inputs": [
+        {
+          "name": "text",
+          "source": "/document/content",
+          "sourceContext": null,
+          "inputs": []
+        }
+      ],
+      "outputs": [
+        {
+          "name": "textItems",
+          "targetName": "pages"
+        }
+      ],
+      "azureOpenAITokenizerParameters": null
+    },
+    {
+      "@odata.type": "#Microsoft.Skills.Text.AzureOpenAIEmbeddingSkill",
+      "name": "AzureOpenAIEmbeddingSkill",
+      "description": "Generate embeddings",
+      "context": "/document/pages/*",
+      "resourceUri": "https://ai-fiqgraph-05e3fa.openai.azure.com",
+      "apiKey": null,
+      "deploymentId": "text-embedding-3-large",
+      "dimensions": 3072,
+      "modelName": "text-embedding-3-large",
+      "inputs": [
+        {
+          "name": "text",
+          "source": "/document/pages/*",
+          "sourceContext": null,
+          "inputs": []
+        }
+      ],
+      "outputs": [
+        {
+          "name": "embedding",
+          "targetName": "text_vector"
+        }
+      ],
+      "authIdentity": null
+    },
+    {
+      "@odata.type": "#Microsoft.Skills.Graph.TripleExtractionSkill",
+      "name": "TripleExtractionSkill",
+      "description": "Extract knowledge-graph triples from chunk text.",
+      "context": "/document/pages/*",
+      "graphName": "earnings",
+      "schemaId": "424c3ec34f4a6adf57159d27e3fd4ac8",
+      "minEdgeConfidence": null,
+      "pageDegreeOfParallelism": 2,
+      "groundingDegreeOfParallelism": 16,
+      "inputs": [
+        {
+          "name": "text",
+          "source": "/document/pages/*",
+          "sourceContext": null,
+          "inputs": []
+        },
+        {
+          "name": "parent_id",
+          "source": "/document/document_id",
+          "sourceContext": null,
+          "inputs": []
+        }
+      ],
+      "outputs": [
+        {
+          "name": "triples",
+          "targetName": "raw_triples"
+        }
+      ],
+      "chat": {
+        "endpoint": "https://ai-fiqgraph-05e3fa.openai.azure.com",
+        "deployment": "gpt-5.6-luna",
+        "modelName": "gpt-5.6-luna",
+        "apiKey": null,
+        "authResourceId": "https://cognitiveservices.azure.com",
+        "apiVersion": "2024-10-21",
+        "authIdentity": null
+      },
+      "embedding": {
+        "endpoint": "https://ai-fiqgraph-05e3fa.openai.azure.com",
+        "deployment": "text-embedding-3-large",
+        "modelName": "text-embedding-3-large",
+        "apiKey": null,
+        "authResourceId": "https://cognitiveservices.azure.com",
+        "apiVersion": "2024-10-21",
+        "dimensions": null,
+        "authIdentity": null
+      },
+      "ontology": {
+        "indexName": null,
+        "inlineJsonLd": "{\"@context\":{\"owl\":\"http://www.w3.org/2002/07/owl#\",\"rdfs\":\"http://www.w3.org/2000/01/rdf-schema#\",\"xsd\":\"http://www.w3.org/2001/XMLSchema#\",\"ex\":\"https://schema.search.azure.com/entities#\"},\"@graph\":[{\"@id\":\"ex:Person\",\"@type\":\"owl:Class\",\"rdfs:comment\":\"A named individual who speaks on or is mentioned in a Microsoft earnings call, such as a Microsoft executive, the investor relations host or a sell-side analyst.\"},{\"@id\":\"ex:Organization\",\"@type\":\"owl:Class\",\"rdfs:comment\":\"A company or institution: Microsoft, an analyst's investment bank or research firm, a customer, partner, competitor or acquisition target.\"},{\"@id\":\"ex:Product\",\"@type\":\"owl:Class\",\"rdfs:comment\":\"A named product, service, platform or AI offering, such as Azure, Microsoft 365 Copilot, GitHub Copilot, Dynamics 365, LinkedIn, Xbox or Fabric.\"},{\"@id\":\"ex:BusinessSegment\",\"@type\":\"owl:Class\",\"rdfs:comment\":\"One of Microsoft's financial reporting segments: Productivity and Business Processes, Intelligent Cloud, or More Personal Computing.\"},{\"@id\":\"ex:worksFor\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Person\"},\"rdfs:range\":{\"@id\":\"ex:Organization\"},\"rdfs:comment\":\"The organization the person represents on the call. For an analyst, the firm named when the operator introduces the question, for example 'Keith Weiss with Morgan Stanley'.\"},{\"@id\":\"ex:answeredQuestionFrom\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Person\"},\"rdfs:range\":{\"@id\":\"ex:Person\"},\"rdfs:comment\":\"A Microsoft executive (subject) responded to a question asked by an analyst (object). Use only when the transcript shows that executive answering that analyst.\"},{\"@id\":\"ex:discussed\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Person\"},\"rdfs:range\":{\"@id\":\"ex:Product\"},\"rdfs:comment\":\"A product or platform that the person talked about during the call.\"},{\"@id\":\"ex:offers\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Organization\"},\"rdfs:range\":{\"@id\":\"ex:Product\"},\"rdfs:comment\":\"A product or service that the organization sells or operates.\"},{\"@id\":\"ex:reportedIn\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Product\"},\"rdfs:range\":{\"@id\":\"ex:BusinessSegment\"},\"rdfs:comment\":\"The Microsoft reporting segment whose revenue includes the product, as stated in the call.\"},{\"@id\":\"ex:partnersWith\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Organization\"},\"rdfs:range\":{\"@id\":\"ex:Organization\"},\"rdfs:comment\":\"A commercial partnership between two organizations, such as Microsoft and OpenAI.\"},{\"@id\":\"ex:acquired\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Organization\"},\"rdfs:range\":{\"@id\":\"ex:Organization\"},\"rdfs:comment\":\"An acquisition announced or completed by the first organization, such as Microsoft acquiring LinkedIn.\"},{\"@id\":\"ex:competesWith\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Organization\"},\"rdfs:range\":{\"@id\":\"ex:Organization\"},\"rdfs:comment\":\"A competitor named or clearly implied in the call.\"},{\"@id\":\"ex:jobTitle\",\"@type\":\"owl:DatatypeProperty\",\"rdfs:domain\":{\"@id\":\"ex:Person\"},\"rdfs:range\":{\"@id\":\"xsd:string\"},\"rdfs:comment\":\"The person's role as stated on the call, such as Chairman and Chief Executive Officer, Chief Financial Officer or Analyst.\"}]}",
+        "version": "v1",
+        "endpoint": null,
+        "apiKey": null,
+        "authResourceId": null,
+        "authIdentity": null
+      },
+      "extraction": {
+        "temperature": 0.3,
+        "maxTokens": 16384,
+        "reasoningEffort": "low"
+      },
+      "alignment": {
+        "mode": "lenient",
+        "minPredicateConfidence": 0.5,
+        "batchSize": 64
+      },
+      "grounding": null,
+      "extractionTokens": {
+        "contextWindow": 1000000,
+        "tokensAvailable": 700000,
+        "maxOutputTokens": 16384,
+        "tokensPerMinute": 2000000,
+        "maxConcurrentChunks": 8
+      },
+      "alignmentTokens": {
+        "contextWindow": null,
+        "tokensAvailable": 280000,
+        "maxOutputTokens": 8192,
+        "tokensPerMinute": null,
+        "maxConcurrentChunks": null
+      }
+    }
+  ],
+  "cognitiveServices": null,
+  "knowledgeStore": null,
+  "indexProjections": {
+    "selectors": [
+      {
+        "targetIndexName": "ks-earnings-v1-index",
+        "parentKeyFieldName": "snippet_parent_id",
+        "sourceContext": "/document/pages/*",
+        "mappings": [
+          {
+            "name": "snippet_vector",
+            "source": "/document/pages/*/text_vector",
+            "sourceContext": null,
+            "inputs": []
+          },
+          {
+            "name": "snippet",
+            "source": "/document/pages/*",
+            "sourceContext": null,
+            "inputs": []
+          },
+          {
+            "name": "blob_url",
+            "source": "/document/blob_url",
+            "sourceContext": null,
+            "inputs": []
+          }
+        ]
+      },
+      {
+        "targetIndexName": "ks-earnings-v1-graph-index",
+        "parentKeyFieldName": "chunk_id",
+        "sourceContext": "/document/pages/*/raw_triples/*",
+        "mappings": [
+          {
+            "name": "subject",
+            "source": "/document/pages/*/raw_triples/*/subject",
+            "sourceContext": null,
+            "inputs": []
+          },
+          {
+            "name": "subject_type",
+            "source": "/document/pages/*/raw_triples/*/subject_type",
+            "sourceContext": null,
+            "inputs": []
+          },
+          {
+            "name": "subject_id",
+            "source": "/document/pages/*/raw_triples/*/subject_id",
+            "sourceContext": null,
+            "inputs": []
+          },
+          {
+            "name": "predicate",
+            "source": "/document/pages/*/raw_triples/*/predicate",
+            "sourceContext": null,
+            "inputs": []
+          },
+          {
+            "name": "object",
+            "source": "/document/pages/*/raw_triples/*/object",
+            "sourceContext": null,
+            "inputs": []
+          },
+          {
+            "name": "object_type",
+            "source": "/document/pages/*/raw_triples/*/object_type",
+            "sourceContext": null,
+            "inputs": []
+          },
+          {
+            "name": "object_id",
+            "source": "/document/pages/*/raw_triples/*/object_id",
+            "sourceContext": null,
+            "inputs": []
+          },
+          {
+            "name": "s_confidence",
+            "source": "/document/pages/*/raw_triples/*/s_confidence",
+            "sourceContext": null,
+            "inputs": []
+          },
+          {
+            "name": "p_confidence",
+            "source": "/document/pages/*/raw_triples/*/p_confidence",
+            "sourceContext": null,
+            "inputs": []
+          },
+          {
+            "name": "o_confidence",
+            "source": "/document/pages/*/raw_triples/*/o_confidence",
+            "sourceContext": null,
+            "inputs": []
+          },
+          {
+            "name": "edge_confidence",
+            "source": "/document/pages/*/raw_triples/*/edge_confidence",
+            "sourceContext": null,
+            "inputs": []
+          },
+          {
+            "name": "object_string",
+            "source": "/document/pages/*/raw_triples/*/object_string",
+            "sourceContext": null,
+            "inputs": []
+          },
+          {
+            "name": "object_double",
+            "source": "/document/pages/*/raw_triples/*/object_double",
+            "sourceContext": null,
+            "inputs": []
+          },
+          {
+            "name": "object_bool",
+            "source": "/document/pages/*/raw_triples/*/object_bool",
+            "sourceContext": null,
+            "inputs": []
+          },
+          {
+            "name": "object_datetime",
+            "source": "/document/pages/*/raw_triples/*/object_datetime",
+            "sourceContext": null,
+            "inputs": []
+          },
+          {
+            "name": "graph_name",
+            "source": "/document/pages/*/raw_triples/*/graph_name",
+            "sourceContext": null,
+            "inputs": []
+          },
+          {
+            "name": "parent_id",
+            "source": "/document/pages/*/raw_triples/*/parent_id",
+            "sourceContext": null,
+            "inputs": []
+          },
+          {
+            "name": "subject_id_display_name",
+            "source": "/document/pages/*/raw_triples/*/subject_id_display_name",
+            "sourceContext": null,
+            "inputs": []
+          },
+          {
+            "name": "object_id_display_name",
+            "source": "/document/pages/*/raw_triples/*/object_id_display_name",
+            "sourceContext": null,
+            "inputs": []
+          },
+          {
+            "name": "edge_hash",
+            "source": "/document/pages/*/raw_triples/*/id",
+            "sourceContext": null,
+            "inputs": []
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "projectionMode": "skipIndexingParentDocuments"
+    }
+  },
+  "encryptionKey": null
+}

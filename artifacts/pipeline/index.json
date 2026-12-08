@@ -1,0 +1,257 @@
+{
+  "@odata.context": "https://srch-fiqgraph-05e3fa.search.windows.net/$metadata#indexes/$entity",
+  "@odata.etag": "\"0x8DF554F9EEAFE28\"",
+  "name": "ks-earnings-v1-index",
+  "description": "Search index for knowledge source 'ks-earnings-v1'",
+  "defaultScoringProfile": null,
+  "permissionFilterOption": null,
+  "purviewEnabled": false,
+  "fields": [
+    {
+      "name": "uid",
+      "type": "Edm.String",
+      "searchable": true,
+      "filterable": true,
+      "retrievable": true,
+      "stored": true,
+      "sortable": true,
+      "facetable": false,
+      "key": true,
+      "indexAnalyzer": null,
+      "searchAnalyzer": null,
+      "analyzer": "keyword",
+      "normalizer": null,
+      "dimensions": null,
+      "vectorSearchProfile": null,
+      "topicGraphProfile": null,
+      "vectorEncoding": null,
+      "permissionFilter": null,
+      "sensitivityLabelId": null,
+      "sensitivityLabelName": null,
+      "sourceDocumentId": null,
+      "sharepointSiteUrl": null,
+      "organizationAccessExpiration": null,
+      "synonymMaps": []
+    },
+    {
+      "name": "snippet_parent_id",
+      "type": "Edm.String",
+      "searchable": false,
+      "filterable": true,
+      "retrievable": true,
+      "stored": true,
+      "sortable": false,
+      "facetable": false,
+      "key": false,
+      "indexAnalyzer": null,
+      "searchAnalyzer": null,
+      "analyzer": null,
+      "normalizer": null,
+      "dimensions": null,
+      "vectorSearchProfile": null,
+      "topicGraphProfile": null,
+      "vectorEncoding": null,
+      "permissionFilter": null,
+      "sensitivityLabelId": null,
+      "sensitivityLabelName": null,
+      "sourceDocumentId": null,
+      "sharepointSiteUrl": null,
+      "organizationAccessExpiration": null,
+      "synonymMaps": []
+    },
+    {
+      "name": "blob_url",
+      "type": "Edm.String",
+      "searchable": false,
+      "filterable": true,
+      "retrievable": true,
+      "stored": true,
+      "sortable": false,
+      "facetable": false,
+      "key": false,
+      "indexAnalyzer": null,
+      "searchAnalyzer": null,
+      "analyzer": null,
+      "normalizer": null,
+      "dimensions": null,
+      "vectorSearchProfile": null,
+      "topicGraphProfile": null,
+      "vectorEncoding": null,
+      "permissionFilter": null,
+      "sensitivityLabelId": null,
+      "sensitivityLabelName": null,
+      "sourceDocumentId": null,
+      "sharepointSiteUrl": null,
+      "organizationAccessExpiration": null,
+      "synonymMaps": []
+    },
+    {
+      "name": "snippet",
+      "type": "Edm.String",
+      "searchable": true,
+      "filterable": false,
+      "retrievable": true,
+      "stored": true,
+      "sortable": false,
+      "facetable": false,
+      "key": false,
+      "indexAnalyzer": null,
+      "searchAnalyzer": null,
+      "analyzer": null,
+      "normalizer": null,
+      "dimensions": null,
+      "vectorSearchProfile": null,
+      "topicGraphProfile": null,
+      "vectorEncoding": null,
+      "permissionFilter": null,
+      "sensitivityLabelId": null,
+      "sensitivityLabelName": null,
+      "sourceDocumentId": null,
+      "sharepointSiteUrl": null,
+      "organizationAccessExpiration": null,
+      "synonymMaps": []
+    },
+    {
+      "name": "image_snippet_parent_id",
+      "type": "Edm.String",
+      "searchable": false,
+      "filterable": true,
+      "retrievable": true,
+      "stored": true,
+      "sortable": false,
+      "facetable": false,
+      "key": false,
+      "indexAnalyzer": null,
+      "searchAnalyzer": null,
+      "analyzer": null,
+      "normalizer": null,
+      "dimensions": null,
+      "vectorSearchProfile": null,
+      "topicGraphProfile": null,
+      "vectorEncoding": null,
+      "permissionFilter": null,
+      "sensitivityLabelId": null,
+      "sensitivityLabelName": null,
+      "sourceDocumentId": null,
+      "sharepointSiteUrl": null,
+      "organizationAccessExpiration": null,
+      "synonymMaps": []
+    },
+    {
+      "name": "snippet_vector",
+      "type": "Collection(Edm.Single)",
+      "searchable": true,
+      "filterable": false,
+      "retrievable": true,
+      "stored": true,
+      "sortable": false,
+      "facetable": false,
+      "key": false,
+      "indexAnalyzer": null,
+      "searchAnalyzer": null,
+      "analyzer": null,
+      "normalizer": null,
+      "dimensions": 3072,
+      "vectorSearchProfile": "ks-earnings-v1-vector-search-profile",
+      "topicGraphProfile": null,
+      "vectorEncoding": null,
+      "permissionFilter": null,
+      "sensitivityLabelId": null,
+      "sensitivityLabelName": null,
+      "sourceDocumentId": null,
+      "sharepointSiteUrl": null,
+      "organizationAccessExpiration": null,
+      "synonymMaps": []
+    }
+  ],
+  "scoringProfiles": [],
+  "corsOptions": null,
+  "suggesters": [],
+  "analyzers": [],
+  "normalizers": [],
+  "tokenizers": [],
+  "tokenFilters": [],
+  "charFilters": [],
+  "encryptionKey": null,
+  "similarity": {
+    "@odata.type": "#Microsoft.Azure.Search.BM25Similarity",
+    "k1": null,
+    "b": null
+  },
+  "semantic": {
+    "defaultConfiguration": "ks-earnings-v1-semantic-configuration",
+    "configurations": [
+      {
+        "name": "ks-earnings-v1-semantic-configuration",
+        "flightingOptIn": false,
+        "rankingOrder": "BoostedRerankerScore",
+        "prioritizedFields": {
+          "titleField": null,
+          "prioritizedContentFields": [
+            {
+              "fieldName": "snippet"
+            }
+          ],
+          "prioritizedKeywordsFields": []
+        }
+      }
+    ]
+  },
+  "vectorSearch": {
+    "algorithms": [
+      {
+        "name": "ks-earnings-v1-vector-search-algorithm",
+        "kind": "hnsw",
+        "hnswParameters": {
+          "metric": "cosine",
+          "m": 4,
+          "efConstruction": 400,
+          "efSearch": 500
+        },
+        "exhaustiveKnnParameters": null
+      }
+    ],
+    "profiles": [
+      {
+        "name": "ks-earnings-v1-vector-search-profile",
+        "algorithm": "ks-earnings-v1-vector-search-algorithm",
+        "vectorizer": "ks-earnings-v1-vectorizer",
+        "compression": "ks-earnings-v1-vector-search-scalar-quantization"
+      }
+    ],
+    "vectorizers": [
+      {
+        "name": "ks-earnings-v1-vectorizer",
+        "kind": "azureOpenAI",
+        "azureOpenAIParameters": {
+          "resourceUri": "https://ai-fiqgraph-05e3fa.openai.azure.com",
+          "deploymentId": "text-embedding-3-large",
+          "apiKey": null,
+          "modelName": "text-embedding-3-large",
+          "authIdentity": null
+        },
+        "customWebApiParameters": null,
+        "aiServicesVisionParameters": null,
+        "amlParameters": null
+      }
+    ],
+    "compressions": [
+      {
+        "name": "ks-earnings-v1-vector-search-scalar-quantization",
+        "kind": "scalarQuantization",
+        "truncationDimension": null,
+        "scalarQuantizationParameters": {
+          "quantizedDataType": "int8"
+        },
+        "rescoringOptions": {
+          "enableRescoring": true,
+          "defaultOversampling": 4.0,
+          "rescoreStorageMethod": "preserveOriginals"
+        }
+      }
+    ],
+    "topicGraphProfiles": []
+  },
+  "sharePointConnectorAppRegistration": null,
+  "oneLakeSecuritySource": null
+}

@@ -1,0 +1,99 @@
+# verify_ingestion: Managed Blob ingestion over the whole corpus
+# started 2026-12-08T16:58:25+00:00
+
+== Create a temporary managed knowledge source
+   -> No networkAccessMode: Search reaches Blob's public endpoint, where only this service is admitted.
+   PUT /knowledgesources('ingestcheck-06b0739371c3')
+   {
+     "name": "ingestcheck-06b0739371c3",
+     "kind": "azureBlob",
+     "azureBlobParameters": {
+       "connectionString": "ResourceId=/subscriptions/<subscription-id>/resourceGroups/rg-foundry-iq-graph-lab/providers/Microsoft.Storage/storageAccounts/stfiqgraph05e3fa",
+       "containerName": "earnings-calls",
+       "ingestionParameters": {
+         "contentExtractionMode": "minimal",
+         "disableImageVerbalization": true,
+         "embeddingModel": {
+           "kind": "azureOpenAI",
+           "azureOpenAIParameters": {
+             "resourceUri": "https://ai-fiqgraph-05e3fa.openai.azure.com",
+             "deploymentId": "text-embedding-3-large",
+             "modelName": "text-embedding-3-large"
+           }
+         }
+       }
+     }
+   }
+   <- HTTP 201
+
+== Wait for synchronisation of 49 transcripts
+   GET /knowledgesources('ingestcheck-06b0739371c3')/status
+   <- HTTP 200
+   GET /knowledgesources('ingestcheck-06b0739371c3')/status
+   <- HTTP 200
+   GET /knowledgesources('ingestcheck-06b0739371c3')/status
+   <- HTTP 200
+   GET /knowledgesources('ingestcheck-06b0739371c3')/status
+   <- HTTP 200
+   GET /knowledgesources('ingestcheck-06b0739371c3')/status
+   <- HTTP 200
+   GET /knowledgesources('ingestcheck-06b0739371c3')/status
+   <- HTTP 200
+   GET /knowledgesources('ingestcheck-06b0739371c3')/status
+   <- HTTP 200
+   GET /knowledgesources('ingestcheck-06b0739371c3')/status
+   <- HTTP 200
+   GET /knowledgesources('ingestcheck-06b0739371c3')/status
+   <- HTTP 200
+   GET /knowledgesources('ingestcheck-06b0739371c3')/status
+   <- HTTP 200
+   GET /knowledgesources('ingestcheck-06b0739371c3')/status
+   <- HTTP 200
+   GET /knowledgesources('ingestcheck-06b0739371c3')/status
+   <- HTTP 200
+   GET /knowledgesources('ingestcheck-06b0739371c3')/status
+   <- HTTP 200
+   GET /knowledgesources('ingestcheck-06b0739371c3')/status
+   <- HTTP 200
+   GET /knowledgesources('ingestcheck-06b0739371c3')/status
+   <- HTTP 200
+   GET /knowledgesources('ingestcheck-06b0739371c3')/status
+   <- HTTP 200
+   GET /knowledgesources('ingestcheck-06b0739371c3')/status
+   <- HTTP 200
+   GET /knowledgesources('ingestcheck-06b0739371c3')/status
+   <- HTTP 200
+   GET /knowledgesources('ingestcheck-06b0739371c3')/status
+   <- HTTP 200
+   GET /knowledgesources('ingestcheck-06b0739371c3')/status
+   <- HTTP 200
+   GET /knowledgesources('ingestcheck-06b0739371c3')/status
+   <- HTTP 200
+   GET /knowledgesources('ingestcheck-06b0739371c3')/status
+   <- HTTP 200
+   GET /knowledgesources('ingestcheck-06b0739371c3')
+   <- HTTP 200
+   GET /indexers('ingestcheck-06b0739371c3-indexer')/status
+   <- HTTP 200
+
+== Read real content back
+   POST /indexes('ingestcheck-06b0739371c3-index')/docs/search
+   {
+     "search": "*",
+     "top": 0,
+     "count": true
+   }
+   <- HTTP 200
+   Ingested 49 transcripts into 1545 chunks; finished 2026-12-08T17:04:54.261Z.
+   DELETE /knowledgesources('ingestcheck-06b0739371c3')
+   <- HTTP 204
+   DELETE /indexers('ingestcheck-06b0739371c3-indexer')
+   <- HTTP 404
+   DELETE /skillsets('ingestcheck-06b0739371c3-skillset')
+   <- HTTP 404
+   DELETE /datasources('ingestcheck-06b0739371c3-datasource')
+   <- HTTP 404
+   DELETE /indexes('ingestcheck-06b0739371c3-index')
+   <- HTTP 404
+
+# finished OK in 428.7s

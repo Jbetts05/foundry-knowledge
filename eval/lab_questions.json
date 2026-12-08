@@ -1,0 +1,77 @@
+{
+  "name": "foundry-knowledge-lab-questions",
+  "version": 1,
+  "dataset": "microsoft-earnings-calls",
+  "license": "CDLA-Permissive-2.0",
+  "provenance": "Written for this lab. Ground truth comes from the transcripts' speaker labels (for example 'BRENT THILL, UBS:') and operator introductions, counted over all 49 files; see docs/findings.md.",
+  "questions": [
+    {
+      "id": "L1",
+      "question": "Which analysts asked questions in the Microsoft FY15 Fourth Quarter earnings call?",
+      "expected_answer": [
+        "Brent Thill",
+        "Daniel Ives",
+        "Heather Bellini",
+        "Karl Keirstead",
+        "Keith Weiss",
+        "Mark Moerdler",
+        "Phillip Winslow",
+        "Raimo Lenschow",
+        "Ross McMillan",
+        "Walter Pritchard"
+      ],
+      "expected_evidence": [
+        "FY15Q4.txt"
+      ],
+      "hops": 1,
+      "wrong_premise": false
+    },
+    {
+      "id": "L2",
+      "question": "Across all of Microsoft's earnings calls in this collection, which analysts from Goldman Sachs asked questions?",
+      "expected_answer": [
+        "Heather Bellini",
+        "Kash Rangan",
+        "Gabriela Borges"
+      ],
+      "expected_evidence": [],
+      "hops": 2,
+      "wrong_premise": false
+    },
+    {
+      "id": "L3",
+      "question": "Which firms have Karl Keirstead and Brent Thill each represented when asking questions on Microsoft's earnings calls?",
+      "expected_answer": [
+        "Karl Keirstead: UBS",
+        "Karl Keirstead: Deutsche Bank",
+        "Brent Thill: UBS",
+        "Brent Thill: Jefferies"
+      ],
+      "expected_evidence": [],
+      "hops": 2,
+      "wrong_premise": false
+    },
+    {
+      "id": "L4",
+      "question": "Which three analysts asked questions on the largest number of Microsoft earnings calls in this collection?",
+      "expected_answer": [
+        "Mark Moerdler",
+        "Keith Weiss",
+        "Karl Keirstead"
+      ],
+      "expected_evidence": [],
+      "hops": 2,
+      "wrong_premise": false
+    },
+    {
+      "id": "L5",
+      "question": "On which earnings call did Morgan Stanley's Keith Weiss first ask questions as a Goldman Sachs analyst?",
+      "expected_answer": [
+        "Correction: Keith Weiss is introduced as a Morgan Stanley analyst on every call in the collection; he never asked questions as a Goldman Sachs analyst"
+      ],
+      "expected_evidence": [],
+      "hops": 2,
+      "wrong_premise": true
+    }
+  ]
+}

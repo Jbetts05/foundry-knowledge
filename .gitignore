@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# Lab state: resource names/endpoints for *your* deployment (no secrets, but not shareable)
+.lab/
+# Downloaded corpus (re-fetch with scripts/02_fetch_corpus.py)
+data/corpus/
+# Cached copy of the Foundry IQ skills plugin + native topic builder output
+.cache/
+
+app/web/node_modules/
+app/web/dist/

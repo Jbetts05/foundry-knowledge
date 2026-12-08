@@ -1,0 +1,41 @@
+# 04_ontology: Validate earnings-v1.jsonld
+# started 2026-12-08T17:20:23+00:00
+
+== Load and validate ontology\earnings-v1.jsonld
+   -> Passed: flat @graph, single @type per entry, declared domains and ranges, xsd literal ranges, 13/128 declarations, 3,237/65,536 characters.
+
+== Entity types (owl:Class) - the kinds of node extraction may create
+   Person           A named individual who speaks on or is mentioned in a Microsoft earnings call, such as a Microsoft executive, the investor relations host or a sell-side analyst.
+   Organization     A company or institution: Microsoft, an analyst's investment bank or research firm, a customer, partner, competitor or acquisition target.
+   Product          A named product, service, platform or AI offering, such as Azure, Microsoft 365 Copilot, GitHub Copilot, Dynamics 365, LinkedIn, Xbox or Fabric.
+   BusinessSegment  One of Microsoft's financial reporting segments: Productivity and Business Processes, Intelligent Cloud, or More Personal Computing.
+
+== Relationships (owl:ObjectProperty) - edges between two entities
+   (Person)-[worksFor]->(Organization)
+      why: Q2: which firm each analyst represents
+   (Person)-[answeredQuestionFrom]->(Person)
+      why: Q1, Q3: which executive answered which analyst
+   (Person)-[discussed]->(Product)
+      why: Q4: which products each executive talked about
+   (Organization)-[offers]->(Product)
+      why: who sells what (Microsoft, partners, competitors)
+   (Product)-[reportedIn]->(BusinessSegment)
+      why: which reporting segment a product's revenue lands in
+   (Organization)-[partnersWith]->(Organization)
+      why: partnerships such as Microsoft and OpenAI
+   (Organization)-[acquired]->(Organization)
+      why: Q5 style wrong-premise checks: who actually acquired whom
+   (Organization)-[competesWith]->(Organization)
+      why: named competitors
+
+== Attributes (owl:DatatypeProperty) - literal values stored on an entity
+   (Person).jobTitle : xsd:string
+      why: Q1, Q3: tell executives from analysts
+
+== What Search receives as graphExtraction.ontology.value
+   -> A JSON *string*, not an object. Without a reprocessing cache it is fixed for the knowledge source's lifetime, so a new ontology means a new versioned source (see docs/walkthrough.md, step 04).
+   {"@context":{"owl":"http://www.w3.org/2002/07/owl#","rdfs":"http://www.w3.org/2000/01/rdf-schema#","xsd":"http://www.w3.org/2001/XMLSchema#","ex":"https://schema.search.azure.com/entities#"},"@graph":[{"@id":"ex:Person","@type":"owl:Class","rdfs:comment":"A named individual who speaks on or is menti...
+
+   Saved artifacts/ontology.json (earnings-v1).
+
+# finished OK in 0.0s

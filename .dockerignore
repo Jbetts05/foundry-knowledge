@@ -1,0 +1,17 @@
+# Build context rules for app/Dockerfile, read by both `docker build -f app/Dockerfile .` and
+# `az acr build` (scripts/09_deploy_app.py). Keeps your lab state and the raw corpus out of the image.
+.git
+.github
+.venv
+**/.venv
+.cache
+.lab
+.env
+**/.env
+data
+app/web/node_modules
+**/node_modules
+app/web/dist
+**/__pycache__
+**/*.pyc
+infra/**/*.tfstate*

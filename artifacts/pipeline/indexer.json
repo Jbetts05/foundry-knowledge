@@ -1,0 +1,34 @@
+{
+  "@odata.context": "https://srch-fiqgraph-05e3fa.search.windows.net/$metadata#indexers/$entity",
+  "@odata.etag": "\"0x8DF554FA164DAF3\"",
+  "name": "ks-earnings-v1-indexer",
+  "description": "Indexer for knowledge source 'ks-earnings-v1'",
+  "dataSourceName": "ks-earnings-v1-datasource",
+  "skillsetName": "ks-earnings-v1-skillset",
+  "targetIndexName": "ks-earnings-v1-index",
+  "disabled": false,
+  "schedule": {
+    "interval": "P1D",
+    "startTime": "2026-12-08T17:20:57.653Z"
+  },
+  "parameters": {
+    "batchSize": null,
+    "maxFailedItems": -1,
+    "maxFailedItemsPerBatch": -1,
+    "configuration": {
+      "dataToExtract": "contentAndMetadata",
+      "parsingMode": "default",
+      "allowSkillsetToReadFileData": true
+    }
+  },
+  "fieldMappings": [
+    {
+      "sourceFieldName": "metadata_storage_path",
+      "targetFieldName": "blob_url",
+      "mappingFunction": null
+    }
+  ],
+  "outputFieldMappings": [],
+  "cache": null,
+  "encryptionKey": null
+}

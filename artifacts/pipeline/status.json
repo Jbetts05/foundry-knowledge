@@ -1,0 +1,20 @@
+{
+  "@odata.context": "https://srch-fiqgraph-05e3fa.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.KnowledgeSources.KnowledgeSourceStatus",
+  "kind": "azureBlob",
+  "synchronizationStatus": "active",
+  "synchronizationInterval": "1d",
+  "currentSynchronizationState": null,
+  "lastSynchronizationState": {
+    "startTime": "2026-12-08T17:21:06.63Z",
+    "endTime": "2026-12-08T18:38:17.473Z",
+    "itemsUpdatesProcessed": 49,
+    "itemsUpdatesFailed": 0,
+    "itemsSkipped": 0,
+    "errors": []
+  },
+  "statistics": {
+    "totalSynchronization": 1,
+    "averageSynchronizationDuration": "PT1H17M10.8434039S",
+    "averageItemsProcessedPerSynchronization": 49
+  }
+}

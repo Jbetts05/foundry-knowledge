@@ -1,0 +1,93 @@
+# 07_topics_export: Topic graph over the chunk index
+# started 2026-12-08T19:14:15+00:00
+
+== Fetch the Foundry IQ skills plugin and set up its topic runtime
+   plugin .cache\GitHub-Copilot-for-Azure\plugins\foundry-iq-skills; runtime ready
+   global flags: --source-index ks-earnings-v1-index --key-field uid --text-field snippet --source-field blob_url --vector-field snippet_vector
+   -> Global flags go before the verb and are repeated on every build command. Tenant and subscription come from your az login.
+
+== Export the topic tree and members
+   $ topic-graph-consume status
+   $ topic-graph-consume sitemap --max-nodes 2000
+   62 topics; per level {'0': 16, '1': 46}; 1545 chunks; browse level 0
+   -> Listing the members of 54 leaf topics, 4 CLI calls at a time.
+   $ topic-graph-consume list-members topic:4
+   $ topic-graph-consume list-members topic:2
+   $ topic-graph-consume list-members topic:12
+   $ topic-graph-consume list-members topic:9
+   $ topic-graph-consume list-members topic:14
+   $ topic-graph-consume list-members topic:0
+   $ topic-graph-consume list-members topic:6
+   $ topic-graph-consume list-members topic:11
+   $ topic-graph-consume list-members topic:21
+   $ topic-graph-consume list-members topic:22
+   $ topic-graph-consume list-members topic:23
+   $ topic-graph-consume list-members topic:17
+   $ topic-graph-consume list-members topic:24
+   $ topic-graph-consume list-members topic:18
+   $ topic-graph-consume list-members topic:19
+   $ topic-graph-consume list-members topic:20
+   $ topic-graph-consume list-members topic:16
+   $ topic-graph-consume list-members topic:39
+   $ topic-graph-consume list-members topic:37
+   $ topic-graph-consume list-members topic:38
+   $ topic-graph-consume list-members topic:40
+   $ topic-graph-consume list-members topic:41
+   $ topic-graph-consume list-members topic:26
+   $ topic-graph-consume list-members topic:25
+   $ topic-graph-consume list-members topic:29
+   $ topic-graph-consume list-members topic:30
+   $ topic-graph-consume list-members topic:27
+   $ topic-graph-consume list-members topic:31
+   $ topic-graph-consume list-members topic:28
+   $ topic-graph-consume list-members topic:53
+   $ topic-graph-consume list-members topic:51
+   $ topic-graph-consume list-members topic:54
+   $ topic-graph-consume list-members topic:52
+   $ topic-graph-consume list-members topic:55
+   $ topic-graph-consume list-members topic:56
+   $ topic-graph-consume list-members topic:58
+   $ topic-graph-consume list-members topic:61
+   $ topic-graph-consume list-members topic:59
+   $ topic-graph-consume list-members topic:60
+   $ topic-graph-consume list-members topic:57
+   $ topic-graph-consume list-members topic:46
+   $ topic-graph-consume list-members topic:43
+   $ topic-graph-consume list-members topic:44
+   $ topic-graph-consume list-members topic:45
+   $ topic-graph-consume list-members topic:42
+   $ topic-graph-consume list-members topic:50
+   $ topic-graph-consume list-members topic:48
+   $ topic-graph-consume list-members topic:49
+   $ topic-graph-consume list-members topic:47
+   $ topic-graph-consume list-members topic:34
+   $ topic-graph-consume list-members topic:35
+   $ topic-graph-consume list-members topic:33
+   $ topic-graph-consume list-members topic:32
+   $ topic-graph-consume list-members topic:36
+   members exported for 54 leaf topics (1,545 chunk assignments)
+
+   Top-level topics, largest first
+       347  Microsoft Cloud Growth and Economics
+       160  Microsoft Quarterly Business Outlook
+       154  Microsoft Cloud Growth and AI Investment
+       130  Microsoft Productivity, Cloud, and Digital Services
+       116  Microsoft Cloud Ecosystem and Growth
+       112  Microsoft Cloud and Business Performance
+       103  Microsoft Cloud, AI, and Developer Platforms
+       101  Cloud and More Personal Computing Results
+        73  Microsoft’s Cloud and Productivity Transformation
+        58  Microsoft Business and Financial Performance
+        53  Company-Wide Growth and Investment Efficiency
+        53  Microsoft Earnings Call Remarks
+        34  Microsoft Quarterly Earnings Conference Calls
+        19  Quarterly Company Guidance
+        17  Microsoft Gaming Growth and Strategy
+        15  Microsoft Earnings Conference Calls
+   -> Topics are computed bottom-up from vector similarity, then named by the chat model from member chunks. They are not tied to the ontology: a topic can span many entities and vice versa.
+   artifacts\topics\status.json
+   artifacts\topics\sitemap.json
+   artifacts\topics\tree.json
+   artifacts\topics\members.json
+
+# finished OK in 325.9s

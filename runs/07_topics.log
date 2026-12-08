@@ -1,0 +1,99 @@
+# 07_topics: Topic graph over the chunk index
+# started 2026-12-08T18:39:10+00:00
+
+== Fetch the Foundry IQ skills plugin and set up its topic runtime
+   plugin .cache\GitHub-Copilot-for-Azure\plugins\foundry-iq-skills; runtime ready
+   global flags: --source-index ks-earnings-v1-index --key-field uid --text-field snippet --source-field blob_url --vector-field snippet_vector
+   -> Global flags go before the verb and are repeated on every build command. Tenant and subscription come from your az login.
+
+== Is this machine ready?
+   $ topic-graph-build <service and source flags> doctor
+   pass  cli_version          topic-graph-build 0.1.0 (plugin 0.1.0)
+   pass  python               Python 3.13.17
+   pass  azure_signin         tenant <guid>: signed in
+   pass  state_dir            .\.c
+   pass  journal              no unknown-outcome writes
+   pass  source_reader        ks-earnings-v1-index: 1545 documents readable
+   warn  topic_index_reader   not checked: no matching local physical descriptor
+   warn  model_data_plane     not checked: no --model-deployment
+   warn  model_deployment     not checked: no --model-deployment
+   warn  model_lifecycle      not checked: no --model-deployment
+
+== Inspect the source index ks-earnings-v1-index
+   $ topic-graph-build <service and source flags> inspect
+   1,545 chunks, vector field snippet_vector (3072 dims, cosine hnsw, stored=True)
+   preflight: admitted; index slots free 13/15
+   -> Warning from the builder: below recommended 2,000 chunks for clustering quality
+   -> The builder clusters the chunk vectors Search already stored. Nothing is re-embedded, and the source index is read in place.
+
+== Plan the build
+   $ topic-graph-build <service and source flags> plan --model-deployment gpt-5.6-luna
+   plan 05772d382607646c624803b523ad51b025c88eb290328bbc3cde5c2c6ff27aab
+   -> Topic names come from gpt-5.6-luna on ai-fiqgraph-05e3fa. The card shows the most model calls the build may make.
+
+   | APPROVAL: build topics from ks-earnings-v1-index
+   | Subscription: <subscription> · Resource group: rg-foundry-iq-graph-lab (existing)
+   | - Downloads the Topic Graph build tool once, then reads 1,545 passages from ks-earnings-v1-index in place; its documents don't change.
+   | - Creates a new topic index topicgraph-earnings-<release content ID> on srch-fiqgraph-05e3fa.
+   | - Names about 16 topics with gpt-5.6-luna (gpt-5.6-luna), at most 155 model calls.
+   | Time: about 1–9 min
+   | Cost:
+   |   - Model naming (gpt-5.6-luna): up to 155 calls at your deployment's pricing; this card can't price it
+   |   - Search: uses the existing service capacity (ongoing: none)
+   | Details: 5 more line(s) on how it works. Ask to see them.
+   | No automatic retry or cleanup.
+   | Approve this card to go ahead. Nothing changes until you do.
+
+   Approved with --yes
+
+== Build the topic graph (native builder, a few minutes)
+   $ topic-graph-build apply --plan-id 05772d382607646c624803b523ad51b025c88eb290328bbc3cde5c2c6ff27aab --confirm-writes
+   applied
+
+== Verify every document in the new topic index
+   $ topic-graph-build verify
+   generation bcd7e25f3f90: None
+
+== Publish the generation for local readers
+
+   | APPROVAL: use the new topics
+   | Subscription: <subscription> · Resource group: rg-foundry-iq-graph-lab (existing)
+   | - Make the new topics the ones this computer uses.
+   | Time: about 1–2 min
+   | Cost: about $0.00 one-time; ongoing: none
+   | Details: 2 more line(s) on how it works. Ask to see them.
+   | No automatic retry or cleanup.
+   | Approve this card to go ahead. Nothing changes until you do.
+
+   Approved with --yes
+   $ topic-graph-build publish --generation-id bcd7e25f3f90 --approve-publish
+   -> Publishing is local: it records which generation the topic readers (CLI, MCP, explorer) should use.
+
+== Bind topics to the chunk index for retrieval
+   $ topic-graph-build plan-retrieval --generation-id bcd7e25f3f90 --topic-diversity off
+   -> This adds a topicGraphProfile to the chunk index's vector field. With the default 'off', ordinary queries are unchanged; a query opts in with topicGraph: {kind: balanced}.
+
+   | APPROVAL: activate native topic retrieval (service-wide)
+   | Subscription: <subscription> · Resource group: rg-foundry-iq-graph-lab (existing)
+   | Changes (3):
+   |   1. Using Search 2026-11-01-preview (preview), configure the native topic profile and vector field snippet_vector on ks-earnings-v1-index to use verified topic index topicgraph-earnings-bcd7e25f3f90.
+   |   2. Set the stored retrieval default to none. This changes service-wide retrieval for all consumers of that field, not just this machine. Query-time On/Off can override it.
+   |   3. Use ETag-conditional updates and read back each change. Retain prior topic settings in the saved plan. Do not retry or roll back uncertain/partial updates; run verify-retrieval first. No documents, grants, aliases or local publication pointers change. No model calls run.
+   | Time: about 1–2 min
+   | Cost: unknown one-time; ongoing: existing Search capacity; Serverless query/compute/storage charges depend on usage
+   | No automatic retry or cleanup.
+   | Approve this card to go ahead. Nothing changes until you do.
+
+   Approved with --yes
+   $ topic-graph-build configure-retrieval --plan-id ad9cb2b196f4d739924f20bf4186ced31f22b9027747929bf905d810b05c31e1
+   $ topic-graph-build verify-retrieval --plan-id ad9cb2b196f4d739924f20bf4186ced31f22b9027747929bf905d810b05c31e1
+   configured
+
+== Export the topic tree and members
+   $ topic-graph-consume status
+   $ topic-graph-consume sitemap --max-nodes 5000
+   CLI error: exit 2: {"error": "max_nodes must be an integer from 1 to 2000", "error_code": "QUERY_INVALID", "next_step": "check the query arguments named in the error, then retry.", "schema_version": "topic-graph-consume-v1", "status": "blocked"}
+
+
+# FAILED after 687.1s: CliError: exit 2: {"error": "max_nodes must be an integer from 1 to 2000", "error_code": "QUERY_INVALID", "next_step": "check the query arguments named in the error, then retry.", "schema_version": "topic-graph-consume-v1", "status": "blocked"}
+

@@ -1,0 +1,149 @@
+# 05_entity_graph: Entity graph from earnings-v1
+# started 2026-12-08T17:31:11+00:00
+
+== Validate the ontology
+   4 entity types, 8 relationships, 1 attributes
+
+== Create knowledge source ks-earnings-v1
+   GET /knowledgesources('ks-earnings-v1')
+   <- HTTP 200
+   -> Already exists with this ontology; watching it instead of recreating it. Its definition:
+   {
+     "name": "ks-earnings-v1",
+     "kind": "azureBlob",
+     "description": "Microsoft earnings-call transcripts with an entity graph (earnings-v1 ontology).",
+     "resultsProcessing": "none",
+     "encryptionKey": null,
+     "azureBlobParameters": {
+       "connectionString": "<redacted>",
+       "containerName": "earnings-calls",
+       "ingestionParameters": {
+         "disableImageVerbalization": true,
+         "ingestionPermissionOptions": [],
+         "contentExtractionMode": "minimal",
+         "networkAccessMode": "public",
+         "embeddingModel": {
+           "kind": "azureOpenAI",
+           "azureOpenAIParameters": {
+             "resourceUri": "https://ai-fiqgraph-05e3fa.openai.azure.com",
+             "deploymentId": "text-embedding-3-large",
+             "apiKey": null,
+             "modelName": "text-embedding-3-large",
+             "authIdentity": null
+           }
+         },
+         "chatCompletionModel": {
+           "kind": "azureOpenAI",
+           "azureOpenAIParameters": {
+             "resourceUri": "https://ai-fiqgraph-05e3fa.openai.azure.com",
+             "deploymentId": "gpt-5.6-luna",
+             "apiKey": null,
+             "modelName": "gpt-5.6-luna",
+             "authIdentity": null
+           }
+         }
+       },
+       "graphExtraction": {
+         "graphName": "earnings",
+         "pageDegreeOfParallelism": 2,
+         "ontology": {
+           "kind": "inline",
+           "name": "earnings-v1",
+           "value": "{\"@context\":{\"owl\":\"http://www.w3.org/2002/07/owl#\",\"rdfs\":\"http://www.w3.org/20... (3,237 chars)"
+         },
+         "grounding": null
+       },
+       "createdResources": {
+         "datasource": "ks-earnings-v1-datasource",
+         "indexer": "ks-earnings-v1-indexer",
+         "skillset": "ks-earnings-v1-skillset",
+         "index": "ks-earnings-v1-index",
+         "graphIndex": "ks-earnings-v1-graph-index"
+       }
+     }
+   }
+   GET /knowledgesources('ks-earnings-v1')
+   <- HTTP 200
+   GET /datasources('ks-earnings-v1-datasource')
+   <- HTTP 200
+   GET /skillsets('ks-earnings-v1-skillset')
+   <- HTTP 200
+   GET /indexers('ks-earnings-v1-indexer')
+   <- HTTP 200
+   GET /indexes('ks-earnings-v1-index')
+   <- HTTP 200
+   GET /indexes('ks-earnings-v1-graph-index')
+   <- HTTP 200
+
+== What Search generated (saved to artifacts/pipeline/)
+   datasource   ks-earnings-v1-datasource
+   indexer      ks-earnings-v1-indexer
+   skillset     ks-earnings-v1-skillset
+   index        ks-earnings-v1-index
+   graphIndex   ks-earnings-v1-graph-index
+   skill: SplitSkill                   Split document content into chunks
+   skill: AzureOpenAIEmbeddingSkill    Generate embeddings
+   skill: TripleExtractionSkill        Extract knowledge-graph triples from chunk text.
+   -> Split into pages, embed each page, extract triples from each page, then project pages into the chunk index and triples into the graph index.
+
+== Wait for extraction over 49 transcripts (roughly a minute per transcript)
+   Polling GET /knowledgesources('ks-earnings-v1')/status and GET /indexers('ks-earnings-v1-indexer')/status every 30s
+   [  0.0 min] indexer inProgress: 5/49 transcripts, 0 failed
+   [  0.6 min] indexer inProgress: 6/49 transcripts, 0 failed
+   [  2.2 min] indexer inProgress: 7/49 transcripts, 0 failed
+   [  3.3 min] indexer inProgress: 8/49 transcripts, 0 failed
+   [  4.3 min] indexer inProgress: 9/49 transcripts, 0 failed
+   [  7.0 min] indexer inProgress: 10/49 transcripts, 0 failed
+   [  8.6 min] indexer inProgress: 11/49 transcripts, 0 failed
+   [  9.7 min] indexer inProgress: 12/49 transcripts, 0 failed
+   [ 11.9 min] indexer inProgress: 13/49 transcripts, 0 failed
+   [ 12.9 min] indexer inProgress: 14/49 transcripts, 0 failed
+   [ 15.1 min] indexer inProgress: 15/49 transcripts, 0 failed
+   [ 17.3 min] indexer inProgress: 16/49 transcripts, 0 failed
+   [ 18.4 min] indexer inProgress: 17/49 transcripts, 0 failed
+   [ 19.4 min] indexer inProgress: 18/49 transcripts, 0 failed
+   [ 21.6 min] indexer inProgress: 19/49 transcripts, 0 failed
+   [ 22.7 min] indexer inProgress: 20/49 transcripts, 0 failed
+   [ 24.8 min] indexer inProgress: 21/49 transcripts, 0 failed
+   [ 25.9 min] indexer inProgress: 22/49 transcripts, 0 failed
+   [ 26.9 min] indexer inProgress: 23/49 transcripts, 0 failed
+   [ 29.2 min] indexer inProgress: 24/49 transcripts, 0 failed
+   [ 31.4 min] indexer inProgress: 25/49 transcripts, 0 failed
+   [ 32.4 min] indexer inProgress: 26/49 transcripts, 0 failed
+   [ 33.5 min] indexer inProgress: 27/49 transcripts, 0 failed
+   [ 35.7 min] indexer inProgress: 28/49 transcripts, 0 failed
+   [ 36.7 min] indexer inProgress: 29/49 transcripts, 0 failed
+   [ 38.9 min] indexer inProgress: 30/49 transcripts, 0 failed
+   [ 41.0 min] indexer inProgress: 31/49 transcripts, 0 failed
+   [ 42.1 min] indexer inProgress: 32/49 transcripts, 0 failed
+   [ 43.2 min] indexer inProgress: 33/49 transcripts, 0 failed
+   [ 45.3 min] indexer inProgress: 34/49 transcripts, 0 failed
+   [ 46.4 min] indexer inProgress: 35/49 transcripts, 0 failed
+   [ 48.5 min] indexer inProgress: 36/49 transcripts, 0 failed
+   [ 50.7 min] indexer inProgress: 37/49 transcripts, 0 failed
+   [ 51.7 min] indexer inProgress: 38/49 transcripts, 0 failed
+   [ 53.9 min] indexer inProgress: 39/49 transcripts, 0 failed
+   [ 55.0 min] indexer inProgress: 40/49 transcripts, 0 failed
+   [ 56.0 min] indexer inProgress: 41/49 transcripts, 0 failed
+   [ 58.2 min] indexer inProgress: 42/49 transcripts, 0 failed
+   [ 59.3 min] indexer inProgress: 43/49 transcripts, 0 failed
+   [ 60.3 min] indexer inProgress: 44/49 transcripts, 0 failed
+   [ 62.5 min] indexer inProgress: 45/49 transcripts, 0 failed
+   [ 63.6 min] indexer inProgress: 46/49 transcripts, 0 failed
+   [ 64.6 min] indexer inProgress: 47/49 transcripts, 0 failed
+   [ 66.8 min] indexer inProgress: 48/49 transcripts, 0 failed
+   [ 67.3 min] indexer success: 49/49 transcripts, 0 failed
+   finished 2026-12-08T18:38:17.473Z: 49 processed, 0 failed
+   GET /indexers('ks-earnings-v1-indexer')/status
+   <- HTTP 200
+
+== Result
+   POST /indexes('ks-earnings-v1-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v1-graph-index')/docs/search
+   <- HTTP 200
+   1,545 chunks in ks-earnings-v1-index
+   6,801 triples in ks-earnings-v1-graph-index
+   -> Next: scripts/06_explore_graph.py exports entities and triples and runs GQL with provenance.
+
+# finished OK in 4053.0s

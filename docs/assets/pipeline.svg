@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-labelledby="t d">
+  <title id="t">Foundry IQ graph lab pipeline</title>
+  <desc id="d">Earnings-call transcripts are uploaded to Blob storage. An ontology guides Azure AI Search managed ingestion, which splits, embeds and extracts triples into a chunk index and an entity graph. A topic graph is clustered from the chunk vectors. Knowledge bases retrieve with and without the graph, and an explorer app compares them.</desc>
+  <style>
+    .bg { fill: #f6f4ee; }
+    .card { fill: #ffffff; stroke: #d3cdbf; stroke-width: 1; }
+    .card.teal { stroke: #bfdcd8; }
+    .card.ochre { stroke: #ebd9b5; }
+    .band { fill: #efece3; }
+    .step { font: 600 11px "JetBrains Mono", ui-monospace, Consolas, monospace; letter-spacing: .06em; fill: #8b8578; }
+    .h { font: 650 16px Inter, "Segoe UI", system-ui, sans-serif; fill: #1b2430; }
+    .p { font: 400 12.5px Inter, "Segoe UI", system-ui, sans-serif; fill: #5b6573; }
+    .tag { font: 500 10px Inter, "Segoe UI", system-ui, sans-serif; fill: #8a5a12; }
+    .num { font: 600 12.5px "JetBrains Mono", ui-monospace, Consolas, monospace; fill: #0b5e58; }
+    .num.o { fill: #8a5a12; }
+    .title { font: 700 22px Inter, "Segoe UI", system-ui, sans-serif; fill: #1b2430; }
+    .sub { font: 400 13.5px Inter, "Segoe UI", system-ui, sans-serif; fill: #5b6573; }
+    .foot { font: 400 12px "JetBrains Mono", ui-monospace, Consolas, monospace; fill: #5b6573; }
+    .code { font: 400 10.5px "JetBrains Mono", ui-monospace, Consolas, monospace; fill: #5b6573; }
+    .wire { fill: none; stroke: #e3dfd5; stroke-width: 2; }
+    .flow { fill: none; stroke: #0f766e; stroke-width: 2; stroke-dasharray: 6 10; animation: flow 1.6s linear infinite; }
+    .flow.o { stroke: #b7791f; }
+    .dot { fill: #0f766e; }
+    .dot.o { fill: #b7791f; }
+    .node { fill: #0f766e; animation: pulse 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .node.o { fill: #b7791f; }
+    .node.i { fill: #3b5bdb; }
+    .edge { stroke: #bfdcd8; stroke-width: 1.4; }
+    .blob { fill: #e6f2f0; stroke: #bfdcd8; animation: breathe 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .blob.o { fill: #fbf3e4; stroke: #ebd9b5; }
+    .blob.i { fill: #eef1fd; stroke: #d3dbf8; }
+    .bar { fill: #0f766e; animation: grow 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom; }
+    .bar.o { fill: #b7791f; }
+    .meter { animation: fill 5s ease-in-out infinite; transform-box: fill-box; transform-origin: left; }
+    .d1 { animation-delay: -.4s; } .d2 { animation-delay: -.8s; } .d3 { animation-delay: -1.2s; }
+    .d4 { animation-delay: -1.6s; } .d5 { animation-delay: -2s; }
+    @keyframes flow { to { stroke-dashoffset: -32; } }
+    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: .95; } 50% { transform: scale(1.35); opacity: .7; } }
+    @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    @keyframes grow { 0%, 100% { transform: scaleY(.55); } 50% { transform: scaleY(1); } }
+    @keyframes fill { 0% { transform: scaleX(.15); } 45%, 85% { transform: scaleX(1); } 100% { transform: scaleX(.15); } }
+    @media (prefers-reduced-motion: reduce) {
+      .flow, .node, .blob, .bar, .meter { animation: none; }
+      .moving { display: none; }
+    }
+  </style>
+
+  <rect class="bg" width="1200" height="470" rx="14"/>
+  <path class="band" d="M0 428 H1200 V456 a14 14 0 0 1 -14 14 H14 a14 14 0 0 1 -14 -14 Z"/>
+
+  <text class="title" x="40" y="50">Foundry IQ graph lab</text>
+  <text class="sub" x="40" y="74">Nine numbered scripts take 49 Microsoft earnings calls to an entity graph, a topic graph and a side-by-side comparison with hybrid search.</text>
+
+  <g>
+    <path id="w1" class="wire" d="M190 245 H222"/>
+    <path id="w2" class="wire" d="M372 245 H404"/>
+    <path id="w3" class="wire" d="M594 245 C616 245 610 166 638 166"/>
+    <path id="w4" class="wire" d="M594 245 C616 245 610 336 638 336"/>
+    <path id="w5" class="wire" d="M808 166 H840"/>
+    <path id="w6" class="wire" d="M808 336 H840"/>
+    <path id="w7" class="wire" d="M990 166 C1010 166 1004 245 1022 245"/>
+    <path id="w8" class="wire" d="M990 336 C1010 336 1004 245 1022 245"/>
+    <path class="flow" d="M190 245 H222"/>
+    <path class="flow o" d="M372 245 H404"/>
+    <path class="flow" d="M594 245 C616 245 610 166 638 166"/>
+    <path class="flow o" d="M594 245 C616 245 610 336 638 336"/>
+    <path class="flow" d="M808 166 H840"/>
+    <path class="flow o" d="M808 336 H840"/>
+    <path class="flow" d="M990 166 C1010 166 1004 245 1022 245"/>
+    <path class="flow o" d="M990 336 C1010 336 1004 245 1022 245"/>
+  </g>
+
+  <!-- 01-03 corpus -->
+  <rect class="card" x="40" y="165" width="150" height="160" rx="8"/>
+  <text class="step" x="56" y="190">01–03 · CORPUS</text>
+  <text class="h" x="56" y="215">Transcripts</text>
+  <g transform="translate(58 230)">
+    <rect x="0" y="0" width="34" height="44" rx="3" fill="#fbfaf6" stroke="#d3cdbf"/>
+    <rect x="8" y="6" width="34" height="44" rx="3" fill="#fbfaf6" stroke="#d3cdbf"/>
+    <rect x="16" y="12" width="34" height="44" rx="3" fill="#ffffff" stroke="#d3cdbf"/>
+    <path d="M22 22 h22 M22 29 h22 M22 36 h16 M22 43 h20" stroke="#8b8578" stroke-width="1.4"/>
+  </g>
+  <text class="num" x="56" y="306">49 calls · Blob</text>
+
+  <!-- 04 ontology -->
+  <rect class="card ochre" x="222" y="165" width="150" height="160" rx="8"/>
+  <text class="step" x="238" y="190">04 · ONTOLOGY</text>
+  <text class="h" x="238" y="215">What to extract</text>
+  <g transform="translate(238 228)">
+    <rect x="0" y="0" width="52" height="18" rx="9" fill="#fbf3e4" stroke="#ebd9b5"/>
+    <text x="26" y="12.5" text-anchor="middle" class="tag">Person</text>
+    <rect x="58" y="0" width="58" height="18" rx="9" fill="#fbf3e4" stroke="#ebd9b5"/>
+    <text x="87" y="12.5" text-anchor="middle" class="tag">Product</text>
+    <rect x="0" y="24" width="78" height="18" rx="9" fill="#fbf3e4" stroke="#ebd9b5"/>
+    <text x="39" y="36.5" text-anchor="middle" class="tag">Organization</text>
+    <rect x="84" y="24" width="32" height="18" rx="9" fill="#fbf3e4" stroke="#ebd9b5"/>
+    <text x="100" y="36.5" text-anchor="middle" class="tag">+1</text>
+  </g>
+  <text class="num o" x="238" y="290">4 classes</text>
+  <text class="num o" x="238" y="306">8 relationships</text>
+
+  <!-- 05 managed ingestion -->
+  <rect class="card teal" x="404" y="165" width="190" height="160" rx="8"/>
+  <text class="step" x="420" y="190">05 · MANAGED INGESTION</text>
+  <text class="h" x="420" y="215">Managed pipeline</text>
+  <text class="p" x="420" y="240">split → embed → extract</text>
+  <text class="p" x="420" y="258">triples that fit the ontology</text>
+  <g transform="translate(420 268)">
+    <rect class="bar" x="0" y="0" width="10" height="20" rx="2"/>
+    <rect class="bar d1" x="14" y="0" width="10" height="20" rx="2"/>
+    <rect class="bar o d2" x="28" y="0" width="10" height="20" rx="2"/>
+    <rect class="bar d3" x="42" y="0" width="10" height="20" rx="2"/>
+    <rect class="bar o d4" x="56" y="0" width="10" height="20" rx="2"/>
+    <rect class="bar d5" x="70" y="0" width="10" height="20" rx="2"/>
+  </g>
+  <text class="num" x="420" y="306">one PUT · no code</text>
+
+  <!-- chunk index -->
+  <rect class="card teal" x="638" y="106" width="170" height="120" rx="8"/>
+  <text class="step" x="654" y="131">CHUNK INDEX</text>
+  <text class="h" x="654" y="156">Text + vectors</text>
+  <text class="p" x="654" y="178">for hybrid search</text>
+  <text class="num" x="654" y="206">1,545 chunks</text>
+
+  <!-- entity graph -->
+  <rect class="card ochre" x="638" y="266" width="170" height="140" rx="8"/>
+  <text class="step" x="654" y="291">06 · ENTITY GRAPH</text>
+  <g transform="translate(654 302)">
+    <line class="edge" x1="14" y1="40" x2="52" y2="14"/>
+    <line class="edge" x1="52" y1="14" x2="100" y2="30"/>
+    <line class="edge" x1="14" y1="40" x2="60" y2="58"/>
+    <line class="edge" x1="60" y1="58" x2="100" y2="30"/>
+    <line class="edge" x1="100" y1="30" x2="132" y2="56"/>
+    <line class="edge" x1="52" y1="14" x2="60" y2="58"/>
+    <circle class="node o" cx="14" cy="40" r="6"/>
+    <circle class="node d2" cx="52" cy="14" r="7"/>
+    <circle class="node i d4" cx="100" cy="30" r="6"/>
+    <circle class="node o d1" cx="60" cy="58" r="5"/>
+    <circle class="node d5" cx="132" cy="56" r="5"/>
+  </g>
+  <text class="num o" x="654" y="388">1,001 entities</text>
+
+  <!-- 07 topic graph -->
+  <rect class="card teal" x="840" y="106" width="150" height="120" rx="8"/>
+  <text class="step" x="856" y="131">07 · TOPIC GRAPH</text>
+  <g transform="translate(858 140)">
+    <circle class="blob" cx="24" cy="26" r="20"/>
+    <circle class="blob i d2" cx="66" cy="20" r="15"/>
+    <circle class="blob o d4" cx="100" cy="34" r="13"/>
+    <circle class="blob d1" cx="60" cy="50" r="10"/>
+  </g>
+  <text class="num" x="856" y="212">clustered chunks</text>
+
+  <!-- GQL -->
+  <rect class="card ochre" x="840" y="276" width="150" height="120" rx="8"/>
+  <text class="step" x="856" y="301">06 · GQL</text>
+  <text class="h" x="856" y="326">Ask the graph</text>
+  <text class="code" x="856" y="350">MATCH (p:Person)</text>
+  <text class="code" x="856" y="365">-[:worksFor]-&gt;(o)</text>
+  <text class="num o" x="856" y="384">+ evidence</text>
+
+  <!-- 08-09 compare -->
+  <rect class="card" x="1022" y="165" width="140" height="160" rx="8"/>
+  <text class="step" x="1036" y="190">08–09 · COMPARE</text>
+  <text class="h" x="1036" y="215">Graph vs hybrid</text>
+  <g transform="translate(1036 230)">
+    <rect x="0" y="0" width="110" height="9" rx="4.5" fill="#efece3"/>
+    <rect class="meter" x="0" y="0" width="96" height="9" rx="4.5" fill="#b7791f"/>
+    <rect x="0" y="16" width="110" height="9" rx="4.5" fill="#efece3"/>
+    <rect class="meter d2" x="0" y="16" width="72" height="9" rx="4.5" fill="#0f766e"/>
+    <rect x="0" y="32" width="110" height="9" rx="4.5" fill="#efece3"/>
+    <rect class="meter d4" x="0" y="32" width="84" height="9" rx="4.5" fill="#3b5bdb"/>
+  </g>
+  <text class="p" x="1036" y="290">explorer app</text>
+  <text class="num" x="1036" y="306">6 retrieval arms</text>
+
+  <g class="moving">
+    <circle class="dot" r="4"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>
+    <circle class="dot o" r="4"><animateMotion dur="1.4s" begin="-.7s" repeatCount="indefinite"><mpath href="#w2"/></animateMotion></circle>
+    <circle class="dot" r="4"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#w3"/></animateMotion></circle>
+    <circle class="dot o" r="4"><animateMotion dur="1.8s" begin="-.9s" repeatCount="indefinite"><mpath href="#w4"/></animateMotion></circle>
+    <circle class="dot" r="4"><animateMotion dur="1.4s" begin="-.3s" repeatCount="indefinite"><mpath href="#w5"/></animateMotion></circle>
+    <circle class="dot o" r="4"><animateMotion dur="1.4s" begin="-1s" repeatCount="indefinite"><mpath href="#w6"/></animateMotion></circle>
+    <circle class="dot" r="4"><animateMotion dur="1.8s" begin="-.5s" repeatCount="indefinite"><mpath href="#w7"/></animateMotion></circle>
+    <circle class="dot o" r="4"><animateMotion dur="1.8s" begin="-1.2s" repeatCount="indefinite"><mpath href="#w8"/></animateMotion></circle>
+  </g>
+
+  <text class="foot" x="40" y="454">every step:  python scripts/NN_*.py  →  runs/NN_*.log + artifacts/*.json  →  a view in the explorer</text>
+</svg>

@@ -1,0 +1,8061 @@
+[
+  {
+    "title": "Analysts and their firms (Q2)",
+    "lesson": "One hop with a relationship label. Backticks quote labels; node labels are ontology classes.",
+    "gql": "MATCH (p:Person)-[r:`worksFor`]->(o:Organization) RETURN p.name AS person, o.name AS organization LIMIT 200",
+    "rows": [
+      {
+        "row": {
+          "person": "Amy Hood",
+          "organization": "Microsoft"
+        },
+        "evidence": [
+          "FY14Q4#0",
+          "FY14Q4#12",
+          "FY14Q4#13"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "Satya Nadella",
+          "organization": "Microsoft"
+        },
+        "evidence": [
+          "FY14Q4#0",
+          "FY14Q4#15",
+          "FY14Q4#16"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "WALTER PRITCHARD",
+          "organization": "Citi"
+        },
+        "evidence": [
+          "FY14Q4#22",
+          "FY15Q1#20",
+          "FY15Q2#20"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "Karl Keirstead",
+          "organization": "Deutsche Bank"
+        },
+        "evidence": [
+          "FY14Q4#26",
+          "FY15Q1#25",
+          "FY15Q4#26"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "HEATHER BELLINI",
+          "organization": "Goldman Sachs"
+        },
+        "evidence": [
+          "FY14Q4#23",
+          "FY15Q1#21",
+          "FY15Q2#27"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "MARK MOERDLER",
+          "organization": "Bernstein Research"
+        },
+        "evidence": [
+          "FY15Q4#18",
+          "FY16Q1#18",
+          "FY16Q1#19"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "MARK MURPHY",
+          "organization": "J.P. Morgan"
+        },
+        "evidence": [
+          "FY15Q3#30",
+          "FY16Q1#28",
+          "FY16Q4#30"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "John Seethoff",
+          "organization": "Microsoft"
+        },
+        "evidence": [
+          "FY14Q4#0",
+          "FY15Q1#0",
+          "FY15Q2#0"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "Michael Spencer",
+          "organization": "Microsoft"
+        },
+        "evidence": [
+          "FY18Q3#0",
+          "FY18Q4#0",
+          "FY19Q1#0"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "RAIMO LENSCHOW",
+          "organization": "Barclays"
+        },
+        "evidence": [
+          "FY15Q2#28",
+          "FY15Q2#29",
+          "FY15Q4#27"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "LENSCHOW",
+          "organization": "Barclays"
+        },
+        "evidence": [
+          "FY20Q4#29"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "KEITH WEISS",
+          "organization": "Morgan Stanley"
+        },
+        "evidence": [
+          "FY14Q4#18",
+          "FY14Q4#19",
+          "FY15Q1#14"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "MARK MURPHY",
+          "organization": "JPMorgan"
+        },
+        "evidence": [
+          "FY19Q4#26",
+          "FY20Q2#23",
+          "FY20Q2#24"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "Alice Jolla",
+          "organization": "Microsoft"
+        },
+        "evidence": [
+          "FY24Q2#0",
+          "FY24Q3#0",
+          "FY24Q4#0"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "Alex Zukin",
+          "organization": "Wolfe Research"
+        },
+        "evidence": [
+          "FY24Q3#30",
+          "FY25Q3#25",
+          "FY25Q3#26"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "PHILLIP WINSLOW",
+          "organization": "Credit Suisse"
+        },
+        "evidence": [
+          "FY14Q4#20",
+          "FY14Q4#21",
+          "FY15Q1#16"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "KIRK MATERNE",
+          "organization": "Evercore"
+        },
+        "evidence": [
+          "FY16Q3#30",
+          "FY16Q3#31",
+          "FY24Q3#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "GREGG MOSKOWITZ",
+          "organization": "Cowen and Company"
+        },
+        "evidence": [
+          "FY16Q4#25",
+          "FY17Q1#28",
+          "FY18Q2#25"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "Frank Brod",
+          "organization": "Microsoft"
+        },
+        "evidence": [
+          "FY14Q4#0",
+          "FY15Q1#0",
+          "FY15Q2#0"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "MICHAEL NEMEROFF",
+          "organization": "Credit Suisse"
+        },
+        "evidence": [
+          "FY18Q2#28",
+          "FY18Q3#28"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "person": "KASH RANGAN",
+          "organization": "Bank of America Merrill Lynch"
+        },
+        "evidence": [
+          "FY16Q2#26",
+          "FY16Q2#27",
+          "FY16Q3#27"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "KEITH BACHMAN",
+          "organization": "J.P. Morgan"
+        },
+        "evidence": [
+          "FY18Q4#25"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "Keith Dolliver",
+          "organization": "Microsoft"
+        },
+        "evidence": [
+          "FY19Q3#0",
+          "FY19Q4#0",
+          "FY24Q2#0"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "Karl Keirstead",
+          "organization": "UBS"
+        },
+        "evidence": [
+          "FY24Q2#24",
+          "FY24Q2#25",
+          "FY24Q3#24"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "MARK MOERDLER",
+          "organization": "Bernstein"
+        },
+        "evidence": [
+          "FY18Q1#25",
+          "FY24Q1#22",
+          "FY24Q3#22"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "Brent Thill",
+          "organization": "Jefferies"
+        },
+        "evidence": [
+          "FY24Q3#21",
+          "FY24Q4#25",
+          "FY25Q1#21"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "KEITH BACHMAN",
+          "organization": "BMO"
+        },
+        "evidence": [
+          "FY24Q4#28",
+          "FY21Q1#28",
+          "FY21Q1#29"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "BRENT THILL",
+          "organization": "Jeffries"
+        },
+        "evidence": [
+          "FY24Q2#21",
+          "FY24Q2#22",
+          "FY23Q4#22"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "BRETT IVERSEN",
+          "organization": "Microsoft"
+        },
+        "evidence": [
+          "FY24Q1#22",
+          "FY24Q3#0",
+          "FY24Q3#18"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "Mark Murphy",
+          "organization": "JP Morgan"
+        },
+        "evidence": [
+          "FY24Q2#27",
+          "FY24Q2#28",
+          "FY24Q4#27"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "Brent",
+          "organization": "Microsoft"
+        },
+        "evidence": [
+          "FY25Q1#22"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "Brian DeFoe",
+          "organization": "Microsoft"
+        },
+        "evidence": [
+          "FY26Q3#0",
+          "FY26Q4#0"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "person": "RICK SHERLUND",
+          "organization": "Nomura"
+        },
+        "evidence": [
+          "FY14Q4#21",
+          "FY15Q1#18"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "person": "Satya",
+          "organization": "Microsoft"
+        },
+        "evidence": [
+          "FY14Q4#12",
+          "FY14Q4#13",
+          "FY15Q1#5"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "BRENDAN BARNICLE",
+          "organization": "Pacific Crest Securities"
+        },
+        "evidence": [
+          "FY15Q2#29"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "Daniel Ives",
+          "organization": "FDR Capital"
+        },
+        "evidence": [
+          "FY14Q4#26",
+          "FY14Q4#27",
+          "FY15Q1#22"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "Ross McMillan",
+          "organization": "RBC Capital Markets"
+        },
+        "evidence": [
+          "FY15Q4#30",
+          "FY16Q1#29",
+          "FY16Q1#30"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "BRENT THILL",
+          "organization": "UBS"
+        },
+        "evidence": [
+          "FY14Q4#17",
+          "FY15Q1#12",
+          "FY15Q2#18"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "MARK MOERDLER",
+          "organization": "Sanford C. Bernstein and Company Research"
+        },
+        "evidence": [
+          "FY17Q1#20"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "BRENT THIL",
+          "organization": "Jeffries"
+        },
+        "evidence": [
+          "FY20Q1#22",
+          "FY20Q1#24"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "person": "BRAD REBACK",
+          "organization": "Stifel"
+        },
+        "evidence": [
+          "FY17Q4#30",
+          "FY24Q2#28",
+          "FY25Q2#25"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "Keith",
+          "organization": "Morgan Stanley"
+        },
+        "evidence": [
+          "FY22Q1#19"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "Raimo Lenschow",
+          "organization": "Barclay’s"
+        },
+        "evidence": [
+          "FY22Q1#28"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "Mark Moerdler",
+          "organization": "Sanford Bernstein"
+        },
+        "evidence": [
+          "FY14Q4#15",
+          "FY15Q1#13",
+          "FY15Q2#16"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "JOHN DIFUCCI",
+          "organization": "Jeffries"
+        },
+        "evidence": [
+          "FY15Q3#24",
+          "FY15Q3#25"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "person": "ROSS MCMILLAN",
+          "organization": "RBC"
+        },
+        "evidence": [
+          "FY16Q2#28",
+          "FY16Q2#30",
+          "FY16Q3#26"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "ALEX ZUKIN",
+          "organization": "RBC Capital Markets"
+        },
+        "evidence": [
+          "FY20Q3#30",
+          "FY20Q3#31",
+          "FY20Q3#32"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "GREGG MOSKOWITZ",
+          "organization": "Mizuho"
+        },
+        "evidence": [
+          "FY24Q1#28",
+          "FY24Q1#29",
+          "FY20Q4#24"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "KEITH BACHMAN",
+          "organization": "Bank of Montreal"
+        },
+        "evidence": [
+          "FY18Q4#24",
+          "FY21Q4#29"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "person": "PHIL WINSLOW",
+          "organization": "Credit Suisse"
+        },
+        "evidence": [
+          "FY22Q2#26",
+          "FY22Q4#27"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "person": "MARK MOERDLER",
+          "organization": "Jefferies"
+        },
+        "evidence": [
+          "FY24Q1#23",
+          "FY23Q3#22"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "person": "KASH RANGAN",
+          "organization": "Goldman Sachs"
+        },
+        "evidence": [
+          "FY24Q2#23",
+          "FY24Q4#23",
+          "FY25Q1#25"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "BRENT BRACELIN",
+          "organization": "Piper Sandler"
+        },
+        "evidence": [
+          "FY24Q1#27",
+          "FY25Q2#28",
+          "FY21Q1#30"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "Brad Zelnick",
+          "organization": "Deutsche Bank"
+        },
+        "evidence": [
+          "FY24Q2#25",
+          "FY24Q4#26",
+          "FY25Q2#25"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "ED MAGUIRE",
+          "organization": "CLSA"
+        },
+        "evidence": [
+          "FY14Q4#24",
+          "FY15Q2#31",
+          "FY16Q2#30"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "person": "PHILLIP WINSLOW",
+          "organization": "Wells Fargo Securities"
+        },
+        "evidence": [
+          "FY17Q2#28",
+          "FY17Q3#31",
+          "FY18Q2#22"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "Chris Suh",
+          "organization": "Microsoft"
+        },
+        "evidence": [
+          "FY14Q4#0",
+          "FY14Q4#26",
+          "FY14Q4#27"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "PHIL WINSLOW",
+          "organization": "Wells Fargo"
+        },
+        "evidence": [
+          "FY17Q4#21",
+          "FY17Q4#22",
+          "FY18Q1#20"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "KIRK MATERNE",
+          "organization": "Evercore ISI"
+        },
+        "evidence": [
+          "FY17Q3#26",
+          "FY18Q1#24",
+          "FY25Q3#24"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "Jennifer Lowe",
+          "organization": "UBS"
+        },
+        "evidence": [
+          "FY19Q1#22",
+          "FY19Q2#22",
+          "FY19Q2#23"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "Karl Keirstead",
+          "organization": "Morgan Stanley"
+        },
+        "evidence": [
+          "FY21Q2#22"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "KASH RANGAN",
+          "organization": "Merrill Lynch"
+        },
+        "evidence": [
+          "FY15Q1#23"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "ROSS MCMILLAN",
+          "organization": "RBC Capital"
+        },
+        "evidence": [
+          "FY16Q3#25"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "Carolyn Frantz",
+          "organization": "Microsoft"
+        },
+        "evidence": [
+          "FY18Q2#0",
+          "FY18Q3#0",
+          "FY18Q4#0"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "GREG MOSKOWITZ",
+          "organization": "Mizuho"
+        },
+        "evidence": [
+          "FY20Q4#26"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "RISHI JALURIA",
+          "organization": "RBC"
+        },
+        "evidence": [
+          "FY25Q1#29",
+          "FY26Q3#30",
+          "FY22Q2#29"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "Brad Reback",
+          "organization": "Stifel Nicholas"
+        },
+        "evidence": [
+          "FY14Q4#28",
+          "FY17Q1#28",
+          "FY17Q3#25"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "Brad Zelnick",
+          "organization": "Credit Suisse"
+        },
+        "evidence": [
+          "FY19Q1#23",
+          "FY19Q3#28",
+          "FY20Q4#27"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "Daniel Ives",
+          "organization": "FBR Capital"
+        },
+        "evidence": [
+          "FY15Q4#32",
+          "FY15Q4#33"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "person": "Amy",
+          "organization": "Microsoft"
+        },
+        "evidence": [
+          "FY15Q3#16",
+          "FY16Q2#9",
+          "FY16Q3#2"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "WALTER PRITCHARD",
+          "organization": "Citibank"
+        },
+        "evidence": [
+          "FY21Q2#27"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "BRAD SILLS",
+          "organization": "Bank of America"
+        },
+        "evidence": [
+          "FY24Q1#26",
+          "FY25Q2#27",
+          "FY22Q1#29"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "GABRIELA BORGES",
+          "organization": "Goldman"
+        },
+        "evidence": [
+          "FY26Q3#27"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "ADAM WOOD",
+          "organization": "Morgan Stanley"
+        },
+        "evidence": [
+          "FY26Q4#27"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "Mike Spencer",
+          "organization": "Microsoft"
+        },
+        "evidence": [
+          "FY18Q2#16"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "PHILLIP WINSLOW",
+          "organization": "Wells Fargo"
+        },
+        "evidence": [
+          "FY19Q2#21"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "KARL KIERSTEAD",
+          "organization": "Deutsche Bank"
+        },
+        "evidence": [
+          "FY19Q4#22",
+          "FY20Q2#20",
+          "FY20Q2#21"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "person": "MICHAEL TURRIN",
+          "organization": "Wells Fargo"
+        },
+        "evidence": [
+          "FY24Q3#26",
+          "FY24Q3#27",
+          "FY25Q4#26"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "person": "Jonathan Neilson",
+          "organization": "Microsoft"
+        },
+        "evidence": [
+          "FY26Q3#0"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "RICK SHERLUND",
+          "organization": "Nomura Securities"
+        },
+        "evidence": [
+          "FY15Q2#24",
+          "FY15Q3#21"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "person": "MICHAEL TURITS",
+          "organization": "Raymond James"
+        },
+        "evidence": [
+          "FY16Q4#29"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "TYLER RADKE",
+          "organization": "Citi"
+        },
+        "evidence": [
+          "FY24Q2#29",
+          "FY24Q2#30",
+          "FY23Q2#30"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "person": "Alex Zukin",
+          "organization": "Piper Jaffray"
+        },
+        "evidence": [
+          "FY18Q2#30"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "MARK MOERDLER",
+          "organization": "Alliance Bernstein"
+        },
+        "evidence": [
+          "FY18Q3#18"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "KEITH WEISS",
+          "organization": "Microsoft"
+        },
+        "evidence": [
+          "FY24Q1#22"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "Adam Holt",
+          "organization": "MoffettNathanson"
+        },
+        "evidence": [
+          "FY18Q1#26",
+          "FY18Q1#27"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "person": "BRENT BRACELIN",
+          "organization": "KeyBanc"
+        },
+        "evidence": [
+          "FY19Q4#29"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "SATYA NADELL",
+          "organization": "Microsoft"
+        },
+        "evidence": [
+          "FY23Q2#30"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "person": "Gabriela Borges",
+          "organization": "Goldman Sachs"
+        },
+        "evidence": [
+          "FY26Q4#31",
+          "FY26Q4#32"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "person": "MARK MOERDLER",
+          "organization": "Wells Fargo"
+        },
+        "evidence": [
+          "FY21Q1#23"
+        ],
+        "evidenceCount": 1
+      }
+    ],
+    "statistics": {
+      "executionMode": "execute",
+      "queryCount": 1,
+      "documentsFetched": 1088,
+      "isEstimated": false,
+      "totalMs": 107,
+      "searchMs": 107,
+      "planningMs": 0
+    },
+    "diagnostics": [
+      {
+        "code": "Graph.Provenance.CollectionLimit",
+        "severity": "warning",
+        "phase": "execution",
+        "message": "Graph provenance evidence reached a configured collection or response limit; evidenceCount uses lowerBound when the exact count is unknown.",
+        "span": null,
+        "suggestions": []
+      }
+    ]
+  },
+  {
+    "title": "Who answered whom (Q1, Q3)",
+    "lesson": "The relationship the ontology added for earnings calls: executive -> analyst.",
+    "gql": "MATCH (e:Person)-[r:`answeredQuestionFrom`]->(a:Person) RETURN e.name AS executive, a.name AS analyst LIMIT 300",
+    "rows": [
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "MARK MOERDLER"
+        },
+        "evidence": [
+          "FY14Q4#16",
+          "FY14Q4#17",
+          "FY15Q2#16"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELL",
+          "analyst": "KEITH WEISS"
+        },
+        "evidence": [
+          "FY14Q4#18",
+          "FY14Q4#19",
+          "FY17Q2#17"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "Karl Keirstead"
+        },
+        "evidence": [
+          "FY14Q4#26",
+          "FY14Q4#27",
+          "FY15Q1#25"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "Jim Warren"
+        },
+        "evidence": [
+          "FY14Q4#27"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "WALTER PRITCHARD"
+        },
+        "evidence": [
+          "FY15Q2#20",
+          "FY15Q2#21",
+          "FY15Q3#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "Ross McMillan"
+        },
+        "evidence": [
+          "FY15Q4#30",
+          "FY15Q4#31",
+          "FY16Q1#30"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Mark Moerdler"
+        },
+        "evidence": [
+          "FY14Q4#15",
+          "FY15Q1#13",
+          "FY15Q2#17"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "BRAD REBACK"
+        },
+        "evidence": [
+          "FY17Q1#28",
+          "FY17Q3#25",
+          "FY17Q4#30"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "PHIL WINSLOW"
+        },
+        "evidence": [
+          "FY17Q4#22",
+          "FY18Q1#21",
+          "FY19Q4#24"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "RAIMO LENSCHOW"
+        },
+        "evidence": [
+          "FY15Q2#28",
+          "FY15Q4#27",
+          "FY16Q2#23"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Jennifer Lowe"
+        },
+        "evidence": [
+          "FY19Q1#22",
+          "FY19Q2#22",
+          "FY19Q2#23"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "MARK MURPHY"
+        },
+        "evidence": [
+          "FY16Q1#28",
+          "FY17Q1#23",
+          "FY18Q4#26"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "PHILLIP WINSLOW"
+        },
+        "evidence": [
+          "FY14Q4#20",
+          "FY15Q1#17",
+          "FY16Q2#16"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "KEITH WEISS"
+        },
+        "evidence": [
+          "FY14Q4#18",
+          "FY14Q4#19",
+          "FY15Q1#15"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "HEATHER BELLINI"
+        },
+        "evidence": [
+          "FY15Q2#27",
+          "FY17Q2#20",
+          "FY17Q4#16"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "GREG MOSKOWITZ"
+        },
+        "evidence": [
+          "FY20Q4#26"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "KEITH WEISS"
+        },
+        "evidence": [
+          "FY15Q1#16",
+          "FY15Q2#23",
+          "FY15Q3#20"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "BRENT BRACELIN"
+        },
+        "evidence": [
+          "FY19Q4#29",
+          "FY25Q2#28",
+          "FY21Q1#31"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "BRENT THILL"
+        },
+        "evidence": [
+          "FY15Q1#12",
+          "FY15Q3#16",
+          "FY16Q1#23"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELL",
+          "analyst": "MARK MURPHY"
+        },
+        "evidence": [
+          "FY15Q3#30",
+          "FY24Q4#27"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "HEATHER BELLINI"
+        },
+        "evidence": [
+          "FY14Q4#23",
+          "FY15Q1#21",
+          "FY15Q3#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Ross McMillan"
+        },
+        "evidence": [
+          "FY15Q4#31",
+          "FY16Q2#28",
+          "FY16Q4#27"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "Heather"
+        },
+        "evidence": [
+          "FY18Q2#22"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "WALTER PRITCHARD"
+        },
+        "evidence": [
+          "FY14Q4#22",
+          "FY15Q1#20",
+          "FY15Q2#20"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy",
+          "analyst": "MARK MURPHY"
+        },
+        "evidence": [
+          "FY23Q1#27"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "Alex Zukin"
+        },
+        "evidence": [
+          "FY24Q3#30",
+          "FY25Q3#26",
+          "FY20Q3#32"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "TYLER RADKE"
+        },
+        "evidence": [
+          "FY24Q2#30"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Karl Keirstead"
+        },
+        "evidence": [
+          "FY14Q4#26",
+          "FY16Q4#19",
+          "FY17Q3#18"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Rishi"
+        },
+        "evidence": [
+          "FY25Q1#30"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "BRAD ZELNICK"
+        },
+        "evidence": [
+          "FY25Q2#25",
+          "FY26Q2#26",
+          "FY26Q4#30"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "Gabriela Borges"
+        },
+        "evidence": [
+          "FY26Q4#32"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "BRENT THILL"
+        },
+        "evidence": [
+          "FY14Q4#17",
+          "FY15Q2#18",
+          "FY15Q2#19"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "PHILLIP WINSLOW"
+        },
+        "evidence": [
+          "FY15Q1#17",
+          "FY15Q2#25",
+          "FY15Q3#17"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "MARK MURPHY"
+        },
+        "evidence": [
+          "FY16Q1#28",
+          "FY16Q4#30",
+          "FY17Q2#25"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "PHIL WINSLOW"
+        },
+        "evidence": [
+          "FY17Q4#22",
+          "FY17Q4#23",
+          "FY19Q4#24"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "KARL KIERSTEAD"
+        },
+        "evidence": [
+          "FY19Q4#22",
+          "FY19Q4#23",
+          "FY20Q2#20"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "KEITH BACHMAN"
+        },
+        "evidence": [
+          "FY18Q4#25",
+          "FY24Q4#28",
+          "FY21Q1#29"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "BRENT BRACELIN"
+        },
+        "evidence": [
+          "FY21Q1#30",
+          "FY21Q1#31"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "KASH RANGAN"
+        },
+        "evidence": [
+          "FY15Q1#24",
+          "FY15Q1#25",
+          "FY16Q3#27"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "KIRK MATERNE"
+        },
+        "evidence": [
+          "FY25Q3#25",
+          "FY22Q4#28",
+          "FY22Q4#29"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "Alex"
+        },
+        "evidence": [
+          "FY25Q3#27"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "KASH RANGAN"
+        },
+        "evidence": [
+          "FY15Q1#24",
+          "FY16Q2#26",
+          "FY16Q2#27"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Alex Zukin"
+        },
+        "evidence": [
+          "FY18Q2#30",
+          "FY19Q2#29",
+          "FY20Q3#31"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Amy"
+        },
+        "evidence": [
+          "FY16Q3#18",
+          "FY23Q1#26"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "KIRK MATERNE"
+        },
+        "evidence": [
+          "FY16Q3#30",
+          "FY16Q3#31",
+          "FY17Q3#27"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "Jennifer Lowe"
+        },
+        "evidence": [
+          "FY19Q2#23",
+          "FY19Q3#24",
+          "FY19Q4#21"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "RAIMO LENSCHOW"
+        },
+        "evidence": [
+          "FY15Q2#28",
+          "FY15Q2#29",
+          "FY16Q4#24"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "PHIL"
+        },
+        "evidence": [
+          "FY21Q1#24"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELL",
+          "analyst": "BRAD ZELNICK"
+        },
+        "evidence": [
+          "FY24Q4#26"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Brad Reback"
+        },
+        "evidence": [
+          "FY14Q4#28",
+          "FY19Q1#28",
+          "FY19Q2#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "GREGG MOSKOWITZ"
+        },
+        "evidence": [
+          "FY17Q1#28",
+          "FY18Q4#24",
+          "FY20Q4#25"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "BRAD ZELNICK"
+        },
+        "evidence": [
+          "FY19Q1#24",
+          "FY26Q1#27",
+          "FY20Q4#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "LENSCHOW"
+        },
+        "evidence": [
+          "FY20Q4#29"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "RISHI JALURIA"
+        },
+        "evidence": [
+          "FY25Q1#29",
+          "FY26Q3#30",
+          "FY22Q2#29"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "MARK MOERDLER",
+          "analyst": "AMY HOOD"
+        },
+        "evidence": [
+          "FY15Q4#20"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELL",
+          "analyst": "TYLER RADKE"
+        },
+        "evidence": [
+          "FY23Q2#30"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "GREGG MOSKOWITZ"
+        },
+        "evidence": [
+          "FY16Q4#26",
+          "FY24Q1#28",
+          "FY24Q1#29"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "Kash"
+        },
+        "evidence": [
+          "FY25Q1#26"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Keith"
+        },
+        "evidence": [
+          "FY16Q4#17",
+          "FY24Q1#20",
+          "FY25Q2#19"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "GABRIELA BORGES"
+        },
+        "evidence": [
+          "FY26Q3#27"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "DANIEL IVES"
+        },
+        "evidence": [
+          "FY15Q1#23",
+          "FY15Q4#32"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "executive": "Amy",
+          "analyst": "Walter Pritchard"
+        },
+        "evidence": [
+          "FY17Q2#25"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "Mark"
+        },
+        "evidence": [
+          "FY17Q3#30",
+          "FY17Q4#26"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "JOHN DIFUCCI"
+        },
+        "evidence": [
+          "FY15Q3#25"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "GREG MOSKOWITZ"
+        },
+        "evidence": [
+          "FY20Q4#26"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "KEITH BACHMAN"
+        },
+        "evidence": [
+          "FY21Q1#29",
+          "FY21Q4#29",
+          "FY21Q4#30"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "HOOD",
+          "analyst": "Mark"
+        },
+        "evidence": [
+          "FY22Q3#23"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "Keith"
+        },
+        "evidence": [
+          "FY18Q4#16",
+          "FY24Q1#21",
+          "FY20Q3#20"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "MICHAEL TURRIN"
+        },
+        "evidence": [
+          "FY24Q3#27",
+          "FY25Q4#26",
+          "FY23Q3#30"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "BRAD SILLS"
+        },
+        "evidence": [
+          "FY25Q2#27",
+          "FY22Q1#30"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "ED MAGUIRE"
+        },
+        "evidence": [
+          "FY14Q4#24",
+          "FY15Q2#31",
+          "FY16Q2#30"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Adam Holt"
+        },
+        "evidence": [
+          "FY18Q1#27"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "LENSCHOW"
+        },
+        "evidence": [
+          "FY20Q4#29"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "BRAD SILLS"
+        },
+        "evidence": [
+          "FY24Q1#27",
+          "FY23Q1#29"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "AMY HOOD"
+        },
+        "evidence": [
+          "FY22Q2#22"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "MICHAEL NEMEROFF"
+        },
+        "evidence": [
+          "FY18Q2#28"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "Rishi"
+        },
+        "evidence": [
+          "FY25Q1#30",
+          "FY25Q1#31"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "RICK SHERLUND"
+        },
+        "evidence": [
+          "FY14Q4#21",
+          "FY15Q2#24",
+          "FY15Q3#21"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "executive": "MARK MOERDLER",
+          "analyst": "SATYA NADELLA"
+        },
+        "evidence": [
+          "FY15Q4#20"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "BRENT THIL"
+        },
+        "evidence": [
+          "FY20Q1#22"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "KARL KEIRSTEAD",
+          "analyst": "AMY HOOD"
+        },
+        "evidence": [
+          "FY23Q3#27"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "Amy",
+          "analyst": "KARL KEIRSTEAD"
+        },
+        "evidence": [
+          "FY23Q1#27"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "KEITH WEISS",
+          "analyst": "SATYA NADELLA"
+        },
+        "evidence": [
+          "FY15Q4#21"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "MICHAEL TURITS"
+        },
+        "evidence": [
+          "FY16Q4#29"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "MICHAEL TURRIN"
+        },
+        "evidence": [
+          "FY23Q3#29"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "ADAM WOOD"
+        },
+        "evidence": [
+          "FY26Q4#27"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "Walter"
+        },
+        "evidence": [
+          "FY21Q2#28"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "Mark"
+        },
+        "evidence": [
+          "FY21Q2#26"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "SATYA",
+          "analyst": "KEITH"
+        },
+        "evidence": [
+          "FY22Q2#24"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "AMY",
+          "analyst": "BRAD REBACK"
+        },
+        "evidence": [
+          "FY17Q3#26"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Michael Nemeroff"
+        },
+        "evidence": [
+          "FY18Q3#28"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "Michael"
+        },
+        "evidence": [
+          "FY18Q3#29"
+        ],
+        "evidenceCount": 1
+      }
+    ],
+    "statistics": {
+      "executionMode": "execute",
+      "queryCount": 1,
+      "documentsFetched": 580,
+      "isEstimated": false,
+      "totalMs": 78,
+      "searchMs": 78,
+      "planningMs": 0
+    },
+    "diagnostics": [
+      {
+        "code": "Graph.Provenance.CollectionLimit",
+        "severity": "warning",
+        "phase": "execution",
+        "message": "Graph provenance evidence reached a configured collection or response limit; evidenceCount uses lowerBound when the exact count is unknown.",
+        "span": null,
+        "suggestions": []
+      }
+    ]
+  },
+  {
+    "title": "Two hops: executive -> analyst -> firm",
+    "lesson": "Chain patterns to join facts that sit in different chunks.",
+    "gql": "MATCH (e:Person)-[:`answeredQuestionFrom`]->(a:Person)-[:`worksFor`]->(o:Organization) RETURN e.name AS executive, a.name AS analyst, o.name AS firm LIMIT 300",
+    "rows": [
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "MARK MOERDLER",
+          "firm": "Bernstein Research"
+        },
+        "evidence": [
+          "FY14Q4#16",
+          "FY14Q4#17",
+          "FY15Q2#16"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "MARK MOERDLER",
+          "firm": "Bernstein"
+        },
+        "evidence": [
+          "FY14Q4#16",
+          "FY14Q4#17",
+          "FY15Q2#16"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "MARK MOERDLER",
+          "firm": "Sanford C. Bernstein and Company Research"
+        },
+        "evidence": [
+          "FY14Q4#16",
+          "FY14Q4#17",
+          "FY15Q2#16"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "Mark Moerdler",
+          "firm": "Sanford Bernstein"
+        },
+        "evidence": [
+          "FY14Q4#15",
+          "FY14Q4#16",
+          "FY14Q4#17"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "MARK MOERDLER",
+          "firm": "Jefferies"
+        },
+        "evidence": [
+          "FY14Q4#16",
+          "FY14Q4#17",
+          "FY15Q2#16"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "MARK MOERDLER",
+          "firm": "Alliance Bernstein"
+        },
+        "evidence": [
+          "FY14Q4#16",
+          "FY14Q4#17",
+          "FY15Q2#16"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "MARK MOERDLER",
+          "firm": "Wells Fargo"
+        },
+        "evidence": [
+          "FY14Q4#16",
+          "FY14Q4#17",
+          "FY15Q2#16"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELL",
+          "analyst": "KEITH WEISS",
+          "firm": "Morgan Stanley"
+        },
+        "evidence": [
+          "FY14Q4#18",
+          "FY14Q4#18",
+          "FY14Q4#19"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELL",
+          "analyst": "KEITH WEISS",
+          "firm": "Microsoft"
+        },
+        "evidence": [
+          "FY14Q4#18",
+          "FY14Q4#19",
+          "FY17Q2#17"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "Karl Keirstead",
+          "firm": "Deutsche Bank"
+        },
+        "evidence": [
+          "FY14Q4#26",
+          "FY14Q4#26",
+          "FY14Q4#27"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "Karl Keirstead",
+          "firm": "UBS"
+        },
+        "evidence": [
+          "FY14Q4#26",
+          "FY14Q4#27",
+          "FY15Q1#25"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "Karl Keirstead",
+          "firm": "Morgan Stanley"
+        },
+        "evidence": [
+          "FY14Q4#26",
+          "FY14Q4#27",
+          "FY15Q1#25"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "WALTER PRITCHARD",
+          "firm": "Citi"
+        },
+        "evidence": [
+          "FY14Q4#22",
+          "FY15Q1#20",
+          "FY15Q2#20"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "WALTER PRITCHARD",
+          "firm": "Citibank"
+        },
+        "evidence": [
+          "FY15Q2#20",
+          "FY15Q2#21",
+          "FY15Q3#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "Ross McMillan",
+          "firm": "RBC Capital Markets"
+        },
+        "evidence": [
+          "FY15Q4#30",
+          "FY15Q4#30",
+          "FY15Q4#31"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "ROSS MCMILLAN",
+          "firm": "RBC"
+        },
+        "evidence": [
+          "FY15Q4#30",
+          "FY15Q4#31",
+          "FY16Q1#30"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "ROSS MCMILLAN",
+          "firm": "RBC Capital"
+        },
+        "evidence": [
+          "FY15Q4#30",
+          "FY15Q4#31",
+          "FY16Q1#30"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "MARK MOERDLER",
+          "firm": "Bernstein Research"
+        },
+        "evidence": [
+          "FY14Q4#15",
+          "FY15Q1#13",
+          "FY15Q2#17"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "MARK MOERDLER",
+          "firm": "Bernstein"
+        },
+        "evidence": [
+          "FY14Q4#15",
+          "FY15Q1#13",
+          "FY15Q2#17"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "MARK MOERDLER",
+          "firm": "Sanford C. Bernstein and Company Research"
+        },
+        "evidence": [
+          "FY14Q4#15",
+          "FY15Q1#13",
+          "FY15Q2#17"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Mark Moerdler",
+          "firm": "Sanford Bernstein"
+        },
+        "evidence": [
+          "FY14Q4#15",
+          "FY14Q4#15",
+          "FY15Q1#13"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "MARK MOERDLER",
+          "firm": "Jefferies"
+        },
+        "evidence": [
+          "FY14Q4#15",
+          "FY15Q1#13",
+          "FY15Q2#17"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "MARK MOERDLER",
+          "firm": "Alliance Bernstein"
+        },
+        "evidence": [
+          "FY14Q4#15",
+          "FY15Q1#13",
+          "FY15Q2#17"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "MARK MOERDLER",
+          "firm": "Wells Fargo"
+        },
+        "evidence": [
+          "FY14Q4#15",
+          "FY15Q1#13",
+          "FY15Q2#17"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "BRAD REBACK",
+          "firm": "Stifel"
+        },
+        "evidence": [
+          "FY17Q1#28",
+          "FY17Q3#25",
+          "FY17Q4#30"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "Brad Reback",
+          "firm": "Stifel Nicholas"
+        },
+        "evidence": [
+          "FY14Q4#28",
+          "FY17Q1#28",
+          "FY17Q1#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "PHIL WINSLOW",
+          "firm": "Credit Suisse"
+        },
+        "evidence": [
+          "FY17Q4#22",
+          "FY18Q1#21",
+          "FY19Q4#24"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "PHIL WINSLOW",
+          "firm": "Wells Fargo"
+        },
+        "evidence": [
+          "FY17Q4#21",
+          "FY17Q4#22",
+          "FY17Q4#22"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "RAIMO LENSCHOW",
+          "firm": "Barclays"
+        },
+        "evidence": [
+          "FY15Q2#28",
+          "FY15Q2#28",
+          "FY15Q2#29"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "Raimo Lenschow",
+          "firm": "Barclay’s"
+        },
+        "evidence": [
+          "FY15Q2#28",
+          "FY15Q4#27",
+          "FY16Q2#23"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Jennifer Lowe",
+          "firm": "UBS"
+        },
+        "evidence": [
+          "FY19Q1#22",
+          "FY19Q1#22",
+          "FY19Q2#22"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "MARK MURPHY",
+          "firm": "J.P. Morgan"
+        },
+        "evidence": [
+          "FY15Q3#30",
+          "FY16Q1#28",
+          "FY16Q1#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "MARK MURPHY",
+          "firm": "JPMorgan"
+        },
+        "evidence": [
+          "FY16Q1#28",
+          "FY17Q1#23",
+          "FY18Q4#26"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "Mark Murphy",
+          "firm": "JP Morgan"
+        },
+        "evidence": [
+          "FY16Q1#28",
+          "FY17Q1#23",
+          "FY18Q4#26"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "PHILLIP WINSLOW",
+          "firm": "Credit Suisse"
+        },
+        "evidence": [
+          "FY14Q4#20",
+          "FY14Q4#20",
+          "FY14Q4#21"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "PHILLIP WINSLOW",
+          "firm": "Wells Fargo Securities"
+        },
+        "evidence": [
+          "FY14Q4#20",
+          "FY15Q1#17",
+          "FY16Q2#16"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "PHILLIP WINSLOW",
+          "firm": "Wells Fargo"
+        },
+        "evidence": [
+          "FY14Q4#20",
+          "FY15Q1#17",
+          "FY16Q2#16"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "KEITH WEISS",
+          "firm": "Morgan Stanley"
+        },
+        "evidence": [
+          "FY14Q4#18",
+          "FY14Q4#18",
+          "FY14Q4#19"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "KEITH WEISS",
+          "firm": "Microsoft"
+        },
+        "evidence": [
+          "FY14Q4#18",
+          "FY14Q4#19",
+          "FY15Q1#15"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "HEATHER BELLINI",
+          "firm": "Goldman Sachs"
+        },
+        "evidence": [
+          "FY14Q4#23",
+          "FY15Q1#21",
+          "FY15Q2#27"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "GREG MOSKOWITZ",
+          "firm": "Mizuho"
+        },
+        "evidence": [
+          "FY20Q4#26",
+          "FY20Q4#26"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "KEITH WEISS",
+          "firm": "Morgan Stanley"
+        },
+        "evidence": [
+          "FY14Q4#18",
+          "FY14Q4#19",
+          "FY15Q1#14"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "KEITH WEISS",
+          "firm": "Microsoft"
+        },
+        "evidence": [
+          "FY15Q1#16",
+          "FY15Q2#23",
+          "FY15Q3#20"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "BRENT BRACELIN",
+          "firm": "Piper Sandler"
+        },
+        "evidence": [
+          "FY19Q4#29",
+          "FY24Q1#27",
+          "FY25Q2#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "BRENT BRACELIN",
+          "firm": "KeyBanc"
+        },
+        "evidence": [
+          "FY19Q4#29",
+          "FY19Q4#29",
+          "FY25Q2#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "Brent Thill",
+          "firm": "Jefferies"
+        },
+        "evidence": [
+          "FY15Q1#12",
+          "FY15Q3#16",
+          "FY16Q1#23"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "BRENT THILL",
+          "firm": "Jeffries"
+        },
+        "evidence": [
+          "FY15Q1#12",
+          "FY15Q3#16",
+          "FY16Q1#23"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "BRENT THILL",
+          "firm": "UBS"
+        },
+        "evidence": [
+          "FY14Q4#17",
+          "FY15Q1#12",
+          "FY15Q1#12"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELL",
+          "analyst": "MARK MURPHY",
+          "firm": "J.P. Morgan"
+        },
+        "evidence": [
+          "FY15Q3#30",
+          "FY15Q3#30",
+          "FY16Q1#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELL",
+          "analyst": "MARK MURPHY",
+          "firm": "JPMorgan"
+        },
+        "evidence": [
+          "FY15Q3#30",
+          "FY19Q4#26",
+          "FY24Q4#27"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELL",
+          "analyst": "Mark Murphy",
+          "firm": "JP Morgan"
+        },
+        "evidence": [
+          "FY15Q3#30",
+          "FY24Q2#27",
+          "FY24Q2#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "HEATHER BELLINI",
+          "firm": "Goldman Sachs"
+        },
+        "evidence": [
+          "FY14Q4#23",
+          "FY14Q4#23",
+          "FY15Q1#21"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Ross McMillan",
+          "firm": "RBC Capital Markets"
+        },
+        "evidence": [
+          "FY15Q4#30",
+          "FY15Q4#31",
+          "FY16Q1#29"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "ROSS MCMILLAN",
+          "firm": "RBC"
+        },
+        "evidence": [
+          "FY15Q4#31",
+          "FY16Q2#28",
+          "FY16Q2#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "ROSS MCMILLAN",
+          "firm": "RBC Capital"
+        },
+        "evidence": [
+          "FY15Q4#31",
+          "FY16Q2#28",
+          "FY16Q3#25"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "WALTER PRITCHARD",
+          "firm": "Citi"
+        },
+        "evidence": [
+          "FY14Q4#22",
+          "FY14Q4#22",
+          "FY15Q1#20"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "WALTER PRITCHARD",
+          "firm": "Citibank"
+        },
+        "evidence": [
+          "FY14Q4#22",
+          "FY15Q1#20",
+          "FY15Q2#20"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy",
+          "analyst": "MARK MURPHY",
+          "firm": "J.P. Morgan"
+        },
+        "evidence": [
+          "FY15Q3#30",
+          "FY16Q1#28",
+          "FY16Q4#30"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy",
+          "analyst": "MARK MURPHY",
+          "firm": "JPMorgan"
+        },
+        "evidence": [
+          "FY19Q4#26",
+          "FY20Q2#23",
+          "FY20Q2#24"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy",
+          "analyst": "Mark Murphy",
+          "firm": "JP Morgan"
+        },
+        "evidence": [
+          "FY24Q2#27",
+          "FY24Q2#28",
+          "FY24Q4#27"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "Alex Zukin",
+          "firm": "Wolfe Research"
+        },
+        "evidence": [
+          "FY24Q3#30",
+          "FY24Q3#30",
+          "FY25Q3#25"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "ALEX ZUKIN",
+          "firm": "RBC Capital Markets"
+        },
+        "evidence": [
+          "FY24Q3#30",
+          "FY25Q3#26",
+          "FY20Q3#30"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "Alex Zukin",
+          "firm": "Piper Jaffray"
+        },
+        "evidence": [
+          "FY18Q2#30",
+          "FY24Q3#30",
+          "FY25Q3#26"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "TYLER RADKE",
+          "firm": "Citi"
+        },
+        "evidence": [
+          "FY24Q2#29",
+          "FY24Q2#30",
+          "FY24Q2#30"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Karl Keirstead",
+          "firm": "Deutsche Bank"
+        },
+        "evidence": [
+          "FY14Q4#26",
+          "FY14Q4#26",
+          "FY15Q1#25"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Karl Keirstead",
+          "firm": "UBS"
+        },
+        "evidence": [
+          "FY14Q4#26",
+          "FY16Q4#19",
+          "FY17Q3#18"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Karl Keirstead",
+          "firm": "Morgan Stanley"
+        },
+        "evidence": [
+          "FY14Q4#26",
+          "FY16Q4#19",
+          "FY17Q3#18"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "Brad Zelnick",
+          "firm": "Deutsche Bank"
+        },
+        "evidence": [
+          "FY24Q2#25",
+          "FY24Q4#26",
+          "FY25Q2#25"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "Brad Zelnick",
+          "firm": "Credit Suisse"
+        },
+        "evidence": [
+          "FY19Q1#23",
+          "FY19Q3#28",
+          "FY25Q2#25"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "GABRIELA BORGES",
+          "firm": "Goldman"
+        },
+        "evidence": [
+          "FY26Q4#32",
+          "FY26Q3#27"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "Gabriela Borges",
+          "firm": "Goldman Sachs"
+        },
+        "evidence": [
+          "FY26Q4#31",
+          "FY26Q4#32",
+          "FY26Q4#32"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "Brent Thill",
+          "firm": "Jefferies"
+        },
+        "evidence": [
+          "FY14Q4#17",
+          "FY15Q2#18",
+          "FY15Q2#19"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "BRENT THILL",
+          "firm": "Jeffries"
+        },
+        "evidence": [
+          "FY14Q4#17",
+          "FY15Q2#18",
+          "FY15Q2#19"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "BRENT THILL",
+          "firm": "UBS"
+        },
+        "evidence": [
+          "FY14Q4#17",
+          "FY14Q4#17",
+          "FY15Q1#12"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "PHILLIP WINSLOW",
+          "firm": "Credit Suisse"
+        },
+        "evidence": [
+          "FY14Q4#20",
+          "FY14Q4#21",
+          "FY15Q1#16"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "PHILLIP WINSLOW",
+          "firm": "Wells Fargo Securities"
+        },
+        "evidence": [
+          "FY15Q1#17",
+          "FY15Q2#25",
+          "FY15Q3#17"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "PHILLIP WINSLOW",
+          "firm": "Wells Fargo"
+        },
+        "evidence": [
+          "FY15Q1#17",
+          "FY15Q2#25",
+          "FY15Q3#17"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "MARK MURPHY",
+          "firm": "J.P. Morgan"
+        },
+        "evidence": [
+          "FY15Q3#30",
+          "FY16Q1#28",
+          "FY16Q1#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "MARK MURPHY",
+          "firm": "JPMorgan"
+        },
+        "evidence": [
+          "FY16Q1#28",
+          "FY16Q4#30",
+          "FY17Q2#25"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "Mark Murphy",
+          "firm": "JP Morgan"
+        },
+        "evidence": [
+          "FY16Q1#28",
+          "FY16Q4#30",
+          "FY17Q2#25"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "PHIL WINSLOW",
+          "firm": "Credit Suisse"
+        },
+        "evidence": [
+          "FY17Q4#22",
+          "FY17Q4#23",
+          "FY19Q4#24"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "PHIL WINSLOW",
+          "firm": "Wells Fargo"
+        },
+        "evidence": [
+          "FY17Q4#21",
+          "FY17Q4#22",
+          "FY17Q4#22"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "KARL KIERSTEAD",
+          "firm": "Deutsche Bank"
+        },
+        "evidence": [
+          "FY19Q4#22",
+          "FY19Q4#22",
+          "FY19Q4#23"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "KEITH BACHMAN",
+          "firm": "J.P. Morgan"
+        },
+        "evidence": [
+          "FY18Q4#25",
+          "FY18Q4#25",
+          "FY24Q4#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "KEITH BACHMAN",
+          "firm": "BMO"
+        },
+        "evidence": [
+          "FY18Q4#25",
+          "FY24Q4#28",
+          "FY24Q4#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "KEITH BACHMAN",
+          "firm": "Bank of Montreal"
+        },
+        "evidence": [
+          "FY18Q4#24",
+          "FY18Q4#25",
+          "FY24Q4#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "BRENT BRACELIN",
+          "firm": "Piper Sandler"
+        },
+        "evidence": [
+          "FY24Q1#27",
+          "FY25Q2#28",
+          "FY21Q1#30"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "BRENT BRACELIN",
+          "firm": "KeyBanc"
+        },
+        "evidence": [
+          "FY19Q4#29",
+          "FY21Q1#30",
+          "FY21Q1#31"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "KASH RANGAN",
+          "firm": "Bank of America Merrill Lynch"
+        },
+        "evidence": [
+          "FY15Q1#24",
+          "FY15Q1#25",
+          "FY16Q2#26"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "KASH RANGAN",
+          "firm": "Goldman Sachs"
+        },
+        "evidence": [
+          "FY15Q1#24",
+          "FY15Q1#25",
+          "FY16Q3#27"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "KASH RANGAN",
+          "firm": "Merrill Lynch"
+        },
+        "evidence": [
+          "FY15Q1#23",
+          "FY15Q1#24",
+          "FY15Q1#25"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "KIRK MATERNE",
+          "firm": "Evercore"
+        },
+        "evidence": [
+          "FY16Q3#30",
+          "FY16Q3#31",
+          "FY24Q3#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "KIRK MATERNE",
+          "firm": "Evercore ISI"
+        },
+        "evidence": [
+          "FY17Q3#26",
+          "FY18Q1#24",
+          "FY25Q3#24"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "KASH RANGAN",
+          "firm": "Bank of America Merrill Lynch"
+        },
+        "evidence": [
+          "FY15Q1#24",
+          "FY16Q2#26",
+          "FY16Q2#26"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "KASH RANGAN",
+          "firm": "Goldman Sachs"
+        },
+        "evidence": [
+          "FY15Q1#24",
+          "FY16Q2#26",
+          "FY16Q2#27"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "KASH RANGAN",
+          "firm": "Merrill Lynch"
+        },
+        "evidence": [
+          "FY15Q1#23",
+          "FY15Q1#24",
+          "FY16Q2#26"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Alex Zukin",
+          "firm": "Wolfe Research"
+        },
+        "evidence": [
+          "FY18Q2#30",
+          "FY19Q2#29",
+          "FY24Q3#30"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "ALEX ZUKIN",
+          "firm": "RBC Capital Markets"
+        },
+        "evidence": [
+          "FY18Q2#30",
+          "FY19Q2#29",
+          "FY20Q3#30"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Alex Zukin",
+          "firm": "Piper Jaffray"
+        },
+        "evidence": [
+          "FY18Q2#30",
+          "FY18Q2#30",
+          "FY19Q2#29"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Amy",
+          "firm": "Microsoft"
+        },
+        "evidence": [
+          "FY15Q3#16",
+          "FY16Q2#9",
+          "FY16Q3#18"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "KIRK MATERNE",
+          "firm": "Evercore"
+        },
+        "evidence": [
+          "FY16Q3#30",
+          "FY16Q3#30",
+          "FY16Q3#31"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "KIRK MATERNE",
+          "firm": "Evercore ISI"
+        },
+        "evidence": [
+          "FY16Q3#30",
+          "FY16Q3#31",
+          "FY17Q3#26"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "Jennifer Lowe",
+          "firm": "UBS"
+        },
+        "evidence": [
+          "FY19Q1#22",
+          "FY19Q2#22",
+          "FY19Q2#23"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "RAIMO LENSCHOW",
+          "firm": "Barclays"
+        },
+        "evidence": [
+          "FY15Q2#28",
+          "FY15Q2#28",
+          "FY15Q2#29"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "Raimo Lenschow",
+          "firm": "Barclay’s"
+        },
+        "evidence": [
+          "FY15Q2#28",
+          "FY15Q2#29",
+          "FY16Q4#24"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELL",
+          "analyst": "Brad Zelnick",
+          "firm": "Deutsche Bank"
+        },
+        "evidence": [
+          "FY24Q2#25",
+          "FY24Q4#26",
+          "FY24Q4#26"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELL",
+          "analyst": "Brad Zelnick",
+          "firm": "Credit Suisse"
+        },
+        "evidence": [
+          "FY19Q1#23",
+          "FY19Q3#28",
+          "FY24Q4#26"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "BRAD REBACK",
+          "firm": "Stifel"
+        },
+        "evidence": [
+          "FY14Q4#28",
+          "FY17Q4#30",
+          "FY19Q1#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Brad Reback",
+          "firm": "Stifel Nicholas"
+        },
+        "evidence": [
+          "FY14Q4#28",
+          "FY14Q4#28",
+          "FY17Q1#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "GREGG MOSKOWITZ",
+          "firm": "Cowen and Company"
+        },
+        "evidence": [
+          "FY16Q4#25",
+          "FY17Q1#28",
+          "FY17Q1#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "GREGG MOSKOWITZ",
+          "firm": "Mizuho"
+        },
+        "evidence": [
+          "FY17Q1#28",
+          "FY18Q4#24",
+          "FY24Q1#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "Brad Zelnick",
+          "firm": "Deutsche Bank"
+        },
+        "evidence": [
+          "FY19Q1#24",
+          "FY24Q2#25",
+          "FY24Q4#26"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "Brad Zelnick",
+          "firm": "Credit Suisse"
+        },
+        "evidence": [
+          "FY19Q1#23",
+          "FY19Q1#24",
+          "FY19Q3#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "LENSCHOW",
+          "firm": "Barclays"
+        },
+        "evidence": [
+          "FY20Q4#29",
+          "FY20Q4#29"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "RISHI JALURIA",
+          "firm": "RBC"
+        },
+        "evidence": [
+          "FY25Q1#29",
+          "FY25Q1#29",
+          "FY26Q3#30"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "MARK MOERDLER",
+          "analyst": "Amy Hood",
+          "firm": "Microsoft"
+        },
+        "evidence": [
+          "FY14Q4#0",
+          "FY14Q4#12",
+          "FY14Q4#13"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELL",
+          "analyst": "TYLER RADKE",
+          "firm": "Citi"
+        },
+        "evidence": [
+          "FY24Q2#29",
+          "FY24Q2#30",
+          "FY23Q2#30"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "GREGG MOSKOWITZ",
+          "firm": "Cowen and Company"
+        },
+        "evidence": [
+          "FY16Q4#25",
+          "FY16Q4#26",
+          "FY17Q1#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "GREGG MOSKOWITZ",
+          "firm": "Mizuho"
+        },
+        "evidence": [
+          "FY16Q4#26",
+          "FY24Q1#28",
+          "FY24Q1#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Keith",
+          "firm": "Morgan Stanley"
+        },
+        "evidence": [
+          "FY16Q4#17",
+          "FY24Q1#20",
+          "FY25Q2#19"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "GABRIELA BORGES",
+          "firm": "Goldman"
+        },
+        "evidence": [
+          "FY26Q3#27",
+          "FY26Q3#27"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "Gabriela Borges",
+          "firm": "Goldman Sachs"
+        },
+        "evidence": [
+          "FY26Q3#27",
+          "FY26Q4#31",
+          "FY26Q4#32"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "Daniel Ives",
+          "firm": "FDR Capital"
+        },
+        "evidence": [
+          "FY14Q4#26",
+          "FY14Q4#27",
+          "FY15Q1#22"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "Daniel Ives",
+          "firm": "FBR Capital"
+        },
+        "evidence": [
+          "FY15Q1#23",
+          "FY15Q4#32",
+          "FY15Q4#32"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy",
+          "analyst": "WALTER PRITCHARD",
+          "firm": "Citi"
+        },
+        "evidence": [
+          "FY14Q4#22",
+          "FY15Q1#20",
+          "FY15Q2#20"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy",
+          "analyst": "WALTER PRITCHARD",
+          "firm": "Citibank"
+        },
+        "evidence": [
+          "FY17Q2#25",
+          "FY21Q2#27"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "JOHN DIFUCCI",
+          "firm": "Jeffries"
+        },
+        "evidence": [
+          "FY15Q3#24",
+          "FY15Q3#25",
+          "FY15Q3#25"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "GREG MOSKOWITZ",
+          "firm": "Mizuho"
+        },
+        "evidence": [
+          "FY20Q4#26",
+          "FY20Q4#26"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "KEITH BACHMAN",
+          "firm": "J.P. Morgan"
+        },
+        "evidence": [
+          "FY18Q4#25",
+          "FY21Q1#29",
+          "FY21Q4#29"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "KEITH BACHMAN",
+          "firm": "BMO"
+        },
+        "evidence": [
+          "FY24Q4#28",
+          "FY21Q1#28",
+          "FY21Q1#29"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "KEITH BACHMAN",
+          "firm": "Bank of Montreal"
+        },
+        "evidence": [
+          "FY18Q4#24",
+          "FY21Q1#29",
+          "FY21Q4#29"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy Hood",
+          "analyst": "Keith",
+          "firm": "Morgan Stanley"
+        },
+        "evidence": [
+          "FY18Q4#16",
+          "FY24Q1#21",
+          "FY20Q3#20"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "MICHAEL TURRIN",
+          "firm": "Wells Fargo"
+        },
+        "evidence": [
+          "FY24Q3#26",
+          "FY24Q3#27",
+          "FY24Q3#27"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "BRAD SILLS",
+          "firm": "Bank of America"
+        },
+        "evidence": [
+          "FY24Q1#26",
+          "FY25Q2#27",
+          "FY25Q2#27"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "ED MAGUIRE",
+          "firm": "CLSA"
+        },
+        "evidence": [
+          "FY14Q4#24",
+          "FY14Q4#24",
+          "FY15Q2#31"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "Adam Holt",
+          "firm": "MoffettNathanson"
+        },
+        "evidence": [
+          "FY18Q1#26",
+          "FY18Q1#27",
+          "FY18Q1#27"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "LENSCHOW",
+          "firm": "Barclays"
+        },
+        "evidence": [
+          "FY20Q4#29",
+          "FY20Q4#29"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "BRAD SILLS",
+          "firm": "Bank of America"
+        },
+        "evidence": [
+          "FY24Q1#26",
+          "FY24Q1#27",
+          "FY25Q2#27"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "Amy Hood",
+          "firm": "Microsoft"
+        },
+        "evidence": [
+          "FY14Q4#0",
+          "FY14Q4#12",
+          "FY14Q4#13"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "MICHAEL NEMEROFF",
+          "firm": "Credit Suisse"
+        },
+        "evidence": [
+          "FY18Q2#28",
+          "FY18Q2#28",
+          "FY18Q3#28"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "RICK SHERLUND",
+          "firm": "Nomura"
+        },
+        "evidence": [
+          "FY14Q4#21",
+          "FY14Q4#21",
+          "FY15Q1#18"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "RICK SHERLUND",
+          "firm": "Nomura Securities"
+        },
+        "evidence": [
+          "FY14Q4#21",
+          "FY15Q2#24",
+          "FY15Q2#24"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "MARK MOERDLER",
+          "analyst": "Satya Nadella",
+          "firm": "Microsoft"
+        },
+        "evidence": [
+          "FY14Q4#0",
+          "FY14Q4#15",
+          "FY14Q4#16"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY HOOD",
+          "analyst": "BRENT THIL",
+          "firm": "Jeffries"
+        },
+        "evidence": [
+          "FY20Q1#22",
+          "FY20Q1#22",
+          "FY20Q1#24"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "executive": "KARL KEIRSTEAD",
+          "analyst": "Amy Hood",
+          "firm": "Microsoft"
+        },
+        "evidence": [
+          "FY14Q4#0",
+          "FY14Q4#12",
+          "FY14Q4#13"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy",
+          "analyst": "Karl Keirstead",
+          "firm": "Deutsche Bank"
+        },
+        "evidence": [
+          "FY14Q4#26",
+          "FY15Q1#25",
+          "FY15Q4#26"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy",
+          "analyst": "Karl Keirstead",
+          "firm": "UBS"
+        },
+        "evidence": [
+          "FY24Q2#24",
+          "FY24Q2#25",
+          "FY24Q3#24"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Amy",
+          "analyst": "Karl Keirstead",
+          "firm": "Morgan Stanley"
+        },
+        "evidence": [
+          "FY23Q1#27",
+          "FY21Q2#22"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "executive": "KEITH WEISS",
+          "analyst": "Satya Nadella",
+          "firm": "Microsoft"
+        },
+        "evidence": [
+          "FY14Q4#0",
+          "FY14Q4#15",
+          "FY14Q4#16"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "MICHAEL TURITS",
+          "firm": "Raymond James"
+        },
+        "evidence": [
+          "FY16Q4#29",
+          "FY16Q4#29"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "MICHAEL TURRIN",
+          "firm": "Wells Fargo"
+        },
+        "evidence": [
+          "FY24Q3#26",
+          "FY24Q3#27",
+          "FY25Q4#26"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "SATYA NADELLA",
+          "analyst": "ADAM WOOD",
+          "firm": "Morgan Stanley"
+        },
+        "evidence": [
+          "FY26Q4#27",
+          "FY26Q4#27"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "executive": "SATYA",
+          "analyst": "Keith",
+          "firm": "Morgan Stanley"
+        },
+        "evidence": [
+          "FY22Q2#24",
+          "FY22Q1#19"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "executive": "AMY",
+          "analyst": "BRAD REBACK",
+          "firm": "Stifel"
+        },
+        "evidence": [
+          "FY17Q3#26",
+          "FY17Q4#30",
+          "FY24Q2#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "AMY",
+          "analyst": "Brad Reback",
+          "firm": "Stifel Nicholas"
+        },
+        "evidence": [
+          "FY14Q4#28",
+          "FY17Q1#28",
+          "FY17Q3#25"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "executive": "Satya Nadella",
+          "analyst": "MICHAEL NEMEROFF",
+          "firm": "Credit Suisse"
+        },
+        "evidence": [
+          "FY18Q2#28",
+          "FY18Q3#28",
+          "FY18Q3#28"
+        ],
+        "evidenceCount": 3
+      }
+    ],
+    "statistics": {
+      "executionMode": "execute",
+      "queryCount": 2,
+      "documentsFetched": 1509,
+      "isEstimated": false,
+      "totalMs": 105,
+      "searchMs": 105,
+      "planningMs": 0
+    },
+    "diagnostics": [
+      {
+        "code": "Graph.Provenance.CollectionLimit",
+        "severity": "warning",
+        "phase": "execution",
+        "message": "Graph provenance evidence reached a configured collection or response limit; evidenceCount uses lowerBound when the exact count is unknown.",
+        "span": null,
+        "suggestions": []
+      }
+    ]
+  },
+  {
+    "title": "What Satya Nadella discussed (Q4)",
+    "lesson": "Filter a node by name with WHERE.",
+    "gql": "MATCH (p:Person)-[:`discussed`]->(x:Product) WHERE p.name = 'Satya Nadella' RETURN x.name AS product LIMIT 200",
+    "rows": [
+      {
+        "row": {
+          "product": "Windows Server"
+        },
+        "evidence": [
+          "FY14Q4#26",
+          "FY15Q2#28",
+          "FY15Q3#16"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "product": "Azure Stack"
+        },
+        "evidence": [
+          "FY16Q2#16",
+          "FY16Q2#17",
+          "FY17Q3#18"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "product": "Azure"
+        },
+        "evidence": [
+          "FY14Q4#15",
+          "FY14Q4#16",
+          "FY14Q4#17"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "product": "Office 365"
+        },
+        "evidence": [
+          "FY14Q4#15",
+          "FY14Q4#16",
+          "FY14Q4#17"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "product": "SQL"
+        },
+        "evidence": [
+          "FY14Q4#26",
+          "FY15Q4#27",
+          "FY16Q1#17"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "product": "Game Pass"
+        },
+        "evidence": [
+          "FY18Q3#28",
+          "FY19Q1#21",
+          "FY19Q4#18"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "product": "GitHub"
+        },
+        "evidence": [
+          "FY19Q1#22",
+          "FY19Q1#23",
+          "FY24Q3#29"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "product": "Sentinel"
+        },
+        "evidence": [
+          "FY22Q2#28"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Office 365 Commercial"
+        },
+        "evidence": [
+          "FY15Q1#1",
+          "FY17Q3#0",
+          "FY17Q3#1"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "product": "Microsoft Cloud"
+        },
+        "evidence": [
+          "FY15Q1#1",
+          "FY18Q1#30",
+          "FY24Q1#1"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "product": "System Center"
+        },
+        "evidence": [
+          "FY14Q4#26",
+          "FY15Q3#29",
+          "FY16Q2#21"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "product": "M365"
+        },
+        "evidence": [
+          "FY24Q4#21",
+          "FY25Q1#30",
+          "FY26Q2#26"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "product": "Microsoft 365 Copilot"
+        },
+        "evidence": [
+          "FY24Q2#25",
+          "FY26Q3#27",
+          "FY23Q4#29"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "product": "Commercial Copilot"
+        },
+        "evidence": [
+          "FY25Q1#30"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Fabric"
+        },
+        "evidence": [
+          "FY24Q3#21",
+          "FY25Q3#19",
+          "FY25Q4#22"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "product": "Project Perception"
+        },
+        "evidence": [
+          "FY26Q4#30"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Windows PC"
+        },
+        "evidence": [
+          "FY15Q2#23"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Power platform"
+        },
+        "evidence": [
+          "FY18Q3#25",
+          "FY19Q1#28",
+          "FY19Q1#29"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "product": "App Source"
+        },
+        "evidence": [
+          "FY16Q4#17",
+          "FY16Q4#21",
+          "FY16Q4#29"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "product": "Azure IoT"
+        },
+        "evidence": [
+          "FY17Q4#27",
+          "FY18Q3#33",
+          "FY22Q2#22"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "product": "CRM"
+        },
+        "evidence": [
+          "FY15Q4#25",
+          "FY18Q1#25"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "product": "DAX Copilot"
+        },
+        "evidence": [
+          "FY25Q1#24"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "M365 Copilot"
+        },
+        "evidence": [
+          "FY24Q4#19",
+          "FY25Q1#24",
+          "FY25Q1#26"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "product": "infrastructure"
+        },
+        "evidence": [
+          "FY24Q3#19"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Azure Search"
+        },
+        "evidence": [
+          "FY24Q3#21",
+          "FY25Q4#22"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "product": "Databricks"
+        },
+        "evidence": [
+          "FY25Q3#19"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Data Lake service"
+        },
+        "evidence": [
+          "FY16Q2#17"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Office on Windows"
+        },
+        "evidence": [
+          "FY19Q2#23"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "ServiceNow"
+        },
+        "evidence": [
+          "FY21Q2#25",
+          "FY21Q4#28"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "product": "copilots"
+        },
+        "evidence": [
+          "FY24Q1#1",
+          "FY24Q1#22",
+          "FY24Q1#23"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "product": "Copilot stack"
+        },
+        "evidence": [
+          "FY24Q3#1",
+          "FY23Q4#20",
+          "FY23Q4#24"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "product": "commercial cloud"
+        },
+        "evidence": [
+          "FY18Q1#1",
+          "FY19Q2#27",
+          "FY24Q4#18"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "product": "VS Code"
+        },
+        "evidence": [
+          "FY21Q3#28",
+          "FY22Q1#27",
+          "FY22Q1#30"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "product": "Azure AI"
+        },
+        "evidence": [
+          "FY24Q3#21",
+          "FY24Q4#19",
+          "FY25Q1#28"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "product": "AI platform"
+        },
+        "evidence": [
+          "FY24Q4#18",
+          "FY26Q1#1",
+          "FY26Q4#0"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "product": "Maia 200"
+        },
+        "evidence": [
+          "FY26Q2#25"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Skype"
+        },
+        "evidence": [
+          "FY16Q2#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Power App"
+        },
+        "evidence": [
+          "FY21Q1#27"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Azure SQL Edge"
+        },
+        "evidence": [
+          "FY21Q1#1"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "large foundation models"
+        },
+        "evidence": [
+          "FY24Q3#19"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "products"
+        },
+        "evidence": [
+          "FY24Q3#19"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "family of Copilots"
+        },
+        "evidence": [
+          "FY26Q1#1"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "container service"
+        },
+        "evidence": [
+          "FY17Q4#27"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Office 2016"
+        },
+        "evidence": [
+          "FY16Q2#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Office 2013"
+        },
+        "evidence": [
+          "FY16Q2#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Advanced Threat Protection"
+        },
+        "evidence": [
+          "FY16Q3#2",
+          "FY17Q2#25"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "product": "Salesforce"
+        },
+        "evidence": [
+          "FY21Q2#25",
+          "FY21Q4#28"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "product": "Cloud App Security"
+        },
+        "evidence": [
+          "FY16Q3#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Synapse"
+        },
+        "evidence": [
+          "FY21Q3#28",
+          "FY22Q1#27",
+          "FY23Q2#21"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "product": "Dynamics CRM Online"
+        },
+        "evidence": [
+          "FY15Q2#1"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "secure Lock Box"
+        },
+        "evidence": [
+          "FY15Q4#24"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Office 365 E3"
+        },
+        "evidence": [
+          "FY17Q3#32"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "virtual desktop"
+        },
+        "evidence": [
+          "FY20Q3#21"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Microsoft Copilot"
+        },
+        "evidence": [
+          "FY24Q3#1"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "training"
+        },
+        "evidence": [
+          "FY24Q3#19"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Defender"
+        },
+        "evidence": [
+          "FY26Q2#27"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "GPT-5.2"
+        },
+        "evidence": [
+          "FY26Q2#25"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "devices"
+        },
+        "evidence": [
+          "FY15Q3#1"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "machine learning"
+        },
+        "evidence": [
+          "FY17Q3#29"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Office 365 E5"
+        },
+        "evidence": [
+          "FY17Q3#32"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Windows XP"
+        },
+        "evidence": [
+          "FY15Q2#1"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Microsoft Graph API"
+        },
+        "evidence": [
+          "FY16Q3#18"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "SQL Server 2017"
+        },
+        "evidence": [
+          "FY17Q4#27"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Windows 7"
+        },
+        "evidence": [
+          "FY16Q1#23"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "CRM Online"
+        },
+        "evidence": [
+          "FY14Q4#28",
+          "FY15Q2#31",
+          "FY15Q4#29"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "product": "PlayFab"
+        },
+        "evidence": [
+          "FY18Q3#28"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Azure PlayFab"
+        },
+        "evidence": [
+          "FY20Q3#27"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Snowflake"
+        },
+        "evidence": [
+          "FY25Q3#19"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "GitHub Enterprise"
+        },
+        "evidence": [
+          "FY25Q4#20"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Entra"
+        },
+        "evidence": [
+          "FY26Q2#27"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Workday"
+        },
+        "evidence": [
+          "FY21Q2#25"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "SQL 14"
+        },
+        "evidence": [
+          "FY14Q4#26"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Dynamic’s module"
+        },
+        "evidence": [
+          "FY21Q1#27"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Advanced e-Discovery"
+        },
+        "evidence": [
+          "FY16Q3#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "intelligent cloud"
+        },
+        "evidence": [
+          "FY18Q4#1"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "intelligent edge"
+        },
+        "evidence": [
+          "FY18Q4#1"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "X Cloud"
+        },
+        "evidence": [
+          "FY19Q4#19"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Cosmos"
+        },
+        "evidence": [
+          "FY25Q3#19"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Consumer Office 365"
+        },
+        "evidence": [
+          "FY15Q1#1"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Windows Update"
+        },
+        "evidence": [
+          "FY18Q1#27"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "SQL Server on Linux"
+        },
+        "evidence": [
+          "FY18Q2#17"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Mixer"
+        },
+        "evidence": [
+          "FY18Q3#28"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "Azure OpenAI Service"
+        },
+        "evidence": [
+          "FY24Q3#1"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "inference"
+        },
+        "evidence": [
+          "FY24Q3#19"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "AGI"
+        },
+        "evidence": [
+          "FY26Q1#17"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "product": "WorkIQ"
+        },
+        "evidence": [
+          "FY26Q2#27"
+        ],
+        "evidenceCount": 1
+      }
+    ],
+    "statistics": {
+      "executionMode": "execute",
+      "queryCount": 1,
+      "documentsFetched": 2497,
+      "isEstimated": false,
+      "totalMs": 181,
+      "searchMs": 181,
+      "planningMs": 0
+    },
+    "diagnostics": [
+      {
+        "code": "Graph.Provenance.CollectionLimit",
+        "severity": "warning",
+        "phase": "execution",
+        "message": "Graph provenance evidence reached a configured collection or response limit; evidenceCount uses lowerBound when the exact count is unknown.",
+        "span": null,
+        "suggestions": []
+      }
+    ]
+  },
+  {
+    "title": "Products by reporting segment",
+    "lesson": "Product -> BusinessSegment, the structure behind segment revenue.",
+    "gql": "MATCH (x:Product)-[:`reportedIn`]->(s:BusinessSegment) RETURN s.name AS segment, x.name AS product LIMIT 300",
+    "rows": [
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Exchange"
+        },
+        "evidence": [
+          "FY16Q2#10",
+          "FY16Q3#11"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Dynamics AX"
+        },
+        "evidence": [
+          "FY16Q2#11"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Enterprise Services"
+        },
+        "evidence": [
+          "FY16Q2#11",
+          "FY17Q1#15",
+          "FY17Q3#10"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "productivity and business processes",
+          "product": "Office 365"
+        },
+        "evidence": [
+          "FY15Q4#2",
+          "FY16Q1#10",
+          "FY16Q1#11"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Gaming"
+        },
+        "evidence": [
+          "FY16Q1#12",
+          "FY17Q3#11",
+          "FY19Q1#11"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Skype for Business"
+        },
+        "evidence": [
+          "FY16Q2#10",
+          "FY17Q3#2"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "LinkedIn"
+        },
+        "evidence": [
+          "FY17Q2#11",
+          "FY17Q2#15",
+          "FY17Q3#13"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Azure"
+        },
+        "evidence": [
+          "FY16Q1#11",
+          "FY16Q1#24",
+          "FY16Q1#5"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Windows 10"
+        },
+        "evidence": [
+          "FY17Q4#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Microsoft Teams"
+        },
+        "evidence": [
+          "FY17Q2#2",
+          "FY17Q3#2",
+          "FY17Q4#2"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "SQL Server 2008"
+        },
+        "evidence": [
+          "FY19Q3#10",
+          "FY19Q3#13",
+          "FY21Q1#13"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Windows"
+        },
+        "evidence": [
+          "FY16Q1#0",
+          "FY16Q1#15",
+          "FY16Q3#15"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Game Pass"
+        },
+        "evidence": [
+          "FY19Q2#11",
+          "FY25Q1#17",
+          "FY20Q3#13"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Search"
+        },
+        "evidence": [
+          "FY16Q1#12",
+          "FY16Q1#13",
+          "FY16Q3#15"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Search ex-TAC"
+        },
+        "evidence": [
+          "FY19Q2#14",
+          "FY19Q3#13",
+          "FY21Q1#17"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "productivity and business processes",
+          "product": "Dynamics"
+        },
+        "evidence": [
+          "FY15Q4#2",
+          "FY16Q1#10",
+          "FY16Q1#11"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Power Apps"
+        },
+        "evidence": [
+          "FY17Q4#3",
+          "FY21Q3#13",
+          "FY21Q4#12"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Xbox"
+        },
+        "evidence": [
+          "FY15Q4#6",
+          "FY16Q3#15",
+          "FY17Q1#13"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Windows OEM"
+        },
+        "evidence": [
+          "FY24Q3#13",
+          "FY24Q3#16",
+          "FY25Q2#15"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Microsoft 365"
+        },
+        "evidence": [
+          "FY24Q1#17",
+          "FY24Q2#17",
+          "FY24Q4#16"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Windows Server"
+        },
+        "evidence": [
+          "FY16Q1#6",
+          "FY17Q3#10",
+          "FY19Q3#10"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "productivity and business process",
+          "product": "Advanced e-Discovery"
+        },
+        "evidence": [
+          "FY16Q3#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Office 365 Enterprise Suite"
+        },
+        "evidence": [
+          "FY16Q3#5"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "CRM Online"
+        },
+        "evidence": [
+          "FY16Q3#11"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "server products"
+        },
+        "evidence": [
+          "FY16Q3#11",
+          "FY17Q1#15"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Windows Pro"
+        },
+        "evidence": [
+          "FY16Q4#12"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Xbox One"
+        },
+        "evidence": [
+          "FY16Q4#13",
+          "FY17Q1#15"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Surface Book 2"
+        },
+        "evidence": [
+          "FY18Q1#16",
+          "FY19Q1#12"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Surface"
+        },
+        "evidence": [
+          "FY16Q1#13",
+          "FY16Q4#13",
+          "FY17Q1#13"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Office consumer revenue"
+        },
+        "evidence": [
+          "FY19Q1#10"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Dynamics 365"
+        },
+        "evidence": [
+          "FY17Q2#11",
+          "FY17Q3#2",
+          "FY17Q4#14"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Windows 7"
+        },
+        "evidence": [
+          "FY20Q1#11",
+          "FY20Q2#14",
+          "FY20Q4#17"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Microsoft 365"
+        },
+        "evidence": [
+          "FY20Q3#12",
+          "FY20Q4#17",
+          "FY21Q2#17"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Xandr"
+        },
+        "evidence": [
+          "FY22Q4#20",
+          "FY23Q1#18",
+          "FY23Q2#18"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Windows commercial products and cloud services"
+        },
+        "evidence": [
+          "FY18Q3#11",
+          "FY24Q2#17",
+          "FY24Q3#13"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Devices"
+        },
+        "evidence": [
+          "FY17Q3#11",
+          "FY24Q2#14",
+          "FY24Q3#16"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Microsoft 365"
+        },
+        "evidence": [
+          "FY17Q4#2",
+          "FY19Q3#9",
+          "FY24Q2#16"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Microsoft 365 Copilot"
+        },
+        "evidence": [
+          "FY24Q1#16",
+          "FY24Q2#16"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "enterprise mobility and security"
+        },
+        "evidence": [
+          "FY24Q3#12",
+          "FY21Q4#14",
+          "FY22Q2#13"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Xbox content and services"
+        },
+        "evidence": [
+          "FY24Q3#17",
+          "FY25Q2#15",
+          "FY25Q3#11"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Copilot for Microsoft 365"
+        },
+        "evidence": [
+          "FY24Q3#11",
+          "FY24Q4#10"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Bing"
+        },
+        "evidence": [
+          "FY16Q1#15",
+          "FY16Q2#15",
+          "FY16Q4#12"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "M365 Copilot"
+        },
+        "evidence": [
+          "FY25Q2#9",
+          "FY25Q3#9",
+          "FY25Q4#14"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Edge"
+        },
+        "evidence": [
+          "FY24Q3#13",
+          "FY24Q4#12",
+          "FY25Q1#13"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "M365 commercial products"
+        },
+        "evidence": [
+          "FY25Q1#11",
+          "FY25Q2#9",
+          "FY25Q4#14"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Windows 10"
+        },
+        "evidence": [
+          "FY16Q1#12",
+          "FY16Q1#7",
+          "FY17Q1#12"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "LinkedIn Recruiter"
+        },
+        "evidence": [
+          "FY17Q3#3"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "MPC",
+          "product": "Game Pass"
+        },
+        "evidence": [
+          "FY18Q3#28"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "MPC",
+          "product": "Mixer"
+        },
+        "evidence": [
+          "FY18Q3#28"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Office"
+        },
+        "evidence": [
+          "FY16Q1#10",
+          "FY16Q1#11",
+          "FY16Q2#10"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Xbox Series X"
+        },
+        "evidence": [
+          "FY20Q2#15"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Office Commercial"
+        },
+        "evidence": [
+          "FY17Q4#9",
+          "FY18Q3#13",
+          "FY18Q4#13"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Search and news advertising"
+        },
+        "evidence": [
+          "FY24Q2#14",
+          "FY24Q2#17",
+          "FY24Q3#17"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Surface 3"
+        },
+        "evidence": [
+          "FY16Q1#15",
+          "FY16Q4#13"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "productivity and business process",
+          "product": "Office"
+        },
+        "evidence": [
+          "FY16Q3#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Surface Book"
+        },
+        "evidence": [
+          "FY16Q1#15",
+          "FY16Q2#15",
+          "FY16Q3#15"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Power BI"
+        },
+        "evidence": [
+          "FY17Q4#3"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Laptop"
+        },
+        "evidence": [
+          "FY18Q2#14"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Enterprise Support Services"
+        },
+        "evidence": [
+          "FY24Q3#12",
+          "FY25Q3#11",
+          "FY22Q1#13"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "M365 commercial cloud"
+        },
+        "evidence": [
+          "FY25Q1#11",
+          "FY25Q2#9",
+          "FY25Q4#14"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Azure AI services"
+        },
+        "evidence": [
+          "FY25Q3#11",
+          "FY25Q4#11",
+          "FY26Q1#12"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Azure"
+        },
+        "evidence": [
+          "FY25Q4#9"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "M365 consumer cloud"
+        },
+        "evidence": [
+          "FY25Q1#11",
+          "FY25Q4#14",
+          "FY26Q1#11"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "GitHub Copilot"
+        },
+        "evidence": [
+          "FY26Q3#12",
+          "FY26Q4#14"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Dynamics Online"
+        },
+        "evidence": [
+          "FY16Q2#14"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "SQL Server"
+        },
+        "evidence": [
+          "FY16Q1#6",
+          "FY16Q3#5",
+          "FY17Q3#10"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Dynamics CRM Online"
+        },
+        "evidence": [
+          "FY16Q1#11",
+          "FY16Q2#11"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Windows Server 2003"
+        },
+        "evidence": [
+          "FY16Q4#12",
+          "FY17Q1#15",
+          "FY18Q3#10"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Premier Support Services"
+        },
+        "evidence": [
+          "FY19Q1#11",
+          "FY21Q4#14"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Windows Commercial"
+        },
+        "evidence": [
+          "FY21Q4#15",
+          "FY23Q2#14"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Surface Pro"
+        },
+        "evidence": [
+          "FY17Q4#11",
+          "FY18Q1#16",
+          "FY18Q2#14"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Book"
+        },
+        "evidence": [
+          "FY17Q1#13",
+          "FY18Q2#14"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "E5"
+        },
+        "evidence": [
+          "FY17Q4#14",
+          "FY26Q2#12",
+          "FY22Q2#12"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Azure and other cloud services"
+        },
+        "evidence": [
+          "FY25Q3#11",
+          "FY26Q1#12",
+          "FY26Q2#13"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Windows OEM and Devices"
+        },
+        "evidence": [
+          "FY25Q3#11",
+          "FY25Q4#15",
+          "FY26Q1#13"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Microsoft 365 commercial products"
+        },
+        "evidence": [
+          "FY25Q3#9"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Call of Duty"
+        },
+        "evidence": [
+          "FY24Q3#13",
+          "FY25Q1#17",
+          "FY25Q2#11"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Dynamics portfolio"
+        },
+        "evidence": [
+          "FY16Q1#14"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Surface Pro 4"
+        },
+        "evidence": [
+          "FY16Q1#15",
+          "FY16Q2#15",
+          "FY16Q3#15"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Skype"
+        },
+        "evidence": [
+          "FY16Q2#2",
+          "FY16Q3#11"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Xbox One S"
+        },
+        "evidence": [
+          "FY17Q1#15"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Microsoft Consulting Services"
+        },
+        "evidence": [
+          "FY18Q3#10",
+          "FY19Q1#11",
+          "FY21Q3#14"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Talent Solutions"
+        },
+        "evidence": [
+          "FY22Q2#13",
+          "FY23Q3#16"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Xbox hardware"
+        },
+        "evidence": [
+          "FY22Q2#15",
+          "FY23Q2#14"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "ZeniMax"
+        },
+        "evidence": [
+          "FY22Q2#15"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "productivity and business process",
+          "product": "Advanced Threat Protection"
+        },
+        "evidence": [
+          "FY16Q3#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Azure Stack"
+        },
+        "evidence": [
+          "FY16Q3#5"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Azure Cosmos DB"
+        },
+        "evidence": [
+          "FY17Q4#4"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Finance and Operations"
+        },
+        "evidence": [
+          "FY19Q3#9",
+          "FY21Q3#13"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Azure"
+        },
+        "evidence": [
+          "FY17Q1#12",
+          "FY22Q1#14"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "SQL server 2025"
+        },
+        "evidence": [
+          "FY26Q2#13"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "System Center Server"
+        },
+        "evidence": [
+          "FY16Q1#6"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Xbox Series X and S"
+        },
+        "evidence": [
+          "FY21Q2#14",
+          "FY22Q2#15"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Xbox 360"
+        },
+        "evidence": [
+          "FY16Q1#13",
+          "FY16Q4#13"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "phone"
+        },
+        "evidence": [
+          "FY16Q3#15",
+          "FY17Q1#13",
+          "FY17Q1#15"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Azure Premium"
+        },
+        "evidence": [
+          "FY17Q3#10",
+          "FY17Q4#10"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Office Consumer"
+        },
+        "evidence": [
+          "FY17Q4#9",
+          "FY21Q1#11"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Windows Server 2016"
+        },
+        "evidence": [
+          "FY18Q1#16"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Minecraft"
+        },
+        "evidence": [
+          "FY20Q3#13",
+          "FY21Q3#15"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Office 365 commercial"
+        },
+        "evidence": [
+          "FY17Q4#9",
+          "FY18Q3#8",
+          "FY18Q3#9"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Microsoft Consulting Services"
+        },
+        "evidence": [
+          "FY22Q4#20"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "SQL Server 2022"
+        },
+        "evidence": [
+          "FY23Q1#13"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "AI services"
+        },
+        "evidence": [
+          "FY24Q3#12"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "OneDrive"
+        },
+        "evidence": [
+          "FY16Q1#11",
+          "FY17Q3#2"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Office 2016"
+        },
+        "evidence": [
+          "FY16Q2#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Windows 11"
+        },
+        "evidence": [
+          "FY21Q4#18",
+          "FY22Q1#17",
+          "FY23Q1#13"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Xbox Live"
+        },
+        "evidence": [
+          "FY16Q1#13",
+          "FY16Q4#13",
+          "FY17Q1#13"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "productivity and business process",
+          "product": "Office 365"
+        },
+        "evidence": [
+          "FY16Q3#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Windows"
+        },
+        "evidence": [
+          "FY16Q3#5"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "LinkedIn Sales Navigator"
+        },
+        "evidence": [
+          "FY17Q4#3"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "ISV Cloud Embed"
+        },
+        "evidence": [
+          "FY17Q4#3"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "MPC",
+          "product": "Xbox"
+        },
+        "evidence": [
+          "FY18Q3#28"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Office 2019"
+        },
+        "evidence": [
+          "FY19Q1#10",
+          "FY20Q3#11",
+          "FY20Q3#15"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Windows Server 2008"
+        },
+        "evidence": [
+          "FY20Q1#14",
+          "FY21Q2#17"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Xbox Game Pass"
+        },
+        "evidence": [
+          "FY25Q2#15",
+          "FY26Q2#17",
+          "FY22Q4#15"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Windows Server 2012"
+        },
+        "evidence": [
+          "FY25Q1#17"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Office 2024"
+        },
+        "evidence": [
+          "FY26Q1#11",
+          "FY26Q2#12"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Copilot"
+        },
+        "evidence": [
+          "FY26Q2#12"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Azure IoT suite"
+        },
+        "evidence": [
+          "FY16Q3#4"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Power BI"
+        },
+        "evidence": [
+          "FY16Q3#4"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Visual Studio"
+        },
+        "evidence": [
+          "FY16Q3#5"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Surface Go"
+        },
+        "evidence": [
+          "FY18Q4#14",
+          "FY19Q1#12"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "MPC",
+          "product": "Xbox software and services"
+        },
+        "evidence": [
+          "FY18Q3#29"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Office commercial revenue"
+        },
+        "evidence": [
+          "FY19Q1#10"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Enterprise Mobility & Security"
+        },
+        "evidence": [
+          "FY17Q4#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "GitHub"
+        },
+        "evidence": [
+          "FY19Q1#14",
+          "FY19Q2#10",
+          "FY19Q2#11"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Marketing Solutions"
+        },
+        "evidence": [
+          "FY26Q2#12",
+          "FY22Q2#13"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Xbox consoles"
+        },
+        "evidence": [
+          "FY22Q3#18"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "M365 consumer products and cloud services"
+        },
+        "evidence": [
+          "FY25Q1#11",
+          "FY25Q4#9"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Windows Server 2025"
+        },
+        "evidence": [
+          "FY25Q1#13",
+          "FY25Q2#11",
+          "FY26Q1#12"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Premier Services"
+        },
+        "evidence": [
+          "FY16Q4#12"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Cortana Intelligence Suite"
+        },
+        "evidence": [
+          "FY16Q3#4"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Lumia"
+        },
+        "evidence": [
+          "FY16Q3#15"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Outlook"
+        },
+        "evidence": [
+          "FY16Q2#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "cloud services"
+        },
+        "evidence": [
+          "FY17Q1#15"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Teams"
+        },
+        "evidence": [
+          "FY19Q4#25"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "M365 commercial products and cloud services"
+        },
+        "evidence": [
+          "FY25Q4#9"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Processes",
+          "product": "LinkedIn"
+        },
+        "evidence": [
+          "FY25Q4#10"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "on-premises server business"
+        },
+        "evidence": [
+          "FY26Q3#15"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "M365 consumer subscriptions"
+        },
+        "evidence": [
+          "FY26Q3#11"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "productivity and business process",
+          "product": "Cloud App Security"
+        },
+        "evidence": [
+          "FY16Q3#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Xamarin"
+        },
+        "evidence": [
+          "FY16Q3#5"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Microsoft Flow"
+        },
+        "evidence": [
+          "FY17Q4#3"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Sales Navigator"
+        },
+        "evidence": [
+          "FY17Q3#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Xbox Software and Services"
+        },
+        "evidence": [
+          "FY19Q4#14"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "E5 SKU"
+        },
+        "evidence": [
+          "FY16Q1#14"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity",
+          "product": "Office Commercial"
+        },
+        "evidence": [
+          "FY16Q1#26",
+          "FY16Q1#27"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Windows Server 2012"
+        },
+        "evidence": [
+          "FY24Q1#13",
+          "FY24Q2#13"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Copilot+ PCs"
+        },
+        "evidence": [
+          "FY24Q4#12"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Microsoft 365 consumer"
+        },
+        "evidence": [
+          "FY25Q3#9"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Processes",
+          "product": "Dynamics 365"
+        },
+        "evidence": [
+          "FY25Q4#10"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "SharePoint"
+        },
+        "evidence": [
+          "FY16Q2#10",
+          "FY16Q3#11",
+          "FY17Q4#2"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Dynamics 365 Talent"
+        },
+        "evidence": [
+          "FY17Q3#3"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Power Automate"
+        },
+        "evidence": [
+          "FY21Q4#12"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Office 2013"
+        },
+        "evidence": [
+          "FY16Q2#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "MPC",
+          "product": "Xbox Live"
+        },
+        "evidence": [
+          "FY18Q3#28"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Edge browser"
+        },
+        "evidence": [
+          "FY22Q2#14",
+          "FY23Q2#14",
+          "FY23Q2#18"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Windows 10 and 11"
+        },
+        "evidence": [
+          "FY22Q2#14"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "M365"
+        },
+        "evidence": [
+          "FY25Q3#14"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Hardware"
+        },
+        "evidence": [
+          "FY25Q2#15"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "hybrid solutions"
+        },
+        "evidence": [
+          "FY26Q2#13"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Enterprise Mobility Suite"
+        },
+        "evidence": [
+          "FY16Q3#5"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Microsoft Cloud"
+        },
+        "evidence": [
+          "FY17Q3#3"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Secure Productive Enterprise"
+        },
+        "evidence": [
+          "FY17Q4#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "mobile CRM solution"
+        },
+        "evidence": [
+          "FY17Q4#3"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Intelligent Cloud",
+          "product": "Enterprise Support"
+        },
+        "evidence": [
+          "FY22Q4#19"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Xbox One X"
+        },
+        "evidence": [
+          "FY18Q1#16"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Processes",
+          "product": "M365 Copilot"
+        },
+        "evidence": [
+          "FY25Q4#10"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Surface Pro 3"
+        },
+        "evidence": [
+          "FY16Q1#15"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Surface Laptop"
+        },
+        "evidence": [
+          "FY17Q4#11",
+          "FY18Q1#16"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Microsoft Relationship Sales solution"
+        },
+        "evidence": [
+          "FY17Q4#3"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Microsoft Dynamics"
+        },
+        "evidence": [
+          "FY17Q4#3"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "Productivity and Business Processes",
+          "product": "Dynamics 365 solutions for Retail and Talent"
+        },
+        "evidence": [
+          "FY17Q4#3"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "segment": "More Personal Computing",
+          "product": "Microsoft 365 E5"
+        },
+        "evidence": [
+          "FY24Q1#13"
+        ],
+        "evidenceCount": 1
+      }
+    ],
+    "statistics": {
+      "executionMode": "execute",
+      "queryCount": 1,
+      "documentsFetched": 960,
+      "isEstimated": false,
+      "totalMs": 74,
+      "searchMs": 74,
+      "planningMs": 0
+    },
+    "diagnostics": [
+      {
+        "code": "Graph.Provenance.CollectionLimit",
+        "severity": "warning",
+        "phase": "execution",
+        "message": "Graph provenance evidence reached a configured collection or response limit; evidenceCount uses lowerBound when the exact count is unknown.",
+        "span": null,
+        "suggestions": []
+      }
+    ]
+  },
+  {
+    "title": "Acquisitions",
+    "lesson": "Use the graph to check a premise before answering it.",
+    "gql": "MATCH (a:Organization)-[:`acquired`]->(b:Organization) RETURN a.name AS acquirer, b.name AS acquired LIMIT 200",
+    "rows": [
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "LinkedIn"
+        },
+        "evidence": [
+          "FY16Q4#4",
+          "FY17Q2#0",
+          "FY17Q2#4"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Nuance"
+        },
+        "evidence": [
+          "FY22Q1#15",
+          "FY22Q1#30",
+          "FY22Q3#29"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "GitHub"
+        },
+        "evidence": [
+          "FY18Q4#4",
+          "FY19Q1#6",
+          "FY19Q2#6"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Citus Data"
+        },
+        "evidence": [
+          "FY19Q2#7"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Affirmed Networks"
+        },
+        "evidence": [
+          "FY20Q3#18"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Maluuba"
+        },
+        "evidence": [
+          "FY17Q2#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "FieldOne Systems"
+        },
+        "evidence": [
+          "FY15Q4#30"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Affirmed"
+        },
+        "evidence": [
+          "FY20Q4#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Metaswitch"
+        },
+        "evidence": [
+          "FY20Q4#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Hockey App"
+        },
+        "evidence": [
+          "FY15Q2#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Activision Blizzard"
+        },
+        "evidence": [
+          "FY24Q1#0",
+          "FY24Q2#0",
+          "FY22Q2#10"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Xandr"
+        },
+        "evidence": [
+          "FY22Q4#8"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Activision Blizzard King"
+        },
+        "evidence": [
+          "FY24Q1#8",
+          "FY24Q2#9"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Semmle"
+        },
+        "evidence": [
+          "FY20Q1#3"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Ally.io"
+        },
+        "evidence": [
+          "FY22Q1#6",
+          "FY22Q1#7"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "acquirer": "LinkedIn",
+          "acquired": "Glint"
+        },
+        "evidence": [
+          "FY19Q1#5"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Revolution Analytics"
+        },
+        "evidence": [
+          "FY15Q2#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Mojang"
+        },
+        "evidence": [
+          "FY15Q1#4"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "npm"
+        },
+        "evidence": [
+          "FY20Q3#5"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "ZeniMax Media"
+        },
+        "evidence": [
+          "FY21Q3#9"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Adallom"
+        },
+        "evidence": [
+          "FY16Q1#6"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "CyberX"
+        },
+        "evidence": [
+          "FY20Q4#8"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Aorato"
+        },
+        "evidence": [
+          "FY15Q2#2",
+          "FY15Q4#24"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Nokia Devices and Services"
+        },
+        "evidence": [
+          "FY14Q4#0"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Beam"
+        },
+        "evidence": [
+          "FY17Q1#8"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Zenimax"
+        },
+        "evidence": [
+          "FY22Q1#14"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Activision"
+        },
+        "evidence": [
+          "FY24Q3#18"
+        ],
+        "evidenceCount": 1
+      }
+    ],
+    "statistics": {
+      "executionMode": "execute",
+      "queryCount": 1,
+      "documentsFetched": 46,
+      "isEstimated": false,
+      "totalMs": 12,
+      "searchMs": 12,
+      "planningMs": 0
+    },
+    "diagnostics": [
+      {
+        "code": "Graph.Provenance.CollectionLimit",
+        "severity": "warning",
+        "phase": "execution",
+        "message": "Graph provenance evidence reached a configured collection or response limit; evidenceCount uses lowerBound when the exact count is unknown.",
+        "span": null,
+        "suggestions": []
+      }
+    ]
+  },
+  {
+    "title": "Who acquired GitHub? (Q5 wrong premise)",
+    "lesson": "Q5 claims AWS acquired GitHub. The graph should say otherwise.",
+    "gql": "MATCH (a:Organization)-[:`acquired`]->(b:Organization) WHERE b.name = 'GitHub' RETURN a.name AS acquirer LIMIT 20",
+    "rows": [
+      {
+        "row": {
+          "acquirer": "Microsoft"
+        },
+        "evidence": [
+          "FY18Q4#4",
+          "FY19Q1#6",
+          "FY19Q2#6"
+        ],
+        "evidenceCount": 4
+      }
+    ],
+    "statistics": {
+      "executionMode": "execute",
+      "queryCount": 1,
+      "documentsFetched": 46,
+      "isEstimated": false,
+      "totalMs": 12,
+      "searchMs": 12,
+      "planningMs": 0
+    },
+    "diagnostics": [
+      {
+        "code": "Graph.Provenance.CollectionLimit",
+        "severity": "warning",
+        "phase": "execution",
+        "message": "Graph provenance evidence reached a configured collection or response limit; evidenceCount uses lowerBound when the exact count is unknown.",
+        "span": null,
+        "suggestions": []
+      }
+    ]
+  },
+  {
+    "title": "Partners",
+    "lesson": "Organization -> Organization relationships.",
+    "gql": "MATCH (a:Organization)-[:`partnersWith`]->(b:Organization) RETURN a.name AS organization, b.name AS partner LIMIT 200",
+    "rows": [
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "SAP"
+        },
+        "evidence": [
+          "FY15Q1#4",
+          "FY18Q4#5",
+          "FY19Q3#3"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Jio"
+        },
+        "evidence": [
+          "FY20Q1#1",
+          "FY20Q1#2"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "AT&T"
+        },
+        "evidence": [
+          "FY19Q4#21",
+          "FY19Q4#26"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "IBM"
+        },
+        "evidence": [
+          "FY15Q1#4",
+          "FY16Q4#8"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "OpenAI"
+        },
+        "evidence": [
+          "FY24Q3#1",
+          "FY25Q1#18",
+          "FY25Q1#24"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Siemens"
+        },
+        "evidence": [
+          "FY25Q2#4"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Red Hat"
+        },
+        "evidence": [
+          "FY16Q2#30",
+          "FY16Q2#31",
+          "FY16Q2#4"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Oracle"
+        },
+        "evidence": [
+          "FY15Q1#4",
+          "FY16Q2#31",
+          "FY20Q1#2"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "CoreOS"
+        },
+        "evidence": [
+          "FY15Q1#4"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Indegene"
+        },
+        "evidence": [
+          "FY17Q4#3"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Sony"
+        },
+        "evidence": [
+          "FY19Q4#19"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "NFL"
+        },
+        "evidence": [
+          "FY20Q3#3"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Kaiser Permanente",
+          "partner": "Amadeus"
+        },
+        "evidence": [
+          "FY21Q3#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Adobe"
+        },
+        "evidence": [
+          "FY15Q1#4",
+          "FY18Q1#31",
+          "FY18Q4#5"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Kohls"
+        },
+        "evidence": [
+          "FY22Q4#8"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Netflix"
+        },
+        "evidence": [
+          "FY22Q4#8",
+          "FY23Q1#31",
+          "FY23Q1#8"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "organization": "Meta",
+          "partner": "Mistral"
+        },
+        "evidence": [
+          "FY24Q2#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "SAP",
+          "partner": "Microsoft"
+        },
+        "evidence": [
+          "FY26Q1#5"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Hewlett Packard Enterprise"
+        },
+        "evidence": [
+          "FY16Q2#4",
+          "FY16Q2#5"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Workday"
+        },
+        "evidence": [
+          "FY21Q4#6",
+          "FY21Q4#7"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Epic Games"
+        },
+        "evidence": [
+          "FY22Q1#7",
+          "FY22Q1#8",
+          "FY22Q4#9"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Docker"
+        },
+        "evidence": [
+          "FY15Q1#4"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "OEMs"
+        },
+        "evidence": [
+          "FY16Q2#6",
+          "FY16Q4#7",
+          "FY16Q4#8"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "organization": "Adobe",
+          "partner": "Microsoft"
+        },
+        "evidence": [
+          "FY26Q1#5",
+          "FY22Q4#5"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "PayPal"
+        },
+        "evidence": [
+          "FY26Q2#6"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Nvidia"
+        },
+        "evidence": [
+          "FY26Q2#26"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Salesforce"
+        },
+        "evidence": [
+          "FY15Q1#4",
+          "FY21Q4#6",
+          "FY21Q4#7"
+        ],
+        "evidenceCount": 3
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Cloudera"
+        },
+        "evidence": [
+          "FY15Q1#4"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Dell"
+        },
+        "evidence": [
+          "FY16Q2#4",
+          "FY16Q2#5"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "GE"
+        },
+        "evidence": [
+          "FY18Q4#5"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Kroger"
+        },
+        "evidence": [
+          "FY19Q2#5",
+          "FY22Q4#8"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "ServiceNow"
+        },
+        "evidence": [
+          "FY21Q4#6",
+          "FY21Q4#7"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Samsung"
+        },
+        "evidence": [
+          "FY20Q2#6"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "ServiceNow",
+          "partner": "Microsoft"
+        },
+        "evidence": [
+          "FY26Q1#5"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "AMD"
+        },
+        "evidence": [
+          "FY26Q2#26",
+          "FY21Q2#6"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Mistral"
+        },
+        "evidence": [
+          "FY26Q4#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Atlassian"
+        },
+        "evidence": [
+          "FY21Q4#6",
+          "FY21Q4#7"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "organization": "Nuance",
+          "partner": "EMR systems"
+        },
+        "evidence": [
+          "FY21Q3#23"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Booz Allen Hamilton"
+        },
+        "evidence": [
+          "FY16Q4#8"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Mastercard"
+        },
+        "evidence": [
+          "FY19Q2#5"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Intel"
+        },
+        "evidence": [
+          "FY21Q2#6"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Oracle",
+          "partner": "AT&T"
+        },
+        "evidence": [
+          "FY19Q4#21"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Paige.AI"
+        },
+        "evidence": [
+          "FY25Q2#4"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Rockwell Automation"
+        },
+        "evidence": [
+          "FY25Q2#4"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "PwC",
+          "partner": "Microsoft"
+        },
+        "evidence": [
+          "FY26Q1#5"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Stripe"
+        },
+        "evidence": [
+          "FY26Q2#6"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "LSEG"
+        },
+        "evidence": [
+          "FY26Q4#9"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "InMobi"
+        },
+        "evidence": [
+          "FY18Q4#5"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Nuance"
+        },
+        "evidence": [
+          "FY20Q1#28"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "LinkedIn"
+        },
+        "evidence": [
+          "FY18Q3#3"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Fujitsu",
+          "partner": "KPMG"
+        },
+        "evidence": [
+          "FY21Q3#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Jira",
+          "partner": "Microsoft"
+        },
+        "evidence": [
+          "FY26Q1#5"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Costco"
+        },
+        "evidence": [
+          "FY18Q1#6"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Workday",
+          "partner": "Microsoft"
+        },
+        "evidence": [
+          "FY26Q1#5",
+          "FY22Q4#5"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Sephora"
+        },
+        "evidence": [
+          "FY22Q4#8"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "VMware"
+        },
+        "evidence": [
+          "FY20Q1#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Cohere",
+          "partner": "Meta"
+        },
+        "evidence": [
+          "FY24Q2#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "OpenAI",
+          "partner": "Microsoft"
+        },
+        "evidence": [
+          "FY25Q1#24"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "LexisNexis",
+          "partner": "Microsoft"
+        },
+        "evidence": [
+          "FY26Q1#5"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Snowflake",
+          "partner": "Microsoft"
+        },
+        "evidence": [
+          "FY26Q1#5"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Asana",
+          "partner": "Microsoft"
+        },
+        "evidence": [
+          "FY26Q1#5"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Box"
+        },
+        "evidence": [
+          "FY17Q4#4"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "ABB"
+        },
+        "evidence": [
+          "FY18Q3#5"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Open AI"
+        },
+        "evidence": [
+          "FY20Q1#3"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Cohere",
+          "partner": "Mistral"
+        },
+        "evidence": [
+          "FY24Q2#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Bayer"
+        },
+        "evidence": [
+          "FY25Q2#4"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Atom Computing"
+        },
+        "evidence": [
+          "FY25Q4#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Costco",
+          "partner": "Microsoft"
+        },
+        "evidence": [
+          "FY18Q1#6"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Qualcomm"
+        },
+        "evidence": [
+          "FY21Q2#6"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "C3.ai"
+        },
+        "evidence": [
+          "FY21Q1#4"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Total",
+          "partner": "Repsol"
+        },
+        "evidence": [
+          "FY21Q3#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Amazon"
+        },
+        "evidence": [
+          "FY22Q1#7",
+          "FY22Q1#8"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Home Depot"
+        },
+        "evidence": [
+          "FY22Q4#8"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Activision"
+        },
+        "evidence": [
+          "FY24Q3#9"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "organization": "Microsoft",
+          "partner": "Shopify"
+        },
+        "evidence": [
+          "FY26Q2#6"
+        ],
+        "evidenceCount": 1
+      }
+    ],
+    "statistics": {
+      "executionMode": "execute",
+      "queryCount": 1,
+      "documentsFetched": 125,
+      "isEstimated": false,
+      "totalMs": 24,
+      "searchMs": 24,
+      "planningMs": 0
+    },
+    "diagnostics": [
+      {
+        "code": "Graph.Provenance.CollectionLimit",
+        "severity": "warning",
+        "phase": "execution",
+        "message": "Graph provenance evidence reached a configured collection or response limit; evidenceCount uses lowerBound when the exact count is unknown.",
+        "span": null,
+        "suggestions": []
+      }
+    ]
+  }
+]

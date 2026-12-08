@@ -1,0 +1,20 @@
+{
+  "@odata.context": "https://srch-fiqgraph-05e3fa.search.windows.net/$metadata#datasources/$entity",
+  "@odata.etag": "\"0x8DF554FB58768A0\"",
+  "name": "ks-earnings-v1-datasource",
+  "description": "Data source for knowledge source 'ks-earnings-v1'",
+  "type": "azureblob",
+  "subtype": null,
+  "indexerPermissionOptions": [],
+  "credentials": {
+    "connectionString": null
+  },
+  "container": {
+    "name": "earnings-calls",
+    "query": null
+  },
+  "dataChangeDetectionPolicy": null,
+  "dataDeletionDetectionPolicy": null,
+  "encryptionKey": null,
+  "identity": null
+}

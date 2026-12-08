@@ -1,0 +1,56 @@
+{
+  "@odata.context": "https://srch-fiqgraph-05e3fa.search.windows.net/$metadata#knowledgesources/$entity",
+  "@odata.etag": "\"0x8DF554FA170DB67\"",
+  "name": "ks-earnings-v1",
+  "kind": "azureBlob",
+  "description": "Microsoft earnings-call transcripts with an entity graph (earnings-v1 ontology).",
+  "resultsProcessing": "none",
+  "encryptionKey": null,
+  "azureBlobParameters": {
+    "connectionString": "<redacted>",
+    "containerName": "earnings-calls",
+    "ingestionParameters": {
+      "disableImageVerbalization": true,
+      "ingestionPermissionOptions": [],
+      "contentExtractionMode": "minimal",
+      "networkAccessMode": "public",
+      "embeddingModel": {
+        "kind": "azureOpenAI",
+        "azureOpenAIParameters": {
+          "resourceUri": "https://ai-fiqgraph-05e3fa.openai.azure.com",
+          "deploymentId": "text-embedding-3-large",
+          "apiKey": null,
+          "modelName": "text-embedding-3-large",
+          "authIdentity": null
+        }
+      },
+      "chatCompletionModel": {
+        "kind": "azureOpenAI",
+        "azureOpenAIParameters": {
+          "resourceUri": "https://ai-fiqgraph-05e3fa.openai.azure.com",
+          "deploymentId": "gpt-5.6-luna",
+          "apiKey": null,
+          "modelName": "gpt-5.6-luna",
+          "authIdentity": null
+        }
+      }
+    },
+    "graphExtraction": {
+      "graphName": "earnings",
+      "pageDegreeOfParallelism": 2,
+      "ontology": {
+        "kind": "inline",
+        "name": "earnings-v1",
+        "value": "{\"@context\":{\"owl\":\"http://www.w3.org/2002/07/owl#\",\"rdfs\":\"http://www.w3.org/2000/01/rdf-schema#\",\"xsd\":\"http://www.w3.org/2001/XMLSchema#\",\"ex\":\"https://schema.search.azure.com/entities#\"},\"@graph\":[{\"@id\":\"ex:Person\",\"@type\":\"owl:Class\",\"rdfs:comment\":\"A named individual who speaks on or is mentioned in a Microsoft earnings call, such as a Microsoft executive, the investor relations host or a sell-side analyst.\"},{\"@id\":\"ex:Organization\",\"@type\":\"owl:Class\",\"rdfs:comment\":\"A company or institution: Microsoft, an analyst's investment bank or research firm, a customer, partner, competitor or acquisition target.\"},{\"@id\":\"ex:Product\",\"@type\":\"owl:Class\",\"rdfs:comment\":\"A named product, service, platform or AI offering, such as Azure, Microsoft 365 Copilot, GitHub Copilot, Dynamics 365, LinkedIn, Xbox or Fabric.\"},{\"@id\":\"ex:BusinessSegment\",\"@type\":\"owl:Class\",\"rdfs:comment\":\"One of Microsoft's financial reporting segments: Productivity and Business Processes, Intelligent Cloud, or More Personal Computing.\"},{\"@id\":\"ex:worksFor\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Person\"},\"rdfs:range\":{\"@id\":\"ex:Organization\"},\"rdfs:comment\":\"The organization the person represents on the call. For an analyst, the firm named when the operator introduces the question, for example 'Keith Weiss with Morgan Stanley'.\"},{\"@id\":\"ex:answeredQuestionFrom\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Person\"},\"rdfs:range\":{\"@id\":\"ex:Person\"},\"rdfs:comment\":\"A Microsoft executive (subject) responded to a question asked by an analyst (object). Use only when the transcript shows that executive answering that analyst.\"},{\"@id\":\"ex:discussed\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Person\"},\"rdfs:range\":{\"@id\":\"ex:Product\"},\"rdfs:comment\":\"A product or platform that the person talked about during the call.\"},{\"@id\":\"ex:offers\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Organization\"},\"rdfs:range\":{\"@id\":\"ex:Product\"},\"rdfs:comment\":\"A product or service that the organization sells or operates.\"},{\"@id\":\"ex:reportedIn\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Product\"},\"rdfs:range\":{\"@id\":\"ex:BusinessSegment\"},\"rdfs:comment\":\"The Microsoft reporting segment whose revenue includes the product, as stated in the call.\"},{\"@id\":\"ex:partnersWith\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Organization\"},\"rdfs:range\":{\"@id\":\"ex:Organization\"},\"rdfs:comment\":\"A commercial partnership between two organizations, such as Microsoft and OpenAI.\"},{\"@id\":\"ex:acquired\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Organization\"},\"rdfs:range\":{\"@id\":\"ex:Organization\"},\"rdfs:comment\":\"An acquisition announced or completed by the first organization, such as Microsoft acquiring LinkedIn.\"},{\"@id\":\"ex:competesWith\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Organization\"},\"rdfs:range\":{\"@id\":\"ex:Organization\"},\"rdfs:comment\":\"A competitor named or clearly implied in the call.\"},{\"@id\":\"ex:jobTitle\",\"@type\":\"owl:DatatypeProperty\",\"rdfs:domain\":{\"@id\":\"ex:Person\"},\"rdfs:range\":{\"@id\":\"xsd:string\"},\"rdfs:comment\":\"The person's role as stated on the call, such as Chairman and Chief Executive Officer, Chief Financial Officer or Analyst.\"}]}"
+      },
+      "grounding": null
+    },
+    "createdResources": {
+      "datasource": "ks-earnings-v1-datasource",
+      "indexer": "ks-earnings-v1-indexer",
+      "skillset": "ks-earnings-v1-skillset",
+      "index": "ks-earnings-v1-index",
+      "graphIndex": "ks-earnings-v1-graph-index"
+    }
+  }
+}

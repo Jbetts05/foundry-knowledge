@@ -1,0 +1,223 @@
+{
+  "version": "earnings-v1",
+  "file": "earnings-v1.jsonld",
+  "summary": {
+    "classes": [
+      {
+        "name": "Person",
+        "comment": "A named individual who speaks on or is mentioned in a Microsoft earnings call, such as a Microsoft executive, the investor relations host or a sell-side analyst."
+      },
+      {
+        "name": "Organization",
+        "comment": "A company or institution: Microsoft, an analyst's investment bank or research firm, a customer, partner, competitor or acquisition target."
+      },
+      {
+        "name": "Product",
+        "comment": "A named product, service, platform or AI offering, such as Azure, Microsoft 365 Copilot, GitHub Copilot, Dynamics 365, LinkedIn, Xbox or Fabric."
+      },
+      {
+        "name": "BusinessSegment",
+        "comment": "One of Microsoft's financial reporting segments: Productivity and Business Processes, Intelligent Cloud, or More Personal Computing."
+      }
+    ],
+    "relationships": [
+      {
+        "name": "worksFor",
+        "domain": "Person",
+        "range": "Organization",
+        "comment": "The organization the person represents on the call. For an analyst, the firm named when the operator introduces the question, for example 'Keith Weiss with Morgan Stanley'."
+      },
+      {
+        "name": "answeredQuestionFrom",
+        "domain": "Person",
+        "range": "Person",
+        "comment": "A Microsoft executive (subject) responded to a question asked by an analyst (object). Use only when the transcript shows that executive answering that analyst."
+      },
+      {
+        "name": "discussed",
+        "domain": "Person",
+        "range": "Product",
+        "comment": "A product or platform that the person talked about during the call."
+      },
+      {
+        "name": "offers",
+        "domain": "Organization",
+        "range": "Product",
+        "comment": "A product or service that the organization sells or operates."
+      },
+      {
+        "name": "reportedIn",
+        "domain": "Product",
+        "range": "BusinessSegment",
+        "comment": "The Microsoft reporting segment whose revenue includes the product, as stated in the call."
+      },
+      {
+        "name": "partnersWith",
+        "domain": "Organization",
+        "range": "Organization",
+        "comment": "A commercial partnership between two organizations, such as Microsoft and OpenAI."
+      },
+      {
+        "name": "acquired",
+        "domain": "Organization",
+        "range": "Organization",
+        "comment": "An acquisition announced or completed by the first organization, such as Microsoft acquiring LinkedIn."
+      },
+      {
+        "name": "competesWith",
+        "domain": "Organization",
+        "range": "Organization",
+        "comment": "A competitor named or clearly implied in the call."
+      }
+    ],
+    "attributes": [
+      {
+        "name": "jobTitle",
+        "domain": "Person",
+        "range": "string",
+        "comment": "The person's role as stated on the call, such as Chairman and Chief Executive Officer, Chief Financial Officer or Analyst."
+      }
+    ],
+    "characters": 3237
+  },
+  "purpose": {
+    "worksFor": "Q2: which firm each analyst represents",
+    "answeredQuestionFrom": "Q1, Q3: which executive answered which analyst",
+    "discussed": "Q4: which products each executive talked about",
+    "offers": "who sells what (Microsoft, partners, competitors)",
+    "reportedIn": "which reporting segment a product's revenue lands in",
+    "partnersWith": "partnerships such as Microsoft and OpenAI",
+    "acquired": "Q5 style wrong-premise checks: who actually acquired whom",
+    "competesWith": "named competitors",
+    "jobTitle": "Q1, Q3: tell executives from analysts"
+  },
+  "document": {
+    "@context": {
+      "owl": "http://www.w3.org/2002/07/owl#",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd": "http://www.w3.org/2001/XMLSchema#",
+      "ex": "https://schema.search.azure.com/entities#"
+    },
+    "@graph": [
+      {
+        "@id": "ex:Person",
+        "@type": "owl:Class",
+        "rdfs:comment": "A named individual who speaks on or is mentioned in a Microsoft earnings call, such as a Microsoft executive, the investor relations host or a sell-side analyst."
+      },
+      {
+        "@id": "ex:Organization",
+        "@type": "owl:Class",
+        "rdfs:comment": "A company or institution: Microsoft, an analyst's investment bank or research firm, a customer, partner, competitor or acquisition target."
+      },
+      {
+        "@id": "ex:Product",
+        "@type": "owl:Class",
+        "rdfs:comment": "A named product, service, platform or AI offering, such as Azure, Microsoft 365 Copilot, GitHub Copilot, Dynamics 365, LinkedIn, Xbox or Fabric."
+      },
+      {
+        "@id": "ex:BusinessSegment",
+        "@type": "owl:Class",
+        "rdfs:comment": "One of Microsoft's financial reporting segments: Productivity and Business Processes, Intelligent Cloud, or More Personal Computing."
+      },
+      {
+        "@id": "ex:worksFor",
+        "@type": "owl:ObjectProperty",
+        "rdfs:domain": {
+          "@id": "ex:Person"
+        },
+        "rdfs:range": {
+          "@id": "ex:Organization"
+        },
+        "rdfs:comment": "The organization the person represents on the call. For an analyst, the firm named when the operator introduces the question, for example 'Keith Weiss with Morgan Stanley'."
+      },
+      {
+        "@id": "ex:answeredQuestionFrom",
+        "@type": "owl:ObjectProperty",
+        "rdfs:domain": {
+          "@id": "ex:Person"
+        },
+        "rdfs:range": {
+          "@id": "ex:Person"
+        },
+        "rdfs:comment": "A Microsoft executive (subject) responded to a question asked by an analyst (object). Use only when the transcript shows that executive answering that analyst."
+      },
+      {
+        "@id": "ex:discussed",
+        "@type": "owl:ObjectProperty",
+        "rdfs:domain": {
+          "@id": "ex:Person"
+        },
+        "rdfs:range": {
+          "@id": "ex:Product"
+        },
+        "rdfs:comment": "A product or platform that the person talked about during the call."
+      },
+      {
+        "@id": "ex:offers",
+        "@type": "owl:ObjectProperty",
+        "rdfs:domain": {
+          "@id": "ex:Organization"
+        },
+        "rdfs:range": {
+          "@id": "ex:Product"
+        },
+        "rdfs:comment": "A product or service that the organization sells or operates."
+      },
+      {
+        "@id": "ex:reportedIn",
+        "@type": "owl:ObjectProperty",
+        "rdfs:domain": {
+          "@id": "ex:Product"
+        },
+        "rdfs:range": {
+          "@id": "ex:BusinessSegment"
+        },
+        "rdfs:comment": "The Microsoft reporting segment whose revenue includes the product, as stated in the call."
+      },
+      {
+        "@id": "ex:partnersWith",
+        "@type": "owl:ObjectProperty",
+        "rdfs:domain": {
+          "@id": "ex:Organization"
+        },
+        "rdfs:range": {
+          "@id": "ex:Organization"
+        },
+        "rdfs:comment": "A commercial partnership between two organizations, such as Microsoft and OpenAI."
+      },
+      {
+        "@id": "ex:acquired",
+        "@type": "owl:ObjectProperty",
+        "rdfs:domain": {
+          "@id": "ex:Organization"
+        },
+        "rdfs:range": {
+          "@id": "ex:Organization"
+        },
+        "rdfs:comment": "An acquisition announced or completed by the first organization, such as Microsoft acquiring LinkedIn."
+      },
+      {
+        "@id": "ex:competesWith",
+        "@type": "owl:ObjectProperty",
+        "rdfs:domain": {
+          "@id": "ex:Organization"
+        },
+        "rdfs:range": {
+          "@id": "ex:Organization"
+        },
+        "rdfs:comment": "A competitor named or clearly implied in the call."
+      },
+      {
+        "@id": "ex:jobTitle",
+        "@type": "owl:DatatypeProperty",
+        "rdfs:domain": {
+          "@id": "ex:Person"
+        },
+        "rdfs:range": {
+          "@id": "xsd:string"
+        },
+        "rdfs:comment": "The person's role as stated on the call, such as Chairman and Chief Executive Officer, Chief Financial Officer or Analyst."
+      }
+    ]
+  }
+}

@@ -1,0 +1,1122 @@
+{
+  "graphIndex": "ks-earnings-v1-graph-index",
+  "chunkIndex": "ks-earnings-v1-index",
+  "triples": 6801,
+  "entities": 1001,
+  "relationships": 1740,
+  "attributeValues": 238,
+  "chunks": 1545,
+  "byType": {
+    "Product": 764,
+    "Organization": 160,
+    "Person": 69,
+    "BusinessSegment": 7,
+    "Unknown": 1
+  },
+  "byPredicate": {
+    "discussed": {
+      "triples": 2497,
+      "distinct": 868
+    },
+    "offers": {
+      "triples": 1254,
+      "distinct": 405
+    },
+    "worksFor": {
+      "triples": 1088,
+      "distinct": 90
+    },
+    "reportedIn": {
+      "triples": 960,
+      "distinct": 174
+    },
+    "answeredQuestionFrom": {
+      "triples": 580,
+      "distinct": 92
+    },
+    "jobTitle": {
+      "triples": 238,
+      "distinct": 0
+    },
+    "partnersWith": {
+      "triples": 125,
+      "distinct": 75
+    },
+    "acquired": {
+      "triples": 46,
+      "distinct": 27
+    },
+    "competesWith": {
+      "triples": 11,
+      "distinct": 7
+    },
+    "discussed [Product]": {
+      "triples": 2,
+      "distinct": 2
+    }
+  },
+  "perTranscript": {
+    "FY14Q4": 163,
+    "FY15Q1": 123,
+    "FY15Q2": 148,
+    "FY15Q3": 156,
+    "FY15Q4": 105,
+    "FY16Q1": 135,
+    "FY16Q2": 189,
+    "FY16Q3": 117,
+    "FY16Q4": 142,
+    "FY17Q1": 125,
+    "FY17Q2": 132,
+    "FY17Q3": 163,
+    "FY17Q4": 187,
+    "FY18Q1": 186,
+    "FY18Q2": 182,
+    "FY18Q3": 177,
+    "FY18Q4": 153,
+    "FY19Q1": 154,
+    "FY19Q2": 122,
+    "FY19Q3": 155,
+    "FY19Q4": 134,
+    "FY20Q1": 133,
+    "FY20Q2": 157,
+    "FY20Q3": 174,
+    "FY20Q4": 132,
+    "FY21Q1": 143,
+    "FY21Q2": 121,
+    "FY21Q3": 168,
+    "FY21Q4": 117,
+    "FY22Q1": 209,
+    "FY22Q2": 145,
+    "FY22Q3": 132,
+    "FY22Q4": 129,
+    "FY23Q1": 122,
+    "FY23Q2": 129,
+    "FY23Q3": 150,
+    "FY23Q4": 124,
+    "FY24Q1": 112,
+    "FY24Q2": 156,
+    "FY24Q3": 140,
+    "FY24Q4": 103,
+    "FY25Q1": 115,
+    "FY25Q2": 109,
+    "FY25Q3": 105,
+    "FY25Q4": 94,
+    "FY26Q1": 102,
+    "FY26Q2": 130,
+    "FY26Q3": 104,
+    "FY26Q4": 98
+  },
+  "unused": [],
+  "offOntology": [
+    "discussed [Product]"
+  ],
+  "mergedNodes": 80,
+  "splitNames": [
+    {
+      "type": "Person",
+      "names": [
+        "Satya Nadella",
+        "SATYA NADELL"
+      ],
+      "ids": [
+        "ungrounded:v2:95c888ab8d730ffb432543aa6971bb0f",
+        "ungrounded:v2:2bdd667f8858ed9fa8755ed6746d1c9d"
+      ],
+      "degrees": [
+        368,
+        27
+      ],
+      "similarity": 0.96
+    },
+    {
+      "type": "BusinessSegment",
+      "names": [
+        "productivity and business processes",
+        "productivity and business process"
+      ],
+      "ids": [
+        "ungrounded:v2:e34e8c423388470427aeeac80328ca37",
+        "ungrounded:v2:44930749291caae7ac6856b5af2f496e"
+      ],
+      "degrees": [
+        63,
+        5
+      ],
+      "similarity": 0.971
+    },
+    {
+      "type": "Person",
+      "names": [
+        "Karl Keirstead",
+        "KARL KIERSTEAD"
+      ],
+      "ids": [
+        "ungrounded:v2:7d74f60fd2c8a216fd52613c1da3baa3",
+        "ungrounded:v2:12013a757019213dff34ad2559047c10"
+      ],
+      "degrees": [
+        13,
+        2
+      ],
+      "similarity": 0.929
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Windows 10",
+        "Windows 11"
+      ],
+      "ids": [
+        "ungrounded:v2:d305fba4ca77fa8cdb9edf44968a79da",
+        "ungrounded:v2:cd7ac1331318ea2bff99a3618b8b203d"
+      ],
+      "degrees": [
+        11,
+        4
+      ],
+      "similarity": 0.9
+    },
+    {
+      "type": "Product",
+      "names": [
+        "copilot",
+        "copilots"
+      ],
+      "ids": [
+        "ungrounded:v2:5adf594bf5a27b9f2d0b2c39804ee10f",
+        "ungrounded:v2:69563ae3bf0158cb86753ba4e5cb7edc"
+      ],
+      "degrees": [
+        11,
+        3
+      ],
+      "similarity": 0.933
+    },
+    {
+      "type": "Person",
+      "names": [
+        "BRENT THILL",
+        "BRENT THIL"
+      ],
+      "ids": [
+        "ungrounded:v2:bfea37e6c4f140752a18d55207ff2dc2",
+        "ungrounded:v2:b475e004e2297f9cf10ac83651c2929f"
+      ],
+      "degrees": [
+        10,
+        2
+      ],
+      "similarity": 0.952
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Windows 10",
+        "Windows 10 S"
+      ],
+      "ids": [
+        "ungrounded:v2:d305fba4ca77fa8cdb9edf44968a79da",
+        "ungrounded:v2:5ae4cff4f3206d46c9c38f169672139d"
+      ],
+      "degrees": [
+        11,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Surface",
+        "Surfaces"
+      ],
+      "ids": [
+        "ungrounded:v2:926bc03b04aa562278a00d04853b5017",
+        "ungrounded:v2:8ad71fba7686cb01fa8a54e6a71c01de"
+      ],
+      "degrees": [
+        9,
+        1
+      ],
+      "similarity": 0.933
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Dynamics 365",
+        "Dynamic 365"
+      ],
+      "ids": [
+        "ungrounded:v2:316e13c5485618967f3f8f6d375de479",
+        "ungrounded:v2:ee30dc7933834a7196ab79d97ed592cf"
+      ],
+      "degrees": [
+        8,
+        1
+      ],
+      "similarity": 0.957
+    },
+    {
+      "type": "Person",
+      "names": [
+        "GREGG MOSKOWITZ",
+        "GREG MOSKOWITZ"
+      ],
+      "ids": [
+        "ungrounded:v2:1f208ee9bf2ad5f73ea0a48123514d60",
+        "ungrounded:v2:9af007343cf894c7cf9ad4df7e02a2ac"
+      ],
+      "degrees": [
+        6,
+        3
+      ],
+      "similarity": 0.966
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Power Apps",
+        "PowerApps"
+      ],
+      "ids": [
+        "ungrounded:v2:2b0204d9ebb0e2269729b2acb0a19315",
+        "ungrounded:v2:36e129561cb20fc80940d8fdd7cf97e5"
+      ],
+      "degrees": [
+        7,
+        2
+      ],
+      "similarity": 0.947
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Power Apps",
+        "Power App"
+      ],
+      "ids": [
+        "ungrounded:v2:2b0204d9ebb0e2269729b2acb0a19315",
+        "ungrounded:v2:ac3df65b62feb38c9ffe9082617e2051"
+      ],
+      "degrees": [
+        7,
+        1
+      ],
+      "similarity": 0.947
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Surface Pro 3",
+        "Surface Pro 4"
+      ],
+      "ids": [
+        "ungrounded:v2:e0a81bbc9e4ba6379f04b67b79fc60b2",
+        "ungrounded:v2:3f47d6f99be892835c6afbaafb19578d"
+      ],
+      "degrees": [
+        5,
+        3
+      ],
+      "similarity": 0.923
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Office 2016",
+        "Office 2013"
+      ],
+      "ids": [
+        "ungrounded:v2:9d84ae0a566823833036a0f26c81cd89",
+        "ungrounded:v2:02d632f4ae2e7e14cfef8839310f1029"
+      ],
+      "degrees": [
+        4,
+        3
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "Organization",
+      "names": [
+        "OpenAI",
+        "Open AI"
+      ],
+      "ids": [
+        "ungrounded:v2:efc8bbbe276b8d020ef2b683a2e3e023",
+        "ungrounded:v2:047bbcc35bef43c19cc523c6584bf641"
+      ],
+      "degrees": [
+        5,
+        2
+      ],
+      "similarity": 0.923
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Surface Book",
+        "Surface Book 2"
+      ],
+      "ids": [
+        "ungrounded:v2:2a363ef1c0543ad79d82612794fef79e",
+        "ungrounded:v2:ee160a93156eaa507254a9967807cc78"
+      ],
+      "degrees": [
+        4,
+        3
+      ],
+      "similarity": 0.923
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Surface Pro 3",
+        "Surface Pro"
+      ],
+      "ids": [
+        "ungrounded:v2:e0a81bbc9e4ba6379f04b67b79fc60b2",
+        "ungrounded:v2:6a09207e43124c5b6a18fe3881f70c39"
+      ],
+      "degrees": [
+        5,
+        2
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Xbox One X",
+        "Xbox One S"
+      ],
+      "ids": [
+        "ungrounded:v2:e0744e990333f879b1e1969ce5a548a4",
+        "ungrounded:v2:5fe67ea6a2ac3854faeb0c564ceff7e7"
+      ],
+      "degrees": [
+        5,
+        2
+      ],
+      "similarity": 0.9
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Cosmos DB",
+        "Cosmo DB"
+      ],
+      "ids": [
+        "ungrounded:v2:1e13fd5756718ec0fc737895d77bf70b",
+        "ungrounded:v2:f923bfe968151634b5ffb6b9f6ec382c"
+      ],
+      "degrees": [
+        4,
+        2
+      ],
+      "similarity": 0.941
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Enterprise Mobility Suite",
+        "Enterprise Mobility & Security"
+      ],
+      "ids": [
+        "ungrounded:v2:cf986b8bc860bf584808abf5c8d5a4ca",
+        "ungrounded:v2:0dea73da7db9b6a41281da07d3137dfc"
+      ],
+      "degrees": [
+        4,
+        2
+      ],
+      "similarity": 0.906
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Enterprise Mobility and Security",
+        "Enterprise Mobility & Security"
+      ],
+      "ids": [
+        "ungrounded:v2:66507d7dfb71defe127497a37d689d3c",
+        "ungrounded:v2:0dea73da7db9b6a41281da07d3137dfc"
+      ],
+      "degrees": [
+        4,
+        2
+      ],
+      "similarity": 0.933
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Microsoft Teams",
+        "Microsoft Stream"
+      ],
+      "ids": [
+        "ungrounded:v2:0e12da710d708c0771e627eef90acc2b",
+        "ungrounded:v2:408fffeeac1fd3c7b5f41a305b342902"
+      ],
+      "degrees": [
+        5,
+        1
+      ],
+      "similarity": 0.903
+    },
+    {
+      "type": "Product",
+      "names": [
+        "SQL Server 2016",
+        "SQL Server 2017"
+      ],
+      "ids": [
+        "ungrounded:v2:ac40259a56a38e2e868ec218e794c42f",
+        "ungrounded:v2:60bfbc8d7d48a4589ad704a2bc607545"
+      ],
+      "degrees": [
+        4,
+        2
+      ],
+      "similarity": 0.933
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Windows Server 2016",
+        "Windows Server 2012"
+      ],
+      "ids": [
+        "ungrounded:v2:15fc677c72a2031842e22610eedb1efe",
+        "ungrounded:v2:8d8b3c5c47e2afca2e2678b77aa82ffc"
+      ],
+      "degrees": [
+        4,
+        2
+      ],
+      "similarity": 0.947
+    },
+    {
+      "type": "Organization",
+      "names": [
+        "Jeffries",
+        "Jefferies"
+      ],
+      "ids": [
+        "ungrounded:v2:130dfe3e30da17470af67f35e09ba95e",
+        "ungrounded:v2:b27925052869a9b9d7659107c44c664c"
+      ],
+      "degrees": [
+        3,
+        2
+      ],
+      "similarity": 0.941
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Office 2016",
+        "Office 2019"
+      ],
+      "ids": [
+        "ungrounded:v2:9d84ae0a566823833036a0f26c81cd89",
+        "ungrounded:v2:a68d79834298fa95cf889e49e6cdbc18"
+      ],
+      "degrees": [
+        4,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Office 365 E5",
+        "Office 365 E3"
+      ],
+      "ids": [
+        "ungrounded:v2:2e07566e0759aabc580e734ee0266392",
+        "ungrounded:v2:29af814cbfbf9a0138ad295b104188e7"
+      ],
+      "degrees": [
+        3,
+        2
+      ],
+      "similarity": 0.923
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Surface Pro 4",
+        "Surface Pro"
+      ],
+      "ids": [
+        "ungrounded:v2:3f47d6f99be892835c6afbaafb19578d",
+        "ungrounded:v2:6a09207e43124c5b6a18fe3881f70c39"
+      ],
+      "degrees": [
+        3,
+        2
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Xbox Series X",
+        "Xbox Series S"
+      ],
+      "ids": [
+        "ungrounded:v2:a4ddffe23bd1f25d7d5ee4ba8547e44b",
+        "ungrounded:v2:9325227750f16da03805465c7d1e53a5"
+      ],
+      "degrees": [
+        3,
+        2
+      ],
+      "similarity": 0.923
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure OpenAI service",
+        "Azure OpenAI Services"
+      ],
+      "ids": [
+        "ungrounded:v2:3e4e6e4db95f1e80319aaa90a582fb08",
+        "ungrounded:v2:3ed071827140b3588b509f25cf6cc8ac"
+      ],
+      "degrees": [
+        3,
+        1
+      ],
+      "similarity": 0.976
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Office 2013",
+        "Office 2019"
+      ],
+      "ids": [
+        "ungrounded:v2:02d632f4ae2e7e14cfef8839310f1029",
+        "ungrounded:v2:a68d79834298fa95cf889e49e6cdbc18"
+      ],
+      "degrees": [
+        3,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Windows PC",
+        "Windows XP"
+      ],
+      "ids": [
+        "ungrounded:v2:89a2df2740181e5a60c44f9ae03aa8e5",
+        "ungrounded:v2:190a5bbd8534856a578e0760047ca4ba"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.9
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Work IQ",
+        "WorkIQ"
+      ],
+      "ids": [
+        "ungrounded:v2:8473f03743848bd75e2e523db08c411d",
+        "ungrounded:v2:162df5b39ef09ef25ad3030b34fe6b69"
+      ],
+      "degrees": [
+        3,
+        1
+      ],
+      "similarity": 0.923
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure AI Service",
+        "Azure AI services"
+      ],
+      "ids": [
+        "ungrounded:v2:b2f40057bb00dfefe9a496070f3e809a",
+        "ungrounded:v2:ec26a3a969e88924fca12ea0718b139b"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.97
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure AI Service",
+        "Azure IoT service"
+      ],
+      "ids": [
+        "ungrounded:v2:b2f40057bb00dfefe9a496070f3e809a",
+        "ungrounded:v2:79b7c90461879c20aa1af0071fff73bb"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure DevOps",
+        "Azure Dev Ops"
+      ],
+      "ids": [
+        "ungrounded:v2:d78fc62ac43e81d077e5e03c266a1aab",
+        "ungrounded:v2:c14b6826a0852149b26f3441205fe35f"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.96
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure hybrid benefit",
+        "Azure Hybrid Benefits"
+      ],
+      "ids": [
+        "ungrounded:v2:9ece5b84cd47083ac5c4561ba2901dec",
+        "ungrounded:v2:106744a2f941347ba85ce9549a822452"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.976
+    },
+    {
+      "type": "Organization",
+      "names": [
+        "Barclays",
+        "Barclay’s"
+      ],
+      "ids": [
+        "ungrounded:v2:8655c9d1e6dd1d3af9f7342520f86f4e",
+        "ungrounded:v2:fc5eae008f0a3a096dce38fc5ad0eb99"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.941
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Dynamics CRM",
+        "Dynamic CRM"
+      ],
+      "ids": [
+        "ungrounded:v2:5e16454f14e69f277939358c01780e0b",
+        "ungrounded:v2:b389b88129527a77f2c5eefb117e7534"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.957
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Promote IQ",
+        "PromoteIQ"
+      ],
+      "ids": [
+        "ungrounded:v2:c66ee72845f2a1af8cf811ed52ca33e6",
+        "ungrounded:v2:fdeae6f5e736594b9d8aa7e207b148d7"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.947
+    },
+    {
+      "type": "Product",
+      "names": [
+        "SQL Server 2022",
+        "SQL server 2025"
+      ],
+      "ids": [
+        "ungrounded:v2:fa59a11902ae96da2585e80587258d57",
+        "ungrounded:v2:44f8eaa0f97d347408cadb64f2ed15fe"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.933
+    },
+    {
+      "type": "Product",
+      "names": [
+        "System Center",
+        "Systems Center"
+      ],
+      "ids": [
+        "ungrounded:v2:b8dc8accc4600929dc2822bdf25c6ba9",
+        "ungrounded:v2:c80102c435b44f6eefcbeb1b40d0b28e"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.963
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Windows 365",
+        "Windows 356"
+      ],
+      "ids": [
+        "ungrounded:v2:93aad0cb25e29a0f0534844a1af3578c",
+        "ungrounded:v2:2a5d310f1bfc63aa6317588c86506680"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Windows PC",
+        "Windows PCs"
+      ],
+      "ids": [
+        "ungrounded:v2:89a2df2740181e5a60c44f9ae03aa8e5",
+        "ungrounded:v2:2883c92f6c33259032d01af4ced9e0be"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.952
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Windows Server 2003",
+        "Windows Server 2008"
+      ],
+      "ids": [
+        "ungrounded:v2:607f568311bb45f0ccb4591f721a7465",
+        "ungrounded:v2:658266a475a11617f2221aa00054570b"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.947
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Windows Server 2012",
+        "Windows Server 2025"
+      ],
+      "ids": [
+        "ungrounded:v2:8d8b3c5c47e2afca2e2678b77aa82ffc",
+        "ungrounded:v2:6e7d3d9a620535c8232b3f3e5c9f6c9c"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.947
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure AI services",
+        "Azure App Services"
+      ],
+      "ids": [
+        "ungrounded:v2:ec26a3a969e88924fca12ea0718b139b",
+        "ungrounded:v2:4500e3b1c73f6e4157a61a0af367ffa7"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.914
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure AI services",
+        "Azure Services"
+      ],
+      "ids": [
+        "ungrounded:v2:ec26a3a969e88924fca12ea0718b139b",
+        "ungrounded:v2:c8f9495e95c72946bc6fa9033841df65"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.903
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure Bot Service",
+        "Azure IoT service"
+      ],
+      "ids": [
+        "ungrounded:v2:fc6407b914ab60ee7fd669bf81eafcbc",
+        "ungrounded:v2:79b7c90461879c20aa1af0071fff73bb"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.941
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Call of Duty: Modern Warfare III",
+        "Call of Duty’s Modern Warfare III"
+      ],
+      "ids": [
+        "ungrounded:v2:33a254a552c8016daecd1beb35f8c00d",
+        "ungrounded:v2:6ae949744f9dbf938c381a2e4eea5964"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.969
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Dynamics 365 Talent",
+        "Dynamics 365 for Talent"
+      ],
+      "ids": [
+        "ungrounded:v2:7311f2e05e2c78a5c508bfaddf39e19f",
+        "ungrounded:v2:6361238d5506a512ae2d5f9afe29e0b3"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.905
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Dynamics 365 for Talent",
+        "Dynamics for Talent"
+      ],
+      "ids": [
+        "ungrounded:v2:6361238d5506a512ae2d5f9afe29e0b3",
+        "ungrounded:v2:ae0a85720e8b23d2903c8643e7502d95"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.905
+    },
+    {
+      "type": "Product",
+      "names": [
+        "M365 commercial products and cloud services",
+        "M365 consumer products and cloud services"
+      ],
+      "ids": [
+        "ungrounded:v2:ee4307c1cef3397374dfb826243bebe0",
+        "ungrounded:v2:a3f21a2df377613ec0ab78eccb3e6365"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.905
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Microsoft 365 Defender",
+        "Microsoft Defender"
+      ],
+      "ids": [
+        "ungrounded:v2:69d6084f57144fd265be8b99003fb0d0",
+        "ungrounded:v2:c87f1351da48f634923f4e66b2969472"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.9
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Microsoft Defender",
+        "Microsoft Defender ATP"
+      ],
+      "ids": [
+        "ungrounded:v2:c87f1351da48f634923f4e66b2969472",
+        "ungrounded:v2:1b9403cb10a16b0fc34556437a290054"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.9
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Microsoft Graph",
+        "Microsoft graphs"
+      ],
+      "ids": [
+        "ungrounded:v2:7ce31cf4f27d60f453853e693e1df5fb",
+        "ungrounded:v2:3d56447588d5af953b0bc91bef84a0c8"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.968
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Microsoft Graph API",
+        "Microsoft's Graph APIs"
+      ],
+      "ids": [
+        "ungrounded:v2:6c0a3a16e75cdacde034d9df3f61e66a",
+        "ungrounded:v2:78727ffe97896d2b1676cb9ec4ea3466"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.927
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Microsoft Store",
+        "Microsoft Stream"
+      ],
+      "ids": [
+        "ungrounded:v2:fa757624e82cfc8d83c15af8f205f8cc",
+        "ungrounded:v2:408fffeeac1fd3c7b5f41a305b342902"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.903
+    },
+    {
+      "type": "Product",
+      "names": [
+        "OpenAI APIs",
+        "OpenAI’s APIs"
+      ],
+      "ids": [
+        "ungrounded:v2:5ba346452088207a3f7d852085d264e3",
+        "ungrounded:v2:c3bfff5c7c65b22de7aa2902b5eb669c"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Power Virtual Agent",
+        "Power Virtual Agents"
+      ],
+      "ids": [
+        "ungrounded:v2:8187da30c54d5388f615adf54c726bd3",
+        "ungrounded:v2:4ffe42529bd98fa6ce36f2e497e10e74"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.974
+    },
+    {
+      "type": "Product",
+      "names": [
+        "SQL DB Hyperscale",
+        "SQL Hyperscale"
+      ],
+      "ids": [
+        "ungrounded:v2:1bbc52bb61bca51e184880610fc331f4",
+        "ungrounded:v2:8e6ba998bcd66ddda41f66eb9fb48c6e"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.903
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Skype Translate",
+        "Skype Translator"
+      ],
+      "ids": [
+        "ungrounded:v2:6efd3f2149384515c29b79f4881cf21a",
+        "ungrounded:v2:67b7787809f4b9b3885f5252beace64a"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.903
+    }
+  ],
+  "sampleTriple": {
+    "id": "218824dd02e1_aHR0cHM6Ly9zdGZpcWdyYXBoMDVlM2ZhLmJsb2IuY29yZS53aW5kb3dzLm5ldC9lYXJuaW5ncy1jYWxscy9GWTE0UTQudHh00_pages_0_raw_triples_0",
+    "subject": "Satya Nadella",
+    "subject_type": "Person",
+    "subject_id": "ungrounded:v2:95c888ab8d730ffb432543aa6971bb0f",
+    "predicate": "prop:jobTitle",
+    "object": "chief executive officer",
+    "object_type": "xsd:string",
+    "object_id": "ungrounded:v2:2a1c096c2b0e4cbaf926b60436bd96ac",
+    "object_string": "chief executive officer",
+    "chunk_id": "218824dd02e1_aHR0cHM6Ly9zdGZpcWdyYXBoMDVlM2ZhLmJsb2IuY29yZS53aW5kb3dzLm5ldC9lYXJuaW5ncy1jYWxscy9GWTE0UTQudHh00_pages_0",
+    "subject_id_display_name": "Satya Nadella",
+    "object_id_display_name": "chief executive officer"
+  }
+}

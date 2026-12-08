@@ -1,0 +1,27 @@
+{
+  "default_kind": "none",
+  "generation_id": "bcd7e25f3f90",
+  "next_step": "Use Why Graph On/Off, or entity-graph-consume with --topic-diversity on/off, to verify actual Search and KB retrieval. No query or model calls ran during configuration.",
+  "plan_id": "ad9cb2b196f4d739924f20bf4186ced31f22b9027747929bf905d810b05c31e1",
+  "requests": [
+    {
+      "client_request_id": "ec951742-f19d-4417-b850-c69d25d6de5c",
+      "method": "GET",
+      "request_id": "ec951742-f19d-4417-b850-c69d25d6de5c",
+      "resource": "indexes/ks-earnings-v1-index",
+      "status": 200
+    }
+  ],
+  "resources": [
+    {
+      "resource": "indexes/ks-earnings-v1-index",
+      "state": "configured"
+    }
+  ],
+  "state": "configured",
+  "topic_index": "topicgraph-earnings-bcd7e25f3f90",
+  "verification": {
+    "configuration": true,
+    "live_queries": "not_run"
+  }
+}

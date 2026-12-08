@@ -1,0 +1,44 @@
+# 01_provision: Provision Search + Storage + Foundry models
+# started 2026-12-08T17:11:19+00:00
+
+== Who and where
+   (subscription and account shown on screen only, not saved to this log)
+   region       : swedencentral
+   resource group: rg-foundry-iq-graph-lab   name suffix: 05e3fa
+
+== Plan
+   + Azure AI Search     srch-fiqgraph-05e3fa   Basic (one unit), semantic ranker, Entra-only
+   + Storage account     stfiqgraph05e3fa       soft delete ON, versioning OFF (graph requirement)
+   + Blob networking     Firewall denies all networks; admits only the lab Search service (Entra only)
+   + Policy waiver       Only if a policy forces Blob public access off: this account, 90 days
+   + Private upload      One-shot container, outbound-only NAT, Blob endpoint and private DNS
+   + Foundry resource    ai-fiqgraph-05e3fa     gpt-5.6-luna (GlobalStandard) + text-embedding-3-large (Standard)
+   + Role assignments    Search -> blobs (reader), Search -> models (OpenAI user), you -> all of the above
+   -> Search bills continuously. The private endpoint, NAT gateway, public egress IP and model usage also incur charges.
+
+== Create resource group
+
+== Deploy infra/lab.bicep (takes a few minutes)
+   chatDeployment         gpt-5.6-luna
+   containerName          earnings-calls
+   embeddingDeployment    text-embedding-3-large
+   endpointSubnet         10.82.0.0/27
+   foundryName            ai-fiqgraph-05e3fa
+   openAiEndpoint         https://ai-fiqgraph-05e3fa.openai.azure.com
+   searchEndpoint         https://srch-fiqgraph-05e3fa.search.windows.net
+   searchName             srch-fiqgraph-05e3fa
+   searchPrincipalId      <guid>
+   storageId              /subscriptions/<subscription-id>/resourceGroups/rg-foundry-iq-graph-lab/providers/Microsoft.Storage/storageAccounts/stfiqgraph05e3fa
+   storageName            stfiqgraph05e3fa
+   uploadIdentityName     id-upload-05e3fa
+   uploadSubnetId         /subscriptions/<subscription-id>/resourceGroups/rg-foundry-iq-graph-lab/providers/Microsoft.Network/virtualNetworks/vnet-fiqgraph-05e3fa/subnets/upload
+   -> Saved to .lab/state.json.
+
+== Open Blob Storage to the lab Search service only
+   Public endpoint held as Enabled. Waiver fiq-lab-storage-public-network: present, expires 2027-03-08T16:48:19+00:00
+   allowed              ['/subscriptions/<subscription-id>/resourceGroups/rg-foundry-iq-graph-lab/providers/Microsoft.Search/searchServices/srch-fiqgraph-05e3fa']
+   bypass               None
+   defaultAction        Deny
+   publicNetworkAccess  Enabled
+
+# finished OK in 132.0s
