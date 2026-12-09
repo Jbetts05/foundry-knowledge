@@ -3013,6 +3013,13 @@ button.chunk-close:not(.btn) {
   color: var(--teal-ink);
   background: rgba(15, 118, 110, 0.06);
 }
+.log-later {
+  margin: 12px 14px 4px;
+  font-size: 13px;
+}
+.log-later .link-btn {
+  font-size: inherit;
+}
 .log-http {
   color: var(--indigo);
 }

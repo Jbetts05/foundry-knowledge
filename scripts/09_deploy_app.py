@@ -188,6 +188,8 @@ def main() -> None:
         else:
             image = f"explorer:{datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')}"
             note("Uploads the repo minus .dockerignore (.lab/, data/, .venv/ never leave your machine).")
+            note("The image's copy of this log ends here; the full log is runs/09_deploy_app.log in the repo.")
+            sys.stdout.flush()  # so the uploaded runs/09_deploy_app.log isn't empty
             build_image(outputs["registryName"], image)
 
         step("Deploy the container app (deployApp=true)")

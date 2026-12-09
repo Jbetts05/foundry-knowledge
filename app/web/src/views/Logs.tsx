@@ -10,6 +10,14 @@ function logsFor(script: string, logs: string[]): string[] {
   return logs.filter((l) => l === script || l.startsWith(`${script}_`)).sort();
 }
 
+// A script can have several logs (for example a step re-run on its own); the newest says how it ended.
+function latestRun(logs: string[], runs: Record<string, RunInfo>): RunInfo | undefined {
+  return logs
+    .map((l) => runs[l])
+    .filter((r): r is RunInfo => !!r)
+    .sort((a, b) => b.started.localeCompare(a.started))[0];
+}
+
 function StatusBadge({ run }: { run?: RunInfo }) {
   if (!run) return <Badge>not run</Badge>;
   if (run.status === "ok") return <Badge tone="teal">ok</Badge>;
@@ -48,7 +56,7 @@ export function Logs({ selected }: { selected: string | null }) {
             <ol>
               {entries.map((name) => {
                 const logs = scripts.includes(name) ? logsFor(name, manifest.logs) : [name];
-                const run = manifest.runs[logs[0]];
+                const run = latestRun(logs, manifest.runs);
                 return (
                   <li key={name}>
                     <a href={href("logs", name)} className={name === current ? "active" : ""} aria-current={name === current ? "page" : undefined}>
@@ -97,6 +105,10 @@ function ScriptAndLog({
   const source = useText(isScript ? `/api/scripts/${encodeURIComponent(name)}` : null);
   const log = useText(logName ? `/api/logs/${encodeURIComponent(logName)}` : null);
   const run = logName ? runs[logName] : undefined;
+  const laterOk =
+    run?.status === "failed"
+      ? logs.find((l) => l !== logName && runs[l]?.status === "ok" && runs[l].started > run.started)
+      : undefined;
 
   return (
     <div className="pair">
@@ -137,7 +149,18 @@ function ScriptAndLog({
         {!logs.length ? (
           <EmptyState title="This script has not been run yet, so there is no log." script={name} />
         ) : log.status === "ok" ? (
-          <LogText text={log.data} outcome={run?.outcome} />
+          <>
+            {laterOk && (
+              <div className="notice log-later">
+                This run stopped with an error.{" "}
+                <button type="button" className="link-btn" onClick={() => setLogName(laterOk)}>
+                  runs/{laterOk}.log
+                </button>{" "}
+                is a later run of the same script that finished OK.
+              </div>
+            )}
+            <LogText text={log.data} outcome={run?.outcome} />
+          </>
         ) : log.status === "loading" ? (
           <Loading />
         ) : (

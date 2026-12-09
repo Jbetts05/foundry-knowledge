@@ -608,3 +608,7 @@ WHERE amy.name = 'AMY HOOD' AND NOT EXISTS { (satya:`Person` WHERE satya.name = 
    saved artifacts\eval\results.json
 
 # finished OK in 0.8s
+
+######## 4 parts, each finished OK (837.4 + 22.2 + 52.1 + 0.8 s)
+
+# finished OK in 912.5s across 4 parts

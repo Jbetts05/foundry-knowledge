@@ -96,7 +96,8 @@ def log_info(name: str) -> dict:
     """Header and outcome of runs/<name>.log, as written by lab/runlog.py."""
     lines = (RUNS / f"{name}.log").read_text(encoding="utf-8", errors="replace").splitlines()
     title = started = ""
-    for line in lines[:3]:
+    # Composed logs (several runs joined) open with a "######## part 1 of N" banner, so look past it.
+    for line in lines[:8]:
         if line.startswith("# started "):
             started = line.removeprefix("# started ").strip()
         elif line.startswith("# ") and ":" in line and not title:
