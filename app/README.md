@@ -54,7 +54,7 @@ Open http://127.0.0.1:5173.
 | `GET /api/docs/{name}` | `docs/<name>.md`, if present |
 | `GET /api/license` | the corpus data licence |
 | `POST /api/live/gql` | live mode only: runs a read-only GQL query against the graph index |
-| `POST /api/live/compare` | live mode only: `{"question": "..."}` through every retrieval arm, as `scripts/08_evaluate.py` runs them (no judge) |
+| `POST /api/live/compare` | live mode only: `{"question": "...", "calls": [...]}` through every retrieval arm, as `scripts/08_evaluate.py` runs them (no judge). Omit `calls` to let the scope resolver pick the calls, send `[]` for the whole collection, or list call IDs (`"FY25Q2"`) to pick them yourself |
 
 ## Live mode
 
@@ -71,7 +71,8 @@ $env:GRAPH_INDEX = "ks-earnings-v1-graph-index"   # default
 Next to the scripts, live compare reads every resource name from `.lab/state.json`. In a
 container it reads app settings instead (`lab.retrieval.Config.from_env`): `SEARCH_ENDPOINT`,
 `OPENAI_ENDPOINT`, `BLOB_CONTAINER_URL` (required), and optionally `CHAT_DEPLOYMENT`,
-`KNOWLEDGE_SOURCE`, `KB_GRAPH`, `KB_PLAIN`, `TOPIC_RETRIEVAL=1`. `scripts/09_deploy_app.py`
+`KNOWLEDGE_SOURCE`, `PLAIN_KNOWLEDGE_SOURCE`, `SEMANTIC_CONFIG`, `KB_GRAPH`, `KB_PLAIN`,
+`TOPIC_RETRIEVAL=1`. `scripts/09_deploy_app.py`
 sets them for you. At most `LIVE_COMPARE_CONCURRENCY` (default 2) comparisons run at once;
 extra requests get HTTP 429.
 

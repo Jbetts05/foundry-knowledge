@@ -243,6 +243,9 @@ def live_gql(req: GqlRequest):
 
 class CompareRequest(BaseModel):
     question: str
+    # None: the scope resolver decides which calls the question means. [] : the whole collection.
+    # ["FY25Q2", ...]: these calls, as a person picking them in a filter would.
+    calls: list[str] | None = None
 
 
 # Every compare call spends Azure OpenAI and Search capacity; cap how many run at once.
@@ -272,25 +275,38 @@ def live_config():
 @app.post("/api/live/compare")
 def live_compare(req: CompareRequest):
     """Run one question through every retrieval arm, exactly as scripts/08_evaluate.py does (minus the judge,
-    since there is no expected answer). Returns the shape of one artifacts/eval/results.json question."""
+    since there is no expected answer). Returns the shape of one artifacts/eval/results.json question, plus
+    the scope the scope-first arms used."""
     if not LIVE:
         raise HTTPException(403, "Live queries are off. Start the API with LIVE_QUERIES=1.")
     question = req.question.strip()
     if not question or len(question) > 500:
         raise HTTPException(400, "Ask a question between 1 and 500 characters.")
+    from lab.calls import load_catalog
+
+    known = [c["id"] for c in load_catalog()]
+    if req.calls is not None:
+        unknown = sorted(set(req.calls) - set(known))
+        if unknown:
+            raise HTTPException(400, f"Not calls in this collection: {', '.join(unknown)}.")
     if not _compare_slots.acquire(blocking=False):
         raise HTTPException(429, "Other comparisons are running; try again in a minute.")
     try:
-        from lab.retrieval import ARMS, run_arm
+        from lab.retrieval import ARMS, run_arm, scope_for
         from lab.search import Search
 
         cfg = live_config()
         search = Search(cfg.search_endpoint, verbose=False)
         arms = [a for a in ARMS if not a.needs_topics or cfg.topics]
         cache: dict = {}
+        if req.calls is not None:
+            picked = [c for c in known if c in set(req.calls)]
+            cache["scope"] = {"calls": picked, "ms": 0, "source": "user",
+                              "reason": "Chosen by you." if picked else "You chose the whole collection."}
 
         def lane(arm_ids: list[str]) -> dict:
-            # graph_scoped reuses kb_graph's Knowledge Base call through `cache`, so they share a lane.
+            # Each scope-first arm runs after its twin, so it can reuse the twin's result when the scope
+            # is the whole collection; graph_scoped also reuses kb_graph's Knowledge Base call.
             out = {}
             for arm_id in arm_ids:
                 try:
@@ -299,13 +315,20 @@ def live_compare(req: CompareRequest):
                     out[arm_id] = {"error": f"{type(exc).__name__}: {exc}", "sources": [], "graphQueries": []}
             return out
 
-        lanes = [[a.id] for a in arms if a.id not in ("kb_graph", "graph_scoped")] + [["kb_graph", "graph_scoped"]]
+        ids = {a.id for a in arms}
+        lanes = [[a.id] + [b.id for b in arms if b.twin == a.id] for a in arms if not a.twin]
+        lanes += [[a.id] for a in arms if a.twin and a.twin not in ids]
         results: dict = {}
-        with ThreadPoolExecutor(len(lanes)) as pool:
+        with ThreadPoolExecutor(len(lanes) + 1) as pool:
+            # The resolver runs beside the unscoped arms, so it is usually done before a scoped arm needs it.
+            resolving = pool.submit(scope_for, cfg, question, cache)
             for part in pool.map(lane, lanes):
                 results.update(part)
-        return {"question": question, "arms": [{"id": a.id, "label": a.label, "description": a.description}
-                                               for a in arms],
+            scope = resolving.result()
+        return {"question": question,
+                "arms": [{"id": a.id, "label": a.label, "description": a.description, "group": a.group,
+                          "basis": a.basis, "docs": a.docs, "twin": a.twin} for a in arms],
+                "scope": {k: scope[k] for k in ("calls", "reason", "ms", "source")},
                 "results": {a.id: results[a.id] for a in arms}}
     finally:
         _compare_slots.release()

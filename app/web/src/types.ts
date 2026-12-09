@@ -135,6 +135,10 @@ export interface EvalArm {
   id: string;
   label: string;
   description?: string;
+  group?: string; // "Out of the box" or "Scope first"
+  basis?: string; // documented API, preview API, or what this lab adds
+  docs?: string;
+  twin?: string | null; // the unscoped arm a scope-first arm narrows
 }
 
 export interface EvalSource {

@@ -1,13 +1,62 @@
 {
   "name": "foundry-knowledge-lab-questions",
-  "version": 1,
+  "version": 2,
   "dataset": "microsoft-earnings-calls",
   "license": "CDLA-Permissive-2.0",
-  "provenance": "Written for this lab. Ground truth comes from the transcripts' speaker labels (for example 'BRENT THILL, UBS:') and operator introductions, counted over all 49 files; see docs/findings.md.",
+  "provenance": "Written for this lab. Ground truth comes from the transcripts' speaker labels (for example 'BRENT THILL, UBS:') and operator introductions, counted over all 49 files; see docs/findings.md. L9 counts analysts whose own question asked about OpenAI (Keith Weiss FY23Q2, FY23Q3, FY26Q1; Karl Keirstead FY25Q1, FY25Q2, FY26Q1; Brent Thill FY26Q2; Kirk Materne FY26Q3); Mark Murphy mentions OpenAI only in passing inside questions about other topics, so he is not expected.",
+  "fields": {
+    "category": "How the question picks its calls. 'named calls' names a fiscal quarter; 'described period' describes one in words (a month, 'most recent', a calendar year) that has to be resolved; 'whole collection' needs every call; 'wrong premise' contains a false claim to correct.",
+    "expected_scope": "The calls a correct scope resolver should return. [] means the whole collection (no filter).",
+    "complete_list": "true when expected_answer is the whole correct answer (every analyst on that call, every firm). The judge then also lists extra items the answer adds, so precision can be scored: naming every analyst who ever asked a question is not a correct answer about one call."
+  },
+  "seed_annotations": {
+    "_note": "eval/seed_questions.json is kept exactly as Microsoft's Foundry IQ skills plugin publishes it; the lab adds these two fields to its questions here.",
+    "Q1": {
+      "category": "named calls",
+      "expected_scope": [
+        "FY24Q4"
+      ],
+      "complete_list": true
+    },
+    "Q2": {
+      "category": "named calls",
+      "expected_scope": [
+        "FY24Q4"
+      ],
+      "complete_list": true
+    },
+    "Q3": {
+      "category": "named calls",
+      "expected_scope": [
+        "FY24Q4"
+      ],
+      "complete_list": false
+    },
+    "Q4": {
+      "category": "named calls",
+      "expected_scope": [
+        "FY24Q4",
+        "FY25Q1"
+      ],
+      "complete_list": false
+    },
+    "Q5": {
+      "category": "wrong premise",
+      "expected_scope": [
+        "FY24Q4"
+      ],
+      "complete_list": false
+    }
+  },
   "questions": [
     {
       "id": "L1",
       "question": "Which analysts asked questions in the Microsoft FY15 Fourth Quarter earnings call?",
+      "category": "named calls",
+      "expected_scope": [
+        "FY15Q4"
+      ],
+      "complete_list": true,
       "expected_answer": [
         "Brent Thill",
         "Daniel Ives",
@@ -29,6 +78,9 @@
     {
       "id": "L2",
       "question": "Across all of Microsoft's earnings calls in this collection, which analysts from Goldman Sachs asked questions?",
+      "category": "whole collection",
+      "expected_scope": [],
+      "complete_list": true,
       "expected_answer": [
         "Heather Bellini",
         "Kash Rangan",
@@ -41,6 +93,9 @@
     {
       "id": "L3",
       "question": "Which firms have Karl Keirstead and Brent Thill each represented when asking questions on Microsoft's earnings calls?",
+      "category": "whole collection",
+      "expected_scope": [],
+      "complete_list": true,
       "expected_answer": [
         "Karl Keirstead: UBS",
         "Karl Keirstead: Deutsche Bank",
@@ -54,6 +109,9 @@
     {
       "id": "L4",
       "question": "Which three analysts asked questions on the largest number of Microsoft earnings calls in this collection?",
+      "category": "whole collection",
+      "expected_scope": [],
+      "complete_list": true,
       "expected_answer": [
         "Mark Moerdler",
         "Keith Weiss",
@@ -66,12 +124,114 @@
     {
       "id": "L5",
       "question": "On which earnings call did Morgan Stanley's Keith Weiss first ask questions as a Goldman Sachs analyst?",
+      "category": "wrong premise",
+      "expected_scope": [],
+      "complete_list": false,
       "expected_answer": [
         "Correction: Keith Weiss is introduced as a Morgan Stanley analyst on every call in the collection; he never asked questions as a Goldman Sachs analyst"
       ],
       "expected_evidence": [],
       "hops": 2,
       "wrong_premise": true
+    },
+    {
+      "id": "L6",
+      "question": "Which analysts asked questions on Microsoft's January 2025 earnings call?",
+      "category": "described period",
+      "expected_scope": [
+        "FY25Q2"
+      ],
+      "complete_list": true,
+      "expected_answer": [
+        "Keith Weiss",
+        "Mark Moerdler",
+        "Brent Thill",
+        "Karl Keirstead",
+        "Brad Zelnick",
+        "Brad Reback",
+        "Brad Sills",
+        "Brent Bracelin"
+      ],
+      "expected_evidence": [
+        "FY25Q2.txt"
+      ],
+      "hops": 1,
+      "wrong_premise": false
+    },
+    {
+      "id": "L7",
+      "question": "Who asked questions on the most recent earnings call in this collection, and which firm did each represent?",
+      "category": "described period",
+      "expected_scope": [
+        "FY26Q4"
+      ],
+      "complete_list": true,
+      "expected_answer": [
+        "Karl Keirstead (UBS)",
+        "Brent Thill (Jefferies)",
+        "Mark Moerdler (Bernstein)",
+        "Adam Wood (Morgan Stanley)",
+        "Brad Zelnick (Deutsche Bank)",
+        "Gabriela Borges (Goldman Sachs)"
+      ],
+      "expected_evidence": [
+        "FY26Q4.txt"
+      ],
+      "hops": 2,
+      "wrong_premise": false
+    },
+    {
+      "id": "L8",
+      "question": "Which analysts asked questions on the earnings calls Microsoft held during calendar year 2024?",
+      "category": "described period",
+      "expected_scope": [
+        "FY24Q2",
+        "FY24Q3",
+        "FY24Q4",
+        "FY25Q1"
+      ],
+      "complete_list": true,
+      "expected_answer": [
+        "Mark Moerdler",
+        "Brent Thill",
+        "Kash Rangan",
+        "Karl Keirstead",
+        "Brad Zelnick",
+        "Mark Murphy",
+        "Brad Reback",
+        "Tyler Radke",
+        "Keith Weiss",
+        "Raimo Lenschow",
+        "Michael Turrin",
+        "Kirk Materne",
+        "Alex Zukin",
+        "Keith Bachman",
+        "Rishi Jaluria"
+      ],
+      "expected_evidence": [
+        "FY24Q2.txt",
+        "FY24Q3.txt",
+        "FY24Q4.txt",
+        "FY25Q1.txt"
+      ],
+      "hops": 2,
+      "wrong_premise": false
+    },
+    {
+      "id": "L9",
+      "question": "Which analysts asked about Microsoft's OpenAI relationship or investment on the earnings calls in this collection?",
+      "category": "whole collection",
+      "expected_scope": [],
+      "complete_list": false,
+      "expected_answer": [
+        "Keith Weiss",
+        "Karl Keirstead",
+        "Brent Thill",
+        "Kirk Materne"
+      ],
+      "expected_evidence": [],
+      "hops": 2,
+      "wrong_premise": false
     }
   ]
 }

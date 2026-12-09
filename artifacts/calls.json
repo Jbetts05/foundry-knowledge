@@ -1,0 +1,446 @@
+{
+  "source": "Each transcript's first chunk: its file name gives the fiscal quarter, its header line the date the call was held. Microsoft's fiscal year starts on 1 July.",
+  "calls": [
+    {
+      "id": "FY14Q4",
+      "fiscalYear": 2014,
+      "quarter": 4,
+      "label": "FY14 Q4",
+      "covers": "Apr-Jun 2014",
+      "heldOn": "2014-07-22",
+      "file": "FY14Q4.txt"
+    },
+    {
+      "id": "FY15Q1",
+      "fiscalYear": 2015,
+      "quarter": 1,
+      "label": "FY15 Q1",
+      "covers": "Jul-Sep 2014",
+      "heldOn": "2014-10-23",
+      "file": "FY15Q1.txt"
+    },
+    {
+      "id": "FY15Q2",
+      "fiscalYear": 2015,
+      "quarter": 2,
+      "label": "FY15 Q2",
+      "covers": "Oct-Dec 2014",
+      "heldOn": "2015-01-26",
+      "file": "FY15Q2.txt"
+    },
+    {
+      "id": "FY15Q3",
+      "fiscalYear": 2015,
+      "quarter": 3,
+      "label": "FY15 Q3",
+      "covers": "Jan-Mar 2015",
+      "heldOn": "2015-04-23",
+      "file": "FY15Q3.txt"
+    },
+    {
+      "id": "FY15Q4",
+      "fiscalYear": 2015,
+      "quarter": 4,
+      "label": "FY15 Q4",
+      "covers": "Apr-Jun 2015",
+      "heldOn": "2015-07-21",
+      "file": "FY15Q4.txt"
+    },
+    {
+      "id": "FY16Q1",
+      "fiscalYear": 2016,
+      "quarter": 1,
+      "label": "FY16 Q1",
+      "covers": "Jul-Sep 2015",
+      "heldOn": "2015-10-22",
+      "file": "FY16Q1.txt"
+    },
+    {
+      "id": "FY16Q2",
+      "fiscalYear": 2016,
+      "quarter": 2,
+      "label": "FY16 Q2",
+      "covers": "Oct-Dec 2015",
+      "heldOn": "2016-01-28",
+      "file": "FY16Q2.txt"
+    },
+    {
+      "id": "FY16Q3",
+      "fiscalYear": 2016,
+      "quarter": 3,
+      "label": "FY16 Q3",
+      "covers": "Jan-Mar 2016",
+      "heldOn": "2016-04-21",
+      "file": "FY16Q3.txt"
+    },
+    {
+      "id": "FY16Q4",
+      "fiscalYear": 2016,
+      "quarter": 4,
+      "label": "FY16 Q4",
+      "covers": "Apr-Jun 2016",
+      "heldOn": "2016-07-19",
+      "file": "FY16Q4.txt"
+    },
+    {
+      "id": "FY17Q1",
+      "fiscalYear": 2017,
+      "quarter": 1,
+      "label": "FY17 Q1",
+      "covers": "Jul-Sep 2016",
+      "heldOn": "2016-10-20",
+      "file": "FY17Q1.txt"
+    },
+    {
+      "id": "FY17Q2",
+      "fiscalYear": 2017,
+      "quarter": 2,
+      "label": "FY17 Q2",
+      "covers": "Oct-Dec 2016",
+      "heldOn": "2017-01-26",
+      "file": "FY17Q2.txt"
+    },
+    {
+      "id": "FY17Q3",
+      "fiscalYear": 2017,
+      "quarter": 3,
+      "label": "FY17 Q3",
+      "covers": "Jan-Mar 2017",
+      "heldOn": "2017-04-27",
+      "file": "FY17Q3.txt"
+    },
+    {
+      "id": "FY17Q4",
+      "fiscalYear": 2017,
+      "quarter": 4,
+      "label": "FY17 Q4",
+      "covers": "Apr-Jun 2017",
+      "heldOn": "2017-07-20",
+      "file": "FY17Q4.txt"
+    },
+    {
+      "id": "FY18Q1",
+      "fiscalYear": 2018,
+      "quarter": 1,
+      "label": "FY18 Q1",
+      "covers": "Jul-Sep 2017",
+      "heldOn": "2017-10-26",
+      "file": "FY18Q1.txt"
+    },
+    {
+      "id": "FY18Q2",
+      "fiscalYear": 2018,
+      "quarter": 2,
+      "label": "FY18 Q2",
+      "covers": "Oct-Dec 2017",
+      "heldOn": "2018-01-31",
+      "file": "FY18Q2.txt"
+    },
+    {
+      "id": "FY18Q3",
+      "fiscalYear": 2018,
+      "quarter": 3,
+      "label": "FY18 Q3",
+      "covers": "Jan-Mar 2018",
+      "heldOn": "2018-04-26",
+      "file": "FY18Q3.txt"
+    },
+    {
+      "id": "FY18Q4",
+      "fiscalYear": 2018,
+      "quarter": 4,
+      "label": "FY18 Q4",
+      "covers": "Apr-Jun 2018",
+      "heldOn": "2018-07-19",
+      "file": "FY18Q4.txt"
+    },
+    {
+      "id": "FY19Q1",
+      "fiscalYear": 2019,
+      "quarter": 1,
+      "label": "FY19 Q1",
+      "covers": "Jul-Sep 2018",
+      "heldOn": "2018-10-24",
+      "file": "FY19Q1.txt"
+    },
+    {
+      "id": "FY19Q2",
+      "fiscalYear": 2019,
+      "quarter": 2,
+      "label": "FY19 Q2",
+      "covers": "Oct-Dec 2018",
+      "heldOn": "2019-01-30",
+      "file": "FY19Q2.txt"
+    },
+    {
+      "id": "FY19Q3",
+      "fiscalYear": 2019,
+      "quarter": 3,
+      "label": "FY19 Q3",
+      "covers": "Jan-Mar 2019",
+      "heldOn": "2019-04-24",
+      "file": "FY19Q3.txt"
+    },
+    {
+      "id": "FY19Q4",
+      "fiscalYear": 2019,
+      "quarter": 4,
+      "label": "FY19 Q4",
+      "covers": "Apr-Jun 2019",
+      "heldOn": "2019-07-18",
+      "file": "FY19Q4.txt"
+    },
+    {
+      "id": "FY20Q1",
+      "fiscalYear": 2020,
+      "quarter": 1,
+      "label": "FY20 Q1",
+      "covers": "Jul-Sep 2019",
+      "heldOn": "2019-10-23",
+      "file": "FY20Q1.txt"
+    },
+    {
+      "id": "FY20Q2",
+      "fiscalYear": 2020,
+      "quarter": 2,
+      "label": "FY20 Q2",
+      "covers": "Oct-Dec 2019",
+      "heldOn": "2020-01-29",
+      "file": "FY20Q2.txt"
+    },
+    {
+      "id": "FY20Q3",
+      "fiscalYear": 2020,
+      "quarter": 3,
+      "label": "FY20 Q3",
+      "covers": "Jan-Mar 2020",
+      "heldOn": "2020-04-29",
+      "file": "FY20Q3.txt"
+    },
+    {
+      "id": "FY20Q4",
+      "fiscalYear": 2020,
+      "quarter": 4,
+      "label": "FY20 Q4",
+      "covers": "Apr-Jun 2020",
+      "heldOn": "2020-07-22",
+      "file": "FY20Q4.txt"
+    },
+    {
+      "id": "FY21Q1",
+      "fiscalYear": 2021,
+      "quarter": 1,
+      "label": "FY21 Q1",
+      "covers": "Jul-Sep 2020",
+      "heldOn": "2020-10-27",
+      "file": "FY21Q1.txt"
+    },
+    {
+      "id": "FY21Q2",
+      "fiscalYear": 2021,
+      "quarter": 2,
+      "label": "FY21 Q2",
+      "covers": "Oct-Dec 2020",
+      "heldOn": "2021-01-26",
+      "file": "FY21Q2.txt"
+    },
+    {
+      "id": "FY21Q3",
+      "fiscalYear": 2021,
+      "quarter": 3,
+      "label": "FY21 Q3",
+      "covers": "Jan-Mar 2021",
+      "heldOn": "2021-04-27",
+      "file": "FY21Q3.txt"
+    },
+    {
+      "id": "FY21Q4",
+      "fiscalYear": 2021,
+      "quarter": 4,
+      "label": "FY21 Q4",
+      "covers": "Apr-Jun 2021",
+      "heldOn": "2021-07-27",
+      "file": "FY21Q4.txt"
+    },
+    {
+      "id": "FY22Q1",
+      "fiscalYear": 2022,
+      "quarter": 1,
+      "label": "FY22 Q1",
+      "covers": "Jul-Sep 2021",
+      "heldOn": "2021-10-26",
+      "file": "FY22Q1.txt"
+    },
+    {
+      "id": "FY22Q2",
+      "fiscalYear": 2022,
+      "quarter": 2,
+      "label": "FY22 Q2",
+      "covers": "Oct-Dec 2021",
+      "heldOn": "2022-01-25",
+      "file": "FY22Q2.txt"
+    },
+    {
+      "id": "FY22Q3",
+      "fiscalYear": 2022,
+      "quarter": 3,
+      "label": "FY22 Q3",
+      "covers": "Jan-Mar 2022",
+      "heldOn": "2022-04-26",
+      "file": "FY22Q3.txt"
+    },
+    {
+      "id": "FY22Q4",
+      "fiscalYear": 2022,
+      "quarter": 4,
+      "label": "FY22 Q4",
+      "covers": "Apr-Jun 2022",
+      "heldOn": "2022-07-26",
+      "file": "FY22Q4.txt"
+    },
+    {
+      "id": "FY23Q1",
+      "fiscalYear": 2023,
+      "quarter": 1,
+      "label": "FY23 Q1",
+      "covers": "Jul-Sep 2022",
+      "heldOn": "2022-10-25",
+      "file": "FY23Q1.txt"
+    },
+    {
+      "id": "FY23Q2",
+      "fiscalYear": 2023,
+      "quarter": 2,
+      "label": "FY23 Q2",
+      "covers": "Oct-Dec 2022",
+      "heldOn": "2023-01-24",
+      "file": "FY23Q2.txt"
+    },
+    {
+      "id": "FY23Q3",
+      "fiscalYear": 2023,
+      "quarter": 3,
+      "label": "FY23 Q3",
+      "covers": "Jan-Mar 2023",
+      "heldOn": "2023-04-25",
+      "file": "FY23Q3.txt"
+    },
+    {
+      "id": "FY23Q4",
+      "fiscalYear": 2023,
+      "quarter": 4,
+      "label": "FY23 Q4",
+      "covers": "Apr-Jun 2023",
+      "heldOn": "2023-07-25",
+      "file": "FY23Q4.txt"
+    },
+    {
+      "id": "FY24Q1",
+      "fiscalYear": 2024,
+      "quarter": 1,
+      "label": "FY24 Q1",
+      "covers": "Jul-Sep 2023",
+      "heldOn": "2023-10-24",
+      "file": "FY24Q1.txt"
+    },
+    {
+      "id": "FY24Q2",
+      "fiscalYear": 2024,
+      "quarter": 2,
+      "label": "FY24 Q2",
+      "covers": "Oct-Dec 2023",
+      "heldOn": "2024-01-30",
+      "file": "FY24Q2.txt"
+    },
+    {
+      "id": "FY24Q3",
+      "fiscalYear": 2024,
+      "quarter": 3,
+      "label": "FY24 Q3",
+      "covers": "Jan-Mar 2024",
+      "heldOn": "2024-04-25",
+      "file": "FY24Q3.txt"
+    },
+    {
+      "id": "FY24Q4",
+      "fiscalYear": 2024,
+      "quarter": 4,
+      "label": "FY24 Q4",
+      "covers": "Apr-Jun 2024",
+      "heldOn": "2024-07-30",
+      "file": "FY24Q4.txt"
+    },
+    {
+      "id": "FY25Q1",
+      "fiscalYear": 2025,
+      "quarter": 1,
+      "label": "FY25 Q1",
+      "covers": "Jul-Sep 2024",
+      "heldOn": "2024-10-30",
+      "file": "FY25Q1.txt"
+    },
+    {
+      "id": "FY25Q2",
+      "fiscalYear": 2025,
+      "quarter": 2,
+      "label": "FY25 Q2",
+      "covers": "Oct-Dec 2024",
+      "heldOn": "2025-01-29",
+      "file": "FY25Q2.txt"
+    },
+    {
+      "id": "FY25Q3",
+      "fiscalYear": 2025,
+      "quarter": 3,
+      "label": "FY25 Q3",
+      "covers": "Jan-Mar 2025",
+      "heldOn": "2025-04-30",
+      "file": "FY25Q3.txt"
+    },
+    {
+      "id": "FY25Q4",
+      "fiscalYear": 2025,
+      "quarter": 4,
+      "label": "FY25 Q4",
+      "covers": "Apr-Jun 2025",
+      "heldOn": "2025-07-30",
+      "file": "FY25Q4.txt"
+    },
+    {
+      "id": "FY26Q1",
+      "fiscalYear": 2026,
+      "quarter": 1,
+      "label": "FY26 Q1",
+      "covers": "Jul-Sep 2025",
+      "heldOn": "2025-10-29",
+      "file": "FY26Q1.txt"
+    },
+    {
+      "id": "FY26Q2",
+      "fiscalYear": 2026,
+      "quarter": 2,
+      "label": "FY26 Q2",
+      "covers": "Oct-Dec 2025",
+      "heldOn": "2026-01-28",
+      "file": "FY26Q2.txt"
+    },
+    {
+      "id": "FY26Q3",
+      "fiscalYear": 2026,
+      "quarter": 3,
+      "label": "FY26 Q3",
+      "covers": "Jan-Mar 2026",
+      "heldOn": "2026-04-29",
+      "file": "FY26Q3.txt"
+    },
+    {
+      "id": "FY26Q4",
+      "fiscalYear": 2026,
+      "quarter": 4,
+      "label": "FY26 Q4",
+      "covers": "Apr-Jun 2026",
+      "heldOn": "2026-07-29",
+      "file": "FY26Q4.txt"
+    }
+  ]
+}

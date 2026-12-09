@@ -1,7 +1,7 @@
 # Foundry IQ graph lab
 
 <p align="center">
-  <img src="docs/assets/pipeline.svg" alt="Pipeline: transcripts and an ontology go through Azure AI Search managed ingestion into a chunk index and an entity graph; a topic graph is clustered from the chunks; six retrieval arms are compared in an explorer app." width="100%">
+  <img src="docs/assets/pipeline.svg" alt="Pipeline: transcripts and an ontology go through Azure AI Search managed ingestion into a chunk index and an entity graph; a topic graph is clustered from the chunks; seven retrieval arms are compared in an explorer app." width="100%">
 </p>
 
 A hands-on lab for the **entity graph** and **topic graph** that Foundry IQ (Azure AI Search) can
@@ -21,9 +21,11 @@ no production hardening. Everything is transparent on purpose.
 - how to read a graph with **GQL** and trace every fact to its **evidence** chunk;
 - what a **topic graph** is, how it is clustered from the same vectors, and how
   `topicGraph: balanced` changes hybrid results;
-- where the graph helps (aggregating across calls, compact evidence once scoped to a call) and where
-  it doesn't (false premises, anything the ontology doesn't model, unmerged names, latency), measured
-  against five other retrieval strategies.
+- why real questions ("the most recent call") need a **scope** step before any retrieval, and how to
+  add one with documented filters;
+- where the graph helps (aggregating across calls, compact evidence once scoped) and where it doesn't
+  (false premises, anything the ontology doesn't model, unmerged names, latency), measured against six
+  other retrieval strategies.
 
 Our own run is committed (`runs/` logs and `artifacts/` JSON, with account identifiers masked), so you
 can read everything and open the explorer **without an Azure subscription**.
@@ -91,7 +93,7 @@ python scripts/04_ontology.py
 python scripts/05_entity_graph.py         # ~70 min: go and get lunch
 python scripts/06_explore_graph.py
 python scripts/07_topics.py               # asks you to approve each plan card
-python scripts/08_evaluate.py             # ~7 min
+python scripts/08_evaluate.py             # ~14 min
 python scripts/09_deploy_app.py           # read the plan
 python scripts/09_deploy_app.py --apply   # prints the explorer URL
 ```
@@ -110,7 +112,7 @@ Every script can be re-run safely, and anything that creates resources shows a p
 | 05 | `05_entity_graph.py` | One knowledge-source `PUT`; Search generates and runs split → embed → triple extraction | **Ingestion** view |
 | 06 | `06_explore_graph.py` | Exports entities, relationships, evidence and worked GQL queries | **Entities**, **Graph**, **Queries** |
 | 07 | `07_topics.py` | Clusters the chunk vectors into named topics and enables topic-balanced retrieval | **Topics** view |
-| 08 | `08_evaluate.py` | 10 questions × 6 retrieval arms, one answer model, LLM-judged | **Compare** view |
+| 08 | `08_evaluate.py` | 14 questions × 7 retrieval arms (4 out of the box, 3 scope first), one answer model, LLM-judged | **Compare** view |
 | 09 | `09_deploy_app.py` | Builds and deploys the explorer to Azure Container Apps | the app |
 
 The [walkthrough](docs/walkthrough.md) explains each step in depth: what to look for and what it
@@ -129,11 +131,11 @@ teaches.
   </tr>
   <tr>
     <td><img src="docs/assets/explorer-graph.png" alt="Graph view: the whole entity graph, coloured by type, with type and relationship filters"></td>
-    <td><img src="docs/assets/explorer-compare.png" alt="Compare view: the scoreboard of retrieval arms with recall, evidence, latency and token columns"></td>
+    <td><img src="docs/assets/explorer-compare.png" alt="Compare view: seven retrieval arms in two groups, out of the box and scope first, with recall, precision, answered and wrong items, evidence, latency, token columns and recall by question category"></td>
   </tr>
   <tr>
     <td><b>Graph.</b> The whole entity graph, filtered by type, relationship and degree.</td>
-    <td><b>Compare.</b> Graph and hybrid retrieval scored on the same questions.</td>
+    <td><b>Compare.</b> Seven retrieval arms scored on the same questions.</td>
   </tr>
 </table>
 
@@ -146,7 +148,7 @@ teaches.
 | Graph | The whole entity graph, filterable by type, relationship and degree |
 | Queries | Worked GQL queries with rows and evidence; run your own in live mode |
 | Topics | The topic hierarchy and each topic's member passages |
-| Compare | The evaluation scoreboard and every arm's answer side by side; ask your own question in live mode |
+| Compare | The evaluation scoreboard and every arm's answer side by side, with the scope each question resolved to; ask your own question in live mode and override its scope |
 | Run logs | Every `runs/*.log` and the script that wrote it |
 
 Run it locally (above) or publish it with step 09. **Live mode** (on by default when deployed) lets
@@ -156,31 +158,38 @@ spends your Search and Azure OpenAI capacity. Deploy with `--no-live` for snapsh
 
 ## What we found
 
-Ten questions, six retrieval arms, one answer model, an LLM judge. One run, so read it as where each
-approach breaks rather than as a benchmark.
+Fourteen questions, seven retrieval arms, one answer model, an LLM judge. One run, so read it as where
+each approach breaks rather than as a benchmark.
 
-| Arm | Recall | Latency | Tokens to the answer model |
-| --- | --: | --: | --: |
-| Hybrid search | 0.16 | 9 s | 4,100 |
-| Hybrid + filter to the named call | 0.49 | 7 s | 4,400 |
-| Knowledge base, no graph | 0.36 | 16 s | 22,400 |
-| Knowledge base + entity graph | 0.49 | 33 s | 14,600 |
-| Entity graph, scoped to the named call | **0.54** | 30 s | **3,600** |
+| Arm | Recall | Wrong items | Latency | Tokens to the answer model |
+| --- | --: | --: | --: | --: |
+| Hybrid search | 0.19 | 0 | 8 s | 4,100 |
+| Knowledge base (agentic retrieval), no graph | 0.28 | 0 | 14 s | 24,500 |
+| Knowledge base + entity graph | 0.43 | 14 | 34 s | 15,400 |
+| Scope first → hybrid + filter | 0.61 | 0 | 15 s | 4,300 |
+| Scope first → knowledge base + `filterAddOn` | **0.77** | 0 | 23 s | 19,300 |
+| Scope first → entity graph, rows checked against the calls | 0.66 | 4 | 38 s | 6,100 |
 
-(The sixth arm, topic-balanced hybrid, scored 0.23.)
+(The seventh arm, topic-balanced hybrid, scored 0.26.) "Scope first" means one small model call reads
+the question and a catalog of the 49 calls, picks the calls it means (14 of 14 right), and a filter
+does the rest.
 
+- **Real questions don't name documents.** "Who asked questions on the January 2025 call?" defeats
+  every unscoped arm: they find the call's opening page but not its Q&A, which looks like every other
+  call's. On the three questions that describe a period in words, the best unscoped arm scored 0.06.
+- **Scope first is the biggest lever.** It took agentic retrieval from 0.28 to 0.77 and hybrid from
+  0.19 to 0.61, using only documented filters. Scoped to a described period, the graph was best (0.98).
 - **Aggregation across documents is the graph's win.** "Which Goldman Sachs analysts asked questions,
-  across every call?" is one GQL query. Hybrid search found one of the three.
-- **Scope beats everything else.** Questions that name a call need results from that call. A metadata
-  filter took hybrid from 0.16 to 0.49; scoping graph rows to the call's own triples gave the best
-  recall with the smallest prompt.
-- **The graph can't answer what the ontology doesn't model.** "Who asked on the most calls?" never
-  got more than one of three names in any graph run, because calls aren't entities.
-- **An empty graph result doesn't correct a false premise.** Passages that show what did happen do.
+  across every call?" is one GQL query: full marks with 4,600 tokens of evidence, where agentic
+  retrieval over passages needed 39,000.
+- **Unscoped, the merged graph pads answers** with people from other calls (14 wrong names), it can't
+  count what the ontology doesn't model ("who asked on the most calls?" scored 0, calls aren't
+  entities), and an empty graph result never corrected a false premise.
 - **Read the activity log.** Dropped graph results, internal throttling (HTTP 206) and a 50-evidence
   cap each cost the graph arm silently before we caught them.
 
-Full results, per question and per arm: [docs/findings.md](docs/findings.md).
+Full results, per question and per arm, and what we'd build for real:
+[docs/findings.md](docs/findings.md).
 
 ## Cost and clean-up
 

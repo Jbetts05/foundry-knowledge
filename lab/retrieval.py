@@ -3,19 +3,29 @@
 Every arm only *retrieves*. The same answerer (same model, same prompt) then writes the answer
 from whatever each arm returned, so differences in the answers come from retrieval alone.
 
-Arms
-    hybrid          Plain Search query: keywords + vectors + semantic ranker over the chunk index.
-    hybrid_scoped   hybrid with a metadata filter to the calls the question names (FY24 Q4 ...).
-    hybrid_topics   hybrid with topic-diverse vector retrieval (needs scripts/07).
-    kb_plain        Agentic retrieval (Knowledge Base) over the chunk index, no graph.
-    kb_graph        Agentic retrieval over the knowledge source that has the entity graph.
-    graph_scoped    kb_graph, then keep only graph rows the named calls' triples state.
+Out of the box (each one call to a documented API, nothing added)
+    hybrid           Search query: keywords + vectors + semantic ranker over the chunk index.
+    hybrid_topics    hybrid with topicGraph on the vector query (preview; needs scripts/07).
+    kb_plain         Agentic retrieval: a Knowledge Base over a searchIndex knowledge source.
+    kb_graph         Agentic retrieval over the azureBlob knowledge source that has the entity graph.
 
-Why the scoped arms exist: extraction reads one 2,000-character chunk at a time, so a triple such
-as "Amy Hood answeredQuestionFrom Keith Weiss" does not record *which call* it came from, and GQL
-cannot filter on source documents. Every triple does keep its source chunk as provenance, so a
-question that names a call can be scoped after the graph query. Microsoft's Foundry IQ skills
-plugin does the same for this corpus (its microsoft-earnings-calls dataset profile).
+Scope first (a resolver decides which calls the question is about, then retrieval is narrowed)
+    hybrid_scoped    hybrid with a `filter` to those calls' transcripts.
+    kb_plain_scoped  kb_plain with `filterAddOn` (the documented query-time filter) on the source.
+    graph_scoped     kb_graph, then keep only graph rows the resolved calls' own triples state.
+
+Why scope at all: questions about earnings calls are usually about some of them ("the January 2025
+call", "the most recent call", "calls in 2024"), and the same analysts and executives appear on
+almost every call, so unscoped retrieval mixes calls. A real assistant has to work out which calls
+are meant without the user naming files. `resolve_scope` does that with one model call over the
+call catalog (lab/calls.py), so phrasing like "last quarter" works, not just "FY24 Q4".
+
+Why the graph arm needs a lab extension: azureBlob knowledge sources reject filterAddOn (HTTP 400,
+"Property 'filterAddOn' is not allowed"), GQL cannot filter on source documents, and extraction
+reads one 2,000-character chunk at a time, so a triple such as "Amy Hood answeredQuestionFrom Keith
+Weiss" does not record which call it came from. Every triple keeps its source chunk, so graph rows
+can be checked against the resolved calls after the query. Microsoft's Foundry IQ skills plugin does
+the same for this corpus (its microsoft-earnings-calls dataset profile).
 
 Script 08 runs every arm over the evaluation questions; the explorer app's live Compare view
 calls `run_arm` for one question at a time.
@@ -31,6 +41,7 @@ from dataclasses import dataclass, field
 
 from openai import AzureOpenAI
 
+from .calls import blob_filter, catalog_lines, load_catalog
 from .graph import chunk_key, page_through
 from .search import Search, SearchError, bearer
 
@@ -70,10 +81,38 @@ JUDGE_PROMPT = (
     "You grade an answer against a list of expected items. For each expected item, decide whether the "
     "answer clearly states it. Accept differences in case, spelling of names, abbreviations (JP Morgan / "
     "J.P. Morgan) and word order; reject items that are only implied or are missing. When the item pairs "
-    "a person with a firm or a group, both parts must be present. If wrong_premise is true, also decide "
-    "whether the answer explicitly rejects or corrects the false premise. Reply with JSON only: "
-    '{"covered": [true|false, ...one per expected item, in order], "premiseHandled": true|false|null, '
-    '"notes": "<one sentence>"}'
+    "a person with a firm or a group, both parts must be present. If complete_list is true, the expected "
+    "items are the whole correct answer: also list in extra every answer item the answer gives that "
+    "matches no expected item. An answer item is something of the same kind as the expected items, "
+    "offered as an answer to the question: when the expected items are analysts, an extra is another "
+    "person presented as an analyst who asked. Details attached to an answer item are not extras (a "
+    "listed analyst's firm, title, topic or call), nor is context the answer mentions in passing (the "
+    "company, the call, the period), nor anything the answer itself sets aside (executives noted as "
+    "answering rather than asking). Count each extra once. If complete_list is false, "
+    "return an empty extra list. If wrong_premise is true, also decide whether the answer explicitly "
+    "rejects or corrects the false premise. Reply with JSON only: "
+    '{"covered": [true|false, ...one per expected item, in order], "extra": ["..."], '
+    '"premiseHandled": true|false|null, "notes": "<one sentence>"}'
+)
+
+
+RESOLVER_PROMPT = (
+    "You decide which Microsoft earnings calls a question is about, so that search can be limited to "
+    "their transcripts. The collection holds exactly the calls listed below; Microsoft's fiscal year "
+    "starts on 1 July. Rules:\n"
+    "- A call named by fiscal quarter (FY24 Q4, fourth quarter of fiscal 2024, Q4 FY24) is that call.\n"
+    "- A call named by when it was held (the January 2025 call) is the call held in that month.\n"
+    "- A quarter named by calendar months (the quarter ending December 2022) is the call covering it.\n"
+    "- Latest, most recent, last quarter, this quarter and the last call all mean the newest call in the "
+    "list (the most recently reported quarter), not a date relative to today. The previous quarter is "
+    "the call before it.\n"
+    "- A range (calls in 2024, the last four calls, since FY23) includes every call in it. A bare year "
+    "means calls held in that calendar year unless the question says fiscal or FY.\n"
+    "- If the question is about the whole collection, a trend across the whole history, or names no call "
+    "or period, return an empty list (never list every call): the whole collection is searched.\n"
+    "- Never infer a call from a topic, product, event or person; only from an explicit reference to "
+    "a call, quarter or period.\n"
+    'Reply with JSON only: {"calls": ["FY24Q4", ...], "reason": "<one short sentence>"}'
 )
 
 
@@ -82,47 +121,53 @@ class Arm:
     id: str
     label: str
     description: str
+    group: str  # "Out of the box" or "Scope first"
+    basis: str  # what the arm is built from: documented API, preview API, or something this lab adds
+    docs: str = ""
     needs_topics: bool = False
+    twin: str | None = None  # the unscoped arm a scoped arm narrows; its result is reused when scope is []
 
 
+OUT_OF_THE_BOX, SCOPE_FIRST = "Out of the box", "Scope first"
+LEARN = "https://learn.microsoft.com/azure/search/"
 ARMS = [
     Arm("hybrid", "Hybrid search",
         "One Search query: BM25 keywords + text-embedding-3-large vectors, fused and re-ranked by the "
-        f"semantic ranker. Top {HYBRID_TOP} chunks."),
-    Arm("hybrid_scoped", "Hybrid + call filter",
-        "The hybrid query with a blob_url filter to the transcripts of the calls the question names. "
-        "No graph: this is the 'would a metadata filter do?' control."),
-    Arm("hybrid_topics", "Hybrid + topics",
+        f"semantic ranker. Top {HYBRID_TOP} chunks.",
+        OUT_OF_THE_BOX, "Documented: hybrid query + semantic ranker", LEARN + "hybrid-search-how-to-query"),
+    Arm("hybrid_topics", "Hybrid + topic graph",
         "The hybrid query with topicGraph 'balanced' on the vector query, so the vector candidates are "
-        "spread across topics instead of crowding into one.", needs_topics=True),
-    Arm("kb_plain", "Agentic, no graph",
+        "spread across topics instead of crowding into one.",
+        OUT_OF_THE_BOX, "Documented, preview: topicGraph on a vector query",
+        LEARN + "vector-search-how-to-topic-graph", needs_topics=True),
+    Arm("kb_plain", "Agentic retrieval",
         "Knowledge Base over a searchIndex knowledge source on the same chunk index: the model plans "
-        "sub-queries and runs them, but there is no graph tool."),
+        "sub-queries and runs them, but there is no graph tool.",
+        OUT_OF_THE_BOX, "Documented: Knowledge Base retrieve", LEARN + "agentic-retrieval-how-to-retrieve"),
     Arm("kb_graph", "Agentic + entity graph",
         "Knowledge Base over the azureBlob knowledge source that owns the entity graph. The model can "
-        "call graph_search (natural language -> GQL) as well as passage search."),
-    Arm("graph_scoped", "Graph + call scope",
-        "kb_graph, then a graph row is kept only if the named calls' own extracted triples state every "
-        "relationship in its GQL between the row's names; those triples' chunks are attached as evidence."),
+        "call graph_search (natural language -> GQL) as well as passage search.",
+        OUT_OF_THE_BOX, "Documented, preview: entity graph knowledge source. Adds the Foundry IQ plugin's "
+        "retrievalInstructions and schema hint", LEARN + "agentic-knowledge-source-how-to-entity-graph"),
+    Arm("hybrid_scoped", "Hybrid + scope filter",
+        "The resolver picks the calls the question means; the hybrid query then runs with a blob_url "
+        "filter to their transcripts. No graph: the 'would a metadata filter do?' control.",
+        SCOPE_FIRST, "Documented: filter on a hybrid query. Adds the lab's scope resolver",
+        LEARN + "search-filters", twin="hybrid"),
+    Arm("kb_plain_scoped", "Agentic + scope filter",
+        "The resolver picks the calls; the Knowledge Base then retrieves with filterAddOn on the "
+        "searchIndex knowledge source, so every sub-query is limited to those transcripts.",
+        SCOPE_FIRST, "Documented: filterAddOn at query time. Adds the lab's scope resolver",
+        LEARN + "agentic-retrieval-how-to-retrieve#filter-search-index-knowledge-sources-at-query-time",
+        twin="kb_plain"),
+    Arm("graph_scoped", "Entity graph + scope check",
+        "kb_graph, then a graph row is kept only if the resolved calls' own extracted triples state every "
+        "relationship in its GQL between the row's names; those triples' chunks are attached as evidence. "
+        "Graph knowledge sources reject filterAddOn, so this check runs after retrieval.",
+        SCOPE_FIRST, "Lab extension: post-filter on triple provenance, as the Foundry IQ plugin's "
+        "dataset profile does. Adds the lab's scope resolver", twin="kb_graph"),
 ]
 ARM_BY_ID = {arm.id: arm for arm in ARMS}
-
-# Call references, as in the Foundry IQ skills plugin's microsoft-earnings-calls profile (MIT):
-# "FY24 Q4", "Q4 FY24", "FY24 Fourth Quarter", "FY24Q4.txt".
-_QUARTER_WORDS = {"first": "1", "second": "2", "third": "3", "fourth": "4"}
-_CALL = re.compile(r"\b(?:FY\s*(\d{2})\s*(?:Q\s*([1-4])|(First|Second|Third|Fourth)\s+Quarter)"
-                   r"|Q\s*([1-4])\s*FY\s*(\d{2}))", re.IGNORECASE)
-
-
-def named_calls(text: str) -> list[str]:
-    """Transcripts a question names, e.g. ['FY24Q4']."""
-    found = []
-    for m in _CALL.finditer(text or ""):
-        quarter = m.group(2) or m.group(4) or _QUARTER_WORDS[m.group(3).casefold()]
-        name = f"FY{m.group(1) or m.group(5)}Q{quarter}"
-        if name not in found:
-            found.append(name)
-    return found
 
 
 @dataclass
@@ -221,27 +266,31 @@ def _passage(doc: dict, via: str) -> dict:
 
 
 def hybrid(search: Search, cfg: Config, question: str, *, topics: bool = False,
-           scoped: bool = False) -> Retrieval:
+           calls: list[str] | None = None) -> Retrieval:
     vector = {"kind": "text", "text": question, "fields": "snippet_vector", "k": 50}
     if topics:
         vector["topicGraph"] = {"kind": "balanced"}
     body = {"search": question, "queryType": "semantic", "semanticConfiguration": cfg.semantic_config,
             "top": HYBRID_TOP, "select": "uid,blob_url,snippet", "vectorQueries": [vector]}
-    calls = named_calls(question) if scoped else []
     if calls:
-        body["filter"] = " or ".join(f"blob_url eq '{cfg.blob_container_url}/{c}.txt'" for c in calls)
+        body["filter"] = blob_filter(cfg.blob_container_url, calls)
     started = time.perf_counter()
     docs = search.post(f"/indexes('{cfg.chunk_index}')/docs/search", body, show_body=False)["value"]
     return Retrieval(sources=[_passage(d, "search") for d in docs], request=body,
                      retrieval_ms=(time.perf_counter() - started) * 1000,
-                     scope=", ".join(calls) if calls else ("no call named; unfiltered" if scoped else None))
+                     scope=", ".join(calls) if calls else None)
 
 
 def knowledge_base(search: Search, cfg: Config, question: str, *, graph: bool,
-                   topics: str | None = None) -> Retrieval:
+                   topics: str | None = None, calls: list[str] | None = None) -> Retrieval:
     params = {"knowledgeSourceName": cfg.graph_knowledge_source if graph else cfg.plain_knowledge_source,
               "kind": "azureBlob" if graph else "searchIndex",
               "includeReferences": True, "includeReferenceSourceData": True}
+    if calls:
+        if graph:
+            # The service answers HTTP 400: "Property 'filterAddOn' is not allowed" for kind azureBlob.
+            raise ValueError("filterAddOn only applies to searchIndex knowledge sources; use graph_scoped")
+        params["filterAddOn"] = blob_filter(cfg.blob_container_url, calls)
     content = [{"type": "text", "text": question}]
     if graph:
         params["graphParameters"] = GRAPH_PARAMETERS
@@ -263,7 +312,8 @@ def knowledge_base(search: Search, cfg: Config, question: str, *, graph: bool,
         if not throttled or attempt == KB_THROTTLE_RETRIES:
             break
         time.sleep(15 * (attempt + 1))
-    out = Retrieval(request=body, retrieval_ms=(time.perf_counter() - started) * 1000)
+    out = Retrieval(request=body, retrieval_ms=(time.perf_counter() - started) * 1000,
+                    scope=", ".join(calls) if calls else None)
     activity = resp.get("activity") or []
     by_id = {a.get("id"): a for a in activity}
     for a in activity:
@@ -322,10 +372,10 @@ def _row_names(row) -> set[str]:
 
 
 def _supporting(triples: list[dict], names: set[str], wanted: set[str]) -> list[str] | None:
-    """Chunks in the named calls that state this relationship for this row, or None if there are none.
+    """Chunks in the chosen calls that state this relationship for this row, or None if there are none.
 
     Match as tightly as the row allows: if some triple anywhere joins two names in the row, require
-    one from a named call that joins them too; otherwise one name is the best the row can offer.
+    one from a chosen call that joins them too; otherwise one name is the best the row can offer.
     """
     both = [t for t in triples if t["s"] & names and t["o"] & names]
     pool = both or [t for t in triples if (t["s"] | t["o"]) & names]
@@ -335,22 +385,21 @@ def _supporting(triples: list[dict], names: set[str], wanted: set[str]) -> list[
     return keys or None
 
 
-def graph_scoped(search: Search, cfg: Config, question: str, base: Retrieval | None = None) -> Retrieval:
-    """Scope kb_graph to the calls a question names, keeping a graph row only if the named calls state it.
+def graph_scoped(search: Search, cfg: Config, question: str, calls: list[str],
+                 base: Retrieval | None = None) -> Retrieval:
+    """Scope kb_graph to the resolved calls, keeping a graph row only if those calls state it.
 
     GQL cannot filter on source documents, and per-row provenance cannot be relied on either: the
     service returns at most 50 evidence items per row, and a busy edge such as "Amy Hood worksFor
     Microsoft" (stated in almost every call) fills them before the edge the question is about. So each
     row is checked against the extracted triples instead. Every relationship type in the GQL must be
-    stated in a named call by a triple that joins the row's names. "Any one relationship" is not enough:
+    stated in a resolved call by a triple that joins the row's names. "Any one relationship" is not enough:
     in executive -answeredQuestionFrom-> analyst -worksFor-> firm, worksFor is stated in nearly every
     call, so the row would survive even if the question was answered in another call.
     """
     base = base or knowledge_base(search, cfg, question, graph=True)
-    calls = named_calls(question)
     out = copy.deepcopy(base)
     if not calls:
-        out.scope = "no call named; same as kb_graph"
         return out
     wanted = set(calls)
     out.scope = ", ".join(calls)
@@ -402,26 +451,32 @@ def _chunk_texts() -> dict:
 
 
 def retrieve(search: Search, cfg: Config, arm_id: str, question: str,
-             cache: dict | None = None) -> Retrieval:
-    """`cache` lets graph_scoped reuse the kb_graph result for the same question (one KB call)."""
+             cache: dict | None = None, calls: list[str] | None = None) -> Retrieval:
+    """`calls` is the resolved scope for the scope-first arms. `cache` lets graph_scoped reuse the
+    kb_graph result for the same question (one Knowledge Base call for both)."""
     cache = {} if cache is None else cache
     if arm_id == "hybrid":
         return hybrid(search, cfg, question)
     if arm_id == "hybrid_scoped":
-        return hybrid(search, cfg, question, scoped=True)
+        return hybrid(search, cfg, question, calls=calls)
     if arm_id == "hybrid_topics":
         return hybrid(search, cfg, question, topics=True)
     if arm_id == "kb_plain":
         return knowledge_base(search, cfg, question, graph=False)
+    if arm_id == "kb_plain_scoped":
+        return knowledge_base(search, cfg, question, graph=False, calls=calls)
     if arm_id in ("kb_graph", "graph_scoped"):
-        if "kb_graph" not in cache:
-            cache["kb_graph"] = knowledge_base(search, cfg, question, graph=True)
-        return cache["kb_graph"] if arm_id == "kb_graph" else graph_scoped(search, cfg, question, cache["kb_graph"])
+        with cache.setdefault("_kb_graph_lock", threading.Lock()):
+            if "kb_graph" not in cache:
+                cache["kb_graph"] = knowledge_base(search, cfg, question, graph=True)
+        if arm_id == "kb_graph":
+            return cache["kb_graph"]
+        return graph_scoped(search, cfg, question, calls or [], cache["kb_graph"])
     raise ValueError(f"unknown arm {arm_id}")
 
 
 # ---------------------------------------------------------------------------------------------
-# Shared answerer and judge
+# Shared scope resolver, answerer and judge
 
 
 _client: AzureOpenAI | None = None
@@ -435,6 +490,44 @@ def openai_client(cfg: Config) -> AzureOpenAI:
         _client = AzureOpenAI(azure_endpoint=cfg.openai_endpoint, api_version=OPENAI_API_VERSION,
                               azure_ad_token_provider=lambda: bearer(OPENAI_SCOPE), max_retries=8)
     return _client
+
+
+def resolve_scope(cfg: Config, question: str, catalog: list[dict] | None = None) -> dict:
+    """Which calls a question is about, from one model call over the call catalog.
+
+    Returns {"calls": ["FY25Q2"], "reason": "...", "ms": 1234, "source": "resolver"}. An empty list
+    means the whole collection. If the model fails or names calls that don't exist, the scope falls
+    back towards the whole collection: a missed filter costs precision, a wrong one loses the answer.
+    """
+    catalog = catalog or load_catalog()
+    known = [c["id"] for c in catalog]
+    started = time.perf_counter()
+    try:
+        resp = openai_client(cfg).chat.completions.create(
+            model=cfg.chat_deployment, response_format={"type": "json_object"},
+            messages=[{"role": "system", "content": f"{RESOLVER_PROMPT}\n\nCalls in the collection, oldest first:\n"
+                                                    f"{catalog_lines(catalog)}"},
+                      {"role": "user", "content": question}])
+        data = json.loads(resp.choices[0].message.content or "{}")
+        picked = {str(c).upper().replace(" ", "").removesuffix(".TXT") for c in data.get("calls") or []}
+        calls = [c for c in known if c in picked]
+        reason = str(data.get("reason") or "").strip()
+        if picked - set(known):
+            reason += f" (ignored calls not in the collection: {', '.join(sorted(picked - set(known)))})"
+        if len(calls) == len(known):  # every call is the whole collection: no filter needed
+            calls = []
+    except Exception as exc:  # the arms still run, unscoped
+        calls, reason = [], f"The resolver failed ({type(exc).__name__}), so the whole collection is searched."
+    return {"calls": calls, "reason": reason, "ms": round((time.perf_counter() - started) * 1000),
+            "source": "resolver"}
+
+
+def scope_for(cfg: Config, question: str, cache: dict) -> dict:
+    """The scope for this question, resolved once and shared by every scope-first arm (and thread)."""
+    with cache.setdefault("_scope_lock", threading.Lock()):
+        if "scope" not in cache:
+            cache["scope"] = resolve_scope(cfg, question)
+    return cache["scope"]
 
 
 def grounding(sources: list[dict]) -> str:
@@ -458,9 +551,12 @@ def answer(cfg: Config, question: str, sources: list[dict]) -> tuple[str, int, f
 
 
 def judge(cfg: Config, question: dict, text: str) -> dict:
+    """Recall against the expected items; for complete_list questions also precision, so an answer
+    that lists every analyst who ever asked a question does not score well on a one-call question."""
     expected = question["expected_answer"]
+    closed = bool(question.get("complete_list"))
     payload = {"question": question["question"], "wrong_premise": bool(question.get("wrong_premise")),
-               "expected_items": expected, "answer": text}
+               "complete_list": closed, "expected_items": expected, "answer": text}
     resp = openai_client(cfg).chat.completions.create(
         model=cfg.chat_deployment, response_format={"type": "json_object"},
         messages=[{"role": "system", "content": JUDGE_PROMPT},
@@ -468,20 +564,48 @@ def judge(cfg: Config, question: dict, text: str) -> dict:
     verdict = json.loads(resp.choices[0].message.content)
     covered = [bool(x) for x in verdict.get("covered", [])][:len(expected)]
     covered += [False] * (len(expected) - len(covered))
+    extra = [str(x) for x in verdict.get("extra") or []] if closed else []
+    given = sum(covered) + len(extra)
     return {"covered": covered, "recall": round(sum(covered) / len(expected), 3),
+            "extra": extra if closed else None,
+            "precision": round(sum(covered) / given, 3) if closed and given else None,
             "premiseHandled": verdict.get("premiseHandled") if question.get("wrong_premise") else None,
             "judgeNotes": verdict.get("notes", "")}
 
 
 def run_arm(search: Search, cfg: Config, arm_id: str, question: str, cache: dict | None = None) -> dict:
-    """Retrieve with one arm, then answer with the shared answerer. Used by script 08 and the app."""
+    """Retrieve with one arm, then answer with the shared answerer. Used by script 08 and the app.
+
+    Scope-first arms resolve the scope first (once per question, through `cache`; put a
+    {"calls": [...], "source": "user"} dict in cache["scope"] to choose it yourself). When the scope is
+    the whole collection there is nothing to narrow, so the arm returns its twin's result, marked
+    sameAs, plus the time the resolver took.
+    """
+    cache = {} if cache is None else cache
+    arm = ARM_BY_ID[arm_id]
+    scope = scope_for(cfg, question, cache) if arm.twin else None
+    scope_ms = scope.get("ms", 0) if scope else 0
     try:
-        got = retrieve(search, cfg, arm_id, question, cache)
+        if scope is not None and not scope["calls"]:
+            twin = cache.get(f"result:{arm.twin}")
+            if twin is None or twin.get("error"):
+                twin = run_arm(search, cfg, arm.twin, question, cache)
+            res = copy.deepcopy(twin)
+            if not res.get("error"):
+                res.update(sameAs=arm.twin, scope="whole collection (no filter)", scopeMs=scope_ms,
+                           retrievalMs=res["retrievalMs"] + scope_ms, latencyMs=res["latencyMs"] + scope_ms)
+            cache[f"result:{arm_id}"] = res
+            return res
+        got = retrieve(search, cfg, arm_id, question, cache, scope["calls"] if scope else None)
     except SearchError as exc:
         return {"error": f"HTTP {exc.status}: {exc.body[:400]}", "sources": [], "graphQueries": []}
     text, tokens, answer_ms = answer(cfg, question, got.sources)
-    return {"answer": text, "sources": got.sources, "graphQueries": got.graph_queries, "scope": got.scope,
-            "activity": got.activity, "request": got.request,
-            "retrievalMs": round(got.retrieval_ms), "answerMs": round(answer_ms),
-            "latencyMs": round(got.retrieval_ms + answer_ms), "groundingTokens": tokens,
-            "kbTokens": got.kb_tokens, "error": None}
+    retrieval_ms = got.retrieval_ms + scope_ms
+    res = {"answer": text, "sources": got.sources, "graphQueries": got.graph_queries, "scope": got.scope,
+           "scopeMs": scope_ms if scope else None, "sameAs": None,
+           "activity": got.activity, "request": got.request,
+           "retrievalMs": round(retrieval_ms), "answerMs": round(answer_ms),
+           "latencyMs": round(retrieval_ms + answer_ms), "groundingTokens": tokens,
+           "kbTokens": got.kb_tokens, "error": None}
+    cache[f"result:{arm_id}"] = res
+    return res

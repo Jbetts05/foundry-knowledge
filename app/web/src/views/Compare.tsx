@@ -1,6 +1,6 @@
 import { Fragment, useMemo, useState } from "react";
 import { postJson, useArtifact, useManifest } from "../lib/api";
-import { normalizeEval, normalizeResults, type AggregateN, type ArmResultN, type EvalN, type EvalSourceN, type QuestionN } from "../lib/evaluation";
+import { normalizeEval, normalizeResults, normalizeScope, type AggregateN, type ArmResultN, type EvalN, type EvalSourceN, type QuestionN, type ScopeN } from "../lib/evaluation";
 import { fmtDate, fmtInt, fmtMs, fmtPct, sortTranscripts } from "../lib/format";
 import { href, navigate } from "../lib/router";
 import type { EvalArm } from "../types";
@@ -10,11 +10,51 @@ import { Badge, Bar, ErrorNote, Load, PageHead, Panel } from "../components/ui";
 
 const LEDE = (
   <>
-    The same questions go to several retrieval set-ups (&ldquo;arms&rdquo;). Each arm retrieves its own grounding, the same
-    model writes an answer from it, and a judge model checks the answer against a list of expected items. Recall is the
-    share of those items the answer got right; the other columns show where the grounding came from and what it cost.
+    The same questions go to seven retrieval set-ups (&ldquo;arms&rdquo;) in two groups. <strong>Out of the box</strong> arms
+    send the question as it is. <strong>Scope first</strong> arms first ask a model which earnings calls the question means
+    (from a catalog of call dates), then filter retrieval to those calls, the way a person would pick a filter. The same model
+    writes every answer and a judge checks it against a list of expected items: recall is the share it found, and on
+    complete-list questions precision is the share of what it listed that was right.
   </>
 );
+
+const GROUP_NOTES: Record<string, string> = {
+  "Out of the box": "The question goes to the retriever as it is, with no filter. This is what each feature does on its own.",
+  "Scope first":
+    "A model reads the question and the call catalog and picks the calls it means, or none for the whole collection. Retrieval is then filtered to those calls. With no calls picked, the arm is its out-of-the-box twin.",
+};
+
+function basisTone(basis?: string): "teal" | "ochre" | "violet" {
+  if (!basis) return "teal";
+  if (/^lab extension/i.test(basis)) return "violet";
+  if (/preview/i.test(basis)) return "ochre";
+  return "teal";
+}
+
+function basisShort(basis?: string): string {
+  if (!basis) return "documented";
+  if (/^lab extension/i.test(basis)) return "lab extension";
+  if (/preview/i.test(basis)) return "preview";
+  return "documented";
+}
+
+function ArmBasis({ arm }: { arm: EvalArm }) {
+  if (!arm.basis && !arm.docs) return null;
+  return (
+    <span className="arm-basis">
+      <Badge tone={basisTone(arm.basis)} title={arm.basis}>
+        {basisShort(arm.basis)}
+      </Badge>
+      {arm.docs && (
+        <a className="small" href={arm.docs} target="_blank" rel="noreferrer">
+          docs ↗
+        </a>
+      )}
+    </span>
+  );
+}
+
+const scopeText = (calls: string[] | null | undefined) => (!calls ? "—" : calls.length ? calls.join(", ") : "whole collection");
 
 export function Compare({ selected }: { selected: string | null }) {
   const raw = useArtifact<unknown>("eval/results.json");
@@ -32,6 +72,7 @@ export function Compare({ selected }: { selected: string | null }) {
 
 const METRICS: { key: keyof AggregateN; label: string; hint: string; kind: "share" | "ms" | "tokens" }[] = [
   { key: "recall", label: "Recall", hint: "Share of expected items the judge found in the answer.", kind: "share" },
+  { key: "precision", label: "Precision", hint: "Complete-list questions only: of the items the answer listed, the share that were expected. An answer that pads the list with analysts from other calls scores low. Answers that named nothing (\"the sources don't say\") have no precision and are left out: the line below shows how many lists the arm answered and how many wrong items it named in total.", kind: "share" },
   { key: "evidenceHit", label: "Evidence", hint: "Share of the expected transcripts that appear in the grounding.", kind: "share" },
   { key: "scopePrecision", label: "On-call", hint: "Share of grounding passages that come from the calls the question is about.", kind: "share" },
   { key: "latencyMs", label: "Latency", hint: "Mean wall-clock time: retrieval plus answer.", kind: "ms" },
@@ -58,9 +99,10 @@ function CompareBody({ data, selected }: { data: unknown; selected: string | nul
   return (
     <div className="stack">
       <AggregateTable ev={ev} />
+      <ScopeResolver ev={ev} />
       <QuestionMatrix ev={ev} selected={question?.id ?? null} />
       {question ? (
-        <QuestionDetail q={question} arms={ev.arms} />
+        <QuestionDetail q={question} arms={ev.arms} scope={ev.scopes[question.id]} />
       ) : (
         <p className="muted small hint-line">Select a question above to read every arm&rsquo;s answer, what the judge credited, and the sources behind it.</p>
       )}
@@ -71,8 +113,11 @@ function CompareBody({ data, selected }: { data: unknown; selected: string | nul
 function AggregateTable({ ev }: { ev: EvalN }) {
   const max = (key: keyof AggregateN) => Math.max(1, ...ev.arms.map((a) => Number(ev.aggregate[a.id]?.[key] ?? 0)));
   const shown = METRICS.filter((m) => ev.arms.some((a) => ev.aggregate[a.id]?.[m.key] !== null && ev.aggregate[a.id]?.[m.key] !== undefined));
-  const categories = [...new Set(ev.arms.flatMap((a) => Object.keys(ev.aggregate[a.id]?.byCategory ?? {})))];
+  const present = new Set(ev.arms.flatMap((a) => Object.keys(ev.aggregate[a.id]?.byCategory ?? {})));
+  const categories = [...ev.categories.filter((c) => present.has(c)), ...[...present].filter((c) => !ev.categories.includes(c))];
   const best = Math.max(...ev.arms.map((a) => ev.aggregate[a.id]?.recall ?? -1));
+  const groups = [...new Set(ev.arms.map((a) => a.group ?? ""))];
+  const cols = 2 + shown.length + categories.length;
   return (
     <Panel
       title="Arms at a glance"
@@ -105,43 +150,140 @@ function AggregateTable({ ev }: { ev: EvalN }) {
             </tr>
           </thead>
           <tbody>
-            {ev.arms.map((a) => {
-              const agg = ev.aggregate[a.id];
-              return (
-                <tr key={a.id}>
-                  <td className="arm-cell">
-                    <div className="arm-label">
-                      {a.label}
-                      {agg?.recall !== null && agg?.recall === best && best > 0 && <Badge tone="teal">best recall</Badge>}
-                      {!!agg?.errors && <Badge tone="danger">{`${agg.errors} errors`}</Badge>}
-                    </div>
-                    <code className="arm-id">{a.id}</code>
-                    {a.description && <p className="arm-desc">{a.description}</p>}
-                  </td>
-                  {shown.map((m) => {
-                    const v = agg?.[m.key] as number | null | undefined;
-                    const scale = m.kind === "share" ? 1 : max(m.key);
+            {groups.map((g) => (
+              <Fragment key={g || "arms"}>
+                {g && (
+                  <tr className="group-row">
+                    <td colSpan={cols}>
+                      <span className="group-name">{g}</span>
+                      {GROUP_NOTES[g] && <span className="group-note">{GROUP_NOTES[g]}</span>}
+                    </td>
+                  </tr>
+                )}
+                {ev.arms
+                  .filter((a) => (a.group ?? "") === g)
+                  .map((a) => {
+                    const agg = ev.aggregate[a.id];
                     return (
-                      <td key={m.key} className="metric-cell">
-                        <span className="num">{fmtMetric(v, m.kind)}</span>
-                        {v !== null && v !== undefined && (
-                          <Bar value={v / scale} color={m.kind === "share" ? "var(--teal)" : "var(--ochre)"} title={m.hint} />
-                        )}
-                      </td>
+                      <tr key={a.id}>
+                        <td className="arm-cell">
+                          <div className="arm-label">
+                            {a.label}
+                            {agg?.recall !== null && agg?.recall === best && best > 0 && <Badge tone="teal">best recall</Badge>}
+                            {!!agg?.errors && <Badge tone="danger">{`${agg.errors} errors`}</Badge>}
+                          </div>
+                          <div className="arm-sub">
+                            <code className="arm-id">{a.id}</code>
+                            <ArmBasis arm={a} />
+                          </div>
+                          {a.description && <p className="arm-desc">{a.description}</p>}
+                        </td>
+                        {shown.map((m) => {
+                          const v = agg?.[m.key] as number | null | undefined;
+                          const scale = m.kind === "share" ? 1 : max(m.key);
+                          return (
+                            <td key={m.key} className="metric-cell">
+                              <span className="num">{fmtMetric(v, m.kind)}</span>
+                              {v !== null && v !== undefined && (
+                                <Bar value={v / scale} color={m.kind === "share" ? "var(--teal)" : "var(--ochre)"} title={m.hint} />
+                              )}
+                              {m.key === "precision" && agg?.listsAnswered && (
+                                <span className="metric-sub" title="Complete-list questions the arm named anything for, and the unexpected items it named across them">
+                                  {agg.listsAnswered} answered · {fmtInt(agg.wrongItems ?? 0)} wrong
+                                </span>
+                              )}
+                            </td>
+                          );
+                        })}
+                        {categories.map((c) => {
+                          const v = agg?.byCategory[c];
+                          return (
+                            <td key={c} className="num right heat-cell" style={{ background: heat(v) }}>
+                              {fmtPct(v)}
+                            </td>
+                          );
+                        })}
+                        <td className="num right">{fmtInt(agg?.graphQueries)}</td>
+                      </tr>
                     );
                   })}
-                  {categories.map((c) => {
-                    const v = agg?.byCategory[c];
-                    return (
-                      <td key={c} className="num right heat-cell" style={{ background: heat(v) }}>
-                        {fmtPct(v)}
-                      </td>
-                    );
-                  })}
-                  <td className="num right">{fmtInt(agg?.graphQueries)}</td>
-                </tr>
-              );
-            })}
+              </Fragment>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Panel>
+  );
+}
+
+function ScopeResolver({ ev }: { ev: EvalN }) {
+  const rows = ev.questions.map((q) => [q, ev.scopes[q.id]] as const).filter(([, s]) => !!s);
+  if (!rows.length) return null;
+  const judged = rows.filter(([, s]) => s.correct !== null);
+  const right = judged.filter(([, s]) => s.correct).length;
+  const ms = rows.map(([, s]) => s.ms).filter((x): x is number => x !== null);
+  const meanMs = ms.length ? ms.reduce((a, b) => a + b, 0) / ms.length : null;
+  return (
+    <Panel
+      title="Scope resolver"
+      meta={
+        <>
+          {judged.length > 0 && (
+            <>
+              <span className="num">
+                {right}/{judged.length}
+              </span>{" "}
+              scopes as expected
+            </>
+          )}
+          {meanMs !== null && (
+            <>
+              {" "}
+              · mean <span className="num">{fmtMs(meanMs)}</span>
+            </>
+          )}
+        </>
+      }
+      flush
+    >
+      <p className="panel-note small">
+        Before a scope-first arm retrieves, one model call reads the question and the call catalog (each call&rsquo;s fiscal quarter
+        and the date it was held) and returns the calls it means. Questions about a period map to those calls; questions about the
+        whole history map to none, so the arm searches everything. This is the step a real assistant needs, because people say
+        &ldquo;the January call&rdquo;, not a file name.
+      </p>
+      <div className="table-scroll">
+        <table className="table compact scope-table">
+          <thead>
+            <tr>
+              <th>Question</th>
+              <th>Expected scope</th>
+              <th>Resolved scope</th>
+              <th className="right">Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([q, s]) => (
+              <tr key={q.id}>
+                <td className="q-cell">
+                  <a href={href("compare", q.id)}>
+                    <span className="num q-id">{q.id}</span>
+                    <span className="q-text">{q.question}</span>
+                  </a>
+                  {s.reason && <p className="small muted scope-reason">{s.reason}</p>}
+                </td>
+                <td className="num small">{scopeText(s.expected ?? q.expectedScope)}</td>
+                <td className="num small">
+                  {s.correct !== null && (
+                    <span className={s.correct ? "hit-mark" : "miss-mark"} aria-label={s.correct ? "as expected" : "not as expected"}>
+                      {s.correct ? "✓" : "✗"}
+                    </span>
+                  )}{" "}
+                  {scopeText(s.calls)}
+                </td>
+                <td className="num right small">{fmtMs(s.ms)}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
@@ -158,7 +300,7 @@ function QuestionMatrix({ ev, selected }: { ev: EvalN; selected: string | null }
             <tr>
               <th>Question</th>
               {ev.arms.map((a) => (
-                <th key={a.id} className="center arm-head" title={a.description}>
+                <th key={a.id} className={`center arm-head${a.group === "Scope first" ? " scoped-head" : ""}`} title={[a.group, a.description].filter(Boolean).join(": ")}>
                   {a.label}
                 </th>
               ))}
@@ -178,14 +320,21 @@ function QuestionMatrix({ ev, selected }: { ev: EvalN; selected: string | null }
                   </a>
                   <span className="q-tags">
                     {q.kind && <Badge>{q.kind}</Badge>}
+                    {q.completeList && <Badge title="The expected items are the full answer, so precision is scored too">complete list</Badge>}
                     {q.wrongPremise && <Badge tone="ochre">wrong premise</Badge>}
                   </span>
                 </td>
                 {ev.arms.map((a) => {
                   const r = q.results[a.id];
                   return (
-                    <td key={a.id} className="num center heat-cell" style={{ background: heat(r?.error ? null : r?.recall) }}>
+                    <td
+                      key={a.id}
+                      className="num center heat-cell"
+                      style={{ background: heat(r?.error ? null : r?.recall) }}
+                      title={r?.sameAs ? `No calls picked, so this is ${r.sameAs}'s result` : undefined}
+                    >
                       {!r ? <span className="dim">—</span> : r.error ? <span className="danger-text">error</span> : fmtPct(r.recall)}
+                      {r?.sameAs && <span className="same-mark">=</span>}
                     </td>
                   );
                 })}
@@ -198,7 +347,7 @@ function QuestionMatrix({ ev, selected }: { ev: EvalN; selected: string | null }
   );
 }
 
-function QuestionDetail({ q, arms }: { q: QuestionN; arms: EvalArm[] }) {
+function QuestionDetail({ q, arms, scope }: { q: QuestionN; arms: EvalArm[]; scope?: ScopeN }) {
   return (
     <Panel
       title={
@@ -216,6 +365,7 @@ function QuestionDetail({ q, arms }: { q: QuestionN; arms: EvalArm[] }) {
       <div className="q-meta">
         {q.kind && <Badge>{q.kind}</Badge>}
         {q.hops !== null && <Badge>{`${q.hops} ${q.hops === 1 ? "hop" : "hops"}`}</Badge>}
+        {q.completeList && <Badge title="Precision is scored: listing items that are not expected counts against the answer">complete list</Badge>}
         {q.wrongPremise && <Badge tone="ochre">wrong premise: a good answer corrects it</Badge>}
         {q.expectedEvidence.length > 0 && (
           <span className="small muted">
@@ -235,18 +385,52 @@ function QuestionDetail({ q, arms }: { q: QuestionN; arms: EvalArm[] }) {
           </div>
         </div>
       )}
-      <ArmsGrid arms={arms} results={q.results} expected={q.expected} expectedEvidence={q.expectedEvidence} />
+      {scope && <ScopeLine scope={scope} expected={scope.expected ?? q.expectedScope} />}
+      <ArmsGrid arms={arms} results={q.results} expected={q.expected} expectedEvidence={q.expectedEvidence} completeList={q.completeList} />
     </Panel>
   );
 }
 
-function ArmsGrid({ arms, results, expected, expectedEvidence }: { arms: EvalArm[]; results: Record<string, ArmResultN>; expected: string[]; expectedEvidence: string[] }) {
+function ScopeLine({ scope, expected }: { scope: ScopeN; expected?: string[] | null }) {
+  const who = scope.source === "user" ? "You picked" : "The resolver picked";
+  return (
+    <div className="scope-line">
+      <h4 className="label">Scope for the scope-first arms</h4>
+      <p className="small">
+        {who} <span className="num strong">{scopeText(scope.calls)}</span>
+        {scope.ms !== null && scope.source !== "user" && <span className="muted"> in {fmtMs(scope.ms)}</span>}
+        {expected && (
+          <>
+            {" "}
+            · expected <span className="num">{scopeText(expected)}</span>{" "}
+            {scope.correct !== null && (scope.correct ? <Badge tone="teal">as expected</Badge> : <Badge tone="danger">not as expected</Badge>)}
+          </>
+        )}
+      </p>
+      {scope.reason && <p className="small muted">{scope.reason}</p>}
+    </div>
+  );
+}
+
+function ArmsGrid({
+  arms,
+  results,
+  expected,
+  expectedEvidence,
+  completeList = false,
+}: {
+  arms: EvalArm[];
+  results: Record<string, ArmResultN>;
+  expected: string[];
+  expectedEvidence: string[];
+  completeList?: boolean;
+}) {
   const list = arms.filter((a) => results[a.id]);
   if (!list.length) return <p className="muted small">No arm produced a result for this question.</p>;
   return (
     <div className="arms-grid">
       {list.map((a) => (
-        <ArmCard key={a.id} arm={a} r={results[a.id]} expected={expected} expectedEvidence={expectedEvidence} />
+        <ArmCard key={a.id} arm={a} twin={arms.find((t) => t.id === a.twin)} r={results[a.id]} expected={expected} expectedEvidence={expectedEvidence} completeList={completeList} />
       ))}
     </div>
   );
@@ -259,7 +443,21 @@ function inlineMarkdown(text: string) {
   );
 }
 
-function ArmCard({ arm, r, expected, expectedEvidence }: { arm: EvalArm; r: ArmResultN; expected: string[]; expectedEvidence: string[] }) {
+function ArmCard({
+  arm,
+  twin,
+  r,
+  expected,
+  expectedEvidence,
+  completeList,
+}: {
+  arm: EvalArm;
+  twin?: EvalArm;
+  r: ArmResultN;
+  expected: string[];
+  expectedEvidence: string[];
+  completeList: boolean;
+}) {
   const [openSource, setOpenSource] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
   const wanted = new Set(expectedEvidence);
@@ -273,19 +471,35 @@ function ArmCard({ arm, r, expected, expectedEvidence }: { arm: EvalArm; r: ArmR
       <header className="arm-card-head">
         <div>
           <h4>{arm.label}</h4>
-          <code className="arm-id">{arm.id}</code>
+          <div className="arm-sub">
+            <code className="arm-id">{arm.id}</code>
+            {arm.group && <span className="small muted">{arm.group}</span>}
+            <ArmBasis arm={arm} />
+          </div>
         </div>
         <div className="arm-recall">
           <span className="num big">{r.error ? "—" : fmtPct(r.recall)}</span>
           <span className="label">recall</span>
         </div>
       </header>
+      {r.sameAs && (
+        <p className="same-note small">
+          No calls picked, so there was nothing to filter: this is the <strong>{twin?.label ?? r.sameAs}</strong> result, plus the
+          time the resolver took.
+        </p>
+      )}
 
       {r.error ? (
         <ErrorNote>{r.error}</ErrorNote>
       ) : (
         <>
           <dl className="arm-metrics">
+            {completeList && r.precision !== null && (
+              <div title="Of the items listed, the share that were expected">
+                <dt>precision</dt>
+                <dd className="num">{fmtPct(r.precision)}</dd>
+              </div>
+            )}
             <div>
               <dt>evidence</dt>
               <dd className="num">{fmtPct(r.evidenceHit)}</dd>
@@ -294,7 +508,13 @@ function ArmCard({ arm, r, expected, expectedEvidence }: { arm: EvalArm; r: ArmR
               <dt>on-call</dt>
               <dd className="num">{fmtPct(r.scopePrecision)}</dd>
             </div>
-            <div title={r.retrievalMs !== null ? `retrieval ${fmtMs(r.retrievalMs)} + answer ${fmtMs(r.answerMs)}` : undefined}>
+            <div
+              title={
+                r.retrievalMs !== null
+                  ? `retrieval ${fmtMs(r.retrievalMs)}${r.scopeMs ? ` (of which scope ${fmtMs(r.scopeMs)})` : ""} + answer ${fmtMs(r.answerMs)}`
+                  : undefined
+              }
+            >
               <dt>latency</dt>
               <dd className="num">{fmtMs(r.latencyMs)}</dd>
             </div>
@@ -330,6 +550,11 @@ function ArmCard({ arm, r, expected, expectedEvidence }: { arm: EvalArm; r: ArmR
                 );
               })}
             </ul>
+          )}
+          {r.extra && r.extra.length > 0 && (
+            <p className="extras small">
+              <span className="label">Not expected</span> {r.extra.join(", ")}
+            </p>
           )}
 
           <div className="answer">{inlineMarkdown(r.answer || "(no answer)")}</div>
@@ -437,44 +662,158 @@ function SourceDetail({ s, terms, onClose }: { s: EvalSourceN; terms: string[]; 
   return <ChunkCard chunkKey={s.key} text={s.text} terms={terms} onClose={onClose} />;
 }
 
+interface CallEntry {
+  id: string;
+  fiscalYear: number;
+  quarter: number;
+  label: string;
+  covers: string;
+  heldOn: string | null;
+}
+
+const EXAMPLES = [
+  "Which analysts asked questions on Microsoft's January 2025 earnings call?",
+  "What did Microsoft say about AI capacity on the most recent call?",
+  "Which analysts have asked about Copilot, and on which calls?",
+  "What did Amy Hood say about Azure growth in calendar 2024?",
+];
+
+type ScopeMode = "auto" | "all" | "pick";
+
+// "2025-01-29" -> "Jan 2025": the month people use when they name a call.
+const callMonth = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+
+function ScopePicker({ mode, setMode, picked, setPicked }: { mode: ScopeMode; setMode: (m: ScopeMode) => void; picked: Set<string>; setPicked: (s: Set<string>) => void }) {
+  const raw = useArtifact<{ calls?: CallEntry[] }>("calls.json");
+  const calls = raw.status === "ok" ? raw.data.calls ?? [] : [];
+  const years = [...new Set(calls.map((c) => c.fiscalYear))].sort((a, b) => b - a);
+  const toggle = (id: string) => {
+    const next = new Set(picked);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    setPicked(next);
+  };
+  return (
+    <div className="scope-picker">
+      <div className="scope-modes">
+        <span className="label">Scope for the scope-first arms</span>
+        <div className="seg" role="radiogroup" aria-label="Scope">
+          {(
+            [
+              ["auto", "Resolver decides"],
+              ["all", "Whole collection"],
+              ["pick", "Pick calls"],
+            ] as const
+          ).map(([m, label]) => (
+            <button key={m} type="button" role="radio" aria-checked={mode === m} className={mode === m ? "on" : ""} onClick={() => setMode(m)}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <span className="small muted">
+          {mode === "auto"
+            ? "A model reads your question and the call catalog and picks the calls it means."
+            : mode === "all"
+              ? "No filter: the scope-first arms return the same as their twins."
+              : `${picked.size} ${picked.size === 1 ? "call" : "calls"} picked, as a person would in a filter.`}
+        </span>
+      </div>
+      {mode === "pick" && (
+        <div className="call-grid" role="group" aria-label="Earnings calls by fiscal year">
+          <span />
+          {[1, 2, 3, 4].map((q) => (
+            <span key={q} className="label center">
+              Q{q}
+            </span>
+          ))}
+          {years.map((fy) => (
+            <Fragment key={fy}>
+              <span className="num small call-year">FY{String(fy % 100).padStart(2, "0")}</span>
+              {[1, 2, 3, 4].map((q) => {
+                const c = calls.find((x) => x.fiscalYear === fy && x.quarter === q);
+                if (!c) return <span key={q} />;
+                const on = picked.has(c.id);
+                return (
+                  <button
+                    key={q}
+                    type="button"
+                    className={`call-cell${on ? " on" : ""}`}
+                    aria-pressed={on}
+                    onClick={() => toggle(c.id)}
+                    title={`${c.label}: covers ${c.covers}${c.heldOn ? `, call held ${c.heldOn}` : ""}`}
+                  >
+                    {c.heldOn ? callMonth(c.heldOn) : c.id}
+                  </button>
+                );
+              })}
+            </Fragment>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function AskYourOwn({ arms }: { arms: EvalArm[] }) {
   const [question, setQuestion] = useState("");
   const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<{ ok: true; arms: EvalArm[]; results: Record<string, ArmResultN> } | { ok: false; status: number; error: string } | null>(null);
+  const [mode, setMode] = useState<ScopeMode>("auto");
+  const [picked, setPicked] = useState<Set<string>>(new Set());
+  const [result, setResult] = useState<
+    { ok: true; arms: EvalArm[]; results: Record<string, ArmResultN>; scope: ScopeN | null } | { ok: false; status: number; error: string } | null
+  >(null);
 
   const ask = async () => {
     setBusy(true);
-    const res = await postJson<Record<string, unknown>>("/api/live/compare", { question });
+    const body: Record<string, unknown> = { question };
+    if (mode === "all") body.calls = [];
+    if (mode === "pick") body.calls = [...picked];
+    const res = await postJson<Record<string, unknown>>("/api/live/compare", body);
     if (res.ok) {
-      const body = res.data;
-      const results = normalizeResults(body.results ?? body);
-      const declared = Array.isArray(body.arms) ? (body.arms as EvalArm[]) : arms;
+      const data = res.data;
+      const results = normalizeResults(data.results ?? data);
+      const declared = Array.isArray(data.arms) ? (normalizeEval({ arms: data.arms }).arms as EvalArm[]) : arms;
       const known = new Set(declared.map((a) => a.id));
-      setResult({ ok: true, arms: [...declared, ...Object.keys(results).filter((id) => !known.has(id)).map((id) => ({ id, label: id }))], results });
+      setResult({
+        ok: true,
+        arms: [...declared, ...Object.keys(results).filter((id) => !known.has(id)).map((id) => ({ id, label: id }))],
+        results,
+        scope: normalizeScope(data.scope),
+      });
     } else setResult({ ok: false, status: res.status, error: res.error });
     setBusy(false);
   };
+  const ready = question.trim() && !busy && !(mode === "pick" && picked.size === 0);
 
   return (
-    <Panel title="Ask your own question" meta="live · runs every arm against the deployed indexes" className="live-panel">
+    <Panel title="Ask your own question" meta="live · runs all seven arms against the deployed indexes" className="live-panel">
       <div className="ask-row">
         <input
           className="input"
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && question.trim() && !busy && void ask()}
-          placeholder="e.g. Which analysts asked about Azure growth in FY24?"
+          onKeyDown={(e) => e.key === "Enter" && ready && void ask()}
+          placeholder="e.g. Which analysts asked about Azure on the January 2025 call?"
           aria-label="Your question"
         />
-        <button type="button" className="btn btn-primary" onClick={ask} disabled={busy || !question.trim()}>
+        <button type="button" className="btn btn-primary" onClick={ask} disabled={!ready}>
           {busy ? "Asking every arm…" : "Compare"}
         </button>
       </div>
+      <div className="examples">
+        <span className="small muted">Try</span>
+        {EXAMPLES.map((x) => (
+          <button key={x} type="button" className="link-btn small example" onClick={() => setQuestion(x)}>
+            {x}
+          </button>
+        ))}
+      </div>
+      <ScopePicker mode={mode} setMode={setMode} picked={picked} setPicked={setPicked} />
       {result && !result.ok && (
         result.status === 501 ? (
           <div className="notice">
-            <strong>Not wired up yet.</strong> Live comparison is added by the scripts/08 integration; until then, browse the
-            saved questions above. <span className="muted small">({result.error})</span>
+            <strong>Live queries are off.</strong> This deployment serves the saved results only; browse the questions above.{" "}
+            <span className="muted small">({result.error})</span>
           </div>
         ) : (
           <ErrorNote>
@@ -483,7 +822,12 @@ function AskYourOwn({ arms }: { arms: EvalArm[] }) {
           </ErrorNote>
         )
       )}
-      {result?.ok && <ArmsGrid arms={result.arms} results={result.results} expected={[]} expectedEvidence={[]} />}
+      {result?.ok && (
+        <>
+          {result.scope && <ScopeLine scope={result.scope} />}
+          <ArmsGrid arms={result.arms} results={result.results} expected={[]} expectedEvidence={[]} />
+        </>
+      )}
     </Panel>
   );
 }

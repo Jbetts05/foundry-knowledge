@@ -21,7 +21,7 @@ explorer) without an Azure subscription.
 | 05 | `05_entity_graph.py` | ~70 min | Ingestion |
 | 06 | `06_explore_graph.py` | < 1 min | Entities, Graph, Queries |
 | 07 | `07_topics.py` | ~15 min | Topics |
-| 08 | `08_evaluate.py` | ~6 min | Compare |
+| 08 | `08_evaluate.py` | ~14 min | Compare |
 | 09 | `09_deploy_app.py` | ~10 min | (publishes the explorer) |
 
 Times are from our run in Sweden Central. Step 05 dominates: extraction calls the chat model for
@@ -221,31 +221,61 @@ pages through each subtopic. The largest top-level topics are *Microsoft Cloud G
 
 ```powershell
 python scripts/08_evaluate.py                        # every question through every arm
-python scripts/08_evaluate.py --questions Q1,L1      # a subset (merged into saved results)
+python scripts/08_evaluate.py --questions Q1,L6      # a subset (merged into saved results)
+python scripts/08_evaluate.py --rejudge              # re-grade the saved answers, no retrieval
+python scripts/08_evaluate.py --summary              # reprint the scoreboard, no model calls
 ```
 
-Ten questions, six retrieval arms. Each arm only retrieves; the same prompt and model answer from
-whatever it found, and an LLM judge grades the answer against the expected items.
+Fourteen questions, seven retrieval arms. Each arm only retrieves; the same prompt and model answer
+from whatever it found, and an LLM judge grades the answer against the expected items.
 
-| Arm | What it does |
-| --- | --- |
-| `hybrid` | One Search query: BM25 + vectors, fused and semantically re-ranked. Top 10 chunks. |
-| `hybrid_scoped` | Hybrid filtered to the transcripts of the calls the question names. The "would a metadata filter do?" control. |
-| `hybrid_topics` | Hybrid with `topicGraph: balanced`, so vector candidates are spread across topics. |
-| `kb_plain` | Knowledge base over the same chunk index: the model plans sub-queries, but has no graph tool. |
-| `kb_graph` | Knowledge base over the graph knowledge source: the model can also call `graph_search` (natural language → GQL). |
-| `graph_scoped` | `kb_graph`, then keep only the graph rows whose relationships the named calls' own triples state (see below). |
+**Questions.** Q1–Q5 come from Microsoft's Foundry IQ skills plugin (`eval/seed_questions.json`:
+one call, who-asked-whom, a false premise). L1–L9 were written for this lab
+(`eval/lab_questions.json`). Each has a category for how it picks its calls, because that decides
+whether scoping can help:
 
-Questions: Q1–Q5 come from Microsoft's Foundry IQ skills plugin (one call, who-asked-whom, a false
-premise). L1–L5 were written for this lab to stress what graphs should be good at: an older call,
-aggregation across all 49 calls, and an analyst who changed firms.
+| Category | Questions | Example |
+| --- | --- | --- |
+| Named calls | Q1–Q4, L1 | "on the FY15 fourth quarter call" |
+| Described period | L6–L8 | "the January 2025 call", "the most recent call", "calls held in calendar 2024" |
+| Whole collection | L2–L4, L9 | "which Goldman Sachs analysts, across all calls?" |
+| Wrong premise | Q5, L5 | a false claim the answer should correct |
 
-**What you'll see.** The run takes about 7 minutes and ends with a scoreboard. Each question also
-prints the GQL the knowledge base generated, which transcripts each arm retrieved and which
-expected items the judge found missing.
+**The scope resolver.** Step 08 first writes `artifacts/calls.json`, a catalog of the 49 calls:
+fiscal year and quarter, the months the quarter covers, and the date the call was held (read from
+each transcript's first lines). Microsoft's fiscal year starts on 1 July, so the January 2025 call
+reports FY25 Q2. The resolver is one model call that reads the question and this catalog and
+returns the calls it means, with a reason, or none for the whole collection. Nothing in it is
+specific to the evaluation questions: it's what a search box with a date filter would do for a user.
+
+**Arms.** Four use the service as documented with the question as it is; three add the resolver.
+
+| Group | Arm | What it does |
+| --- | --- | --- |
+| Out of the box | `hybrid` | One Search query: BM25 + vectors, fused and semantically re-ranked. Top 10 chunks. |
+| | `hybrid_topics` | Hybrid with `topicGraph: balanced`, so vector candidates are spread across topics. |
+| | `kb_plain` | Knowledge base over a searchIndex knowledge source on the same chunk index: the model plans sub-queries, but has no graph tool. |
+| | `kb_graph` | Knowledge base over the graph knowledge source: the model can also call `graph_search` (natural language → GQL). |
+| Scope first | `hybrid_scoped` | Resolver, then `hybrid` with a `filter` on `blob_url` to the chosen transcripts. |
+| | `kb_plain_scoped` | Resolver, then `kb_plain` with `filterAddOn` on the knowledge source, the documented query-time filter. |
+| | `graph_scoped` | Resolver, then `kb_graph`, keeping only the graph rows the chosen calls' own triples state (see below). A lab extension. |
+
+When the resolver picks the whole collection, a scope-first arm has nothing to filter and reuses its
+twin's result. In a real index you'd add `fiscal_year`, `quarter` and `call_date` as filterable fields
+on every chunk; managed ingestion generates this index, so the lab filters on the blob URL instead.
+
+**What you'll see.** The run takes about 14 minutes (three questions in parallel) and ends with a
+scoreboard: recall, precision, lists answered and wrong items, premise handling, evidence hit,
+on-call share, latency and tokens, then recall by category. Each question also prints the
+resolver's decision, the GQL the knowledge base generated, which transcripts each arm retrieved and
+which expected items the judge found missing. `--rejudge` re-grades the saved answers when you
+change the judge; `--summary` recomputes the scoreboard from `artifacts/eval/results.json`.
 
 **What to learn.**
 
+- Out of the box, nothing turns "the January 2025 call" into the right transcript. All 49 calls have
+  the same speakers and topics, and a Q&A chunk doesn't say which call it came from. Scoping first,
+  with documented filters, was the biggest improvement in the run.
 - The graph only helps if its rows reach the answer. The knowledge base fits everything it
   retrieved into `maxOutputSize`, and if a `graph_search` result doesn't fit it is dropped, with a
   warning in that activity entry. Our first runs hit that on almost every question: provenance
@@ -257,15 +287,22 @@ expected items the judge found missing.
   throttled (a `graph_search` entry with an `error` and no GQL), the graph simply contributed
   nothing. The lab retries those, otherwise the graph arm is scored on an empty graph step.
 - Merged entities lose *where* a fact was said. "Amy Hood answeredQuestionFrom Keith Weiss" is one
-  edge for all the calls it happened in, and GQL can't filter on the source document. To scope
-  graph rows to a call, `graph_scoped` checks each row against the extracted triples: every
-  relationship type in the GQL must be stated, between the row's names, in a chunk of the named
-  call. Per-row provenance looked like the obvious tool, but the service returns at most 50
-  evidence items per row, and an edge stated in every call ("Amy Hood worksFor Microsoft") fills
-  them before the edge the question is about.
+  edge for all the calls it happened in, and GQL can't filter on the source document. The graph
+  knowledge source is an azureBlob source, which rejects `filterAddOn` (HTTP 400). So
+  `graph_scoped` checks each row against the extracted triples: every relationship type in the GQL
+  must be stated, between the row's names, in a chunk of a chosen call, as the Foundry IQ plugin's
+  dataset profile does. Per-row provenance looked like the obvious tool, but the service returns at
+  most 50 evidence items per row, and an edge stated in every call ("Amy Hood worksFor Microsoft")
+  fills them before the edge the question is about.
+- Score precision as well as recall. Unscoped, the merged graph pads "who asked on this call?" with
+  analysts from other calls, and recall doesn't notice. And precision alone flatters an answer that
+  names nothing, which is why the scoreboard also counts the lists each arm answered and the wrong
+  items it named.
 
-**Explorer:** *Compare* shows the scoreboard and, per question, each arm's answer, grade, evidence,
-tokens and latency side by side. With live mode on you can type your own question.
+**Explorer:** *Compare* shows the scoreboard in its two groups, the resolver's decision for every
+question, and each arm's answer, grade, evidence, tokens and latency side by side. With live mode on
+you can type your own question and let the resolver pick its calls, search the whole collection, or
+pick calls yourself.
 
 The results and what we make of them: [findings.md](findings.md).
 

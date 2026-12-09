@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-labelledby="t d">
   <title id="t">Foundry IQ graph lab pipeline</title>
-  <desc id="d">Earnings-call transcripts are uploaded to Blob storage. An ontology guides Azure AI Search managed ingestion, which splits, embeds and extracts triples into a chunk index and an entity graph. A topic graph is clustered from the chunk vectors. Knowledge bases retrieve with and without the graph, and an explorer app compares them.</desc>
+  <desc id="d">Earnings-call transcripts are uploaded to Blob storage. An ontology guides Azure AI Search managed ingestion, which splits, embeds and extracts triples into a chunk index and an entity graph. A topic graph is clustered from the chunk vectors. Seven retrieval arms, with and without the graph and with and without a scope step that picks the calls a question means, are compared in an explorer app.</desc>
   <style>
     .bg { fill: #f6f4ee; }
     .card { fill: #ffffff; stroke: #d3cdbf; stroke-width: 1; }
@@ -172,7 +172,7 @@
     <rect class="meter d4" x="0" y="32" width="84" height="9" rx="4.5" fill="#3b5bdb"/>
   </g>
   <text class="p" x="1036" y="290">explorer app</text>
-  <text class="num" x="1036" y="306">6 retrieval arms</text>
+  <text class="num" x="1036" y="306">7 retrieval arms</text>
 
   <g class="moving">
     <circle class="dot" r="4"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>

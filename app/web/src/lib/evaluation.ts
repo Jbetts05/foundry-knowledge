@@ -27,6 +27,8 @@ export interface ArmResultN {
   answer: string;
   covered: boolean[];
   recall: number | null;
+  precision: number | null;
+  extra: string[] | null;
   premiseHandled: boolean | null;
   evidenceHit: number | null;
   scopePrecision: number | null;
@@ -39,7 +41,19 @@ export interface ArmResultN {
   kbTokens: number | null;
   judgeNotes: string | null;
   scope: string | null;
+  scopeMs: number | null;
+  sameAs: string | null;
   error: string | null;
+}
+
+// Which calls the scope resolver (or the person asking) chose for a question. [] = whole collection.
+export interface ScopeN {
+  calls: string[];
+  reason: string | null;
+  ms: number | null;
+  source: string | null;
+  expected: string[] | null;
+  correct: boolean | null;
 }
 
 export interface QuestionN {
@@ -48,6 +62,8 @@ export interface QuestionN {
   kind: string | null;
   expected: string[];
   expectedEvidence: string[];
+  expectedScope: string[] | null;
+  completeList: boolean;
   wrongPremise: boolean;
   hops: number | null;
   results: Record<string, ArmResultN>;
@@ -57,6 +73,9 @@ export interface AggregateN {
   questions: number | null;
   errors: number;
   recall: number | null;
+  precision: number | null;
+  listsAnswered: string | null;
+  wrongItems: number | null;
   evidenceHit: number | null;
   scopePrecision: number | null;
   latencyMs: number | null;
@@ -72,7 +91,9 @@ export interface EvalN {
   chatModel: string | null;
   embeddingModel: string | null;
   arms: EvalArm[];
+  categories: string[];
   questions: QuestionN[];
+  scopes: Record<string, ScopeN>;
   aggregate: Record<string, AggregateN>;
 }
 
@@ -120,6 +141,8 @@ export function normalizeResult(raw: unknown): ArmResultN {
     answer: str(r.answer) ?? "",
     covered: Array.isArray(r.covered) ? r.covered.map(Boolean) : [],
     recall: num(r.recall),
+    precision: num(r.precision),
+    extra: Array.isArray(r.extra) ? strings(r.extra) : null,
     premiseHandled: typeof premise === "boolean" ? premise : null,
     evidenceHit: num(r.evidenceHit),
     scopePrecision: num(r.scopePrecision),
@@ -132,7 +155,21 @@ export function normalizeResult(raw: unknown): ArmResultN {
     kbTokens: num(r.kbTokens),
     judgeNotes: str(r.judgeNotes),
     scope: str(r.scope),
+    scopeMs: num(r.scopeMs),
+    sameAs: str(r.sameAs),
     error: str(r.error),
+  };
+}
+
+export function normalizeScope(raw: unknown): ScopeN | null {
+  if (!isObj(raw) || !Array.isArray(raw.calls)) return null;
+  return {
+    calls: strings(raw.calls),
+    reason: str(raw.reason),
+    ms: num(raw.ms),
+    source: str(raw.source),
+    expected: Array.isArray(raw.expected) ? strings(raw.expected) : null,
+    correct: typeof raw.correct === "boolean" ? raw.correct : null,
   };
 }
 
@@ -150,12 +187,16 @@ function mean(values: (number | null)[]): number | null {
 function computeAggregate(questions: QuestionN[], arm: string): AggregateN {
   const cells = questions.filter((q) => q.results[arm]).map((q) => [q, q.results[arm]] as const);
   const ok = cells.filter(([, r]) => !r.error);
-  const cats = [...new Set(ok.map(([q]) => q.kind).filter((k): k is string => !!k))].sort();
+  const cats = [...new Set(ok.map(([q]) => q.kind).filter((k): k is string => !!k))];
   const premise = ok.filter(([q]) => q.wrongPremise).map(([, r]) => r.premiseHandled);
+  const lists = ok.filter(([q]) => q.completeList).map(([, r]) => r);
   return {
     questions: cells.length,
     errors: cells.length - ok.length,
     recall: mean(ok.map(([, r]) => r.recall)),
+    precision: mean(lists.map((r) => r.precision)),
+    listsAnswered: lists.length ? `${lists.filter((r) => r.precision !== null).length}/${lists.length}` : null,
+    wrongItems: lists.length ? lists.reduce((n, r) => n + (r.extra?.length ?? 0), 0) : null,
     evidenceHit: mean(ok.map(([, r]) => r.evidenceHit)),
     scopePrecision: mean(ok.map(([, r]) => r.scopePrecision)),
     latencyMs: mean(ok.map(([, r]) => r.latencyMs)),
@@ -178,6 +219,9 @@ function aggregateFrom(raw: unknown, fallback: AggregateN): AggregateN {
     questions: value("questions") ?? fallback.questions,
     errors: value("errors") ?? fallback.errors,
     recall: value("recall", "meanRecall") ?? fallback.recall,
+    precision: value("precision", "meanPrecision") ?? fallback.precision,
+    listsAnswered: str(raw.listsAnswered) ?? fallback.listsAnswered,
+    wrongItems: value("wrongItems") ?? fallback.wrongItems,
     evidenceHit: value("evidenceHit", "meanEvidenceHit") ?? fallback.evidenceHit,
     scopePrecision: value("scopePrecision", "meanScopePrecision") ?? fallback.scopePrecision,
     latencyMs: value("latencyMs", "meanLatencyMs") ?? fallback.latencyMs,
@@ -197,6 +241,8 @@ export function normalizeEval(raw: unknown): EvalN {
     kind: str(pick(q, "kind", "category")),
     expected: strings(pick(q, "expected", "expected_answer")),
     expectedEvidence: strings(pick(q, "expectedEvidence", "expected_evidence")).map(transcriptId),
+    expectedScope: Array.isArray(pick(q, "expectedScope", "expected_scope")) ? strings(pick(q, "expectedScope", "expected_scope")) : null,
+    completeList: Boolean(pick(q, "completeList", "complete_list")),
     wrongPremise: Boolean(pick(q, "wrongPremise", "wrong_premise")),
     hops: num(q.hops),
     results: normalizeResults(q.results),
@@ -206,6 +252,10 @@ export function normalizeEval(raw: unknown): EvalN {
     id: String(a.id),
     label: str(a.label) ?? String(a.id),
     description: str(a.description) ?? undefined,
+    group: str(a.group) ?? undefined,
+    basis: str(a.basis) ?? undefined,
+    docs: str(a.docs) ?? undefined,
+    twin: str(a.twin),
   }));
   const seen = new Set(declared.map((a) => a.id));
   const extra = [...new Set(questions.flatMap((q) => Object.keys(q.results)))].filter((id) => !seen.has(id)).map((id) => ({ id, label: id }));
@@ -214,13 +264,25 @@ export function normalizeEval(raw: unknown): EvalN {
   const rawAgg = isObj(d.aggregate) ? d.aggregate : {};
   const aggregate = Object.fromEntries(arms.map((a) => [a.id, aggregateFrom(rawAgg[a.id], computeAggregate(questions, a.id))]));
 
+  const scopes: Record<string, ScopeN> = {};
+  if (isObj(d.scopeResolution))
+    for (const [id, sc] of Object.entries(d.scopeResolution)) {
+      const n = normalizeScope(sc);
+      if (n) scopes[id] = n;
+    }
+  const declaredCats = strings(d.categories);
+  const usedCats = [...new Set(questions.map((q) => q.kind).filter((k): k is string => !!k))];
+  const categories = [...declaredCats.filter((c) => usedCats.includes(c)), ...usedCats.filter((c) => !declaredCats.includes(c))];
+
   const models = isObj(d.models) ? d.models : {};
   return {
     generatedAt: str(d.generatedAt),
     chatModel: str(models.chat) ?? str(d.model),
     embeddingModel: str(models.embedding),
     arms,
+    categories,
     questions,
+    scopes,
     aggregate,
   };
 }
