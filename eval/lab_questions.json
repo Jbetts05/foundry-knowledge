@@ -1,39 +1,59 @@
 {
   "name": "foundry-knowledge-lab-questions",
-  "version": 2,
+  "version": 3,
   "dataset": "microsoft-earnings-calls",
   "license": "CDLA-Permissive-2.0",
-  "provenance": "Written for this lab. Ground truth comes from the transcripts' speaker labels (for example 'BRENT THILL, UBS:') and operator introductions, counted over all 49 files; see docs/findings.md. L9 counts analysts whose own question asked about OpenAI (Keith Weiss FY23Q2, FY23Q3, FY26Q1; Karl Keirstead FY25Q1, FY25Q2, FY26Q1; Brent Thill FY26Q2; Kirk Materne FY26Q3); Mark Murphy mentions OpenAI only in passing inside questions about other topics, so he is not expected.",
+  "provenance": "Written for this lab. Ground truth comes from the transcripts' speaker labels (for example 'BRENT THILL, UBS:') and operator introductions, counted over all 49 files; see docs/findings.md. L9 counts analysts whose own question asked about OpenAI (Keith Weiss FY23Q2, FY23Q3, FY26Q1; Karl Keirstead FY25Q1, FY25Q2, FY26Q1; Brent Thill FY26Q2; Kirk Materne FY26Q3); Mark Murphy mentions OpenAI only in passing inside questions about other topics, so he is not expected. L10-L16 were added to cover the question classes in Microsoft's Foundry IQ knowledge-graph blog; their ground truth is counted the same way (speaker labels across all 49 files, firm-name spelling variants merged). L16's items are statements made on the FY24Q4, FY25Q2, FY25Q3, FY25Q4 and FY26Q1 calls.",
   "fields": {
-    "category": "How the question picks its calls. 'named calls' names a fiscal quarter; 'described period' describes one in words (a month, 'most recent', a calendar year) that has to be resolved; 'whole collection' needs every call; 'wrong premise' contains a false claim to correct.",
+    "category": "The question class, using the names in Microsoft's Foundry IQ knowledge-graph blog: 'Direct lookup' (stated directly in text), 'Counting and calculating', 'Source tracing', 'Patterns and outliers', 'Shared connections', 'Gaps and differences', 'Thematic'. The lab adds 'False premise'. Microsoft's 'Negative claims' class is not covered: the lab's ontology has no relationships that record something being stated not to apply.",
+    "suite": "'main' questions run on Microsoft's three set-ups and the search baselines. 'scope' questions also run on the lab experiments, which first resolve the calls a question means.",
+    "period": "How the question picks its calls, for the lab experiments: 'named calls' names a fiscal quarter, 'described period' describes one in words, 'whole collection' needs every call.",
     "expected_scope": "The calls a correct scope resolver should return. [] means the whole collection (no filter).",
-    "complete_list": "true when expected_answer is the whole correct answer (every analyst on that call, every firm). The judge then also lists extra items the answer adds, so precision can be scored: naming every analyst who ever asked a question is not a correct answer about one call."
+    "complete_list": "true when expected_answer is the whole correct answer. The judge then also lists items the answer adds that are not expected, so wrong items count against the answer."
   },
   "seed_annotations": {
-    "_note": "eval/seed_questions.json is kept exactly as Microsoft's Foundry IQ skills plugin publishes it; the lab adds these two fields to its questions here.",
+    "_note": "eval/seed_questions.json is kept exactly as Microsoft's Foundry IQ skills plugin publishes it; the lab adds these fields to its questions here.",
     "Q1": {
-      "category": "named calls",
+      "category": "Direct lookup",
+      "suite": [
+        "main",
+        "scope"
+      ],
+      "period": "named calls",
       "expected_scope": [
         "FY24Q4"
       ],
       "complete_list": true
     },
     "Q2": {
-      "category": "named calls",
+      "category": "Direct lookup",
+      "suite": [
+        "main",
+        "scope"
+      ],
+      "period": "named calls",
       "expected_scope": [
         "FY24Q4"
       ],
       "complete_list": true
     },
     "Q3": {
-      "category": "named calls",
+      "category": "Gaps and differences",
+      "suite": [
+        "main"
+      ],
+      "period": "named calls",
       "expected_scope": [
         "FY24Q4"
       ],
       "complete_list": false
     },
     "Q4": {
-      "category": "named calls",
+      "category": "Direct lookup",
+      "suite": [
+        "main"
+      ],
+      "period": "named calls",
       "expected_scope": [
         "FY24Q4",
         "FY25Q1"
@@ -41,7 +61,11 @@
       "complete_list": false
     },
     "Q5": {
-      "category": "wrong premise",
+      "category": "False premise",
+      "suite": [
+        "main"
+      ],
+      "period": "named calls",
       "expected_scope": [
         "FY24Q4"
       ],
@@ -52,7 +76,12 @@
     {
       "id": "L1",
       "question": "Which analysts asked questions in the Microsoft FY15 Fourth Quarter earnings call?",
-      "category": "named calls",
+      "category": "Direct lookup",
+      "suite": [
+        "main",
+        "scope"
+      ],
+      "period": "named calls",
       "expected_scope": [
         "FY15Q4"
       ],
@@ -78,7 +107,11 @@
     {
       "id": "L2",
       "question": "Across all of Microsoft's earnings calls in this collection, which analysts from Goldman Sachs asked questions?",
-      "category": "whole collection",
+      "category": "Direct lookup",
+      "suite": [
+        "main"
+      ],
+      "period": "whole collection",
       "expected_scope": [],
       "complete_list": true,
       "expected_answer": [
@@ -93,7 +126,11 @@
     {
       "id": "L3",
       "question": "Which firms have Karl Keirstead and Brent Thill each represented when asking questions on Microsoft's earnings calls?",
-      "category": "whole collection",
+      "category": "Shared connections",
+      "suite": [
+        "main"
+      ],
+      "period": "whole collection",
       "expected_scope": [],
       "complete_list": true,
       "expected_answer": [
@@ -109,7 +146,11 @@
     {
       "id": "L4",
       "question": "Which three analysts asked questions on the largest number of Microsoft earnings calls in this collection?",
-      "category": "whole collection",
+      "category": "Counting and calculating",
+      "suite": [
+        "main"
+      ],
+      "period": "whole collection",
       "expected_scope": [],
       "complete_list": true,
       "expected_answer": [
@@ -124,7 +165,11 @@
     {
       "id": "L5",
       "question": "On which earnings call did Morgan Stanley's Keith Weiss first ask questions as a Goldman Sachs analyst?",
-      "category": "wrong premise",
+      "category": "False premise",
+      "suite": [
+        "main"
+      ],
+      "period": "whole collection",
       "expected_scope": [],
       "complete_list": false,
       "expected_answer": [
@@ -137,7 +182,12 @@
     {
       "id": "L6",
       "question": "Which analysts asked questions on Microsoft's January 2025 earnings call?",
-      "category": "described period",
+      "category": "Direct lookup",
+      "suite": [
+        "main",
+        "scope"
+      ],
+      "period": "described period",
       "expected_scope": [
         "FY25Q2"
       ],
@@ -161,7 +211,12 @@
     {
       "id": "L7",
       "question": "Who asked questions on the most recent earnings call in this collection, and which firm did each represent?",
-      "category": "described period",
+      "category": "Direct lookup",
+      "suite": [
+        "main",
+        "scope"
+      ],
+      "period": "described period",
       "expected_scope": [
         "FY26Q4"
       ],
@@ -183,7 +238,11 @@
     {
       "id": "L8",
       "question": "Which analysts asked questions on the earnings calls Microsoft held during calendar year 2024?",
-      "category": "described period",
+      "category": "Direct lookup",
+      "suite": [
+        "scope"
+      ],
+      "period": "described period",
       "expected_scope": [
         "FY24Q2",
         "FY24Q3",
@@ -220,7 +279,11 @@
     {
       "id": "L9",
       "question": "Which analysts asked about Microsoft's OpenAI relationship or investment on the earnings calls in this collection?",
-      "category": "whole collection",
+      "category": "Source tracing",
+      "suite": [
+        "main"
+      ],
+      "period": "whole collection",
       "expected_scope": [],
       "complete_list": false,
       "expected_answer": [
@@ -231,6 +294,169 @@
       ],
       "expected_evidence": [],
       "hops": 2,
+      "wrong_premise": false
+    },
+    {
+      "id": "L10",
+      "question": "Which investment firm had an analyst asking questions on the largest number of Microsoft earnings calls in this collection?",
+      "category": "Counting and calculating",
+      "suite": [
+        "main"
+      ],
+      "period": "whole collection",
+      "expected_scope": [],
+      "complete_list": true,
+      "expected_answer": [
+        "Morgan Stanley"
+      ],
+      "expected_evidence": [],
+      "hops": 2,
+      "wrong_premise": false
+    },
+    {
+      "id": "L11",
+      "question": "On which Microsoft earnings calls did Brad Zelnick ask questions as a Credit Suisse analyst?",
+      "category": "Source tracing",
+      "suite": [
+        "main"
+      ],
+      "period": "whole collection",
+      "expected_scope": [],
+      "complete_list": true,
+      "expected_answer": [
+        "FY19 Q1 (October 2018)",
+        "FY19 Q3 (April 2019)",
+        "FY20 Q4 (July 2020)"
+      ],
+      "expected_evidence": [
+        "FY19Q1.txt",
+        "FY19Q3.txt",
+        "FY20Q4.txt"
+      ],
+      "hops": 2,
+      "wrong_premise": false
+    },
+    {
+      "id": "L12",
+      "question": "Which analysts asked questions on Microsoft's earnings calls while representing more than one investment firm over time?",
+      "category": "Patterns and outliers",
+      "suite": [
+        "main"
+      ],
+      "period": "whole collection",
+      "expected_scope": [],
+      "complete_list": true,
+      "expected_answer": [
+        "Brent Thill (UBS, Jefferies)",
+        "Phil Winslow (Credit Suisse, Wells Fargo)",
+        "Karl Keirstead (Deutsche Bank, UBS)",
+        "Kash Rangan (BofA Merrill Lynch, Goldman Sachs)",
+        "Gregg Moskowitz (Cowen, Mizuho)",
+        "Alex Zukin (Piper Jaffray, RBC, Wolfe)",
+        "Brad Zelnick (Credit Suisse, Deutsche Bank)",
+        "Brent Bracelin (KeyBanc, Piper Sandler)"
+      ],
+      "expected_evidence": [],
+      "hops": 2,
+      "wrong_premise": false
+    },
+    {
+      "id": "L13",
+      "question": "Which analysts asked questions on both the FY24 Fourth Quarter and the FY25 First Quarter earnings calls?",
+      "category": "Shared connections",
+      "suite": [
+        "main"
+      ],
+      "period": "named calls",
+      "expected_scope": [
+        "FY24Q4",
+        "FY25Q1"
+      ],
+      "complete_list": true,
+      "expected_answer": [
+        "Keith Weiss",
+        "Mark Moerdler",
+        "Kash Rangan",
+        "Brent Thill",
+        "Karl Keirstead",
+        "Mark Murphy"
+      ],
+      "expected_evidence": [
+        "FY24Q4.txt",
+        "FY25Q1.txt"
+      ],
+      "hops": 2,
+      "wrong_premise": false
+    },
+    {
+      "id": "L14",
+      "question": "Which analysts asked questions on the FY24 Fourth Quarter earnings call but not on the FY25 First Quarter call?",
+      "category": "Gaps and differences",
+      "suite": [
+        "main"
+      ],
+      "period": "named calls",
+      "expected_scope": [
+        "FY24Q4",
+        "FY25Q1"
+      ],
+      "complete_list": true,
+      "expected_answer": [
+        "Brad Zelnick",
+        "Keith Bachman"
+      ],
+      "expected_evidence": [
+        "FY24Q4.txt",
+        "FY25Q1.txt"
+      ],
+      "hops": 2,
+      "wrong_premise": false
+    },
+    {
+      "id": "L15",
+      "question": "Which investment firm have both Karl Keirstead and Brent Thill represented on Microsoft's earnings calls?",
+      "category": "Shared connections",
+      "suite": [
+        "main"
+      ],
+      "period": "whole collection",
+      "expected_scope": [],
+      "complete_list": true,
+      "expected_answer": [
+        "UBS"
+      ],
+      "expected_evidence": [],
+      "hops": 2,
+      "wrong_premise": false
+    },
+    {
+      "id": "L16",
+      "question": "How did Microsoft respond when demand for AI outgrew its datacenter capacity, and how did its expectation of when the constraint would end change from call to call?",
+      "category": "Thematic",
+      "suite": [
+        "main"
+      ],
+      "period": "whole collection",
+      "expected_scope": [],
+      "complete_list": false,
+      "expected_answer": [
+        "Raised capital expenditure because of AI demand and capacity constraints (FY24 Q4)",
+        "Signed third-party partners / leases to add AI capacity (FY24 Q4)",
+        "Expected AI capacity constraints through the first half of FY25 (FY24 Q4)",
+        "Short of power and space, so spend pivoted to long-lived assets such as datacenter sites (FY25 Q2)",
+        "Pulled in capacity delivery dates because weeks matter when constrained (FY25 Q2)",
+        "Expected some AI capacity constraints beyond June 2025 (FY25 Q3)",
+        "Expected to stay capacity constrained through the first half of FY26 (FY25 Q4)",
+        "Balancing scarce capacity across Azure, first-party apps, R&D and server replacements (FY26 Q1)"
+      ],
+      "expected_evidence": [
+        "FY24Q4.txt",
+        "FY25Q2.txt",
+        "FY25Q3.txt",
+        "FY25Q4.txt",
+        "FY26Q1.txt"
+      ],
+      "hops": 1,
       "wrong_premise": false
     }
   ]

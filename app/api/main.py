@@ -247,6 +247,8 @@ class CompareRequest(BaseModel):
     # None: the scope resolver decides which calls the question means. [] : the whole collection.
     # ["FY25Q2", ...]: these calls, as a person picking them in a filter would.
     calls: list[str] | None = None
+    # Also run the lab experiments (scope resolver + call filters). Off: Microsoft's set-ups and baselines only.
+    lab: bool = False
 
 
 # Every compare call spends Azure OpenAI and Search capacity; cap how many run at once.
@@ -277,7 +279,7 @@ def live_config():
 def live_compare(req: CompareRequest):
     """Run one question through every retrieval arm, exactly as scripts/08_evaluate.py does (minus the judge,
     since there is no expected answer). Returns the shape of one artifacts/eval/results.json question, plus
-    the scope the scope-first arms used."""
+    the scope the lab experiments used (null when they were not asked for)."""
     if not LIVE:
         raise HTTPException(403, "Live queries are off. Start the API with LIVE_QUERIES=1.")
     question = req.question.strip()
@@ -293,12 +295,12 @@ def live_compare(req: CompareRequest):
     if not _compare_slots.acquire(blocking=False):
         raise HTTPException(429, "Other comparisons are running; try again in a minute.")
     try:
-        from lab.retrieval import ARMS, run_arm, scope_for
+        from lab.retrieval import ARMS, LAB, run_arm, scope_for
         from lab.search import Search
 
         cfg = live_config()
         search = Search(cfg.search_endpoint, verbose=False)
-        arms = [a for a in ARMS if not a.needs_topics or cfg.topics]
+        arms = [a for a in ARMS if (not a.needs_topics or cfg.topics) and (req.lab or a.group != LAB)]
         cache: dict = {}
         if req.calls is not None:
             picked = [c for c in known if c in set(req.calls)]
@@ -322,14 +324,14 @@ def live_compare(req: CompareRequest):
         results: dict = {}
         with ThreadPoolExecutor(len(lanes) + 1) as pool:
             # The resolver runs beside the unscoped arms, so it is usually done before a scoped arm needs it.
-            resolving = pool.submit(scope_for, cfg, question, cache)
+            resolving = pool.submit(scope_for, cfg, question, cache) if req.lab else None
             for part in pool.map(lane, lanes):
                 results.update(part)
-            scope = resolving.result()
+            scope = resolving.result() if resolving else None
         return {"question": question,
                 "arms": [{"id": a.id, "label": a.label, "description": a.description, "group": a.group,
                           "basis": a.basis, "docs": a.docs, "twin": a.twin} for a in arms],
-                "scope": {k: scope[k] for k in ("calls", "reason", "ms", "source")},
+                "scope": {k: scope[k] for k in ("calls", "reason", "ms", "source")} if scope else None,
                 "results": {a.id: results[a.id] for a in arms}}
     finally:
         _compare_slots.release()

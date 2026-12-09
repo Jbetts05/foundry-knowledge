@@ -220,89 +220,78 @@ pages through each subtopic. The largest top-level topics are *Microsoft Cloud G
 ## 08 · Evaluate: is the graph worth it?
 
 ```powershell
-python scripts/08_evaluate.py                        # every question through every arm
+python scripts/08_evaluate.py                        # every question through every set-up
 python scripts/08_evaluate.py --questions Q1,L6      # a subset (merged into saved results)
 python scripts/08_evaluate.py --rejudge              # re-grade the saved answers, no retrieval
 python scripts/08_evaluate.py --summary              # reprint the scoreboard, no model calls
 ```
 
-Fourteen questions, seven retrieval arms. Each arm only retrieves; the same prompt and model answer
-from whatever it found, and an LLM judge grades the answer against the expected items.
+This step reruns the comparison in Microsoft's post
+[Knowledge graphs in Foundry IQ](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/knowledge-graphs-in-foundry-iq-improve-evidence-recall-with-fewer-tokens/4573663):
+the same three set-ups, the same question classes, scored by correct answers and tokens. Each set-up
+only retrieves; the same prompt and model answer from whatever it found, and an LLM judge grades the
+answer against the expected items.
 
-**Questions.** Q1–Q5 come from Microsoft's Foundry IQ skills plugin (`eval/seed_questions.json`:
-one call, who-asked-whom, a false premise). L1–L9 were written for this lab
-(`eval/lab_questions.json`). Each has a category for how it picks its calls, because that decides
-whether scoping can help:
+**Set-ups.** Named as in the post, plus two plain Search baselines.
 
-| Category | Questions | Example |
-| --- | --- | --- |
-| Named calls | Q1–Q4, L1 | "on the FY15 fourth quarter call" |
-| Described period | L6–L8 | "the January 2025 call", "the most recent call", "calls held in calendar 2024" |
-| Whole collection | L2–L4, L9 | "which Goldman Sachs analysts, across all calls?" |
-| Wrong premise | Q5, L5 | a false claim the answer should correct |
+| Group | Set-up | Id | What it does |
+| --- | --- | --- | --- |
+| Microsoft's comparison | RAG | `kb_plain` | Knowledge Base over a searchIndex knowledge source on the chunk index: the model plans sub-queries, no graph. |
+| | RAG + Entities | `kb_graph` | Knowledge Base over the graph knowledge source: the model also calls `graph_search` (natural language → GQL). |
+| | RAG + Entities + Topics | `kb_graph_topics` | The same with `topicGraph: balanced` on the knowledge source. |
+| Search baselines | Hybrid search | `hybrid` | One Search query: BM25 + vectors, fused and semantically re-ranked. Top 10 chunks. |
+| | Hybrid + topics | `hybrid_topics` | Hybrid with `topicGraph: balanced` on the vector query. |
 
-**The scope resolver.** Step 08 first writes `artifacts/calls.json`, a catalog of the 49 calls:
-fiscal year and quarter, the months the quarter covers, and the date the call was held (read from
-each transcript's first lines). Microsoft's fiscal year starts on 1 July, so the January 2025 call
-reports FY25 Q2. The resolver is one model call that reads the question and this catalog and
-returns the calls it means, with a reason, or none for the whole collection. Nothing in it is
-specific to the evaluation questions: it's what a search box with a date filter would do for a user.
+**Questions.** Twenty, in Microsoft's classes: direct lookup, counting and calculating, source
+tracing, patterns and outliers, shared connections, gaps and differences, thematic, and false
+premise (`eval/lab_questions.json`). Q1–Q5 come from Microsoft's Foundry IQ skills plugin
+(`eval/seed_questions.json`). The post's negative-claim class is left out: this ontology has no
+relationship for something that didn't happen.
 
-**Arms.** Four use the service as documented with the question as it is; three add the resolver.
+**Metrics.** *Correct* (every expected item, nothing unexpected on a complete list, any false
+premise corrected) and *tokens* (grounding + Knowledge Base tokens per answer) are Microsoft's
+headline metrics. Recall, precision, evidence and latency are shown beside them. Our recall is
+judged on the answer; Microsoft's is measured on the retrieved documents.
 
-| Group | Arm | What it does |
-| --- | --- | --- |
-| Out of the box | `hybrid` | One Search query: BM25 + vectors, fused and semantically re-ranked. Top 10 chunks. |
-| | `hybrid_topics` | Hybrid with `topicGraph: balanced`, so vector candidates are spread across topics. |
-| | `kb_plain` | Knowledge base over a searchIndex knowledge source on the same chunk index: the model plans sub-queries, but has no graph tool. |
-| | `kb_graph` | Knowledge base over the graph knowledge source: the model can also call `graph_search` (natural language → GQL). |
-| Scope first | `hybrid_scoped` | Resolver, then `hybrid` with a `filter` on `blob_url` to the chosen transcripts. |
-| | `kb_plain_scoped` | Resolver, then `kb_plain` with `filterAddOn` on the knowledge source, the documented query-time filter. |
-| | `graph_scoped` | Resolver, then `kb_graph`, keeping only the graph rows the chosen calls' own triples state (see below). A lab extension. |
+**Lab experiments.** A second suite of six questions asks about a period ("the January 2025 call",
+"the most recent call"). Step 08 writes `artifacts/calls.json`, a catalog of the 49 calls (fiscal
+quarter, the months it covers, the date it was held; Microsoft's fiscal year starts on 1 July). A
+*scope resolver*, one model call, reads the question and the catalog and returns the calls it means.
+Three lab set-ups then restrict retrieval to those calls: `hybrid_scoped` (a Search `filter`),
+`kb_plain_scoped` (`filterAddOn` on the knowledge source) and `graph_scoped` (RAG + Entities, keeping
+only graph rows the resolved calls' own triples state, because graph knowledge sources reject
+`filterAddOn`). In a real index you'd put `fiscal_year`, `quarter` and `call_date` on every chunk at
+ingestion and filter on those; managed ingestion generates this index, so the lab filters on the
+blob URL.
 
-When the resolver picks the whole collection, a scope-first arm has nothing to filter and reuses its
-twin's result. In a real index you'd add `fiscal_year`, `quarter` and `call_date` as filterable fields
-on every chunk; managed ingestion generates this index, so the lab filters on the blob URL instead.
-
-**What you'll see.** The run takes about 14 minutes (three questions in parallel) and ends with a
-scoreboard: recall, precision, lists answered and wrong items, premise handling, evidence hit,
-on-call share, latency and tokens, then recall by category. Each question also prints the
-resolver's decision, the GQL the knowledge base generated, which transcripts each arm retrieved and
-which expected items the judge found missing. `--rejudge` re-grades the saved answers when you
-change the judge; `--summary` recomputes the scoreboard from `artifacts/eval/results.json`.
+**What you'll see.** The run takes about 25 minutes (three questions in parallel) and ends with a
+scoreboard: correct, tokens, recall, precision, lists answered and wrong items, premise handling,
+evidence, latency, then correct by class. Each question also prints the GQL the Knowledge Base
+generated, which transcripts each set-up retrieved and which expected items the judge found missing.
+`--questions` and `--arms` re-run cells and merge them into the saved results; `--rejudge` re-grades
+the saved answers; `--summary` recomputes the scoreboard from `artifacts/eval/results.json`.
 
 **What to learn.**
 
-- Out of the box, nothing turns "the January 2025 call" into the right transcript. All 49 calls have
-  the same speakers and topics, and a Q&A chunk doesn't say which call it came from. Scoping first,
-  with documented filters, was the biggest improvement in the run.
-- The graph only helps if its rows reach the answer. The knowledge base fits everything it
-  retrieved into `maxOutputSize`, and if a `graph_search` result doesn't fit it is dropped, with a
-  warning in that activity entry. Our first runs hit that on almost every question: provenance
-  hydration returned whole chunk documents, 3,072-float vectors included. Setting
-  `hydrateDocuments.select` to `uid,snippet,snippet_parent_id,blob_url` (as Microsoft's example
-  does) fixed it. Always read the activity warnings.
-- A knowledge base can answer with HTTP 206 (partial content): one step failed and the rest is
-  usable. The lab accepts it, but reads the activity: when the service's own model call was
-  throttled (a `graph_search` entry with an `error` and no GQL), the graph simply contributed
-  nothing. The lab retries those, otherwise the graph arm is scored on an empty graph step.
-- Merged entities lose *where* a fact was said. "Amy Hood answeredQuestionFrom Keith Weiss" is one
-  edge for all the calls it happened in, and GQL can't filter on the source document. The graph
-  knowledge source is an azureBlob source, which rejects `filterAddOn` (HTTP 400). So
-  `graph_scoped` checks each row against the extracted triples: every relationship type in the GQL
-  must be stated, between the row's names, in a chunk of a chosen call, as the Foundry IQ plugin's
-  dataset profile does. Per-row provenance looked like the obvious tool, but the service returns at
-  most 50 evidence items per row, and an edge stated in every call ("Amy Hood worksFor Microsoft")
-  fills them before the edge the question is about.
-- Score precision as well as recall. Unscoped, the merged graph pads "who asked on this call?" with
-  analysts from other calls, and recall doesn't notice. And precision alone flatters an answer that
-  names nothing, which is why the scoreboard also counts the lists each arm answered and the wrong
-  items it named.
+- The graph's token saving is real: about 6,000 tokens instead of 70,000 to 89,000 on questions one
+  GQL query answers. Correct answers didn't rise with it, because merged entities pad lists with
+  people and firms from other calls. Measure precision or correct, not recall alone.
+- The graph only helps if its rows reach the answer. The Knowledge Base fits everything it retrieved
+  into `maxOutputSize`, and a `graph_search` result that doesn't fit is dropped, with a warning in
+  that activity entry. Setting `hydrateDocuments.select` to `uid,snippet,snippet_parent_id,blob_url`
+  (as Microsoft's example does) keeps provenance small. Always read the activity warnings.
+- A Knowledge Base can answer with HTTP 206 (partial content): when the service's own GQL-generation
+  call is throttled, the graph step is empty and has an `error`. The lab retries those, otherwise the
+  graph set-up is scored on no graph at all.
+- The graph only knows what the ontology models. Calls aren't entities here, so counting calls and
+  comparing two calls fail in every set-up. Model what you need to count or scope.
 
-**Explorer:** *Compare* shows the scoreboard in its two groups, the resolver's decision for every
-question, and each arm's answer, grade, evidence, tokens and latency side by side. With live mode on
-you can type your own question and let the resolver pick its calls, search the whole collection, or
-pick calls yourself.
+**Explorer:** *Compare* shows Microsoft's comparison first (correct, tokens, recall and the rest, then
+correct by class), a matrix of every answer, and each set-up's answer, grade, evidence and tokens
+side by side. For graph set-ups, **What the graph returned** draws the entities and relationships the
+GQL query returned, with the ones the answer named ringed in amber. The lab experiments and the
+resolver's decisions follow in their own section. With live mode on you can ask your own question;
+tick *Also run the lab experiments* to add the scoped set-ups and pick calls yourself.
 
 The results and what we make of them: [findings.md](findings.md).
 

@@ -1,15 +1,18 @@
-"""Retrieval arms for the graph-vs-hybrid comparison, plus one shared answerer and one judge.
+"""Retrieval arms for the comparison, plus one shared answerer and one judge.
 
 Every arm only *retrieves*. The same answerer (same model, same prompt) then writes the answer
 from whatever each arm returned, so differences in the answers come from retrieval alone.
 
-Out of the box (each one call to a documented API, nothing added)
-    hybrid           Search query: keywords + vectors + semantic ranker over the chunk index.
-    hybrid_topics    hybrid with topicGraph on the vector query (preview; needs scripts/07).
-    kb_plain         Agentic retrieval: a Knowledge Base over a searchIndex knowledge source.
-    kb_graph         Agentic retrieval over the azureBlob knowledge source that has the entity graph.
+Microsoft's comparison (the three set-ups in the Foundry IQ knowledge-graph blog, same names)
+    kb_plain         RAG: a Knowledge Base over a searchIndex knowledge source (hybrid + semantic ranker).
+    kb_graph         RAG + Entities: the Knowledge Base over the knowledge source with the entity graph.
+    kb_graph_topics  RAG + Entities + Topics: kb_graph with topicGraph on the knowledge source.
 
-Scope first (a resolver decides which calls the question is about, then retrieval is narrowed)
+Search baselines (one documented Search query, no Knowledge Base)
+    hybrid           keywords + vectors + semantic ranker over the chunk index.
+    hybrid_topics    hybrid with topicGraph on the vector query (preview; needs scripts/07).
+
+Lab experiments (a resolver decides which calls the question is about, then retrieval is narrowed)
     hybrid_scoped    hybrid with a `filter` to those calls' transcripts.
     kb_plain_scoped  kb_plain with `filterAddOn` (the documented query-time filter) on the source.
     graph_scoped     kb_graph, then keep only graph rows the resolved calls' own triples state.
@@ -121,50 +124,55 @@ class Arm:
     id: str
     label: str
     description: str
-    group: str  # "Out of the box" or "Scope first"
+    group: str  # MICROSOFT, BASELINES or LAB
     basis: str  # what the arm is built from: documented API, preview API, or something this lab adds
     docs: str = ""
     needs_topics: bool = False
     twin: str | None = None  # the unscoped arm a scoped arm narrows; its result is reused when scope is []
 
 
-OUT_OF_THE_BOX, SCOPE_FIRST = "Out of the box", "Scope first"
+MICROSOFT, BASELINES, LAB = "Microsoft's comparison", "Search baselines", "Lab experiments"
 LEARN = "https://learn.microsoft.com/azure/search/"
 ARMS = [
+    Arm("kb_plain", "RAG",
+        "A Knowledge Base over a searchIndex knowledge source on the chunk index: the model plans "
+        "sub-queries and runs hybrid + semantic-ranker searches. No graph. Microsoft's baseline.",
+        MICROSOFT, "Documented: Knowledge Base retrieve", LEARN + "agentic-retrieval-how-to-retrieve"),
+    Arm("kb_graph", "RAG + Entities",
+        "The Knowledge Base over the azureBlob knowledge source that owns the entity graph. The model can "
+        "call graph_search (natural language -> GQL over extracted entities and relationships) as well as "
+        "passage search.",
+        MICROSOFT, "Documented, preview: entity graph knowledge source. Adds the Foundry IQ plugin's "
+        "retrievalInstructions and schema hint", LEARN + "agentic-knowledge-source-how-to-entity-graph"),
+    Arm("kb_graph_topics", "RAG + Entities + Topics",
+        "RAG + Entities with topicGraph 'balanced' on the knowledge source, so passage candidates are "
+        "spread across topics instead of crowding into one. Microsoft's best set-up for thematic questions.",
+        MICROSOFT, "Documented, preview: entity graph + topicGraph on the knowledge source",
+        LEARN + "vector-search-how-to-topic-graph", needs_topics=True),
     Arm("hybrid", "Hybrid search",
         "One Search query: BM25 keywords + text-embedding-3-large vectors, fused and re-ranked by the "
-        f"semantic ranker. Top {HYBRID_TOP} chunks.",
-        OUT_OF_THE_BOX, "Documented: hybrid query + semantic ranker", LEARN + "hybrid-search-how-to-query"),
-    Arm("hybrid_topics", "Hybrid + topic graph",
-        "The hybrid query with topicGraph 'balanced' on the vector query, so the vector candidates are "
-        "spread across topics instead of crowding into one.",
-        OUT_OF_THE_BOX, "Documented, preview: topicGraph on a vector query",
+        f"semantic ranker. Top {HYBRID_TOP} chunks. No Knowledge Base, no planning.",
+        BASELINES, "Documented: hybrid query + semantic ranker", LEARN + "hybrid-search-how-to-query"),
+    Arm("hybrid_topics", "Hybrid + topics",
+        "The hybrid query with topicGraph 'balanced' on the vector query.",
+        BASELINES, "Documented, preview: topicGraph on a vector query",
         LEARN + "vector-search-how-to-topic-graph", needs_topics=True),
-    Arm("kb_plain", "Agentic retrieval",
-        "Knowledge Base over a searchIndex knowledge source on the same chunk index: the model plans "
-        "sub-queries and runs them, but there is no graph tool.",
-        OUT_OF_THE_BOX, "Documented: Knowledge Base retrieve", LEARN + "agentic-retrieval-how-to-retrieve"),
-    Arm("kb_graph", "Agentic + entity graph",
-        "Knowledge Base over the azureBlob knowledge source that owns the entity graph. The model can "
-        "call graph_search (natural language -> GQL) as well as passage search.",
-        OUT_OF_THE_BOX, "Documented, preview: entity graph knowledge source. Adds the Foundry IQ plugin's "
-        "retrievalInstructions and schema hint", LEARN + "agentic-knowledge-source-how-to-entity-graph"),
-    Arm("hybrid_scoped", "Hybrid + scope filter",
-        "The resolver picks the calls the question means; the hybrid query then runs with a blob_url "
-        "filter to their transcripts. No graph: the 'would a metadata filter do?' control.",
-        SCOPE_FIRST, "Documented: filter on a hybrid query. Adds the lab's scope resolver",
+    Arm("hybrid_scoped", "Hybrid + call filter",
+        "The resolver picks the calls the question means; the hybrid query then runs with a filter on "
+        "their transcripts. The 'would a metadata filter do?' control.",
+        LAB, "Documented: filter on a hybrid query. Adds the lab's scope resolver",
         LEARN + "search-filters", twin="hybrid"),
-    Arm("kb_plain_scoped", "Agentic + scope filter",
+    Arm("kb_plain_scoped", "RAG + call filter",
         "The resolver picks the calls; the Knowledge Base then retrieves with filterAddOn on the "
         "searchIndex knowledge source, so every sub-query is limited to those transcripts.",
-        SCOPE_FIRST, "Documented: filterAddOn at query time. Adds the lab's scope resolver",
+        LAB, "Documented: filterAddOn at query time. Adds the lab's scope resolver",
         LEARN + "agentic-retrieval-how-to-retrieve#filter-search-index-knowledge-sources-at-query-time",
         twin="kb_plain"),
-    Arm("graph_scoped", "Entity graph + scope check",
-        "kb_graph, then a graph row is kept only if the resolved calls' own extracted triples state every "
-        "relationship in its GQL between the row's names; those triples' chunks are attached as evidence. "
-        "Graph knowledge sources reject filterAddOn, so this check runs after retrieval.",
-        SCOPE_FIRST, "Lab extension: post-filter on triple provenance, as the Foundry IQ plugin's "
+    Arm("graph_scoped", "RAG + Entities + call check",
+        "RAG + Entities, then a graph row is kept only if the resolved calls' own extracted triples state "
+        "every relationship in its GQL between the row's names. Graph knowledge sources reject "
+        "filterAddOn, so this check runs after retrieval.",
+        LAB, "Lab extension: post-filter on triple provenance, as the Foundry IQ plugin's "
         "dataset profile does. Adds the lab's scope resolver", twin="kb_graph"),
 ]
 ARM_BY_ID = {arm.id: arm for arm in ARMS}
@@ -465,6 +473,8 @@ def retrieve(search: Search, cfg: Config, arm_id: str, question: str,
         return knowledge_base(search, cfg, question, graph=False)
     if arm_id == "kb_plain_scoped":
         return knowledge_base(search, cfg, question, graph=False, calls=calls)
+    if arm_id == "kb_graph_topics":
+        return knowledge_base(search, cfg, question, graph=True, topics="balanced")
     if arm_id in ("kb_graph", "graph_scoped"):
         with cache.setdefault("_kb_graph_lock", threading.Lock()):
             if "kb_graph" not in cache:

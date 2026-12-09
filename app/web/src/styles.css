@@ -3212,3 +3212,70 @@ button.chunk-close:not(.btn) {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Compare: Microsoft's comparison first, lab experiments after */
+.lab-section {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line);
+}
+.section-head h2 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+.section-head p {
+  margin: 0;
+  max-width: 110ch;
+}
+.arm-recall .badge {
+  margin-top: 4px;
+}
+.lab-toggle {
+  display: inline-flex;
+  margin: 12px 0 0;
+}
+
+/* The slice of the entity graph a graph query returned */
+.answer-graph {
+  margin: 0 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--paper);
+}
+.answer-graph figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-soft);
+}
+.answer-graph-keys {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.answer-graph > p {
+  margin: 0;
+  padding: 6px 10px;
+  border-top: 1px solid var(--line);
+}
+.rel-chip {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+.used-key {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-left: 3px;
+  border: 2px solid #b7791f;
+  border-radius: 50%;
+  vertical-align: -1px;
+}

@@ -1,7 +1,7 @@
 # Foundry IQ graph lab
 
 <p align="center">
-  <img src="docs/assets/pipeline.svg" alt="Pipeline: transcripts and an ontology go through Azure AI Search managed ingestion into a chunk index and an entity graph; a topic graph is clustered from the chunks; seven retrieval arms are compared in an explorer app." width="100%">
+  <img src="docs/assets/pipeline.svg" alt="Pipeline: transcripts and an ontology go through Azure AI Search managed ingestion into a chunk index and an entity graph; a topic graph is clustered from the chunks; Microsoft's three knowledge-graph set-ups, search baselines and lab experiments are compared in an explorer app." width="100%">
 </p>
 
 A hands-on lab for the **entity graph** and **topic graph** that Foundry IQ (Azure AI Search) can
@@ -112,7 +112,7 @@ Every script can be re-run safely, and anything that creates resources shows a p
 | 05 | `05_entity_graph.py` | One knowledge-source `PUT`; Search generates and runs split → embed → triple extraction | **Ingestion** view |
 | 06 | `06_explore_graph.py` | Exports entities, relationships, evidence and worked GQL queries | **Entities**, **Graph**, **Queries** |
 | 07 | `07_topics.py` | Clusters the chunk vectors into named topics and enables topic-balanced retrieval | **Topics** view |
-| 08 | `08_evaluate.py` | 14 questions × 7 retrieval arms (4 out of the box, 3 scope first), one answer model, LLM-judged | **Compare** view |
+| 08 | `08_evaluate.py` | Microsoft's blog comparison rerun: 20 questions × RAG, RAG + Entities, RAG + Entities + Topics and two Search baselines, plus scope-first lab experiments; LLM-judged | **Compare** view |
 | 09 | `09_deploy_app.py` | Builds and deploys the explorer to Azure Container Apps | the app |
 
 The [walkthrough](docs/walkthrough.md) explains each step in depth: what to look for and what it
@@ -131,11 +131,11 @@ teaches.
   </tr>
   <tr>
     <td><img src="docs/assets/explorer-graph.png" alt="Graph view: the whole entity graph, coloured by type, with type and relationship filters"></td>
-    <td><img src="docs/assets/explorer-compare.png" alt="Compare view: seven retrieval arms in two groups, out of the box and scope first, with recall, precision, answered and wrong items, evidence, latency, token columns and recall by question category"></td>
+    <td><img src="docs/assets/explorer-compare.png" alt="Compare view: Microsoft's three set-ups and two Search baselines scored on correct answers, tokens, recall and precision, then correct answers by question class"></td>
   </tr>
   <tr>
     <td><b>Graph.</b> The whole entity graph, filtered by type, relationship and degree.</td>
-    <td><b>Compare.</b> Seven retrieval arms scored on the same questions.</td>
+    <td><b>Compare.</b> Microsoft's comparison, rerun on the same questions.</td>
   </tr>
 </table>
 
@@ -148,7 +148,7 @@ teaches.
 | Graph | The whole entity graph, filterable by type, relationship and degree |
 | Queries | Worked GQL queries with rows and evidence; run your own in live mode |
 | Topics | The topic hierarchy and each topic's member passages |
-| Compare | The evaluation scoreboard and every arm's answer side by side, with the scope each question resolved to; ask your own question in live mode and override its scope |
+| Compare | Microsoft's comparison (correct, tokens, recall by set-up and question class), every answer side by side, a drawing of the graph rows each graph answer used, and the lab experiments; ask your own question in live mode |
 | Run logs | Every `runs/*.log` and the script that wrote it |
 
 Run it locally (above) or publish it with step 09. **Live mode** (on by default when deployed) lets
@@ -158,37 +158,32 @@ spends your Search and Azure OpenAI capacity. Deploy with `--no-live` for snapsh
 
 ## What we found
 
-Fourteen questions, seven retrieval arms, one answer model, an LLM judge. One run, so read it as where
-each approach breaks rather than as a benchmark.
+We reran the comparison in Microsoft's post
+[Knowledge graphs in Foundry IQ](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/knowledge-graphs-in-foundry-iq-improve-evidence-recall-with-fewer-tokens/4573663):
+its three set-ups, its question classes, its correct and tokens metrics. Twenty questions, one answer
+model, an LLM judge, one run: read it as where each set-up breaks, not as a benchmark.
 
-| Arm | Recall | Wrong items | Latency | Tokens to the answer model |
-| --- | --: | --: | --: | --: |
-| Hybrid search | 0.19 | 0 | 8 s | 4,100 |
-| Knowledge base (agentic retrieval), no graph | 0.28 | 0 | 14 s | 24,500 |
-| Knowledge base + entity graph | 0.43 | 14 | 34 s | 15,400 |
-| Scope first → hybrid + filter | 0.61 | 0 | 15 s | 4,300 |
-| Scope first → knowledge base + `filterAddOn` | **0.77** | 0 | 23 s | 19,300 |
-| Scope first → entity graph, rows checked against the calls | 0.66 | 4 | 38 s | 6,100 |
+| Set-up | Correct | Tokens per answer | Recall | Precision | Wrong items |
+| --- | --: | --: | --: | --: | --: |
+| RAG (Knowledge Base, no graph) | **30%** | 79,233 | 0.44 | **0.85** | 2 |
+| RAG + Entities | 25% | 18,992 | **0.48** | 0.75 | 23 |
+| RAG + Entities + Topics | 25% | 19,353 | **0.48** | 0.63 | 31 |
+| Hybrid search (baseline) | 15% | 4,104 | 0.24 | 0.67 | 3 |
+| Hybrid + topics (baseline) | 10% | 4,154 | 0.34 | 0.81 | 2 |
 
-(The seventh arm, topic-balanced hybrid, scored 0.26.) "Scope first" means one small model call reads
-the question and a catalog of the 49 calls, picks the calls it means (14 of 14 right), and a filter
-does the rest.
-
-- **Real questions don't name documents.** "Who asked questions on the January 2025 call?" defeats
-  every unscoped arm: they find the call's opening page but not its Q&A, which looks like every other
-  call's. On the three questions that describe a period in words, the best unscoped arm scored 0.06.
-- **Scope first is the biggest lever.** It took agentic retrieval from 0.28 to 0.77 and hybrid from
-  0.19 to 0.61, using only documented filters. Scoped to a described period, the graph was best (0.98).
-- **Aggregation across documents is the graph's win.** "Which Goldman Sachs analysts asked questions,
-  across every call?" is one GQL query: full marks with 4,600 tokens of evidence, where agentic
-  retrieval over passages needed 39,000.
-- **Unscoped, the merged graph pads answers** with people from other calls (14 wrong names), it can't
-  count what the ontology doesn't model ("who asked on the most calls?" scored 0, calls aren't
-  entities), and an empty graph result never corrected a false premise.
+- **Microsoft's token saving holds, and then some:** adding entities cut tokens by 76% (their post:
+  31%) and nudged recall up. Correct answers didn't follow, because the merged graph pads lists with
+  people and firms from other calls.
+- **The graph wins** where one GQL query answers the question: tracing who asked what, spotting
+  patterns, and aggregating across all 49 calls at ~6,000 tokens instead of 70,000–89,000.
+- **It loses** on what the ontology doesn't model (counting calls, comparing two calls), on thematic
+  questions passages answer better, and on false premises.
+- **Questions about a period** ("the January 2025 call") fail in all three set-ups. Our lab
+  experiments resolve the period to calls first and filter: recall rose from 0–0.24 to 0.79–0.97.
 - **Read the activity log.** Dropped graph results, internal throttling (HTTP 206) and a 50-evidence
-  cap each cost the graph arm silently before we caught them.
+  cap each cost the graph silently before we caught them.
 
-Full results, per question and per arm, and what we'd build for real:
+Per question, per class, the lab experiments and what we'd build for real:
 [docs/findings.md](docs/findings.md).
 
 ## Cost and clean-up

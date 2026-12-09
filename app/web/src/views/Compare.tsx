@@ -1,27 +1,38 @@
 import { Fragment, useMemo, useState } from "react";
 import { postJson, useArtifact, useManifest } from "../lib/api";
-import { normalizeEval, normalizeResults, normalizeScope, type AggregateN, type ArmResultN, type EvalN, type EvalSourceN, type QuestionN, type ScopeN } from "../lib/evaluation";
+import { computeAggregate, isCorrect, normalizeEval, normalizeResults, normalizeScope, type AggregateN, type ArmResultN, type EvalN, type EvalSourceN, type QuestionN, type ScopeN } from "../lib/evaluation";
 import { fmtDate, fmtInt, fmtMs, fmtPct, sortTranscripts } from "../lib/format";
 import { href, navigate } from "../lib/router";
 import type { EvalArm } from "../types";
+import { AnswerGraph } from "../components/AnswerGraph";
 import { CodeBlock } from "../components/Code";
 import { ChunkCard, HighlightedText } from "../components/Evidence";
 import { Badge, Bar, ErrorNote, Load, PageHead, Panel } from "../components/ui";
 
+const BLOG =
+  "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/knowledge-graphs-in-foundry-iq-improve-evidence-recall-with-fewer-tokens/4573663";
+
+const MICROSOFT = "Microsoft's comparison";
+const BASELINES = "Search baselines";
+const LAB = "Lab experiments";
+
 const LEDE = (
   <>
-    The same questions go to seven retrieval set-ups (&ldquo;arms&rdquo;) in two groups. <strong>Out of the box</strong> arms
-    send the question as it is. <strong>Scope first</strong> arms first ask a model which earnings calls the question means
-    (from a catalog of call dates), then filter retrieval to those calls, the way a person would pick a filter. The same model
-    writes every answer and a judge checks it against a list of expected items: recall is the share it found, and on
-    complete-list questions precision is the share of what it listed that was right.
+    Microsoft&rsquo;s{" "}
+    <a href={BLOG} target="_blank" rel="noreferrer">
+      Foundry IQ knowledge-graph post
+    </a>{" "}
+    compares three set-ups: <strong>RAG</strong>, <strong>RAG + Entities</strong> and <strong>RAG + Entities + Topics</strong>, on
+    question classes such as counting, source tracing and shared connections, scored by correct answers and tokens. This page reruns
+    that comparison on the same kind of corpus (Microsoft earnings calls), with two plain Search baselines beside it. The same model
+    writes every answer; a judge checks it against the expected items.
   </>
 );
 
 const GROUP_NOTES: Record<string, string> = {
-  "Out of the box": "The question goes to the retriever as it is, with no filter. This is what each feature does on its own.",
-  "Scope first":
-    "A model reads the question and the call catalog and picks the calls it means, or none for the whole collection. Retrieval is then filtered to those calls. With no calls picked, the arm is its out-of-the-box twin.",
+  [MICROSOFT]: "Microsoft's three set-ups, named as in the post. Each is a Foundry IQ Knowledge Base; only the knowledge source changes.",
+  [BASELINES]: "One Azure AI Search query with no Knowledge Base: what you get without agentic retrieval.",
+  [LAB]: "Not in Microsoft's comparison. A model maps the question to earnings calls first, then retrieval is limited to them.",
 };
 
 function basisTone(basis?: string): "teal" | "ochre" | "violet" {
@@ -70,17 +81,25 @@ export function Compare({ selected }: { selected: string | null }) {
   );
 }
 
-const METRICS: { key: keyof AggregateN; label: string; hint: string; kind: "share" | "ms" | "tokens" }[] = [
-  { key: "recall", label: "Recall", hint: "Share of expected items the judge found in the answer.", kind: "share" },
-  { key: "precision", label: "Precision", hint: "Complete-list questions only: of the items the answer listed, the share that were expected. An answer that pads the list with analysts from other calls scores low. Answers that named nothing (\"the sources don't say\") have no precision and are left out: the line below shows how many lists the arm answered and how many wrong items it named in total.", kind: "share" },
-  { key: "evidenceHit", label: "Evidence", hint: "Share of the expected transcripts that appear in the grounding.", kind: "share" },
-  { key: "scopePrecision", label: "On-call", hint: "Share of grounding passages that come from the calls the question is about.", kind: "share" },
-  { key: "latencyMs", label: "Latency", hint: "Mean wall-clock time: retrieval plus answer.", kind: "ms" },
-  { key: "groundingTokens", label: "Grounding", hint: "Mean tokens of retrieved text handed to the answer model.", kind: "tokens" },
-  { key: "kbTokens", label: "KB tokens", hint: "Mean tokens the knowledge base reports in its activity (query planning plus agentic reasoning). Its graph_search model call reports none, so graph arms are under-counted.", kind: "tokens" },
-];
+type Kind = "share" | "ms" | "tokens";
+interface Metric {
+  key: keyof AggregateN;
+  label: string;
+  hint: string;
+  kind: Kind;
+}
 
-function fmtMetric(v: number | null | undefined, kind: "share" | "ms" | "tokens") {
+const M: Record<string, Metric> = {
+  correct: { key: "correct", label: "Correct", hint: "Microsoft's headline metric: share of answers that are fully right (every expected item, no wrong extras on a complete list, a false premise corrected).", kind: "share" },
+  tokens: { key: "totalTokens", label: "Tokens", hint: "Mean tokens per question: retrieved text handed to the answer model plus what the Knowledge Base reports for planning and reasoning. Its graph_search call reports none, so the graph set-ups are slightly under-counted.", kind: "tokens" },
+  recall: { key: "recall", label: "Recall", hint: "Share of expected items the judge found in the answer. Microsoft measures recall on the retrieved documents instead.", kind: "share" },
+  precision: { key: "precision", label: "Precision", hint: "Complete-list questions only: of the items the answer listed, the share that were expected.", kind: "share" },
+  evidence: { key: "evidenceHit", label: "Evidence", hint: "Share of the expected transcripts that appear in the grounding.", kind: "share" },
+  onCall: { key: "scopePrecision", label: "On-call", hint: "Share of grounding passages that come from the calls the question is about.", kind: "share" },
+  latency: { key: "latencyMs", label: "Latency", hint: "Mean wall-clock time: retrieval plus answer.", kind: "ms" },
+};
+
+function fmtMetric(v: number | null | undefined, kind: Kind) {
   if (v === null || v === undefined) return "—";
   return kind === "share" ? fmtPct(v) : kind === "ms" ? fmtMs(v) : fmtInt(Math.round(v));
 }
@@ -96,55 +115,126 @@ function CompareBody({ data, selected }: { data: unknown; selected: string | nul
     return <ErrorNote>The results file has no questions or arms yet. Run scripts/08_evaluate.py again.</ErrorNote>;
   }
   const question = selected ? ev.questions.find((q) => q.id === selected) : undefined;
+  const inSuite = (q: QuestionN, s: string) => (q.suite.length ? q.suite.includes(s) : s === "main");
+  const mainQs = ev.questions.filter((q) => inSuite(q, "main"));
+  const scopeQs = ev.questions.filter((q) => inSuite(q, "scope"));
+  const mainArms = ev.arms.filter((a) => a.group === MICROSOFT || a.group === BASELINES || !a.group);
+  const labIds = new Set(ev.arms.filter((a) => a.group === LAB).flatMap((a) => [a.id, a.twin ?? ""]));
+  const labArms = ev.arms.filter((a) => labIds.has(a.id));
+  const detail = question && (
+    <QuestionDetail q={question} arms={ev.arms.filter((a) => question.results[a.id])} scope={ev.scopes[question.id]} />
+  );
+  const hint = <p className="muted small hint-line">Select a question to read each set-up&rsquo;s answer, what the judge credited, and the graph it used.</p>;
   return (
     <div className="stack">
-      <AggregateTable ev={ev} />
-      <ScopeResolver ev={ev} />
-      <QuestionMatrix ev={ev} selected={question?.id ?? null} />
-      {question ? (
-        <QuestionDetail q={question} arms={ev.arms} scope={ev.scopes[question.id]} />
-      ) : (
-        <p className="muted small hint-line">Select a question above to read every arm&rsquo;s answer, what the judge credited, and the sources behind it.</p>
+      <ArmTable
+        title="Microsoft's comparison, rerun"
+        meta={
+          <>
+            {fmtInt(mainQs.length)} questions{ev.chatModel && <> · answers by <span className="num">{ev.chatModel}</span></>}
+            {ev.generatedAt && <> · {fmtDate(ev.generatedAt)}</>}
+          </>
+        }
+        arms={mainArms}
+        questions={ev.questions}
+        suite="main"
+        metrics={[M.correct, M.tokens, M.recall, M.precision, M.evidence, M.latency]}
+        byClass
+        categories={ev.categories}
+        note={<MicrosoftNote />}
+      />
+      <QuestionMatrix title="Answers per question" questions={mainQs} arms={mainArms} selected={question?.id ?? null} />
+      {question && inSuite(question, "main") ? detail : !question && hint}
+
+      {labArms.length > 0 && scopeQs.length > 0 && (
+        <section className="stack lab-section" aria-labelledby="lab-head">
+          <header className="section-head">
+            <h2 id="lab-head">Lab experiments: does picking the calls first help?</h2>
+            <p className="muted">
+              Not part of Microsoft&rsquo;s comparison. Questions that name a call (&ldquo;the January 2025 call&rdquo;) are answered from the
+              whole collection by the set-ups above. Here a model first maps the question to calls from a catalog of call dates, and
+              retrieval is limited to those transcripts, the way a person would set a filter. Each experiment sits beside the set-up it
+              narrows.
+            </p>
+          </header>
+          <ArmTable
+            title="Named-call questions"
+            meta={<>{fmtInt(scopeQs.length)} questions</>}
+            arms={labArms}
+            questions={ev.questions}
+            suite="scope"
+            metrics={[M.recall, M.precision, M.onCall, M.latency]}
+          />
+          <ScopeResolver ev={ev} />
+          <QuestionMatrix title="Recall per named-call question" questions={scopeQs} arms={labArms} selected={question?.id ?? null} showRecall />
+          {question && !inSuite(question, "main") && detail}
+        </section>
       )}
     </div>
   );
 }
 
-function AggregateTable({ ev }: { ev: EvalN }) {
-  const max = (key: keyof AggregateN) => Math.max(1, ...ev.arms.map((a) => Number(ev.aggregate[a.id]?.[key] ?? 0)));
-  const shown = METRICS.filter((m) => ev.arms.some((a) => ev.aggregate[a.id]?.[m.key] !== null && ev.aggregate[a.id]?.[m.key] !== undefined));
-  const present = new Set(ev.arms.flatMap((a) => Object.keys(ev.aggregate[a.id]?.byCategory ?? {})));
-  const categories = [...ev.categories.filter((c) => present.has(c)), ...[...present].filter((c) => !ev.categories.includes(c))];
-  const best = Math.max(...ev.arms.map((a) => ev.aggregate[a.id]?.recall ?? -1));
-  const groups = [...new Set(ev.arms.map((a) => a.group ?? ""))];
-  const cols = 2 + shown.length + categories.length;
+function MicrosoftNote() {
   return (
-    <Panel
-      title="Arms at a glance"
-      meta={
-        <>
-          {fmtInt(ev.questions.length)} questions{ev.chatModel && <> · answers by <span className="num">{ev.chatModel}</span></>}
-          {ev.generatedAt && <> · {fmtDate(ev.generatedAt)}</>}
-        </>
-      }
-      flush
-    >
+    <p className="panel-note small">
+      <strong>What Microsoft reported</strong> on its thematic example (&ldquo;AI demand outgrew infrastructure&rdquo;, also on Microsoft
+      earnings calls): evidence recall <span className="num">64.2% → 81.2% → 92.0%</span> and tokens{" "}
+      <span className="num">212,718 → 147,781 → 102,288</span> from RAG to RAG + Entities + Topics. Two differences here: recall is judged on
+      the answer, not the retrieved documents, and there are no negative-claim questions, because this graph&rsquo;s ontology has no
+      relationship that records something not happening. The graph set-ups ran a graph query on every question; open one to see it.
+    </p>
+  );
+}
+
+function ArmTable({
+  title,
+  meta,
+  note,
+  arms,
+  questions,
+  suite,
+  metrics,
+  byClass = false,
+  categories = [],
+}: {
+  title: string;
+  meta: React.ReactNode;
+  note?: React.ReactNode;
+  arms: EvalArm[];
+  questions: QuestionN[];
+  suite: string;
+  metrics: Metric[];
+  byClass?: boolean;
+  categories?: string[];
+}) {
+  const agg = useMemo(() => Object.fromEntries(arms.map((a) => [a.id, computeAggregate(questions, a.id, suite)])), [arms, questions, suite]);
+  const shown = metrics.filter((m) => arms.some((a) => agg[a.id]?.[m.key] !== null && agg[a.id]?.[m.key] !== undefined));
+  const present = new Set(byClass ? arms.flatMap((a) => Object.keys(agg[a.id]?.correctByCategory ?? {})) : []);
+  const cats = [...categories.filter((c) => present.has(c)), ...[...present].filter((c) => !categories.includes(c))];
+  const lead = shown[0]?.key;
+  const best = lead ? Math.max(...arms.map((a) => Number(agg[a.id]?.[lead] ?? -1))) : -1;
+  const max = (key: keyof AggregateN) => Math.max(1, ...arms.map((a) => Number(agg[a.id]?.[key] ?? 0)));
+  const groups = [...new Set(arms.map((a) => a.group ?? ""))];
+  const cols = 1 + shown.length + cats.length + 1;
+  return (
+    <Panel title={title} meta={meta} flush>
+      {note}
       <div className="table-scroll">
         <table className="table agg-table">
           <thead>
             <tr>
-              <th>Arm</th>
+              <th>Set-up</th>
               {shown.map((m) => (
                 <th key={m.key} className="metric-col" title={m.hint}>
                   {m.label}
                 </th>
               ))}
-              {categories.map((c) => (
-                <th key={c} className="right cat-col" title={`Mean recall on "${c}" questions`}>
+              {cats.map((c) => (
+                <th key={c} className="right cat-col" title={`Correct answers on "${c}" questions`}>
                   {c}
                 </th>
               ))}
-              <th className="right" title="Graph queries issued across all questions">
+              <th className="right" title="Graph queries the Knowledge Base ran across these questions">
                 GQL
               </th>
             </tr>
@@ -152,7 +242,7 @@ function AggregateTable({ ev }: { ev: EvalN }) {
           <tbody>
             {groups.map((g) => (
               <Fragment key={g || "arms"}>
-                {g && (
+                {g && groups.length > 1 && (
                   <tr className="group-row">
                     <td colSpan={cols}>
                       <span className="group-name">{g}</span>
@@ -160,17 +250,17 @@ function AggregateTable({ ev }: { ev: EvalN }) {
                     </td>
                   </tr>
                 )}
-                {ev.arms
+                {arms
                   .filter((a) => (a.group ?? "") === g)
                   .map((a) => {
-                    const agg = ev.aggregate[a.id];
+                    const ag = agg[a.id];
                     return (
                       <tr key={a.id}>
                         <td className="arm-cell">
                           <div className="arm-label">
                             {a.label}
-                            {agg?.recall !== null && agg?.recall === best && best > 0 && <Badge tone="teal">best recall</Badge>}
-                            {!!agg?.errors && <Badge tone="danger">{`${agg.errors} errors`}</Badge>}
+                            {lead && ag?.[lead] === best && best > 0 && <Badge tone="teal">{`best ${shown[0].label.toLowerCase()}`}</Badge>}
+                            {!!ag?.errors && <Badge tone="danger">{`${ag.errors} errors`}</Badge>}
                           </div>
                           <div className="arm-sub">
                             <code className="arm-id">{a.id}</code>
@@ -179,7 +269,7 @@ function AggregateTable({ ev }: { ev: EvalN }) {
                           {a.description && <p className="arm-desc">{a.description}</p>}
                         </td>
                         {shown.map((m) => {
-                          const v = agg?.[m.key] as number | null | undefined;
+                          const v = ag?.[m.key] as number | null | undefined;
                           const scale = m.kind === "share" ? 1 : max(m.key);
                           return (
                             <td key={m.key} className="metric-cell">
@@ -187,23 +277,28 @@ function AggregateTable({ ev }: { ev: EvalN }) {
                               {v !== null && v !== undefined && (
                                 <Bar value={v / scale} color={m.kind === "share" ? "var(--teal)" : "var(--ochre)"} title={m.hint} />
                               )}
-                              {m.key === "precision" && agg?.listsAnswered && (
-                                <span className="metric-sub" title="Complete-list questions the arm named anything for, and the unexpected items it named across them">
-                                  {agg.listsAnswered} answered · {fmtInt(agg.wrongItems ?? 0)} wrong
+                              {m.key === "correct" && ag?.mainQuestions ? (
+                                <span className="metric-sub">
+                                  {Math.round((v ?? 0) * ag.mainQuestions)} of {ag.mainQuestions}
+                                </span>
+                              ) : null}
+                              {m.key === "precision" && ag?.listsAnswered && (
+                                <span className="metric-sub" title="Complete-list questions the set-up named anything for, and the unexpected items it named across them">
+                                  {ag.listsAnswered} answered · {fmtInt(ag.wrongItems ?? 0)} wrong
                                 </span>
                               )}
                             </td>
                           );
                         })}
-                        {categories.map((c) => {
-                          const v = agg?.byCategory[c];
+                        {cats.map((c) => {
+                          const v = ag?.correctByCategory[c];
                           return (
                             <td key={c} className="num right heat-cell" style={{ background: heat(v) }}>
                               {fmtPct(v)}
                             </td>
                           );
                         })}
-                        <td className="num right">{fmtInt(agg?.graphQueries)}</td>
+                        <td className="num right">{fmtInt(ag?.graphQueries)}</td>
                       </tr>
                     );
                   })}
@@ -291,23 +386,35 @@ function ScopeResolver({ ev }: { ev: EvalN }) {
   );
 }
 
-function QuestionMatrix({ ev, selected }: { ev: EvalN; selected: string | null }) {
+function QuestionMatrix({
+  title,
+  questions,
+  arms,
+  selected,
+  showRecall = false,
+}: {
+  title: string;
+  questions: QuestionN[];
+  arms: EvalArm[];
+  selected: string | null;
+  showRecall?: boolean;
+}) {
   return (
-    <Panel title="Recall per question" meta="darker = more of the expected answer found" flush>
+    <Panel title={title} meta={showRecall ? "darker = more of the expected answer found" : "✓ fully right · darker = more of the expected answer found"} flush>
       <div className="table-scroll">
         <table className="table matrix">
           <thead>
             <tr>
               <th>Question</th>
-              {ev.arms.map((a) => (
-                <th key={a.id} className={`center arm-head${a.group === "Scope first" ? " scoped-head" : ""}`} title={[a.group, a.description].filter(Boolean).join(": ")}>
+              {arms.map((a) => (
+                <th key={a.id} className={`center arm-head${a.group === LAB ? " scoped-head" : ""}`} title={[a.group, a.description].filter(Boolean).join(": ")}>
                   {a.label}
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {ev.questions.map((q) => (
+            {questions.map((q) => (
               <tr
                 key={q.id}
                 className={q.id === selected ? "selected" : ""}
@@ -320,20 +427,31 @@ function QuestionMatrix({ ev, selected }: { ev: EvalN; selected: string | null }
                   </a>
                   <span className="q-tags">
                     {q.kind && <Badge>{q.kind}</Badge>}
-                    {q.completeList && <Badge title="The expected items are the full answer, so precision is scored too">complete list</Badge>}
-                    {q.wrongPremise && <Badge tone="ochre">wrong premise</Badge>}
+                    {q.completeList && <Badge title="The expected items are the full answer, so naming items that are not expected counts against it">complete list</Badge>}
+                    {q.wrongPremise && <Badge tone="ochre">false premise</Badge>}
                   </span>
                 </td>
-                {ev.arms.map((a) => {
+                {arms.map((a) => {
                   const r = q.results[a.id];
+                  const ok = r && !r.error && !showRecall ? isCorrect(q, r) : null;
                   return (
                     <td
                       key={a.id}
                       className="num center heat-cell"
                       style={{ background: heat(r?.error ? null : r?.recall) }}
-                      title={r?.sameAs ? `No calls picked, so this is ${r.sameAs}'s result` : undefined}
+                      title={r?.sameAs ? `No calls picked, so this is ${r.sameAs}'s result` : r && !r.error ? `recall ${fmtPct(r.recall)}` : undefined}
                     >
-                      {!r ? <span className="dim">—</span> : r.error ? <span className="danger-text">error</span> : fmtPct(r.recall)}
+                      {!r ? (
+                        <span className="dim">—</span>
+                      ) : r.error ? (
+                        <span className="danger-text">error</span>
+                      ) : ok !== null ? (
+                        <span className={ok ? "hit-mark" : undefined} aria-label={ok ? "correct" : "not fully correct"}>
+                          {ok ? "✓" : fmtPct(r.recall)}
+                        </span>
+                      ) : (
+                        fmtPct(r.recall)
+                      )}
                       {r?.sameAs && <span className="same-mark">=</span>}
                     </td>
                   );
@@ -395,7 +513,7 @@ function ScopeLine({ scope, expected }: { scope: ScopeN; expected?: string[] | n
   const who = scope.source === "user" ? "You picked" : "The resolver picked";
   return (
     <div className="scope-line">
-      <h4 className="label">Scope for the scope-first arms</h4>
+      <h4 className="label">Calls picked for the lab experiments</h4>
       <p className="small">
         {who} <span className="num strong">{scopeText(scope.calls)}</span>
         {scope.ms !== null && scope.source !== "user" && <span className="muted"> in {fmtMs(scope.ms)}</span>}
@@ -465,6 +583,7 @@ function ArmCard({
   for (const s of r.sources) byVia.set(s.via, (byVia.get(s.via) ?? 0) + 1);
   const sources = showAll ? r.sources : r.sources.slice(0, 12);
   const open = r.sources.find((s) => s.key === openSource);
+  const graphSources = r.sources.filter((s) => s.via === "graph" && s.gql && s.rows?.length);
 
   return (
     <article className="arm-card">
@@ -480,6 +599,7 @@ function ArmCard({
         <div className="arm-recall">
           <span className="num big">{r.error ? "—" : fmtPct(r.recall)}</span>
           <span className="label">recall</span>
+          {!r.error && r.correct !== null && (r.correct ? <Badge tone="teal">correct</Badge> : <Badge>not fully</Badge>)}
         </div>
       </header>
       {r.sameAs && (
@@ -518,9 +638,9 @@ function ArmCard({
               <dt>latency</dt>
               <dd className="num">{fmtMs(r.latencyMs)}</dd>
             </div>
-            <div>
-              <dt>grounding</dt>
-              <dd className="num">{fmtInt(r.groundingTokens)}</dd>
+            <div title="Grounding tokens plus the tokens the Knowledge Base reports">
+              <dt>tokens</dt>
+              <dd className="num">{fmtInt(r.totalTokens)}</dd>
             </div>
             {r.premiseHandled !== null && (
               <div>
@@ -562,6 +682,15 @@ function ArmCard({
             <p className="judge small">
               <span className="label">Judge</span> {r.judgeNotes}
             </p>
+          )}
+
+          {graphSources.length > 0 && (
+            <div className="arm-sec">
+              <h5 className="label">What the graph returned</h5>
+              {graphSources.map((s) => (
+                <AnswerGraph key={s.key} gql={s.gql!} rows={s.rows!} answer={r.answer} />
+              ))}
+            </div>
           )}
 
           {r.graphQueries.length > 0 && (
@@ -696,7 +825,7 @@ function ScopePicker({ mode, setMode, picked, setPicked }: { mode: ScopeMode; se
   return (
     <div className="scope-picker">
       <div className="scope-modes">
-        <span className="label">Scope for the scope-first arms</span>
+        <span className="label">Calls for the lab experiments</span>
         <div className="seg" role="radiogroup" aria-label="Scope">
           {(
             [
@@ -714,7 +843,7 @@ function ScopePicker({ mode, setMode, picked, setPicked }: { mode: ScopeMode; se
           {mode === "auto"
             ? "A model reads your question and the call catalog and picks the calls it means."
             : mode === "all"
-              ? "No filter: the scope-first arms return the same as their twins."
+              ? "No filter: each experiment returns the same as the set-up it narrows."
               : `${picked.size} ${picked.size === 1 ? "call" : "calls"} picked, as a person would in a filter.`}
         </span>
       </div>
@@ -758,6 +887,7 @@ function AskYourOwn({ arms }: { arms: EvalArm[] }) {
   const [question, setQuestion] = useState("");
   const [busy, setBusy] = useState(false);
   const [mode, setMode] = useState<ScopeMode>("auto");
+  const [lab, setLab] = useState(false);
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [result, setResult] = useState<
     { ok: true; arms: EvalArm[]; results: Record<string, ArmResultN>; scope: ScopeN | null } | { ok: false; status: number; error: string } | null
@@ -765,9 +895,9 @@ function AskYourOwn({ arms }: { arms: EvalArm[] }) {
 
   const ask = async () => {
     setBusy(true);
-    const body: Record<string, unknown> = { question };
-    if (mode === "all") body.calls = [];
-    if (mode === "pick") body.calls = [...picked];
+    const body: Record<string, unknown> = { question, lab };
+    if (lab && mode === "all") body.calls = [];
+    if (lab && mode === "pick") body.calls = [...picked];
     const res = await postJson<Record<string, unknown>>("/api/live/compare", body);
     if (res.ok) {
       const data = res.data;
@@ -783,10 +913,10 @@ function AskYourOwn({ arms }: { arms: EvalArm[] }) {
     } else setResult({ ok: false, status: res.status, error: res.error });
     setBusy(false);
   };
-  const ready = question.trim() && !busy && !(mode === "pick" && picked.size === 0);
+  const ready = question.trim() && !busy && !(lab && mode === "pick" && picked.size === 0);
 
   return (
-    <Panel title="Ask your own question" meta="live · runs all seven arms against the deployed indexes" className="live-panel">
+    <Panel title="Ask your own question" meta={`live · runs Microsoft's three set-ups and the search baselines${lab ? ", plus the lab experiments" : ""}`} className="live-panel">
       <div className="ask-row">
         <input
           className="input"
@@ -797,7 +927,7 @@ function AskYourOwn({ arms }: { arms: EvalArm[] }) {
           aria-label="Your question"
         />
         <button type="button" className="btn btn-primary" onClick={ask} disabled={!ready}>
-          {busy ? "Asking every arm…" : "Compare"}
+          {busy ? "Asking every set-up…" : "Compare"}
         </button>
       </div>
       <div className="examples">
@@ -808,7 +938,11 @@ function AskYourOwn({ arms }: { arms: EvalArm[] }) {
           </button>
         ))}
       </div>
-      <ScopePicker mode={mode} setMode={setMode} picked={picked} setPicked={setPicked} />
+      <label className="check lab-toggle small">
+        <input type="checkbox" checked={lab} onChange={(e) => setLab(e.target.checked)} /> Also run the lab experiments (pick the calls
+        first, then filter)
+      </label>
+      {lab && <ScopePicker mode={mode} setMode={setMode} picked={picked} setPicked={setPicked} />}
       {result && !result.ok && (
         result.status === 501 ? (
           <div className="notice">

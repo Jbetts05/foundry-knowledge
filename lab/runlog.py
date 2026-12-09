@@ -37,16 +37,21 @@ def console(text: str) -> None:
 
 
 @contextmanager
-def run(name: str, summary: str):
-    """Wrap a script's main body. Usage: `with run("03_upload_corpus", "Upload corpus") as log:`"""
+def run(name: str, summary: str, append: bool = False):
+    """Wrap a script's main body. Usage: `with run("03_upload_corpus", "Upload corpus") as log:`
+
+    append=True adds this run after the existing log (for partial re-runs) instead of replacing it.
+    """
     global _console
     RUNS.mkdir(exist_ok=True)
     path = RUNS / f"{name}.log"
     started = time.time()
-    with open(path, "w", encoding="utf-8") as fh:
+    with open(path, "a" if append and path.exists() else "w", encoding="utf-8") as fh:
         original = _console = sys.stdout
         sys.stdout = _Tee(original, fh)
         try:
+            if fh.tell():
+                print()
             print(f"# {name}: {summary}")
             print(f"# started {datetime.now(timezone.utc).isoformat(timespec='seconds')}")
             yield

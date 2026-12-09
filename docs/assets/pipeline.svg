@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-labelledby="t d">
   <title id="t">Foundry IQ graph lab pipeline</title>
-  <desc id="d">Earnings-call transcripts are uploaded to Blob storage. An ontology guides Azure AI Search managed ingestion, which splits, embeds and extracts triples into a chunk index and an entity graph. A topic graph is clustered from the chunk vectors. Seven retrieval arms, with and without the graph and with and without a scope step that picks the calls a question means, are compared in an explorer app.</desc>
+  <desc id="d">Earnings-call transcripts are uploaded to Blob storage. An ontology guides Azure AI Search managed ingestion, which splits, embeds and extracts triples into a chunk index and an entity graph. A topic graph is clustered from the chunk vectors. Microsoft's three knowledge-graph set-ups (RAG, RAG + Entities, RAG + Entities + Topics), two Search baselines and three scope-first lab experiments are compared in an explorer app.</desc>
   <style>
     .bg { fill: #f6f4ee; }
     .card { fill: #ffffff; stroke: #d3cdbf; stroke-width: 1; }
@@ -49,7 +49,7 @@
   <path class="band" d="M0 428 H1200 V456 a14 14 0 0 1 -14 14 H14 a14 14 0 0 1 -14 -14 Z"/>
 
   <text class="title" x="40" y="50">Foundry IQ graph lab</text>
-  <text class="sub" x="40" y="74">Nine numbered scripts take 49 Microsoft earnings calls to an entity graph, a topic graph and a side-by-side comparison with hybrid search.</text>
+  <text class="sub" x="40" y="74">Nine numbered scripts take 49 Microsoft earnings calls to an entity graph, a topic graph and a rerun of Microsoft's graph comparison.</text>
 
   <g>
     <path id="w1" class="wire" d="M190 245 H222"/>
@@ -162,7 +162,7 @@
   <!-- 08-09 compare -->
   <rect class="card" x="1022" y="165" width="140" height="160" rx="8"/>
   <text class="step" x="1036" y="190">08–09 · COMPARE</text>
-  <text class="h" x="1036" y="215">Graph vs hybrid</text>
+  <text class="h" x="1036" y="215">Graph vs RAG</text>
   <g transform="translate(1036 230)">
     <rect x="0" y="0" width="110" height="9" rx="4.5" fill="#efece3"/>
     <rect class="meter" x="0" y="0" width="96" height="9" rx="4.5" fill="#b7791f"/>
@@ -172,7 +172,7 @@
     <rect class="meter d4" x="0" y="32" width="84" height="9" rx="4.5" fill="#3b5bdb"/>
   </g>
   <text class="p" x="1036" y="290">explorer app</text>
-  <text class="num" x="1036" y="306">7 retrieval arms</text>
+  <text class="num" x="1036" y="306">8 set-ups</text>
 
   <g class="moving">
     <circle class="dot" r="4"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>

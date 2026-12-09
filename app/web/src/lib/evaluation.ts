@@ -39,6 +39,8 @@ export interface ArmResultN {
   answerMs: number | null;
   groundingTokens: number | null;
   kbTokens: number | null;
+  totalTokens: number | null;
+  correct: boolean | null;
   judgeNotes: string | null;
   scope: string | null;
   scopeMs: number | null;
@@ -66,12 +68,18 @@ export interface QuestionN {
   completeList: boolean;
   wrongPremise: boolean;
   hops: number | null;
+  suite: string[];
+  period: string | null;
   results: Record<string, ArmResultN>;
 }
 
 export interface AggregateN {
   questions: number | null;
   errors: number;
+  mainQuestions: number | null;
+  correct: number | null;
+  correctByCategory: Record<string, number | null>;
+  totalTokens: number | null;
   recall: number | null;
   precision: number | null;
   listsAnswered: string | null;
@@ -92,6 +100,7 @@ export interface EvalN {
   embeddingModel: string | null;
   arms: EvalArm[];
   categories: string[];
+  suites: Record<string, string[]>;
   questions: QuestionN[];
   scopes: Record<string, ScopeN>;
   aggregate: Record<string, AggregateN>;
@@ -153,6 +162,8 @@ export function normalizeResult(raw: unknown): ArmResultN {
     answerMs: num(r.answerMs),
     groundingTokens: num(r.groundingTokens),
     kbTokens: num(r.kbTokens),
+    totalTokens: num(r.totalTokens) ?? (num(r.groundingTokens) !== null || num(r.kbTokens) !== null ? (num(r.groundingTokens) ?? 0) + (num(r.kbTokens) ?? 0) : null),
+    correct: typeof r.correct === "boolean" ? r.correct : null,
     judgeNotes: str(r.judgeNotes),
     scope: str(r.scope),
     scopeMs: num(r.scopeMs),
@@ -184,15 +195,32 @@ function mean(values: (number | null)[]): number | null {
   return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
 }
 
-function computeAggregate(questions: QuestionN[], arm: string): AggregateN {
-  const cells = questions.filter((q) => q.results[arm]).map((q) => [q, q.results[arm]] as const);
+/** Fully right, as Microsoft counts it: every expected item, no wrong extras on a complete list, a false premise corrected. */
+export function isCorrect(q: QuestionN, r: ArmResultN): boolean {
+  if (r.correct !== null) return r.correct;
+  if (r.error || r.recall !== 1) return false;
+  if (q.completeList && (r.extra?.length ?? 0) > 0) return false;
+  if (q.wrongPremise && r.premiseHandled === false) return false;
+  return true;
+}
+
+const inMain = (q: QuestionN) => !q.suite.length || q.suite.includes("main");
+
+export function computeAggregate(questions: QuestionN[], arm: string, suite?: string): AggregateN {
+  const cells = questions.filter((q) => q.results[arm] && (!suite || q.suite.includes(suite))).map((q) => [q, q.results[arm]] as const);
   const ok = cells.filter(([, r]) => !r.error);
+  const main = ok.filter(([q]) => inMain(q));
+  const mainCats = [...new Set(main.map(([q]) => q.kind).filter((k): k is string => !!k))];
   const cats = [...new Set(ok.map(([q]) => q.kind).filter((k): k is string => !!k))];
   const premise = ok.filter(([q]) => q.wrongPremise).map(([, r]) => r.premiseHandled);
   const lists = ok.filter(([q]) => q.completeList).map(([, r]) => r);
   return {
     questions: cells.length,
     errors: cells.length - ok.length,
+    mainQuestions: main.length,
+    correct: mean(main.map(([q, r]) => (isCorrect(q, r) ? 1 : 0))),
+    correctByCategory: Object.fromEntries(mainCats.map((c) => [c, mean(main.filter(([q]) => q.kind === c).map(([q, r]) => (isCorrect(q, r) ? 1 : 0)))])),
+    totalTokens: mean(main.map(([, r]) => r.totalTokens)),
     recall: mean(ok.map(([, r]) => r.recall)),
     precision: mean(lists.map((r) => r.precision)),
     listsAnswered: lists.length ? `${lists.filter((r) => r.precision !== null).length}/${lists.length}` : null,
@@ -210,6 +238,9 @@ function computeAggregate(questions: QuestionN[], arm: string): AggregateN {
 
 function aggregateFrom(raw: unknown, fallback: AggregateN): AggregateN {
   if (!isObj(raw)) return fallback;
+  const correctByCat = isObj(raw.correctByCategory)
+    ? (Object.fromEntries(Object.entries(raw.correctByCategory).map(([k, v]) => [k, num(v)])) as Record<string, number | null>)
+    : fallback.correctByCategory;
   const byCat = isObj(raw.recallByCategory) ? (Object.fromEntries(Object.entries(raw.recallByCategory).map(([k, v]) => [k, num(v)])) as Record<string, number | null>) : fallback.byCategory;
   const value = (...keys: string[]) => {
     const v = num(pick(raw, ...keys));
@@ -218,6 +249,10 @@ function aggregateFrom(raw: unknown, fallback: AggregateN): AggregateN {
   return {
     questions: value("questions") ?? fallback.questions,
     errors: value("errors") ?? fallback.errors,
+    mainQuestions: value("mainQuestions") ?? fallback.mainQuestions,
+    correct: value("correct") ?? fallback.correct,
+    correctByCategory: correctByCat,
+    totalTokens: value("totalTokens", "meanTotalTokens") ?? fallback.totalTokens,
     recall: value("recall", "meanRecall") ?? fallback.recall,
     precision: value("precision", "meanPrecision") ?? fallback.precision,
     listsAnswered: str(raw.listsAnswered) ?? fallback.listsAnswered,
@@ -245,6 +280,8 @@ export function normalizeEval(raw: unknown): EvalN {
     completeList: Boolean(pick(q, "completeList", "complete_list")),
     wrongPremise: Boolean(pick(q, "wrongPremise", "wrong_premise")),
     hops: num(q.hops),
+    suite: strings(q.suite),
+    period: str(q.period),
     results: normalizeResults(q.results),
   }));
 
@@ -281,6 +318,7 @@ export function normalizeEval(raw: unknown): EvalN {
     embeddingModel: str(models.embedding),
     arms,
     categories,
+    suites: isObj(d.suites) ? (Object.fromEntries(Object.entries(d.suites).map(([k, v]) => [k, strings(v)])) as Record<string, string[]>) : {},
     questions,
     scopes,
     aggregate,

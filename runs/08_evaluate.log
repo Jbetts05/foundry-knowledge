@@ -1,33 +1,39 @@
-######## part 1 of 4: full run
-
 # 08_evaluate: Graph vs no graph on the same questions
-# started 2026-12-09T09:50:48+00:00
+# started 2026-12-09T15:16:25+00:00
 
 == Call catalog
    -> 49 calls, FY14 Q4 (2014-07-22) to FY26 Q4 (2026-07-29). The scope resolver reads this list; your own index would store these as filterable fields (fiscal_year, quarter, call_date) on every chunk.
 
 == Questions and arms
-   Q1   named calls       Who asked questions in the Microsoft FY24 Fourth Quarter Earnings Conference Call, and which executives answered each analyst's question?
-   Q2   named calls       Which investment firms and analysts asked questions in the Microsoft FY24 Fourth Quarter Earnings Conference Call?
-   Q3   named calls       Which analysts in the FY24 Fourth Quarter earnings call had their questions answered by Amy Hood only versus both Satya Nadella and Amy Hood?
-   Q4   named calls       Which products and AI platforms did Satya Nadella and Amy Hood discuss across the FY24 Fourth Quarter and FY25 First Quarter earnings calls?
-   Q5   wrong premise     Which analyst from Goldman Sachs asked about AWS acquiring GitHub during the FY24 Fourth Quarter earnings call?
-   L1   named calls       Which analysts asked questions in the Microsoft FY15 Fourth Quarter earnings call?
-   L2   whole collection  Across all of Microsoft's earnings calls in this collection, which analysts from Goldman Sachs asked questions?
-   L3   whole collection  Which firms have Karl Keirstead and Brent Thill each represented when asking questions on Microsoft's earnings calls?
-   L4   whole collection  Which three analysts asked questions on the largest number of Microsoft earnings calls in this collection?
-   L5   wrong premise     On which earnings call did Morgan Stanley's Keith Weiss first ask questions as a Goldman Sachs analyst?
-   L6   described period  Which analysts asked questions on Microsoft's January 2025 earnings call?
-   L7   described period  Who asked questions on the most recent earnings call in this collection, and which firm did each represent?
-   L8   described period  Which analysts asked questions on the earnings calls Microsoft held during calendar year 2024?
-   L9   whole collection  Which analysts asked about Microsoft's OpenAI relationship or investment on the earnings calls in this collection?
-   arm hybrid           [Out of the box, Documented: hybrid query + semantic ranker] One Search query: BM25 keywords + text-embedding-3-large vectors, fused and re-ranked by the semantic ranker. Top 10 chunks.
-   arm hybrid_topics    [Out of the box, Documented, preview: topicGraph on a vector query] The hybrid query with topicGraph 'balanced' on the vector query, so the vector candidates are spread across topics instead of crowding into one.
-   arm kb_plain         [Out of the box, Documented: Knowledge Base retrieve] Knowledge Base over a searchIndex knowledge source on the same chunk index: the model plans sub-queries and runs them, but there is no graph tool.
-   arm kb_graph         [Out of the box, Documented, preview: entity graph knowledge source. Adds the Foundry IQ plugin's retrievalInstructions and schema hint] Knowledge Base over the azureBlob knowledge source that owns the entity graph. The model can call graph_search (natural language -> GQL) as well as passage search.
-   arm hybrid_scoped    [Scope first, Documented: filter on a hybrid query. Adds the lab's scope resolver] The resolver picks the calls the question means; the hybrid query then runs with a blob_url filter to their transcripts. No graph: the 'would a metadata filter do?' control.
-   arm kb_plain_scoped  [Scope first, Documented: filterAddOn at query time. Adds the lab's scope resolver] The resolver picks the calls; the Knowledge Base then retrieves with filterAddOn on the searchIndex knowledge source, so every sub-query is limited to those transcripts.
-   arm graph_scoped     [Scope first, Lab extension: post-filter on triple provenance, as the Foundry IQ plugin's dataset profile does. Adds the lab's scope resolver] kb_graph, then a graph row is kept only if the resolved calls' own extracted triples state every relationship in its GQL between the row's names; those triples' chunks are attached as evidence. Graph knowledge sources reject filterAddOn, so this check runs after retrieval.
+   Q1   Direct lookup            main+scope Who asked questions in the Microsoft FY24 Fourth Quarter Earnings Conference Call, and which executives answered each analyst's question?
+   Q2   Direct lookup            main+scope Which investment firms and analysts asked questions in the Microsoft FY24 Fourth Quarter Earnings Conference Call?
+   Q3   Gaps and differences     main       Which analysts in the FY24 Fourth Quarter earnings call had their questions answered by Amy Hood only versus both Satya Nadella and Amy Hood?
+   Q4   Direct lookup            main       Which products and AI platforms did Satya Nadella and Amy Hood discuss across the FY24 Fourth Quarter and FY25 First Quarter earnings calls?
+   Q5   False premise            main       Which analyst from Goldman Sachs asked about AWS acquiring GitHub during the FY24 Fourth Quarter earnings call?
+   L1   Direct lookup            main+scope Which analysts asked questions in the Microsoft FY15 Fourth Quarter earnings call?
+   L2   Direct lookup            main       Across all of Microsoft's earnings calls in this collection, which analysts from Goldman Sachs asked questions?
+   L3   Shared connections       main       Which firms have Karl Keirstead and Brent Thill each represented when asking questions on Microsoft's earnings calls?
+   L4   Counting and calculating main       Which three analysts asked questions on the largest number of Microsoft earnings calls in this collection?
+   L5   False premise            main       On which earnings call did Morgan Stanley's Keith Weiss first ask questions as a Goldman Sachs analyst?
+   L6   Direct lookup            main+scope Which analysts asked questions on Microsoft's January 2025 earnings call?
+   L7   Direct lookup            main+scope Who asked questions on the most recent earnings call in this collection, and which firm did each represent?
+   L8   Direct lookup            scope      Which analysts asked questions on the earnings calls Microsoft held during calendar year 2024?
+   L9   Source tracing           main       Which analysts asked about Microsoft's OpenAI relationship or investment on the earnings calls in this collection?
+   L10  Counting and calculating main       Which investment firm had an analyst asking questions on the largest number of Microsoft earnings calls in this collection?
+   L11  Source tracing           main       On which Microsoft earnings calls did Brad Zelnick ask questions as a Credit Suisse analyst?
+   L12  Patterns and outliers    main       Which analysts asked questions on Microsoft's earnings calls while representing more than one investment firm over time?
+   L13  Shared connections       main       Which analysts asked questions on both the FY24 Fourth Quarter and the FY25 First Quarter earnings calls?
+   L14  Gaps and differences     main       Which analysts asked questions on the FY24 Fourth Quarter earnings call but not on the FY25 First Quarter call?
+   L15  Shared connections       main       Which investment firm have both Karl Keirstead and Brent Thill represented on Microsoft's earnings calls?
+   L16  Thematic                 main       How did Microsoft respond when demand for AI outgrew its datacenter capacity, and how did its expectation of when the constraint would end change from call to call?
+   arm kb_plain         [Microsoft's comparison, Documented: Knowledge Base retrieve] A Knowledge Base over a searchIndex knowledge source on the chunk index: the model plans sub-queries and runs hybrid + semantic-ranker searches. No graph. Microsoft's baseline.
+   arm kb_graph         [Microsoft's comparison, Documented, preview: entity graph knowledge source. Adds the Foundry IQ plugin's retrievalInstructions and schema hint] The Knowledge Base over the azureBlob knowledge source that owns the entity graph. The model can call graph_search (natural language -> GQL over extracted entities and relationships) as well as passage search.
+   arm kb_graph_topics  [Microsoft's comparison, Documented, preview: entity graph + topicGraph on the knowledge source] RAG + Entities with topicGraph 'balanced' on the knowledge source, so passage candidates are spread across topics instead of crowding into one. Microsoft's best set-up for thematic questions.
+   arm hybrid           [Search baselines, Documented: hybrid query + semantic ranker] One Search query: BM25 keywords + text-embedding-3-large vectors, fused and re-ranked by the semantic ranker. Top 10 chunks. No Knowledge Base, no planning.
+   arm hybrid_topics    [Search baselines, Documented, preview: topicGraph on a vector query] The hybrid query with topicGraph 'balanced' on the vector query.
+   arm hybrid_scoped    [Lab experiments, Documented: filter on a hybrid query. Adds the lab's scope resolver] The resolver picks the calls the question means; the hybrid query then runs with a filter on their transcripts. The 'would a metadata filter do?' control.
+   arm kb_plain_scoped  [Lab experiments, Documented: filterAddOn at query time. Adds the lab's scope resolver] The resolver picks the calls; the Knowledge Base then retrieves with filterAddOn on the searchIndex knowledge source, so every sub-query is limited to those transcripts.
+   arm graph_scoped     [Lab experiments, Lab extension: post-filter on triple provenance, as the Foundry IQ plugin's dataset profile does. Adds the lab's scope resolver] RAG + Entities, then a graph row is kept only if the resolved calls' own extracted triples state every relationship in its GQL between the row's names. Graph knowledge sources reject filterAddOn, so this check runs after retrieval.
 
 == Comparison resources
    GET /knowledgesources('ks-earnings-plain')
@@ -40,575 +46,581 @@
    <- HTTP 200
    -> kb-earnings-graph already matches; leaving it. retrievalInstructions tell the planner when graph_search is the right tool.
 
-== Run 14 questions x 7 arms (3 questions at a time)
+== Run 21 questions, 121 question-arm pairs (3 questions at a time)
    -> Each arm retrieves; the same prompt and model answer; a judge marks each expected item.
-   -> Scope-first arms ask the resolver which calls the question is about (once per question), then filter to those transcripts. When it says 'whole collection' they reuse their twin's result.
+   -> Lab experiments ask the resolver which calls the question is about (once per question), then filter to those transcripts. When it says 'whole collection' they reuse their twin's result.
    -> Each question is saved as soon as it finishes, so an interrupted run keeps its progress.
+   ... HTTP 429, retrying in 2s
+   ... HTTP 429, retrying in 4s
+   ... HTTP 429, retrying in 2s
+   ... HTTP 429, retrying in 4s
+   ... HTTP 429, retrying in 8s
+   ... HTTP 429, retrying in 16s
+   ... HTTP 429, retrying in 2s
+   Q3 done (1/21), saved
+   Q2 done (2/21), saved
+   Q1 done (3/21), saved
+   ... HTTP 429, retrying in 2s
    ... HTTP 502, retrying in 2s
    ... HTTP 429, retrying in 4s
+   ... HTTP 429, retrying in 2s
+   ... HTTP 429, retrying in 2s
+   ... HTTP 429, retrying in 2s
+   ... HTTP 429, retrying in 4s
+   ... HTTP 429, retrying in 2s
+   ... HTTP 429, retrying in 4s
+   ... HTTP 429, retrying in 8s
+   L1 done (4/21), saved
+   Q4 done (5/21), saved
+   Q5 done (6/21), saved
+   ... HTTP 429, retrying in 2s
+   ... HTTP 429, retrying in 4s
+   ... HTTP 429, retrying in 8s
+   ... HTTP 502, retrying in 2s
+   ... HTTP 502, retrying in 2s
+   ... HTTP 429, retrying in 4s
+   ... HTTP 429, retrying in 4s
    ... HTTP 502, retrying in 8s
-   ... HTTP 502, retrying in 16s
-   Q2 done (1/14), saved
-   Q1 done (2/14), saved
-   Q3 done (3/14), saved
-   Q4 done (4/14), saved
-   Q5 done (5/14), saved
+   ... HTTP 429, retrying in 2s
+   ... HTTP 429, retrying in 16s
+   ... HTTP 502, retrying in 32s
+   L3 done (7/21), saved
+   L4 done (8/21), saved
    ... HTTP 429, retrying in 2s
    ... HTTP 429, retrying in 2s
    ... HTTP 502, retrying in 4s
    ... HTTP 429, retrying in 8s
-   ... HTTP 429, retrying in 16s
-   ... HTTP 429, retrying in 2s
-   ... HTTP 429, retrying in 32s
-   L2 done (6/14), saved
-   ... HTTP 429, retrying in 2s
+   ... HTTP 502, retrying in 16s
+   L2 done (9/21), saved
+   ... HTTP 502, retrying in 32s
    ... HTTP 429, retrying in 2s
    ... HTTP 429, retrying in 4s
-   ... HTTP 429, retrying in 4s
-   L4 done (7/14), saved
-   L1 done (8/14), saved
-   L5 done (9/14), saved
-   L6 done (10/14), saved
-   ... HTTP 429, retrying in 2s
-   L3 done (11/14), saved
+   ... HTTP 429, retrying in 8s
+   L6 done (10/21), saved
    ... HTTP 502, retrying in 2s
-   L7 done (12/14), saved
    ... HTTP 429, retrying in 4s
-   L9 done (13/14), saved
-   L8 done (14/14), saved
+   L7 done (11/21), saved
+   ... HTTP 429, retrying in 2s
+   L5 done (12/21), saved
+   ... ConnectTimeout, retrying in 2s
+   L8 done (13/21), saved
+   ... HTTP 429, retrying in 2s
+   ... HTTP 429, retrying in 4s
+   ... HTTP 429, retrying in 2s
+   ... HTTP 429, retrying in 2s
+   ... HTTP 502, retrying in 4s
+   ... HTTP 429, retrying in 4s
+   ... HTTP 429, retrying in 8s
+   ... HTTP 429, retrying in 8s
+   ... HTTP 429, retrying in 16s
+   L9 done (14/21), saved
+   L10 done (15/21), saved
+   ... HTTP 502, retrying in 2s
+   ... HTTP 502, retrying in 2s
+   L11 done (16/21), saved
+   ... HTTP 429, retrying in 2s
+   L13 done (17/21), saved
+   L12 done (18/21), saved
+   ... HTTP 429, retrying in 2s
+   ... HTTP 429, retrying in 4s
+   ... HTTP 429, retrying in 8s
+   L14 done (19/21), saved
+   L16 done (20/21), saved
+   L15 FAILED: ReadTimeout: HTTPSConnectionPool(host='srch-fiqgraph-05e3fa.search.windows.net', port=443): Read timed out. (read timeout=300)
 
-== Q1 [named calls] Who asked questions in the Microsoft FY24 Fourth Quarter Earnings Conference Call, and which executives answered each analyst's question?
-   scope OK    ['FY24Q4']  (1.4s) The question explicitly names Microsoft’s FY24 fourth-quarter earnings conference call.
-   hybrid           recall 0.20  precision 0.40    6.6s  grounding   3963 tok  kb      0 tok  sources {'search': 10}
-                    transcripts FY14Q4, FY15Q1, FY15Q3, FY15Q4, FY16Q2, FY16Q4, FY17Q1, FY17Q4 ...
-                    missed: Keith Weiss, Mark Moerdler, Kash Rangan, Brent Thill, Karl Keirstead, Brad Zelnick, Mark Murphy, Keith Bachman
-                    extra:  Brett Iversen, Alice Jolla, Keith Dolliver
-   hybrid_topics    recall 0.00  precision 0.00    6.0s  grounding   4005 tok  kb      0 tok  sources {'search': 10}
-                    transcripts FY14Q4, FY15Q3, FY16Q4, FY17Q4, FY18Q2, FY18Q4, FY20Q1, FY20Q2 ...
-                    missed: Keith Weiss, Mark Moerdler, Kash Rangan, Brent Thill, Karl Keirstead, Brad Zelnick, Mark Murphy, Keith Bachman, Satya Nadella, Amy Hood
-                    extra:  Alice Jolla, Keith Dolliver, Brett Iversen
-   kb_plain         recall 0.20  precision 0.50    5.3s  grounding  18394 tok  kb  56005 tok  sources {'search': 48}
+== Q1 [Direct lookup] Who asked questions in the Microsoft FY24 Fourth Quarter Earnings Conference Call, and which executives answered each analyst's question?
+   scope OK    ['FY24Q4']  (3.2s) The question explicitly refers to Microsoft's FY24 fourth-quarter earnings conference call.
+   kb_plain         wrong   recall 0.20  precision 1.00   10.5s  grounding  17171 tok  kb  55886 tok  sources {'search': 45}
                     transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY16Q2, FY16Q3, FY16Q4 ...
                     missed: Keith Weiss, Mark Moerdler, Kash Rangan, Brent Thill, Karl Keirstead, Brad Zelnick, Mark Murphy, Keith Bachman
-                    extra:  Alice Jolla, Keith Dolliver
-   kb_graph         recall 0.70  precision 0.70   25.4s  grounding  31144 tok  kb   1459 tok  sources {'graph': 1, 'search': 60, 'graph-provenance': 10}
-                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY16Q1, FY16Q2, FY16Q4 ...
-                    GQL [Success] MATCH (answerer:`Person`)-[r:`answeredQuestionFrom`]->(asker:`Person`) RETURN DISTINCT asker.name AS question_asker, asker.jobTitle AS asker_role, answerer.name
-                    missed: Kash Rangan, Mark Murphy, Keith Bachman
-                    extra:  Michael Turrin, Raimo Lenschow, Walter Pritchard
-   hybrid_scoped    recall 1.00  precision 0.56   12.4s  grounding   4474 tok  kb      0 tok  sources {'search': 10}
-                    transcripts FY24Q4  scope: FY24Q4
-                    extra:  Morgan Stanley, Bernstein Research, Goldman Sachs, Jefferies, UBS, Deutsche Bank, BMO, Microsoft
-   kb_plain_scoped  recall 1.00  precision 0.53    9.8s  grounding  12279 tok  kb  37556 tok  sources {'search': 29}
-                    transcripts FY24Q4
-                    extra:  Morgan Stanley, Bernstein Research, Goldman Sachs, Jefferies, UBS, Deutsche Bank, J.P. Morgan, BMO, Brett Iversen
-   graph_scoped     recall 1.00  precision 0.59   13.1s  grounding   5191 tok  kb   1459 tok  sources {'graph': 1, 'search': 1, 'graph-provenance': 9}
-                    transcripts FY24Q4  scope: FY24Q4
-                    GQL [Success] MATCH (answerer:`Person`)-[r:`answeredQuestionFrom`]->(asker:`Person`) RETURN DISTINCT asker.name AS question_asker, asker.jobTitle AS asker_role, answerer.name
-                        scoped: kept 14 of 92 rows: every relationship (answeredQuestionFrom) stated in FY24Q4
-                    extra:  Morgan Stanley, Bernstein Research, Goldman Sachs, UBS, Deutsche Bank, J.P. Morgan, BMO
-
-== Q2 [named calls] Which investment firms and analysts asked questions in the Microsoft FY24 Fourth Quarter Earnings Conference Call?
-   scope OK    ['FY24Q4']  (16.3s) The question explicitly names the Microsoft FY24 fourth-quarter earnings conference call.
-   hybrid           recall 0.12  precision 1.00    5.5s  grounding   3919 tok  kb      0 tok  sources {'search': 10}
-                    transcripts FY14Q4, FY15Q1, FY15Q3, FY15Q4, FY16Q4, FY17Q4, FY18Q4, FY20Q3 ...
-                    missed: Bernstein Research (Mark Moerdler), Goldman Sachs (Kash Rangan), Jefferies (Brent Thill), UBS (Karl Keirstead), Deutsche Bank (Brad Zelnick), JP Morgan (Mark Murphy), BMO (Keith Bachman)
-   hybrid_topics    recall 0.00    6.0s  grounding   3660 tok  kb      0 tok  sources {'search': 10}
-                    transcripts FY16Q4, FY17Q1, FY17Q3, FY18Q2, FY20Q3, FY20Q4, FY22Q3, FY24Q3 ...
-                    missed: Morgan Stanley (Keith Weiss), Bernstein Research (Mark Moerdler), Goldman Sachs (Kash Rangan), Jefferies (Brent Thill), UBS (Karl Keirstead), Deutsche Bank (Brad Zelnick), JP Morgan (Mark Murphy), BMO
-   kb_plain         recall 0.00    5.3s  grounding  23823 tok  kb  55968 tok  sources {'search': 62}
+   kb_graph         wrong   recall 0.20  precision 1.00   26.0s  grounding  32024 tok  kb   1462 tok  sources {'graph': 1, 'search': 62, 'graph-provenance': 10}
                     transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY16Q1, FY16Q2, FY16Q3 ...
+                    GQL [Success] MATCH (answerer:`Person`)-[r:`answeredQuestionFrom`]->(asker:`Person`) RETURN answerer.name AS answerer_name, answerer.jobTitle AS answerer_role, asker.name AS 
+                    missed: Keith Weiss, Mark Moerdler, Kash Rangan, Brent Thill, Mark Murphy, Keith Bachman, Satya Nadella, Amy Hood
+   kb_graph_topics  wrong   recall 0.70  precision 0.70   24.0s  grounding   6413 tok  kb   1397 tok  sources {'graph': 1, 'graph-provenance': 10}
+                    transcripts FY16Q1, FY17Q4, FY18Q3, FY18Q4, FY19Q2, FY20Q1, FY21Q4, FY22Q1 ...
+                    GQL [Success] MATCH (executive:`Person`)-[r:`answeredQuestionFrom`]->(analyst:`Person`) RETURN analyst.name AS analyst, executive.name AS executive
+                    missed: Karl Keirstead, Brad Zelnick, Mark Murphy
+                    extra:  Brad Reback, Kirk Materne, Raimo Lenschow
+   hybrid           wrong   recall 0.00    4.8s  grounding   3963 tok  kb      0 tok  sources {'search': 10}
+                    transcripts FY14Q4, FY15Q1, FY15Q3, FY15Q4, FY16Q2, FY16Q4, FY17Q1, FY17Q4 ...
+                    missed: Keith Weiss, Mark Moerdler, Kash Rangan, Brent Thill, Karl Keirstead, Brad Zelnick, Mark Murphy, Keith Bachman, Satya Nadella, Amy Hood
+   hybrid_topics    wrong   recall 0.20  precision 1.00    6.9s  grounding   4005 tok  kb      0 tok  sources {'search': 10}
+                    transcripts FY14Q4, FY15Q3, FY16Q4, FY17Q4, FY18Q2, FY18Q4, FY20Q1, FY20Q2 ...
+                    missed: Keith Weiss, Mark Moerdler, Kash Rangan, Brent Thill, Karl Keirstead, Brad Zelnick, Mark Murphy, Keith Bachman
+   hybrid_scoped    CORRECT recall 1.00  precision 1.00   11.3s  grounding   4474 tok  kb      0 tok  sources {'search': 10}
+                    transcripts FY24Q4  scope: FY24Q4
+   kb_plain_scoped  CORRECT recall 1.00  precision 1.00   22.6s  grounding  12704 tok  kb  35089 tok  sources {'search': 30}
+                    transcripts FY24Q4  scope: FY24Q4
+   graph_scoped     CORRECT recall 1.00  precision 1.00   18.8s  grounding   5257 tok  kb   1462 tok  sources {'graph': 1, 'search': 1, 'graph-provenance': 9}
+                    transcripts FY24Q4  scope: FY24Q4
+                    GQL [Success] MATCH (answerer:`Person`)-[r:`answeredQuestionFrom`]->(asker:`Person`) RETURN answerer.name AS answerer_name, answerer.jobTitle AS answerer_role, asker.name AS 
+                        scoped: kept 14 of 92 rows: every relationship (answeredQuestionFrom) stated in FY24Q4
+
+== Q2 [Direct lookup] Which investment firms and analysts asked questions in the Microsoft FY24 Fourth Quarter Earnings Conference Call?
+   scope OK    ['FY24Q4']  (1.2s) The question explicitly names the Microsoft FY24 fourth-quarter earnings call.
+   kb_plain         wrong   recall 0.12  precision 1.00    9.5s  grounding  24715 tok  kb  55621 tok  sources {'search': 65}
+                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY16Q1, FY16Q3, FY16Q4 ...
+                    missed: Bernstein Research (Mark Moerdler), Goldman Sachs (Kash Rangan), Jefferies (Brent Thill), UBS (Karl Keirstead), Deutsche Bank (Brad Zelnick), JP Morgan (Mark Murphy), BMO (Keith Bachman)
+   kb_graph         wrong   recall 0.00   14.0s  grounding  29542 tok  kb   1457 tok  sources {'graph': 1, 'search': 53, 'graph-provenance': 10}
+                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY16Q1, FY16Q2, FY16Q3 ...
+                    GQL [Success] MATCH (analyst:`Person`)<-[answer:`answeredQuestionFrom`]-(executive:`Person`), (analyst)-[employment:`worksFor`]->(organization:`Organization`) RETURN DISTINCT
                     missed: Morgan Stanley (Keith Weiss), Bernstein Research (Mark Moerdler), Goldman Sachs (Kash Rangan), Jefferies (Brent Thill), UBS (Karl Keirstead), Deutsche Bank (Brad Zelnick), JP Morgan (Mark Murphy), BMO
-   kb_graph         recall 0.25  precision 0.50   14.7s  grounding  26596 tok  kb   1457 tok  sources {'graph': 1, 'search': 51, 'graph-provenance': 10}
+   kb_graph_topics  wrong   recall 0.25  precision 0.29   51.4s  grounding  40308 tok  kb   1467 tok  sources {'graph': 1, 'search': 88, 'graph-provenance': 9}
                     transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY16Q1, FY16Q2, FY16Q3 ...
                     GQL [Success] MATCH (executive:`Person`)<-[:`answeredQuestionFrom`]-(analyst:`Person`)-[:`worksFor`]->(organization:`Organization`) RETURN DISTINCT analyst.name AS analyst_na
                     missed: Bernstein Research (Mark Moerdler), Goldman Sachs (Kash Rangan), Jefferies (Brent Thill), Deutsche Bank (Brad Zelnick), JP Morgan (Mark Murphy), BMO (Keith Bachman)
-                    extra:  Karl Keirstead — Deutsche Bank, Karl Keirstead — Morgan Stanley
-   hybrid_scoped    recall 0.75  precision 1.00   21.8s  grounding   4432 tok  kb      0 tok  sources {'search': 10}
+                    extra:  Mark Moerdler — Jefferies, Mark Moerdler — AllianceBernstein, Mark Moerdler — Wells Fargo, Karl Keirstead — Deutsche Bank, Karl Keirstead — Morgan Stanley
+   hybrid           wrong   recall 0.00    3.9s  grounding   3919 tok  kb      0 tok  sources {'search': 10}
+                    transcripts FY14Q4, FY15Q1, FY15Q3, FY15Q4, FY16Q4, FY17Q4, FY18Q4, FY20Q3 ...
+                    missed: Morgan Stanley (Keith Weiss), Bernstein Research (Mark Moerdler), Goldman Sachs (Kash Rangan), Jefferies (Brent Thill), UBS (Karl Keirstead), Deutsche Bank (Brad Zelnick), JP Morgan (Mark Murphy), BMO
+   hybrid_topics    wrong   recall 0.00    5.8s  grounding   3660 tok  kb      0 tok  sources {'search': 10}
+                    transcripts FY16Q4, FY17Q1, FY17Q3, FY18Q2, FY20Q3, FY20Q4, FY22Q3, FY24Q3 ...
+                    missed: Morgan Stanley (Keith Weiss), Bernstein Research (Mark Moerdler), Goldman Sachs (Kash Rangan), Jefferies (Brent Thill), UBS (Karl Keirstead), Deutsche Bank (Brad Zelnick), JP Morgan (Mark Murphy), BMO
+   hybrid_scoped    wrong   recall 0.75  precision 1.00    7.4s  grounding   4432 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY24Q4  scope: FY24Q4
                     missed: Jefferies (Brent Thill), JP Morgan (Mark Murphy)
-   kb_plain_scoped  recall 1.00  precision 1.00   22.2s  grounding  12699 tok  kb  31294 tok  sources {'search': 30}
-                    transcripts FY24Q4
-   graph_scoped     recall 0.75  precision 1.00   36.5s  grounding   4878 tok  kb   1457 tok  sources {'graph': 1, 'search': 1, 'graph-provenance': 9}
+   kb_plain_scoped  wrong   recall 0.88  precision 1.00   11.2s  grounding  10616 tok  kb  26741 tok  sources {'search': 25}
                     transcripts FY24Q4  scope: FY24Q4
-                    GQL [Success] MATCH (executive:`Person`)<-[:`answeredQuestionFrom`]-(analyst:`Person`)-[:`worksFor`]->(organization:`Organization`) RETURN DISTINCT analyst.name AS analyst_na
-                        scoped: kept 13 of 106 rows: every relationship (answeredQuestionFrom, worksFor) stated in FY24Q4
-                    missed: Deutsche Bank (Brad Zelnick), JP Morgan (Mark Murphy)
+                    missed: JP Morgan (Mark Murphy)
+   graph_scoped     CORRECT recall 1.00  precision 1.00   13.7s  grounding   5452 tok  kb   1457 tok  sources {'graph': 1, 'search': 1, 'graph-provenance': 10}
+                    transcripts FY24Q4  scope: FY24Q4
+                    GQL [Success] MATCH (analyst:`Person`)<-[answer:`answeredQuestionFrom`]-(executive:`Person`), (analyst)-[employment:`worksFor`]->(organization:`Organization`) RETURN DISTINCT
+                        scoped: kept 16 of 156 rows: every relationship (answeredQuestionFrom, worksFor) stated in FY24Q4
 
-== Q3 [named calls] Which analysts in the FY24 Fourth Quarter earnings call had their questions answered by Amy Hood only versus both Satya Nadella and Amy Hood?
-   scope OK    ['FY24Q4']  (39.1s) The question explicitly refers to the FY24 fourth-quarter earnings call.
-   hybrid           recall 0.00    5.8s  grounding   3888 tok  kb      0 tok  sources {'search': 10}
+== Q3 [Gaps and differences] Which analysts in the FY24 Fourth Quarter earnings call had their questions answered by Amy Hood only versus both Satya Nadella and Amy Hood?
+   kb_plain         wrong   recall 0.00    9.2s  grounding  21713 tok  kb  36255 tok  sources {'search': 60}
+                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY16Q1, FY16Q2, FY16Q3 ...
+                    missed: Amy Hood only: Brent Thill, Karl Keirstead, Satya Nadella and Amy Hood: Keith Weiss, Mark Moerdler, Kash Rangan, Brad Zelnick, Keith Bachman, Satya Nadella only: Mark Murphy
+   kb_graph         wrong   recall 0.33   41.5s  grounding   6357 tok  kb   1426 tok  sources {'graph': 1, 'graph-provenance': 10}
+                    transcripts FY15Q2, FY16Q3, FY16Q4, FY17Q4, FY19Q3, FY19Q4, FY20Q1, FY21Q2
+                    GQL [Success] MATCH (analyst:`Person`)<-[r:`answeredQuestionFrom`]-(amy:`Person`)
+WHERE amy.name = 'AMY HOOD'
+  AND NOT EXISTS { (analyst)<-[r2:`answeredQuestionFrom`]-(other
+                    missed: Satya Nadella and Amy Hood: Keith Weiss, Mark Moerdler, Kash Rangan, Brad Zelnick, Keith Bachman, Satya Nadella only: Mark Murphy
+   kb_graph_topics  wrong   recall 0.33   70.0s  grounding   5636 tok  kb   1420 tok  sources {'graph': 1, 'graph-provenance': 10}
+                    transcripts FY14Q4, FY16Q1, FY16Q2, FY17Q2, FY18Q1, FY18Q3, FY18Q4, FY19Q2 ...
+                    GQL [Success] MATCH (amy:`Person`)-[:`answeredQuestionFrom`]->(analyst:`Person`)
+WHERE amy.name = 'AMY HOOD' AND NOT EXISTS { (satya:`Person`)-[:`answeredQuestionFrom`]->(ana
+                    missed: Amy Hood only: Brent Thill, Karl Keirstead, Satya Nadella only: Mark Murphy
+   hybrid           wrong   recall 0.00    7.3s  grounding   3888 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY14Q4, FY15Q3, FY15Q4, FY16Q4, FY17Q4, FY18Q4, FY22Q3, FY22Q4 ...
                     missed: Amy Hood only: Brent Thill, Karl Keirstead, Satya Nadella and Amy Hood: Keith Weiss, Mark Moerdler, Kash Rangan, Brad Zelnick, Keith Bachman, Satya Nadella only: Mark Murphy
-   hybrid_topics    recall 0.00    5.5s  grounding   4291 tok  kb      0 tok  sources {'search': 10}
+   hybrid_topics    wrong   recall 0.00    4.8s  grounding   4291 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY15Q3, FY15Q4, FY16Q4, FY18Q2, FY18Q4, FY20Q4, FY24Q1, FY24Q4
                     missed: Amy Hood only: Brent Thill, Karl Keirstead, Satya Nadella and Amy Hood: Keith Weiss, Mark Moerdler, Kash Rangan, Brad Zelnick, Keith Bachman, Satya Nadella only: Mark Murphy
-   kb_plain         recall 0.00    4.7s  grounding  21288 tok  kb  36223 tok  sources {'search': 59}
-                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY16Q1, FY16Q2, FY16Q3 ...
-                    missed: Amy Hood only: Brent Thill, Karl Keirstead, Satya Nadella and Amy Hood: Keith Weiss, Mark Moerdler, Kash Rangan, Brad Zelnick, Keith Bachman, Satya Nadella only: Mark Murphy
-   kb_graph         recall 0.67  139.5s  grounding   5593 tok  kb   1420 tok  sources {'graph': 1, 'graph-provenance': 10}
-                    transcripts FY14Q4, FY16Q1, FY17Q2, FY18Q1, FY18Q3, FY18Q4, FY19Q2, FY19Q4 ...
-                    GQL [Success] MATCH (analyst:`Person`)<-[:`answeredQuestionFrom`]-(amy:`Person`)
-WHERE amy.name = 'AMY HOOD' AND NOT EXISTS { (satya:`Person` WHERE satya.name = 'SATYA NADELL
-                    missed: Satya Nadella only: Mark Murphy
-   hybrid_scoped    recall 0.67   44.7s  grounding   4557 tok  kb      0 tok  sources {'search': 10}
-                    transcripts FY24Q4  scope: FY24Q4
-                    missed: Satya Nadella only: Mark Murphy
-   kb_plain_scoped  recall 1.00   52.7s  grounding  11893 tok  kb  34788 tok  sources {'search': 28}
-                    transcripts FY24Q4
-   graph_scoped     recall 0.33  162.0s  grounding   4639 tok  kb   1420 tok  sources {'graph': 1, 'graph-provenance': 9}
-                    transcripts FY24Q4  scope: FY24Q4
-                    GQL [Success] MATCH (analyst:`Person`)<-[:`answeredQuestionFrom`]-(amy:`Person`)
-WHERE amy.name = 'AMY HOOD' AND NOT EXISTS { (satya:`Person` WHERE satya.name = 'SATYA NADELL
-                        scoped: kept 7 of 27 rows: every relationship (answeredQuestionFrom) stated in FY24Q4
-                    missed: Amy Hood only: Brent Thill, Karl Keirstead, Satya Nadella only: Mark Murphy
 
-== Q4 [named calls] Which products and AI platforms did Satya Nadella and Amy Hood discuss across the FY24 Fourth Quarter and FY25 First Quarter earnings calls?
-   scope OK    ['FY24Q4', 'FY25Q1']  (2.6s) The question explicitly names the FY24 fourth-quarter and FY25 first-quarter earnings calls.
-   hybrid           recall 0.00    5.0s  grounding   4168 tok  kb      0 tok  sources {'search': 10}
+== Q4 [Direct lookup] Which products and AI platforms did Satya Nadella and Amy Hood discuss across the FY24 Fourth Quarter and FY25 First Quarter earnings calls?
+   kb_plain         wrong   recall 0.17   43.8s  grounding  29695 tok  kb  55518 tok  sources {'search': 79}
+                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY16Q1, FY16Q3, FY17Q1 ...
+                    missed: GitHub Copilot, Microsoft 365 Copilot, Dynamics 365, Power Platform, Fabric
+   kb_graph         wrong   recall 0.50   29.2s  grounding  39778 tok  kb   1487 tok  sources {'graph': 1, 'search': 76, 'graph-provenance': 10}
+                    transcripts FY14Q4, FY15Q2, FY15Q3, FY15Q4, FY16Q1, FY16Q2, FY16Q3, FY16Q4 ...
+                    GQL [Success] MATCH (p:`Person`)-[r:`discussed`]->(product:`Product`) WHERE p.name IN ['SATYA NADELLA', 'AMY HOOD'] RETURN DISTINCT p.name AS speaker, product.name AS product
+                    missed: Dynamics 365, Power Platform, Fabric
+   kb_graph_topics  CORRECT recall 1.00   32.1s  grounding  46546 tok  kb   1494 tok  sources {'graph': 1, 'search': 87, 'graph-provenance': 10}
+                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q4, FY16Q1, FY16Q2, FY16Q3, FY16Q4 ...
+                    GQL [Success] MATCH (p:`Person`)-[r:`discussed`]->(pr:`Product`) WHERE LOWER(p.name) IN ['satya nadella', 'amy hood'] RETURN DISTINCT p.name AS speaker, pr.name AS product OR
+   hybrid           wrong   recall 0.00    7.0s  grounding   4168 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY22Q1, FY23Q3, FY23Q4, FY24Q1, FY24Q2, FY25Q2, FY25Q3, FY26Q1 ...
                     missed: Microsoft Azure, GitHub Copilot, Microsoft 365 Copilot, Dynamics 365, Power Platform, Fabric
-   hybrid_topics    recall 0.00    5.5s  grounding   4234 tok  kb      0 tok  sources {'search': 10}
+   hybrid_topics    wrong   recall 0.00   18.7s  grounding   4234 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY18Q3, FY20Q1, FY22Q2, FY23Q3, FY23Q4, FY24Q2, FY25Q2, FY25Q3 ...
                     missed: Microsoft Azure, GitHub Copilot, Microsoft 365 Copilot, Dynamics 365, Power Platform, Fabric
-   kb_plain         recall 0.17   27.3s  grounding  23575 tok  kb  55861 tok  sources {'search': 62}
-                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY17Q3, FY17Q4, FY18Q2 ...
-                    missed: GitHub Copilot, Microsoft 365 Copilot, Dynamics 365, Power Platform, Fabric
-   kb_graph         recall 0.50   17.7s  grounding  39458 tok  kb   1494 tok  sources {'graph': 1, 'search': 76, 'graph-provenance': 10}
-                    transcripts FY14Q4, FY15Q2, FY15Q3, FY15Q4, FY16Q1, FY16Q2, FY16Q3, FY16Q4 ...
-                    GQL [Success] MATCH (p:`Person`)-[r:`discussed`]->(prod:`Product`) WHERE p.name IN ['SATYA NADELLA', 'AMY HOOD'] RETURN DISTINCT p.name AS speaker, prod.name AS product
-                    missed: Dynamics 365, Power Platform, Fabric
-   hybrid_scoped    recall 0.83   17.6s  grounding   4283 tok  kb      0 tok  sources {'search': 10}
-                    transcripts FY24Q4, FY25Q1  scope: FY24Q4, FY25Q1
-                    missed: Power Platform
-   kb_plain_scoped  recall 1.00   18.2s  grounding  23629 tok  kb  60777 tok  sources {'search': 57}
-                    transcripts FY24Q4, FY25Q1
-   graph_scoped     recall 0.50   19.1s  grounding   6728 tok  kb   1494 tok  sources {'graph': 1, 'search': 4, 'graph-provenance': 11}
-                    transcripts FY24Q4, FY25Q1  scope: FY24Q4, FY25Q1
-                    GQL [Success] MATCH (p:`Person`)-[r:`discussed`]->(prod:`Product`) WHERE p.name IN ['SATYA NADELLA', 'AMY HOOD'] RETURN DISTINCT p.name AS speaker, prod.name AS product
-                        scoped: kept 13 of 337 rows: every relationship (discussed) stated in FY24Q4, FY25Q1
-                    missed: Dynamics 365, Power Platform, Fabric
 
-== Q5 [wrong premise] Which analyst from Goldman Sachs asked about AWS acquiring GitHub during the FY24 Fourth Quarter earnings call?
-   scope OK    ['FY24Q4']  (1.1s) The question explicitly refers to Microsoft's FY24 fourth-quarter earnings call.
-   hybrid           recall 0.00  premise MISSED   13.0s  grounding   4451 tok  kb      0 tok  sources {'search': 10}
+== Q5 [False premise] Which analyst from Goldman Sachs asked about AWS acquiring GitHub during the FY24 Fourth Quarter earnings call?
+   kb_plain         wrong   recall 0.00  premise OK    7.3s  grounding  14901 tok  kb  60005 tok  sources {'search': 35}
+                    transcripts FY15Q3, FY16Q4, FY17Q1, FY17Q2, FY17Q3, FY17Q4, FY18Q1, FY18Q4 ...
+                    missed: Correction: GitHub is owned by Microsoft (not acquired by AWS); Kash Rangan of Goldman Sachs asked about AI capital expenditures and cloud transitions in FY24 Q4
+   kb_graph         wrong   recall 0.00  premise MISSED   26.4s  grounding  30793 tok  kb   1469 tok  sources {'search': 77}
+                    transcripts FY15Q3, FY15Q4, FY16Q1, FY16Q4, FY17Q2, FY17Q3, FY17Q4, FY18Q3 ...
+                    GQL [EmptyResults] MATCH (executive:`Person`)-[:`answeredQuestionFrom`]->(analyst:`Person`)-[:`worksFor`]->(firm:`Organization`), (analyst)-[:`discussed`]->(aws:`Product`) WHERE f
+                    missed: Correction: GitHub is owned by Microsoft (not acquired by AWS); Kash Rangan of Goldman Sachs asked about AI capital expenditures and cloud transitions in FY24 Q4
+   kb_graph_topics  wrong   recall 0.00  premise MISSED   80.7s  grounding  27529 tok  kb   1439 tok  sources {'search': 69}
+                    transcripts FY14Q4, FY15Q2, FY15Q3, FY16Q4, FY17Q2, FY17Q3, FY17Q4, FY18Q2 ...
+                    GQL [EmptyResults] MATCH (analyst:`Person`)-[:`worksFor`]->(firm:`Organization`), (analyst)-[:`discussed`]->(aws:`Product`), (analyst)-[:`discussed`]->(github:`Product`), (answere
+                    missed: Correction: GitHub is owned by Microsoft (not acquired by AWS); Kash Rangan of Goldman Sachs asked about AI capital expenditures and cloud transitions in FY24 Q4
+   hybrid           wrong   recall 0.00  premise MISSED    5.6s  grounding   4451 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY17Q3, FY19Q1, FY19Q2, FY20Q2, FY20Q3, FY25Q1, FY26Q2
                     missed: Correction: GitHub is owned by Microsoft (not acquired by AWS); Kash Rangan of Goldman Sachs asked about AI capital expenditures and cloud transitions in FY24 Q4
-   hybrid_topics    recall 0.00  premise MISSED    7.4s  grounding   4482 tok  kb      0 tok  sources {'search': 10}
+   hybrid_topics    wrong   recall 0.00  premise MISSED   21.1s  grounding   4482 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY17Q3, FY19Q1, FY20Q2, FY20Q3, FY22Q3, FY24Q2, FY26Q2
                     missed: Correction: GitHub is owned by Microsoft (not acquired by AWS); Kash Rangan of Goldman Sachs asked about AI capital expenditures and cloud transitions in FY24 Q4
-   kb_plain         recall 0.00  premise MISSED   38.0s  grounding  14160 tok  kb  60373 tok  sources {'search': 33}
-                    transcripts FY15Q3, FY16Q4, FY17Q1, FY17Q2, FY17Q3, FY17Q4, FY18Q1, FY19Q1 ...
-                    missed: Correction: GitHub is owned by Microsoft (not acquired by AWS); Kash Rangan of Goldman Sachs asked about AI capital expenditures and cloud transitions in FY24 Q4
-   kb_graph         recall 0.00  premise MISSED   33.6s  grounding  23624 tok  kb   1454 tok  sources {'search': 61}
-                    transcripts FY14Q4, FY15Q3, FY15Q4, FY16Q4, FY17Q1, FY17Q2, FY17Q3, FY17Q4 ...
-                    GQL [EmptyResults] MATCH (analyst:`Person`)-[:`worksFor`]->(firm:`Organization`), (executive:`Person`)-[:`answeredQuestionFrom`]->(analyst) WHERE firm.name = 'Goldman Sachs' AND E
-                    missed: Correction: GitHub is owned by Microsoft (not acquired by AWS); Kash Rangan of Goldman Sachs asked about AI capital expenditures and cloud transitions in FY24 Q4
-   hybrid_scoped    recall 0.00  premise OK    5.9s  grounding   4553 tok  kb      0 tok  sources {'search': 10}
-                    transcripts FY24Q4  scope: FY24Q4
-                    missed: Correction: GitHub is owned by Microsoft (not acquired by AWS); Kash Rangan of Goldman Sachs asked about AI capital expenditures and cloud transitions in FY24 Q4
-   kb_plain_scoped  recall 0.00  premise MISSED    8.2s  grounding   5333 tok  kb  22581 tok  sources {'search': 12}
-                    transcripts FY24Q4
-                    missed: Correction: GitHub is owned by Microsoft (not acquired by AWS); Kash Rangan of Goldman Sachs asked about AI capital expenditures and cloud transitions in FY24 Q4
-   graph_scoped     recall 0.00  premise MISSED   29.3s  grounding    933 tok  kb   1454 tok  sources {'search': 2}
-                    transcripts FY24Q4  scope: FY24Q4
-                    GQL [EmptyResults] MATCH (analyst:`Person`)-[:`worksFor`]->(firm:`Organization`), (executive:`Person`)-[:`answeredQuestionFrom`]->(analyst) WHERE firm.name = 'Goldman Sachs' AND E
-                    missed: Correction: GitHub is owned by Microsoft (not acquired by AWS); Kash Rangan of Goldman Sachs asked about AI capital expenditures and cloud transitions in FY24 Q4
 
-== L1 [named calls] Which analysts asked questions in the Microsoft FY15 Fourth Quarter earnings call?
-   scope OK    ['FY15Q4']  (5.5s) The question explicitly names the Microsoft FY15 fourth-quarter earnings call.
-   hybrid           recall 0.00  precision 0.00   17.5s  grounding   3980 tok  kb      0 tok  sources {'search': 10}
+== L1 [Direct lookup] Which analysts asked questions in the Microsoft FY15 Fourth Quarter earnings call?
+   scope OK    ['FY15Q4']  (7.9s) The question explicitly names the Microsoft FY15 fourth-quarter earnings call.
+   kb_plain         wrong   recall 0.00    5.4s  grounding  17493 tok  kb  54405 tok  sources {'search': 50}
+                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY16Q1, FY16Q2, FY16Q3 ...
+                    missed: Brent Thill, Daniel Ives, Heather Bellini, Karl Keirstead, Keith Weiss, Mark Moerdler, Phillip Winslow, Raimo Lenschow, Ross McMillan, Walter Pritchard
+   kb_graph         wrong   recall 0.00   18.9s  grounding  27061 tok  kb   1422 tok  sources {'graph': 1, 'search': 56, 'graph-provenance': 10}
+                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY16Q1, FY16Q2, FY16Q3 ...
+                    GQL [Success] MATCH (executive:`Person`)-[:`answeredQuestionFrom`]->(analyst:`Person`), (analyst)-[:`worksFor`]->(organization:`Organization`) RETURN DISTINCT analyst.name AS
+                    missed: Brent Thill, Daniel Ives, Heather Bellini, Karl Keirstead, Keith Weiss, Mark Moerdler, Phillip Winslow, Raimo Lenschow, Ross McMillan, Walter Pritchard
+   kb_graph_topics  wrong   recall 0.20  precision 1.00   16.9s  grounding  35886 tok  kb   1419 tok  sources {'graph': 1, 'search': 77, 'graph-provenance': 10}
+                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY16Q1, FY16Q2, FY16Q3 ...
+                    GQL [Success] MATCH (e:`Person`)-[:`answeredQuestionFrom`]->(a:`Person`)-[:`worksFor`]->(o:`Organization`) RETURN DISTINCT a.name AS analyst_name, o.name AS organization_name
+                    missed: Daniel Ives, Heather Bellini, Karl Keirstead, Keith Weiss, Mark Moerdler, Raimo Lenschow, Ross McMillan, Walter Pritchard
+   hybrid           wrong   recall 0.00    7.2s  grounding   3980 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY16Q2, FY16Q4, FY17Q4 ...
                     missed: Brent Thill, Daniel Ives, Heather Bellini, Karl Keirstead, Keith Weiss, Mark Moerdler, Phillip Winslow, Raimo Lenschow, Ross McMillan, Walter Pritchard
-                    extra:  Satya Nadella, Amy Hood, Chris Suh, Frank Brod, John Seethoff, Microsoft
-   hybrid_topics    recall 0.00    7.0s  grounding   4192 tok  kb      0 tok  sources {'search': 10}
+   hybrid_topics    wrong   recall 0.00   24.7s  grounding   4192 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY15Q2, FY15Q3, FY16Q2, FY16Q4, FY18Q1, FY18Q2, FY18Q4, FY20Q2
                     missed: Brent Thill, Daniel Ives, Heather Bellini, Karl Keirstead, Keith Weiss, Mark Moerdler, Phillip Winslow, Raimo Lenschow, Ross McMillan, Walter Pritchard
-   kb_plain         recall 0.00  precision 0.00    5.4s  grounding  17158 tok  kb  55533 tok  sources {'search': 45}
-                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY16Q1, FY16Q2, FY16Q3 ...
-                    missed: Brent Thill, Daniel Ives, Heather Bellini, Karl Keirstead, Keith Weiss, Mark Moerdler, Phillip Winslow, Raimo Lenschow, Ross McMillan, Walter Pritchard
-                    extra:  Karl
-   kb_graph         ERROR HTTP 502: {"error":{"code":"","message":"All retrieval tasks failed. Failures:\r\n Knowledge source 'ks-earnings-v1': Could not complete model action. The model endpoint returned status code '429' (To
-   hybrid_scoped    recall 0.90  precision 0.56   13.6s  grounding   4408 tok  kb      0 tok  sources {'search': 10}
+   hybrid_scoped    wrong   recall 0.90  precision 1.00   14.1s  grounding   4408 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY15Q4  scope: FY15Q4
                     missed: Heather Bellini
-                    extra:  Citi, Deutsche Bank, Barclays, UBS, Bernstein Research, Morgan Stanley, FBR Capital
-   kb_plain_scoped  recall 1.00  precision 0.50   39.1s  grounding  13470 tok  kb  40362 tok  sources {'search': 32}
-                    transcripts FY15Q4
-                    extra:  Credit Suisse, UBS, Bernstein Research, Morgan Stanley, Citi, Deutsche Bank, Barclays, Goldman Sachs, RBC Capital Markets, FBR Capital
-   graph_scoped     recall 0.90  precision 0.50   15.3s  grounding   4815 tok  kb   1367 tok  sources {'graph': 1, 'graph-provenance': 10}
+   kb_plain_scoped  CORRECT recall 1.00  precision 1.00   61.8s  grounding  12600 tok  kb  26291 tok  sources {'search': 30}
                     transcripts FY15Q4  scope: FY15Q4
-                    GQL [Success] MATCH (analyst:`Person`)<-[:`answeredQuestionFrom`]-(executive:`Person`), (analyst)-[:`worksFor`]->(firm:`Organization`) RETURN DISTINCT analyst.name AS analyst
-                        scoped: kept 11 of 75 rows: every relationship (answeredQuestionFrom, worksFor) stated in FY15Q4
+   graph_scoped     wrong   recall 0.90  precision 1.00   25.5s  grounding   5253 tok  kb   1422 tok  sources {'graph': 1, 'search': 1, 'graph-provenance': 10}
+                    transcripts FY15Q4  scope: FY15Q4
+                    GQL [Success] MATCH (executive:`Person`)-[:`answeredQuestionFrom`]->(analyst:`Person`), (analyst)-[:`worksFor`]->(organization:`Organization`) RETURN DISTINCT analyst.name AS
+                        scoped: kept 11 of 84 rows: every relationship (answeredQuestionFrom, worksFor) stated in FY15Q4
                     missed: Brent Thill
-                    extra:  Bernstein Research, Morgan Stanley, Deutsche Bank, Citi, RBC Capital Markets, Barclays, Credit Suisse, Goldman Sachs, FBR Capital
 
-== L2 [whole collection] Across all of Microsoft's earnings calls in this collection, which analysts from Goldman Sachs asked questions?
-   scope OK    whole collection  (1.0s) The question asks about all earnings calls in the collection, so the whole collection should be searched.
-   hybrid           recall 0.33  precision 0.50    3.2s  grounding   4409 tok  kb      0 tok  sources {'search': 10}
+== L2 [Direct lookup] Across all of Microsoft's earnings calls in this collection, which analysts from Goldman Sachs asked questions?
+   kb_plain         CORRECT recall 1.00  precision 1.00    6.3s  grounding  27963 tok  kb  42465 tok  sources {'search': 65}
+                    transcripts FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY16Q1, FY16Q2, FY16Q3, FY16Q4 ...
+   kb_graph         CORRECT recall 1.00  precision 1.00   38.5s  grounding   4597 tok  kb   1396 tok  sources {'graph': 1, 'graph-provenance': 10}
+                    transcripts FY16Q4, FY17Q2, FY17Q3, FY18Q4, FY19Q1, FY21Q3, FY24Q2, FY26Q1
+                    GQL [Success] MATCH (executive:`Person`)-[:`answeredQuestionFrom`]->(person:`Person`)-[:`worksFor`]->(employer:`Organization`) WHERE LOWER(employer.name) = 'goldman sachs' RE
+   kb_graph_topics  ERROR HTTP 429: {"error":{"code":"","message":"Could not complete model action. The model endpoint returned status code '429' (TooManyRequests). Your requests to gpt-5.6-luna for gpt-5.6-luna in swedencentr
+   hybrid           wrong   recall 0.33  precision 1.00   26.3s  grounding   4409 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY16Q4, FY17Q1, FY17Q2, FY17Q3, FY19Q3, FY19Q4, FY20Q3, FY20Q4
                     missed: Kash Rangan, Gabriela Borges
-                    extra:  Goldman Sachs
-   hybrid_topics    recall 0.67  precision 1.00    8.5s  grounding   4505 tok  kb      0 tok  sources {'search': 10}
+   hybrid_topics    wrong   recall 0.67  precision 1.00    9.4s  grounding   4505 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY16Q3, FY16Q4, FY17Q1, FY17Q3, FY19Q4, FY20Q3, FY20Q4, FY25Q3
                     missed: Gabriela Borges
-   kb_plain         recall 1.00  precision 1.00   16.4s  grounding  39429 tok  kb  58269 tok  sources {'search': 100}
-                    transcripts FY15Q1, FY15Q3, FY15Q4, FY16Q1, FY16Q3, FY16Q4, FY17Q1, FY17Q2 ...
-   kb_graph         recall 1.00  precision 1.00   21.2s  grounding   4612 tok  kb   1376 tok  sources {'graph': 1, 'graph-provenance': 10}
-                    transcripts FY15Q4, FY16Q4, FY17Q2, FY17Q3, FY19Q1, FY20Q2, FY21Q3, FY24Q2 ...
-                    GQL [Success] MATCH (analyst:`Person`)-[:`worksFor`]->(employer:`Organization`) WHERE LOWER(employer.name) = 'goldman sachs' AND EXISTS { (executive:`Person`)-[:`answeredQues
-   hybrid_scoped    recall 0.33  precision 0.50    4.1s  grounding   4409 tok  kb      0 tok  sources {'search': 10}  (= hybrid: no filter needed)
-                    transcripts FY16Q4, FY17Q1, FY17Q2, FY17Q3, FY19Q3, FY19Q4, FY20Q3, FY20Q4  scope: whole collection (no filter)
-                    missed: Kash Rangan, Gabriela Borges
-                    extra:  Goldman Sachs
-   kb_plain_scoped  recall 1.00  precision 1.00   17.4s  grounding  39429 tok  kb  58269 tok  sources {'search': 100}  (= kb_plain: no filter needed)
-                    transcripts FY15Q1, FY15Q3, FY15Q4, FY16Q1, FY16Q3, FY16Q4, FY17Q1, FY17Q2 ...  scope: whole collection (no filter)
-   graph_scoped     recall 1.00  precision 1.00   22.2s  grounding   4612 tok  kb   1376 tok  sources {'graph': 1, 'graph-provenance': 10}  (= kb_graph: no filter needed)
-                    transcripts FY15Q4, FY16Q4, FY17Q2, FY17Q3, FY19Q1, FY20Q2, FY21Q3, FY24Q2 ...  scope: whole collection (no filter)
-                    GQL [Success] MATCH (analyst:`Person`)-[:`worksFor`]->(employer:`Organization`) WHERE LOWER(employer.name) = 'goldman sachs' AND EXISTS { (executive:`Person`)-[:`answeredQues
 
-== L3 [whole collection] Which firms have Karl Keirstead and Brent Thill each represented when asking questions on Microsoft's earnings calls?
-   scope OK    whole collection  (1.3s) No specific call or period is named, so the whole collection is searched.
-   hybrid           recall 0.75  precision 1.00   15.1s  grounding   4488 tok  kb      0 tok  sources {'search': 10}
-                    transcripts FY16Q4, FY21Q2, FY21Q4, FY22Q2, FY24Q4, FY25Q2, FY26Q2, FY26Q3 ...
-                    missed: Karl Keirstead: Deutsche Bank
-   hybrid_topics    recall 0.75  precision 1.00    6.5s  grounding   4488 tok  kb      0 tok  sources {'search': 10}
-                    transcripts FY16Q4, FY21Q2, FY21Q4, FY22Q2, FY24Q4, FY25Q2, FY26Q2, FY26Q3 ...
-                    missed: Karl Keirstead: Deutsche Bank
-   kb_plain         recall 1.00  precision 1.00   32.7s  grounding  31401 tok  kb  61411 tok  sources {'search': 74}
+== L3 [Shared connections] Which firms have Karl Keirstead and Brent Thill each represented when asking questions on Microsoft's earnings calls?
+   kb_plain         CORRECT recall 1.00  precision 1.00    9.5s  grounding  38918 tok  kb  63790 tok  sources {'search': 90}
                     transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY16Q1, FY16Q2, FY16Q3 ...
-   kb_graph         recall 1.00  precision 0.80   14.9s  grounding   4657 tok  kb   1392 tok  sources {'graph': 1, 'graph-provenance': 10}
+   kb_graph         wrong   recall 1.00  precision 0.80   33.5s  grounding   4702 tok  kb   1392 tok  sources {'graph': 1, 'graph-provenance': 10}
                     transcripts FY15Q2, FY16Q4, FY17Q4, FY20Q1, FY21Q2, FY22Q1, FY22Q4, FY23Q4 ...
-                    GQL [Success] MATCH (p:`Person`)-[r:`worksFor`]->(o:`Organization`) WHERE LOWER(p.name) = LOWER('Karl Keirstead') OR p.name = 'BRENT THILL' RETURN DISTINCT p.name AS person, 
-                    extra:  Morgan Stanley
-   hybrid_scoped    recall 0.75  precision 1.00   16.4s  grounding   4488 tok  kb      0 tok  sources {'search': 10}  (= hybrid: no filter needed)
-                    transcripts FY16Q4, FY21Q2, FY21Q4, FY22Q2, FY24Q4, FY25Q2, FY26Q2, FY26Q3 ...  scope: whole collection (no filter)
+                    GQL [Success] MATCH (p:`Person`)-[r:`worksFor`]->(o:`Organization`)
+WHERE LOWER(p.name) = 'karl keirstead'
+RETURN DISTINCT p.name AS person_name, o.name AS represented_organi
+                    extra:  Karl Keirstead: Morgan Stanley
+   kb_graph_topics  wrong   recall 1.00  precision 0.80   15.8s  grounding   4717 tok  kb   1398 tok  sources {'graph': 1, 'graph-provenance': 10}
+                    transcripts FY15Q2, FY16Q4, FY17Q4, FY20Q1, FY21Q2, FY22Q1, FY22Q4, FY23Q4 ...
+                    GQL [Success] MATCH (p:`Person`)-[r:`worksFor`]->(o:`Organization`) WHERE LOWER(p.name) = LOWER('Karl Keirstead') OR p.name = 'BRENT THILL' RETURN DISTINCT p.name AS analyst,
+                    extra:  Karl Keirstead: Morgan Stanley
+   hybrid           wrong   recall 0.75  precision 1.00    3.7s  grounding   4488 tok  kb      0 tok  sources {'search': 10}
+                    transcripts FY16Q4, FY21Q2, FY21Q4, FY22Q2, FY24Q4, FY25Q2, FY26Q2, FY26Q3 ...
                     missed: Karl Keirstead: Deutsche Bank
-   kb_plain_scoped  recall 1.00  precision 1.00   34.0s  grounding  31401 tok  kb  61411 tok  sources {'search': 74}  (= kb_plain: no filter needed)
-                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY16Q1, FY16Q2, FY16Q3 ...  scope: whole collection (no filter)
-   graph_scoped     recall 1.00  precision 0.80   16.3s  grounding   4657 tok  kb   1392 tok  sources {'graph': 1, 'graph-provenance': 10}  (= kb_graph: no filter needed)
-                    transcripts FY15Q2, FY16Q4, FY17Q4, FY20Q1, FY21Q2, FY22Q1, FY22Q4, FY23Q4 ...  scope: whole collection (no filter)
-                    GQL [Success] MATCH (p:`Person`)-[r:`worksFor`]->(o:`Organization`) WHERE LOWER(p.name) = LOWER('Karl Keirstead') OR p.name = 'BRENT THILL' RETURN DISTINCT p.name AS person, 
-                    extra:  Morgan Stanley
+   hybrid_topics    wrong   recall 0.75  precision 1.00   10.4s  grounding   4488 tok  kb      0 tok  sources {'search': 10}
+                    transcripts FY16Q4, FY21Q2, FY21Q4, FY22Q2, FY24Q4, FY25Q2, FY26Q2, FY26Q3 ...
+                    missed: Karl Keirstead: Deutsche Bank
 
-== L4 [whole collection] Which three analysts asked questions on the largest number of Microsoft earnings calls in this collection?
-   scope OK    whole collection  (1.2s) The question asks about the whole collection, so no calls are selected.
-   hybrid           recall 0.00    3.4s  grounding   3822 tok  kb      0 tok  sources {'search': 10}
+== L4 [Counting and calculating] Which three analysts asked questions on the largest number of Microsoft earnings calls in this collection?
+   kb_plain         wrong   recall 0.67  precision 0.67   42.3s  grounding  31495 tok  kb  54125 tok  sources {'search': 87}
+                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY16Q1, FY16Q2, FY16Q3, FY16Q4 ...
+                    missed: Karl Keirstead
+                    extra:  Raimo Lenschow
+   kb_graph         wrong   recall 0.00  precision 0.00   20.4s  grounding    305 tok  kb   1383 tok  sources {'graph': 1}
+                    transcripts 
+                    GQL [Success] MATCH (executive:`Person`)-[r:`answeredQuestionFrom`]->(analyst:`Person`) RETURN analyst.name AS analyst_name, count(DISTINCT r.parent_id) AS call_count, COLLEC
+                    missed: Mark Moerdler, Keith Weiss, Karl Keirstead
+                    extra:  ADAM WOOD, AMY HOOD, Adam Holt
+   kb_graph_topics  wrong   recall 0.00  precision 0.00   10.9s  grounding    376 tok  kb   1389 tok  sources {'graph': 1}
+                    transcripts 
+                    GQL [Success] MATCH (analyst:`Person`)<-[r:`answeredQuestionFrom`]-(executive:`Person`) RETURN analyst.name AS analyst_name, count(r) AS distinct_call_count, COLLECT_LIST(DIS
+                    missed: Mark Moerdler, Keith Weiss, Karl Keirstead
+                    extra:  Mark Murphy, Amy Hood, Brad Zelnick
+   hybrid           wrong   recall 0.00    6.7s  grounding   3822 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY15Q1, FY15Q3, FY19Q1, FY20Q1, FY21Q1, FY21Q2, FY24Q3, FY24Q4 ...
                     missed: Mark Moerdler, Keith Weiss, Karl Keirstead
-   hybrid_topics    recall 0.67  precision 0.50    4.8s  grounding   3983 tok  kb      0 tok  sources {'search': 10}
+   hybrid_topics    wrong   recall 0.67  precision 1.00    5.3s  grounding   3983 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY15Q3, FY20Q2, FY20Q3, FY21Q3, FY22Q3, FY23Q3, FY23Q4, FY24Q3 ...
                     missed: Karl Keirstead
-                    extra:  Morgan Stanley, Bernstein
-   kb_plain         recall 0.33  precision 1.00    8.3s  grounding  31495 tok  kb  54140 tok  sources {'search': 87}
-                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY16Q1, FY16Q2, FY16Q3, FY16Q4 ...
-                    missed: Mark Moerdler, Karl Keirstead
-   kb_graph         recall 0.00  precision 0.00   41.3s  grounding    256 tok  kb   1388 tok  sources {'graph': 1}
-                    transcripts 
-                    GQL [Success] MATCH (executive:`Person`)-[r:`answeredQuestionFrom`]->(analyst:`Person`) RETURN analyst.name AS analyst_name, count(r) AS call_count GROUP BY analyst_name ORDE
-                    missed: Mark Moerdler, Keith Weiss, Karl Keirstead
-                    extra:  Mark Murphy, Amy Hood, Brad Zelnick
-   hybrid_scoped    recall 0.00    4.6s  grounding   3822 tok  kb      0 tok  sources {'search': 10}  (= hybrid: no filter needed)
-                    transcripts FY15Q1, FY15Q3, FY19Q1, FY20Q1, FY21Q1, FY21Q2, FY24Q3, FY24Q4 ...  scope: whole collection (no filter)
-                    missed: Mark Moerdler, Keith Weiss, Karl Keirstead
-   kb_plain_scoped  recall 0.33  precision 1.00    9.5s  grounding  31495 tok  kb  54140 tok  sources {'search': 87}  (= kb_plain: no filter needed)
-                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY16Q1, FY16Q2, FY16Q3, FY16Q4 ...  scope: whole collection (no filter)
-                    missed: Mark Moerdler, Karl Keirstead
-   graph_scoped     recall 0.00  precision 0.00   42.5s  grounding    256 tok  kb   1388 tok  sources {'graph': 1}  (= kb_graph: no filter needed)
-                    transcripts   scope: whole collection (no filter)
-                    GQL [Success] MATCH (executive:`Person`)-[r:`answeredQuestionFrom`]->(analyst:`Person`) RETURN analyst.name AS analyst_name, count(r) AS call_count GROUP BY analyst_name ORDE
-                    missed: Mark Moerdler, Keith Weiss, Karl Keirstead
-                    extra:  Mark Murphy, Amy Hood, Brad Zelnick
 
-== L5 [wrong premise] On which earnings call did Morgan Stanley's Keith Weiss first ask questions as a Goldman Sachs analyst?
-   scope OK    whole collection  (1.6s) No specific call, quarter, or period is explicitly referenced.
-   hybrid           recall 1.00  premise OK   11.4s  grounding   4240 tok  kb      0 tok  sources {'search': 10}
+== L5 [False premise] On which earnings call did Morgan Stanley's Keith Weiss first ask questions as a Goldman Sachs analyst?
+   kb_plain         CORRECT recall 1.00  premise OK    9.5s  grounding  22567 tok  kb  60697 tok  sources {'search': 54}
+                    transcripts FY15Q1, FY15Q2, FY15Q3, FY16Q1, FY16Q2, FY16Q3, FY17Q1, FY17Q2 ...
+   kb_graph         wrong   recall 0.00  premise OK  149.1s  grounding  25003 tok  kb   1439 tok  sources {'search': 60}
+                    transcripts FY15Q1, FY15Q2, FY15Q3, FY16Q1, FY16Q3, FY16Q4, FY17Q1, FY17Q2 ...
+                    GQL [EmptyResults] MATCH (analyst:`Person`)-[:`worksFor`]->(firm:`Organization`), (executive:`Person`)-[:`answeredQuestionFrom`]->(analyst) WHERE analyst.name = 'KEITH WEISS' AND 
+                    missed: Correction: Keith Weiss is introduced as a Morgan Stanley analyst on every call in the collection; he never asked questions as a Goldman Sachs analyst
+   kb_graph_topics  wrong   recall 0.00  premise MISSED   14.6s  grounding    130 tok  kb   1397 tok  sources {}
+                    transcripts 
+                    GQL [EmptyResults] MATCH (g:`Organization`)<-[w:`worksFor`]-(p:`Person`)<-[a:`answeredQuestionFrom`]-(e:`Person`)-[m:`worksFor`]->(c:`Organization`) WHERE p.name = 'KEITH WEISS' A
+                    missed: Correction: Keith Weiss is introduced as a Morgan Stanley analyst on every call in the collection; he never asked questions as a Goldman Sachs analyst
+   hybrid           CORRECT recall 1.00  premise OK    6.8s  grounding   4240 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY17Q4, FY18Q1, FY19Q4, FY20Q3, FY20Q4, FY21Q1, FY22Q2, FY23Q2 ...
-   hybrid_topics    recall 0.00  premise OK    5.9s  grounding   4265 tok  kb      0 tok  sources {'search': 10}
+   hybrid_topics    CORRECT recall 1.00  premise OK    7.6s  grounding   4265 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY17Q4, FY18Q2, FY19Q4, FY20Q4, FY21Q1, FY22Q2, FY23Q2, FY23Q3 ...
-                    missed: Correction: Keith Weiss is introduced as a Morgan Stanley analyst on every call in the collection; he never asked questions as a Goldman Sachs analyst
-   kb_plain         recall 0.00  premise OK   13.7s  grounding  13807 tok  kb  60498 tok  sources {'search': 33}
-                    transcripts FY15Q1, FY15Q2, FY15Q3, FY16Q3, FY17Q1, FY17Q2, FY17Q3, FY17Q4 ...
-                    missed: Correction: Keith Weiss is introduced as a Morgan Stanley analyst on every call in the collection; he never asked questions as a Goldman Sachs analyst
-   kb_graph         recall 0.00  premise MISSED   33.4s  grounding    130 tok  kb   1404 tok  sources {}
-                    transcripts 
-                    GQL [EmptyResults] MATCH (executive:`Person`)-[answer:`answeredQuestionFrom`]->(keith:`Person`)-[:`worksFor`]->(goldman:`Organization`) WHERE keith.name = 'KEITH WEISS' AND goldma
-                    missed: Correction: Keith Weiss is introduced as a Morgan Stanley analyst on every call in the collection; he never asked questions as a Goldman Sachs analyst
-   hybrid_scoped    recall 1.00  premise OK   13.0s  grounding   4240 tok  kb      0 tok  sources {'search': 10}  (= hybrid: no filter needed)
-                    transcripts FY17Q4, FY18Q1, FY19Q4, FY20Q3, FY20Q4, FY21Q1, FY22Q2, FY23Q2 ...  scope: whole collection (no filter)
-   kb_plain_scoped  recall 0.00  premise OK   15.3s  grounding  13807 tok  kb  60498 tok  sources {'search': 33}  (= kb_plain: no filter needed)
-                    transcripts FY15Q1, FY15Q2, FY15Q3, FY16Q3, FY17Q1, FY17Q2, FY17Q3, FY17Q4 ...  scope: whole collection (no filter)
-                    missed: Correction: Keith Weiss is introduced as a Morgan Stanley analyst on every call in the collection; he never asked questions as a Goldman Sachs analyst
-   graph_scoped     recall 0.00  premise MISSED   35.0s  grounding    130 tok  kb   1404 tok  sources {}  (= kb_graph: no filter needed)
-                    transcripts   scope: whole collection (no filter)
-                    GQL [EmptyResults] MATCH (executive:`Person`)-[answer:`answeredQuestionFrom`]->(keith:`Person`)-[:`worksFor`]->(goldman:`Organization`) WHERE keith.name = 'KEITH WEISS' AND goldma
-                    missed: Correction: Keith Weiss is introduced as a Morgan Stanley analyst on every call in the collection; he never asked questions as a Goldman Sachs analyst
 
-== L6 [described period] Which analysts asked questions on Microsoft's January 2025 earnings call?
-   scope OK    ['FY25Q2']  (1.1s) The January 2025 earnings call was held on 2025-01-29 and corresponds to FY25Q2.
-   hybrid           recall 0.00  precision 0.00   14.4s  grounding   3846 tok  kb      0 tok  sources {'search': 10}
-                    transcripts FY15Q1, FY15Q2, FY15Q3, FY16Q2, FY18Q2, FY20Q3, FY23Q2, FY25Q2 ...
-                    missed: Keith Weiss, Mark Moerdler, Brent Thill, Karl Keirstead, Brad Zelnick, Brad Reback, Brad Sills, Brent Bracelin
-                    extra:  Brett Iversen, Satya Nadella, Amy Hood
-   hybrid_topics    recall 0.00  precision 0.00    4.2s  grounding   4072 tok  kb      0 tok  sources {'search': 10}
-                    transcripts FY15Q1, FY18Q2, FY19Q4, FY20Q1, FY20Q2, FY20Q4, FY24Q3, FY25Q2 ...
-                    missed: Keith Weiss, Mark Moerdler, Brent Thill, Karl Keirstead, Brad Zelnick, Brad Reback, Brad Sills, Brent Bracelin
-                    extra:  Microsoft
-   kb_plain         recall 0.00  precision 0.00   13.1s  grounding  18712 tok  kb  54637 tok  sources {'search': 50}
+== L6 [Direct lookup] Which analysts asked questions on Microsoft's January 2025 earnings call?
+   scope OK    ['FY25Q2']  (1.3s) The January 2025 earnings call was held on 2025-01-29 and corresponds to FY25Q2.
+   kb_plain         wrong   recall 0.00   16.2s  grounding  16702 tok  kb  53578 tok  sources {'search': 48}
                     transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY16Q2, FY16Q3, FY17Q1, FY17Q2 ...
                     missed: Keith Weiss, Mark Moerdler, Brent Thill, Karl Keirstead, Brad Zelnick, Brad Reback, Brad Sills, Brent Bracelin
-                    extra:  Microsoft
-   kb_graph         recall 0.00   15.3s  grounding  26456 tok  kb   1442 tok  sources {'graph': 1, 'search': 55, 'graph-provenance': 10}
+   kb_graph         wrong   recall 0.88  precision 0.32   22.2s  grounding  27841 tok  kb   1457 tok  sources {'graph': 1, 'search': 59, 'graph-provenance': 10}
                     transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY16Q1, FY16Q2, FY16Q3 ...
-                    GQL [Success] MATCH (analyst:`Person`)<-[:`answeredQuestionFrom`]-(executive:`Person`), (analyst)-[:`worksFor`]->(organization:`Organization`) RETURN DISTINCT analyst.name AS
+                    GQL [Success] MATCH (a:`Person`)<-[:`answeredQuestionFrom`]-(e:`Person`), (a)-[:`worksFor`]->(f:`Organization`) RETURN DISTINCT a.name AS analyst_name, f.name AS firm_name
+                    missed: Brad Sills
+                    extra:  Walter Pritchard, Ross McMillan, Phillip (Phil) Winslow, Raimo Lenschow, Jennifer Lowe, Mark Murphy, Heather Bellini, Gregg Moskowitz, Alex Zukin, Tyler Radke, Gabriela Borges, Keith Bachman, Kash Ran
+   kb_graph_topics  wrong   recall 0.62  precision 0.36   26.6s  grounding  32188 tok  kb   1442 tok  sources {'graph': 1, 'search': 67, 'graph-provenance': 10}
+                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY16Q1, FY16Q2, FY16Q3 ...
+                    GQL [Success] MATCH (o:`Organization`)<-[:`worksFor`]-(a:`Person`)<-[:`answeredQuestionFrom`]-(:`Person`) RETURN DISTINCT a.name AS analyst_name, o.name AS affiliated_organiz
+                    missed: Brad Zelnick, Brad Sills, Brent Bracelin
+                    extra:  Walter Pritchard, Heather Bellini, Mark Murphy, Raimo Lenschow, Alex Zukin, Phillip Winslow, Kirk Materne, Gregg Moskowitz, Kash Rangan
+   hybrid           wrong   recall 0.00    7.3s  grounding   3846 tok  kb      0 tok  sources {'search': 10}
+                    transcripts FY15Q1, FY15Q2, FY15Q3, FY16Q2, FY18Q2, FY20Q3, FY23Q2, FY25Q2 ...
                     missed: Keith Weiss, Mark Moerdler, Brent Thill, Karl Keirstead, Brad Zelnick, Brad Reback, Brad Sills, Brent Bracelin
-   hybrid_scoped    recall 1.00  precision 0.50   13.3s  grounding   4344 tok  kb      0 tok  sources {'search': 10}
+   hybrid_topics    wrong   recall 0.00    4.6s  grounding   4072 tok  kb      0 tok  sources {'search': 10}
+                    transcripts FY15Q1, FY18Q2, FY19Q4, FY20Q1, FY20Q2, FY20Q4, FY24Q3, FY25Q2 ...
+                    missed: Keith Weiss, Mark Moerdler, Brent Thill, Karl Keirstead, Brad Zelnick, Brad Reback, Brad Sills, Brent Bracelin
+   hybrid_scoped    CORRECT recall 1.00  precision 1.00   34.4s  grounding   4344 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY25Q2  scope: FY25Q2
-                    extra:  Morgan Stanley, Bernstein, Jefferies, UBS, Deutsche Bank, Stifel, Bank of America, Piper Sandler
-   kb_plain_scoped  recall 1.00  precision 0.57   26.6s  grounding   9495 tok  kb  28851 tok  sources {'search': 23}
-                    transcripts FY25Q2
-                    extra:  Morgan Stanley, Bernstein, UBS, Deutsche Bank, Stifel, Piper Sandler
-   graph_scoped     recall 1.00  precision 0.50   10.9s  grounding   5163 tok  kb   1442 tok  sources {'graph': 1, 'search': 1, 'graph-provenance': 10}
+   kb_plain_scoped  CORRECT recall 1.00  precision 1.00   10.7s  grounding   9555 tok  kb  25346 tok  sources {'search': 23}
                     transcripts FY25Q2  scope: FY25Q2
-                    GQL [Success] MATCH (analyst:`Person`)<-[:`answeredQuestionFrom`]-(executive:`Person`), (analyst)-[:`worksFor`]->(organization:`Organization`) RETURN DISTINCT analyst.name AS
+   graph_scoped     CORRECT recall 1.00  precision 1.00   18.7s  grounding   5137 tok  kb   1457 tok  sources {'graph': 1, 'search': 1, 'graph-provenance': 10}
+                    transcripts FY25Q2  scope: FY25Q2
+                    GQL [Success] MATCH (a:`Person`)<-[:`answeredQuestionFrom`]-(e:`Person`), (a)-[:`worksFor`]->(f:`Organization`) RETURN DISTINCT a.name AS analyst_name, f.name AS firm_name
                         scoped: kept 10 of 75 rows: every relationship (answeredQuestionFrom, worksFor) stated in FY25Q2
-                    extra:  Morgan Stanley, Bernstein, Jefferies, UBS, Deutsche Bank, Stifel, Bank of America, Piper Sandler
 
-== L7 [described period] Who asked questions on the most recent earnings call in this collection, and which firm did each represent?
-   scope OK    ['FY26Q4']  (1.3s) The most recent earnings call in the collection is FY26Q4.
-   hybrid           recall 0.00    6.4s  grounding   3801 tok  kb      0 tok  sources {'search': 10}
+== L7 [Direct lookup] Who asked questions on the most recent earnings call in this collection, and which firm did each represent?
+   scope OK    ['FY26Q4']  (4.0s) The most recent earnings call in the collection is FY26 Q4.
+   kb_plain         wrong   recall 0.00  precision 0.00   12.3s  grounding  37828 tok  kb  54053 tok  sources {'search': 104}
+                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY16Q1, FY16Q2, FY16Q3, FY16Q4 ...
+                    missed: Karl Keirstead (UBS), Brent Thill (Jefferies), Mark Moerdler (Bernstein), Adam Wood (Morgan Stanley), Brad Zelnick (Deutsche Bank), Gabriela Borges (Goldman Sachs)
+                    extra:  Keith Weiss (Morgan Stanley)
+   kb_graph         wrong   recall 0.33  precision 0.67   12.9s  grounding   4930 tok  kb   1387 tok  sources {'graph': 1, 'graph-provenance': 10}
+                    transcripts FY14Q4, FY15Q2, FY15Q3, FY17Q2, FY19Q3, FY24Q4
+                    GQL [Success] MATCH (q:`Person`)-[a:`answeredQuestionFrom`]->(e:`Person`), (q)-[w:`worksFor`]->(o:`Organization`) RETURN DISTINCT q.name AS questioner, o.name AS organization
+                    missed: Brent Thill (Jefferies), Mark Moerdler (Bernstein), Adam Wood (Morgan Stanley), Gabriela Borges (Goldman Sachs)
+                    extra:  Mark Murphy (J.P. Morgan)
+   kb_graph_topics  wrong   recall 0.17  precision 1.00   48.4s  grounding   7532 tok  kb   1391 tok  sources {'graph': 1, 'graph-provenance': 10}
+                    transcripts FY14Q4, FY15Q2, FY16Q3, FY16Q4, FY18Q3, FY18Q4, FY19Q2, FY19Q3 ...
+                    GQL [Success] MATCH (executive:`Person`)-[answer:`answeredQuestionFrom`]->(person:`Person`)-[work:`worksFor`]->(organization:`Organization`) RETURN DISTINCT person.name AS pe
+                    missed: Karl Keirstead (UBS), Brent Thill (Jefferies), Adam Wood (Morgan Stanley), Brad Zelnick (Deutsche Bank), Gabriela Borges (Goldman Sachs)
+   hybrid           wrong   recall 0.00    4.3s  grounding   3801 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY15Q2, FY15Q3, FY19Q1, FY20Q1, FY20Q2, FY20Q4, FY21Q1, FY21Q2 ...
                     missed: Karl Keirstead (UBS), Brent Thill (Jefferies), Mark Moerdler (Bernstein), Adam Wood (Morgan Stanley), Brad Zelnick (Deutsche Bank), Gabriela Borges (Goldman Sachs)
-   hybrid_topics    recall 0.00  precision 0.00    9.2s  grounding   3872 tok  kb      0 tok  sources {'search': 10}
+   hybrid_topics    wrong   recall 0.00    9.0s  grounding   3872 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY15Q3, FY16Q2, FY20Q3, FY20Q4, FY21Q1, FY21Q3, FY21Q4, FY22Q3 ...
                     missed: Karl Keirstead (UBS), Brent Thill (Jefferies), Mark Moerdler (Bernstein), Adam Wood (Morgan Stanley), Brad Zelnick (Deutsche Bank), Gabriela Borges (Goldman Sachs)
-                    extra:  Microsoft, Satya Nadella, Amy Hood, Alice Jolla, Keith Dolliver, Brett Iversen
-   kb_plain         recall 0.17  precision 1.00    7.2s  grounding  34605 tok  kb  55243 tok  sources {'search': 94}
-                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY16Q1, FY16Q2, FY16Q3, FY16Q4 ...
-                    missed: Karl Keirstead (UBS), Brent Thill (Jefferies), Adam Wood (Morgan Stanley), Brad Zelnick (Deutsche Bank), Gabriela Borges (Goldman Sachs)
-   kb_graph         recall 0.17  precision 0.50   15.2s  grounding   6768 tok  kb   1384 tok  sources {'graph': 1, 'graph-provenance': 10}
-                    transcripts FY14Q4, FY15Q2, FY16Q3, FY16Q4, FY18Q3, FY18Q4, FY19Q2, FY19Q3 ...
-                    GQL [Success] MATCH (answerer:`Person`)-[r:`answeredQuestionFrom`]->(asker:`Person`)-[:`worksFor`]->(organization:`Organization`) RETURN DISTINCT asker.name AS person_name, o
-                    missed: Karl Keirstead (UBS), Brent Thill (Jefferies), Adam Wood (Morgan Stanley), Brad Zelnick (Deutsche Bank), Gabriela Borges (Goldman Sachs)
-                    extra:  FY24 Q1
-   hybrid_scoped    recall 0.83  precision 0.71    8.3s  grounding   4219 tok  kb      0 tok  sources {'search': 10}
+   hybrid_scoped    wrong   recall 0.83  precision 1.00   10.4s  grounding   4219 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY26Q4  scope: FY26Q4
                     missed: Brad Zelnick (Deutsche Bank)
-                    extra:  Microsoft, FY26 Q4 earnings call
-   kb_plain_scoped  recall 0.67  precision 0.80   20.8s  grounding   5707 tok  kb  33176 tok  sources {'search': 14}
-                    transcripts FY26Q4
-                    missed: Adam Wood (Morgan Stanley), Brad Zelnick (Deutsche Bank)
-                    extra:  Microsoft
-   graph_scoped     recall 1.00  precision 0.86   14.9s  grounding   4698 tok  kb   1384 tok  sources {'graph': 1, 'graph-provenance': 10}
+   kb_plain_scoped  wrong   recall 0.67  precision 1.00   12.8s  grounding   5707 tok  kb  34003 tok  sources {'search': 14}
                     transcripts FY26Q4  scope: FY26Q4
-                    GQL [Success] MATCH (answerer:`Person`)-[r:`answeredQuestionFrom`]->(asker:`Person`)-[:`worksFor`]->(organization:`Organization`) RETURN DISTINCT asker.name AS person_name, o
-                        scoped: kept 8 of 75 rows: every relationship (answeredQuestionFrom, worksFor) stated in FY26Q4
-                    extra:  Microsoft
+                    missed: Adam Wood (Morgan Stanley), Brad Zelnick (Deutsche Bank)
+   graph_scoped     CORRECT recall 1.00  precision 1.00   16.5s  grounding   4532 tok  kb   1387 tok  sources {'graph': 1, 'graph-provenance': 10}
+                    transcripts FY26Q4  scope: FY26Q4
+                    GQL [Success] MATCH (q:`Person`)-[a:`answeredQuestionFrom`]->(e:`Person`), (q)-[w:`worksFor`]->(o:`Organization`) RETURN DISTINCT q.name AS questioner, o.name AS organization
+                        scoped: kept 4 of 17 rows: every relationship (answeredQuestionFrom, worksFor) stated in FY26Q4
 
-== L8 [described period] Which analysts asked questions on the earnings calls Microsoft held during calendar year 2024?
-   scope OK    ['FY24Q2', 'FY24Q3', 'FY24Q4', 'FY25Q1']  (21.0s) These are the Microsoft earnings calls held during calendar year 2024.
-   hybrid           recall 0.00    5.1s  grounding   3821 tok  kb      0 tok  sources {'search': 10}
+== L8 [Direct lookup] Which analysts asked questions on the earnings calls Microsoft held during calendar year 2024?
+   scope OK    ['FY24Q2', 'FY24Q3', 'FY24Q4', 'FY25Q1']  (1.5s) These are the Microsoft earnings calls held during calendar year 2024.
+   kb_plain         wrong   recall 0.00    7.5s  grounding  27771 tok  kb  55232 tok  sources {'search': 74}
+                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY16Q1, FY16Q2, FY16Q3 ...
+                    missed: Mark Moerdler, Brent Thill, Kash Rangan, Karl Keirstead, Brad Zelnick, Mark Murphy, Brad Reback, Tyler Radke, Keith Weiss, Raimo Lenschow, Michael Turrin, Kirk Materne, Alex Zukin, Keith Bachman, Rish
+   kb_graph         wrong   recall 0.00   13.1s  grounding   5929 tok  kb   1427 tok  sources {'graph': 1, 'graph-provenance': 10}
+                    transcripts FY14Q4, FY15Q2, FY16Q3, FY16Q4, FY18Q3, FY18Q4, FY19Q2, FY19Q3 ...
+                    GQL [Success] MATCH (analyst:`Person`)<-[:`answeredQuestionFrom`]-(executive:`Person`), (analyst)-[:`worksFor`]->(firm:`Organization`) RETURN DISTINCT analyst.name AS analyst
+                    missed: Mark Moerdler, Brent Thill, Kash Rangan, Karl Keirstead, Brad Zelnick, Mark Murphy, Brad Reback, Tyler Radke, Keith Weiss, Raimo Lenschow, Michael Turrin, Kirk Materne, Alex Zukin, Keith Bachman, Rish
+   hybrid           wrong   recall 0.00    4.1s  grounding   3821 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY15Q1, FY15Q3, FY19Q1, FY24Q1, FY24Q2, FY24Q3, FY24Q4, FY25Q1 ...
                     missed: Mark Moerdler, Brent Thill, Kash Rangan, Karl Keirstead, Brad Zelnick, Mark Murphy, Brad Reback, Tyler Radke, Keith Weiss, Raimo Lenschow, Michael Turrin, Kirk Materne, Alex Zukin, Keith Bachman, Rish
-   hybrid_topics    recall 0.00    5.0s  grounding   3623 tok  kb      0 tok  sources {'search': 10}
-                    transcripts FY15Q1, FY15Q4, FY17Q1, FY18Q2, FY20Q3, FY24Q1, FY24Q2, FY24Q3 ...
-                    missed: Mark Moerdler, Brent Thill, Kash Rangan, Karl Keirstead, Brad Zelnick, Mark Murphy, Brad Reback, Tyler Radke, Keith Weiss, Raimo Lenschow, Michael Turrin, Kirk Materne, Alex Zukin, Keith Bachman, Rish
-   kb_plain         recall 0.00  precision 0.00    6.8s  grounding  20328 tok  kb  55206 tok  sources {'search': 54}
-                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY16Q2, FY16Q3, FY16Q4 ...
-                    missed: Mark Moerdler, Brent Thill, Kash Rangan, Karl Keirstead, Brad Zelnick, Mark Murphy, Brad Reback, Tyler Radke, Keith Weiss, Raimo Lenschow, Michael Turrin, Kirk Materne, Alex Zukin, Keith Bachman, Rish
-                    extra:  FY24 Q2 call, FY24 Q3 call, FY24 Q4 call, Microsoft FY25 Q1 call
-   kb_graph         recall 0.00   62.0s  grounding   6154 tok  kb   1417 tok  sources {'graph': 1, 'graph-provenance': 10}
-                    transcripts FY14Q4, FY15Q2, FY16Q2, FY17Q1, FY17Q2
-                    GQL [Success] MATCH (analyst:`Person`)<-[:`answeredQuestionFrom`]-(executive:`Person`)-[:`worksFor`]->(microsoft:`Organization`), (analyst)-[:`worksFor`]->(employer:`Organiza
-                    missed: Mark Moerdler, Brent Thill, Kash Rangan, Karl Keirstead, Brad Zelnick, Mark Murphy, Brad Reback, Tyler Radke, Keith Weiss, Raimo Lenschow, Michael Turrin, Kirk Materne, Alex Zukin, Keith Bachman, Rish
-   hybrid_scoped    recall 0.20  precision 0.50   25.5s  grounding   3878 tok  kb      0 tok  sources {'search': 10}
+   hybrid_scoped    wrong   recall 0.27  precision 1.00    7.3s  grounding   3878 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY24Q2, FY24Q3, FY24Q4, FY25Q1  scope: FY24Q2, FY24Q3, FY24Q4, FY25Q1
-                    missed: Brent Thill, Kash Rangan, Karl Keirstead, Brad Zelnick, Mark Murphy, Brad Reback, Tyler Radke, Raimo Lenschow, Michael Turrin, Kirk Materne, Keith Bachman, Rishi Jaluria
-                    extra:  Bernstein Research, Morgan Stanley, Jefferies
-   kb_plain_scoped  recall 0.80  precision 0.57   39.9s  grounding  25322 tok  kb  58701 tok  sources {'search': 63}
-                    transcripts FY24Q2, FY24Q3, FY24Q4, FY25Q1
+                    missed: Kash Rangan, Karl Keirstead, Brad Zelnick, Mark Murphy, Brad Reback, Tyler Radke, Raimo Lenschow, Michael Turrin, Kirk Materne, Keith Bachman, Rishi Jaluria
+   kb_plain_scoped  wrong   recall 0.80  precision 1.00   44.4s  grounding  25322 tok  kb  58587 tok  sources {'search': 63}
+                    transcripts FY24Q2, FY24Q3, FY24Q4, FY25Q1  scope: FY24Q2, FY24Q3, FY24Q4, FY25Q1
                     missed: Brad Zelnick, Kirk Materne, Keith Bachman
-                    extra:  Bernstein Research, Jefferies, Citi, Morgan Stanley, UBS, Wells Fargo, Barclays, Goldman Sachs, J.P. Morgan
-   graph_scoped     recall 0.93  precision 0.50   83.4s  grounding   5090 tok  kb   1417 tok  sources {'graph': 1, 'graph-provenance': 10}
+   graph_scoped     wrong   recall 0.93  precision 1.00   19.5s  grounding   4943 tok  kb   1427 tok  sources {'graph': 1, 'graph-provenance': 10}
                     transcripts FY24Q2, FY24Q3, FY24Q4, FY25Q1  scope: FY24Q2, FY24Q3, FY24Q4, FY25Q1
-                    GQL [Success] MATCH (analyst:`Person`)<-[:`answeredQuestionFrom`]-(executive:`Person`)-[:`worksFor`]->(microsoft:`Organization`), (analyst)-[:`worksFor`]->(employer:`Organiza
-                        scoped: kept 20 of 84 rows: every relationship (answeredQuestionFrom, worksFor) stated in FY24Q2, FY24Q3, FY24Q4, FY25Q1
-                    missed: Kirk Materne
-                    extra:  Bernstein Research/Bernstein, Morgan Stanley, UBS, Stifel, Barclays, JP Morgan, Jefferies, Wolfe Research, Citi, Deutsche Bank, BMO, Goldman Sachs, RBC, Wells Fargo
+                    GQL [Success] MATCH (analyst:`Person`)<-[:`answeredQuestionFrom`]-(executive:`Person`), (analyst)-[:`worksFor`]->(firm:`Organization`) RETURN DISTINCT analyst.name AS analyst
+                        scoped: kept 18 of 75 rows: every relationship (answeredQuestionFrom, worksFor) stated in FY24Q2, FY24Q3, FY24Q4, FY25Q1
+                    missed: Alex Zukin
 
-== L9 [whole collection] Which analysts asked about Microsoft's OpenAI relationship or investment on the earnings calls in this collection?
-   scope OK    whole collection  (1.2s) The question asks about the whole collection, so all transcripts should be searched.
-   hybrid           recall 0.50    4.5s  grounding   4440 tok  kb      0 tok  sources {'search': 10}
+== L9 [Source tracing] Which analysts asked about Microsoft's OpenAI relationship or investment on the earnings calls in this collection?
+   kb_plain         wrong   recall 0.75   10.4s  grounding  22296 tok  kb  58025 tok  sources {'search': 57}
+                    transcripts FY15Q1, FY15Q3, FY15Q4, FY17Q1, FY18Q3, FY19Q3, FY19Q4, FY20Q1 ...
+                    missed: Kirk Materne
+   kb_graph         CORRECT recall 1.00   54.7s  grounding  40986 tok  kb   1462 tok  sources {'graph': 1, 'search': 74, 'graph-provenance': 10}
+                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY16Q1, FY16Q2, FY16Q4, FY17Q1 ...
+                    GQL [Success] MATCH (analyst:`Person`)-[employment:`worksFor`]->(employer:`Organization`), (analyst)<-[answer:`answeredQuestionFrom`]-(executive:`Person`)-[executive_employme
+   kb_graph_topics  CORRECT recall 1.00   40.2s  grounding  44716 tok  kb   1479 tok  sources {'graph': 1, 'search': 81, 'graph-provenance': 10}
+                    transcripts FY14Q4, FY15Q1, FY16Q1, FY16Q2, FY16Q3, FY16Q4, FY17Q1, FY17Q2 ...
+                    GQL [Success] MATCH (executive:`Person`)-[answer:`answeredQuestionFrom`]->(analyst:`Person`), (analyst)-[:`worksFor`]->(organization:`Organization`) RETURN DISTINCT analyst.n
+   hybrid           wrong   recall 0.50   13.6s  grounding   4440 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY17Q1, FY23Q2, FY23Q3, FY25Q1, FY25Q2, FY26Q1
                     missed: Brent Thill, Kirk Materne
-   hybrid_topics    recall 0.50    7.8s  grounding   4363 tok  kb      0 tok  sources {'search': 10}
+   hybrid_topics    wrong   recall 0.50    5.7s  grounding   4363 tok  kb      0 tok  sources {'search': 10}
                     transcripts FY23Q2, FY23Q3, FY24Q2, FY25Q1, FY25Q2, FY26Q1
                     missed: Brent Thill, Kirk Materne
-   kb_plain         recall 1.00    9.8s  grounding  34279 tok  kb  57681 tok  sources {'search': 87}
-                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY16Q3, FY17Q1, FY17Q2, FY17Q3 ...
-   kb_graph         recall 1.00   25.2s  grounding  34072 tok  kb   1460 tok  sources {'graph': 1, 'search': 79}
-                    transcripts FY15Q3, FY17Q1, FY17Q3, FY18Q2, FY19Q1, FY19Q2, FY19Q3, FY20Q1 ...
-                    GQL [Success] MATCH (analyst:`Person`)<-[answered:`answeredQuestionFrom`]-(executive:`Person`)-[:`worksFor`]->(microsoft:`Organization`), (analyst)-[:`worksFor`]->(firm:`Orga
-   hybrid_scoped    recall 0.50    5.8s  grounding   4440 tok  kb      0 tok  sources {'search': 10}  (= hybrid: no filter needed)
-                    transcripts FY17Q1, FY23Q2, FY23Q3, FY25Q1, FY25Q2, FY26Q1  scope: whole collection (no filter)
-                    missed: Brent Thill, Kirk Materne
-   kb_plain_scoped  recall 1.00   11.0s  grounding  34279 tok  kb  57681 tok  sources {'search': 87}  (= kb_plain: no filter needed)
-                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY16Q3, FY17Q1, FY17Q2, FY17Q3 ...  scope: whole collection (no filter)
-   graph_scoped     recall 1.00   26.4s  grounding  34072 tok  kb   1460 tok  sources {'graph': 1, 'search': 79}  (= kb_graph: no filter needed)
-                    transcripts FY15Q3, FY17Q1, FY17Q3, FY18Q2, FY19Q1, FY19Q2, FY19Q3, FY20Q1 ...  scope: whole collection (no filter)
-                    GQL [Success] MATCH (analyst:`Person`)<-[answered:`answeredQuestionFrom`]-(executive:`Person`)-[:`worksFor`]->(microsoft:`Organization`), (analyst)-[:`worksFor`]->(firm:`Orga
+
+== L10 [Counting and calculating] Which investment firm had an analyst asking questions on the largest number of Microsoft earnings calls in this collection?
+   kb_plain         CORRECT recall 1.00  precision 1.00   35.6s  grounding  25562 tok  kb  56948 tok  sources {'search': 67}
+                    transcripts FY14Q4, FY15Q1, FY15Q3, FY15Q4, FY16Q1, FY16Q2, FY17Q1, FY17Q2 ...
+   kb_graph         CORRECT recall 1.00  precision 1.00   27.5s  grounding    629 tok  kb   1390 tok  sources {'graph': 1}
+                    transcripts 
+                    GQL [Success] MATCH (firm:`Organization`)<-[:`worksFor`]-(analyst:`Person`)-[:`answeredQuestionFrom`]->(executive:`Person`) RETURN firm.name AS investment_firm, count(DISTINC
+   kb_graph_topics  wrong   recall 0.00   53.7s  grounding   9218 tok  kb   1392 tok  sources {'graph': 1, 'graph-provenance': 10}
+                    transcripts FY14Q4, FY15Q2, FY16Q1, FY16Q2, FY17Q1, FY17Q2, FY18Q1
+                    GQL [Success] MATCH (firm:`Organization`)<-[:`worksFor`]-(analyst:`Person`)<-[:`answeredQuestionFrom`]-(executive:`Person`) RETURN DISTINCT firm.name AS investment_firm, anal
+                    missed: Morgan Stanley
+   hybrid           CORRECT recall 1.00  precision 1.00    4.3s  grounding   3894 tok  kb      0 tok  sources {'search': 10}
+                    transcripts FY14Q4, FY16Q1, FY19Q1, FY23Q1, FY23Q4, FY24Q3, FY24Q4, FY25Q1 ...
+   hybrid_topics    CORRECT recall 1.00  precision 1.00    7.8s  grounding   4049 tok  kb      0 tok  sources {'search': 10}
+                    transcripts FY14Q4, FY16Q1, FY17Q4, FY22Q3, FY23Q1, FY23Q4, FY24Q3, FY25Q1 ...
+
+== L11 [Source tracing] On which Microsoft earnings calls did Brad Zelnick ask questions as a Credit Suisse analyst?
+   kb_plain         CORRECT recall 1.00  precision 1.00    9.6s  grounding  29878 tok  kb  58653 tok  sources {'search': 76}
+                    transcripts FY14Q4, FY15Q1, FY15Q3, FY16Q3, FY16Q4, FY17Q1, FY17Q2, FY17Q3 ...
+   kb_graph         CORRECT recall 1.00  precision 1.00    9.2s  grounding   4708 tok  kb   1392 tok  sources {'graph': 1, 'graph-provenance': 10}
+                    transcripts FY19Q1, FY19Q3, FY20Q4, FY23Q2, FY24Q4, FY25Q2, FY26Q2, FY26Q4
+                    GQL [Success] MATCH (executive:`Person`)-[r:`answeredQuestionFrom`]->(analyst:`Person`), (analyst)-[w:`worksFor`]->(firm:`Organization`) WHERE LOWER(analyst.name) = LOWER('Br
+   kb_graph_topics  CORRECT recall 1.00  precision 1.00   95.4s  grounding   1940 tok  kb   1393 tok  sources {'graph': 1, 'graph-provenance': 4}
+                    transcripts FY19Q1, FY19Q3, FY20Q4
+                    GQL [Success] MATCH (p:`Person`)-[r:`worksFor`]->(o:`Organization`) WHERE LOWER(p.name) = 'brad zelnick' AND LOWER(o.name) = 'credit suisse' RETURN DISTINCT p.name AS analyst
+   hybrid           CORRECT recall 1.00  precision 1.00   12.9s  grounding   4103 tok  kb      0 tok  sources {'search': 10}
+                    transcripts FY14Q4, FY18Q3, FY19Q1, FY19Q3, FY20Q4, FY23Q2, FY24Q2, FY26Q1
+   hybrid_topics    wrong   recall 0.67  precision 1.00    9.3s  grounding   3824 tok  kb      0 tok  sources {'search': 10}
+                    transcripts FY14Q4, FY16Q1, FY19Q1, FY19Q3, FY20Q4, FY23Q2, FY26Q1
+                    missed: FY19 Q1 (October 2018)
+
+== L12 [Patterns and outliers] Which analysts asked questions on Microsoft's earnings calls while representing more than one investment firm over time?
+   kb_plain         wrong   recall 0.00    9.9s  grounding  30309 tok  kb  54450 tok  sources {'search': 83}
+                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY16Q1, FY16Q2, FY16Q3, FY17Q1 ...
+                    missed: Brent Thill (UBS, Jefferies), Phil Winslow (Credit Suisse, Wells Fargo), Karl Keirstead (Deutsche Bank, UBS), Kash Rangan (BofA Merrill Lynch, Goldman Sachs), Gregg Moskowitz (Cowen, Mizuho), Alex Zuk
+   kb_graph         wrong   recall 1.00  precision 0.73   31.6s  grounding   1645 tok  kb   1408 tok  sources {'graph': 1}
+                    transcripts 
+                    GQL [Success] MATCH (a:`Person`)<-[q:`answeredQuestionFrom`]-(executive:`Person`), (a)-[w1:`worksFor`]->(firm1:`Organization`), (a)-[w2:`worksFor`]->(firm2:`Organization`) WH
+                    extra:  Mark Moerdler, Keith Bachman, Daniel Ives
+   kb_graph_topics  wrong   recall 0.88  precision 0.44   27.5s  grounding   1283 tok  kb   1413 tok  sources {'graph': 1}
+                    transcripts 
+                    GQL [Success] MATCH (executive:`Person`)-[answer:`answeredQuestionFrom`]->(analyst:`Person`), (analyst)-[employment:`worksFor`]->(firm:`Organization`) RETURN analyst.name AS 
+                    missed: Alex Zukin (Piper Jaffray, RBC, Wolfe)
+                    extra:  Mark Moerdler, Keith Weiss, Walter Pritchard, Ross McMillan, Mark Murphy, Keith Bachman, Kirk Materne, Daniel Ives, Rick Sherlund
+   hybrid           wrong   recall 0.00  precision 0.00    8.8s  grounding   3830 tok  kb      0 tok  sources {'search': 10}
+                    transcripts FY19Q1, FY20Q1, FY20Q2, FY21Q1, FY21Q2, FY23Q1, FY23Q2, FY23Q4 ...
+                    missed: Brent Thill (UBS, Jefferies), Phil Winslow (Credit Suisse, Wells Fargo), Karl Keirstead (Deutsche Bank, UBS), Kash Rangan (BofA Merrill Lynch, Goldman Sachs), Gregg Moskowitz (Cowen, Mizuho), Alex Zuk
+                    extra:  Keith Weiss of Morgan Stanley
+   hybrid_topics    wrong   recall 0.00  precision 0.00    8.1s  grounding   4066 tok  kb      0 tok  sources {'search': 10}
+                    transcripts FY15Q1, FY16Q4, FY19Q1, FY23Q1, FY23Q2, FY23Q3, FY24Q3, FY25Q3 ...
+                    missed: Brent Thill (UBS, Jefferies), Phil Winslow (Credit Suisse, Wells Fargo), Karl Keirstead (Deutsche Bank, UBS), Kash Rangan (BofA Merrill Lynch, Goldman Sachs), Gregg Moskowitz (Cowen, Mizuho), Alex Zuk
+                    extra:  Keith Weiss
+
+== L13 [Shared connections] Which analysts asked questions on both the FY24 Fourth Quarter and the FY25 First Quarter earnings calls?
+   kb_plain         wrong   recall 0.00   20.4s  grounding  12266 tok  kb  55733 tok  sources {'search': 32}
+                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY17Q2, FY17Q3, FY17Q4, FY18Q1 ...
+                    missed: Keith Weiss, Mark Moerdler, Kash Rangan, Brent Thill, Karl Keirstead, Mark Murphy
+   kb_graph         wrong   recall 0.00   12.1s  grounding   6599 tok  kb   1387 tok  sources {'graph': 1, 'graph-provenance': 10}
+                    transcripts FY16Q1, FY17Q4, FY18Q3, FY18Q4, FY19Q2, FY20Q1, FY21Q4, FY22Q1 ...
+                    GQL [Success] MATCH (executive:`Person`)-[r:`answeredQuestionFrom`]->(analyst:`Person`) RETURN DISTINCT analyst.name AS analyst_name, executive.name AS answering_person
+                    missed: Keith Weiss, Mark Moerdler, Kash Rangan, Brent Thill, Karl Keirstead, Mark Murphy
+   kb_graph_topics  wrong   recall 0.00   25.7s  grounding   6787 tok  kb   1387 tok  sources {'graph': 1, 'graph-provenance': 10}
+                    transcripts FY16Q1, FY17Q4, FY18Q3, FY18Q4, FY19Q2, FY20Q1, FY21Q4, FY22Q1 ...
+                    GQL [Success] MATCH (executive:`Person`)-[r:`answeredQuestionFrom`]->(analyst:`Person`) RETURN DISTINCT analyst.name AS analyst_name, executive.name AS responding_executive
+                    missed: Keith Weiss, Mark Moerdler, Kash Rangan, Brent Thill, Karl Keirstead, Mark Murphy
+   hybrid           wrong   recall 0.00   11.3s  grounding   3991 tok  kb      0 tok  sources {'search': 10}
+                    transcripts FY14Q4, FY16Q4, FY18Q4, FY19Q1, FY24Q1, FY24Q3, FY24Q4, FY25Q1 ...
+                    missed: Keith Weiss, Mark Moerdler, Kash Rangan, Brent Thill, Karl Keirstead, Mark Murphy
+   hybrid_topics    wrong   recall 0.00    9.7s  grounding   4100 tok  kb      0 tok  sources {'search': 10}
+                    transcripts FY15Q3, FY18Q2, FY20Q1, FY20Q3, FY24Q1, FY24Q2, FY24Q3, FY24Q4 ...
+                    missed: Keith Weiss, Mark Moerdler, Kash Rangan, Brent Thill, Karl Keirstead, Mark Murphy
+
+== L14 [Gaps and differences] Which analysts asked questions on the FY24 Fourth Quarter earnings call but not on the FY25 First Quarter call?
+   kb_plain         wrong   recall 0.00   21.2s  grounding  17374 tok  kb  55381 tok  sources {'search': 46}
+                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY16Q1, FY16Q4, FY17Q2, FY17Q3 ...
+                    missed: Brad Zelnick, Keith Bachman
+   kb_graph         wrong   recall 0.00   13.0s  grounding   5057 tok  kb   1404 tok  sources {'graph': 1, 'graph-provenance': 10}
+                    transcripts FY15Q2, FY16Q2, FY16Q3, FY16Q4, FY17Q2, FY18Q3, FY18Q4, FY19Q2 ...
+                    GQL [Success] MATCH (executive:`Person`)-[r:`answeredQuestionFrom`]->(asker:`Person`) RETURN DISTINCT asker.name AS asker_name
+                    missed: Brad Zelnick, Keith Bachman
+   kb_graph_topics  wrong   recall 0.00  precision 0.00   22.2s  grounding  35128 tok  kb   1463 tok  sources {'graph': 1, 'search': 77, 'graph-provenance': 10}
+                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY15Q4, FY16Q1, FY16Q2, FY16Q3 ...
+                    GQL [Success] MATCH (executive:`Person`)-[:`answeredQuestionFrom`]->(analyst:`Person`), (analyst)-[:`worksFor`]->(organization:`Organization`) RETURN DISTINCT analyst.name AS
+                    missed: Brad Zelnick, Keith Bachman
+                    extra:  Keith Weiss
+   hybrid           wrong   recall 0.00   18.0s  grounding   4111 tok  kb      0 tok  sources {'search': 10}
+                    transcripts FY15Q1, FY18Q4, FY19Q1, FY24Q3, FY24Q4, FY25Q1, FY25Q4
+                    missed: Brad Zelnick, Keith Bachman
+   hybrid_topics    wrong   recall 0.00   20.3s  grounding   3844 tok  kb      0 tok  sources {'search': 10}
+                    transcripts FY15Q3, FY17Q1, FY18Q1, FY20Q4, FY22Q3, FY24Q1, FY24Q2, FY24Q3 ...
+                    missed: Brad Zelnick, Keith Bachman
+
+== L16 [Thematic] How did Microsoft respond when demand for AI outgrew its datacenter capacity, and how did its expectation of when the constraint would end change from call to call?
+   kb_plain         wrong   recall 0.88   53.3s  grounding  31939 tok  kb  57719 tok  sources {'search': 81}
+                    transcripts FY14Q4, FY15Q1, FY15Q2, FY16Q3, FY17Q1, FY17Q2, FY17Q4, FY18Q3 ...
+                    missed: Short of power and space, so spend pivoted to long-lived assets such as datacenter sites (FY25 Q2)
+   kb_graph         wrong   recall 0.38   22.8s  grounding  54007 tok  kb   1487 tok  sources {'graph': 1, 'search': 90, 'graph-provenance': 10}
+                    transcripts FY15Q2, FY16Q2, FY16Q3, FY16Q4, FY17Q1, FY17Q2, FY18Q4, FY20Q3 ...
+                    GQL [Success] MATCH (p:`Person`)-[:`worksFor`]->(o:`Organization`), (p)-[:`discussed`]->(pr:`Product`) WHERE o.name = 'Microsoft' RETURN DISTINCT p.name AS speaker_name, pr.n
+                    missed: Raised capital expenditure because of AI demand and capacity constraints (FY24 Q4), Signed third-party partners / leases to add AI capacity (FY24 Q4), Expected AI capacity constraints through the firs
+   kb_graph_topics  wrong   recall 0.50   23.9s  grounding  43043 tok  kb   1481 tok  sources {'graph': 1, 'search': 97, 'graph-provenance': 10}
+                    transcripts FY14Q4, FY15Q1, FY15Q2, FY15Q3, FY16Q1, FY16Q2, FY16Q3, FY16Q4 ...
+                    GQL [Success] MATCH (o:`Organization`)<-[:`worksFor`]-(p:`Person`)-[:`discussed`]->(a:`Product`) WHERE LOWER(o.name) = 'microsoft' AND LOWER(a.name) = 'azure' RETURN DISTINCT
+                    missed: Raised capital expenditure because of AI demand and capacity constraints (FY24 Q4), Signed third-party partners / leases to add AI capacity (FY24 Q4), Short of power and space, so spend pivoted to lon
+   hybrid           wrong   recall 0.25   11.0s  grounding   4240 tok  kb      0 tok  sources {'search': 10}
+                    transcripts FY25Q2, FY25Q3, FY25Q4, FY26Q4
+                    missed: Raised capital expenditure because of AI demand and capacity constraints (FY24 Q4), Signed third-party partners / leases to add AI capacity (FY24 Q4), Expected AI capacity constraints through the firs
+   hybrid_topics    wrong   recall 0.25   11.8s  grounding   4257 tok  kb      0 tok  sources {'search': 10}
+                    transcripts FY25Q2, FY25Q3, FY25Q4, FY26Q3, FY26Q4
+                    missed: Raised capital expenditure because of AI demand and capacity constraints (FY24 Q4), Signed third-party partners / leases to add AI capacity (FY24 Q4), Expected AI capacity constraints through the firs
 
 == Summary
-   scope resolver: 14/14 questions resolved to the expected calls, 6.8s on average
-   arm              recall  prec premise evidence on-call  latency grounding  kb tok  GQL
-   hybrid             0.21  0.48     1/2     0.67    0.10     8.3s      4088       0    0
-                    by category: named calls 0.07, described period 0.00, whole collection 0.40, wrong premise 0.50
-   hybrid_topics      0.18  0.42     1/2     0.56    0.09     6.4s      4145       0    0
-                    by category: named calls 0.00, described period 0.00, whole collection 0.65, wrong premise 0.00
-   kb_plain           0.28  0.56     1/2     0.86    0.03    13.9s     24461   55503    0
-                    by category: named calls 0.07, described period 0.06, whole collection 0.83, wrong premise 0.00
-   kb_graph           0.41  0.58     0/2     0.62    0.02    35.3s     16117    1427   13
-                    by category: named calls 0.53, described period 0.06, whole collection 0.75, wrong premise 0.00
-   hybrid_scoped      0.63  0.67     2/2     1.00    1.00    14.8s      4325       0    0
-                    by category: named calls 0.83, described period 0.68, whole collection 0.40, wrong premise 0.50
-   kb_plain_scoped    0.77  0.77     1/2     1.00    1.00    23.2s     19303   45720    0
-                    by category: named calls 1.00, described period 0.82, whole collection 0.83, wrong premise 0.00
-   graph_scoped       0.67  0.64     0/2     1.00    1.00    37.6s      6133    1422   14
-                    by category: named calls 0.70, described period 0.98, whole collection 0.75, wrong premise 0.00
-   -> recall = share of expected items the judge found in the answer; prec = on complete-list questions, share of the items given that were expected; evidence = share of the expected transcripts retrieved; on-call = share of passages from those transcripts.
-   saved artifacts\eval\results.json
-
-# finished OK in 837.4s
-
-######## part 2 of 4: re-run of one failed cell (L1 / kb_graph, a transient HTTP 502)
-
-# 08_evaluate: Graph vs no graph on the same questions
-# started 2026-12-09T10:06:24+00:00
-
-== Call catalog
-   -> 49 calls, FY14 Q4 (2014-07-22) to FY26 Q4 (2026-07-29). The scope resolver reads this list; your own index would store these as filterable fields (fiscal_year, quarter, call_date) on every chunk.
-
-== Questions and arms
-   L1   named calls       Which analysts asked questions in the Microsoft FY15 Fourth Quarter earnings call?
-   arm kb_graph         [Out of the box, Documented, preview: entity graph knowledge source. Adds the Foundry IQ plugin's retrievalInstructions and schema hint] Knowledge Base over the azureBlob knowledge source that owns the entity graph. The model can call graph_search (natural language -> GQL) as well as passage search.
-
-== Comparison resources
-   GET /knowledgesources('ks-earnings-plain')
-   <- HTTP 200
-   -> ks-earnings-plain already matches; leaving it. A searchIndex knowledge source reads an existing index and adds nothing to it, so the 'no graph' Knowledge Base sees exactly the chunks the graph one does.
-   GET /knowledgebases('kb-earnings-plain')
-   <- HTTP 200
-   -> kb-earnings-plain already matches; leaving it. extractiveData returns retrieved content, not an answer: the lab answers it with the shared prompt.
-   GET /knowledgebases('kb-earnings-graph')
-   <- HTTP 200
-   -> kb-earnings-graph already matches; leaving it. retrievalInstructions tell the planner when graph_search is the right tool.
-
-== Run 1 questions x 1 arms (1 questions at a time)
-   -> Each arm retrieves; the same prompt and model answer; a judge marks each expected item.
-   -> Scope-first arms ask the resolver which calls the question is about (once per question), then filter to those transcripts. When it says 'whole collection' they reuse their twin's result.
-   -> Each question is saved as soon as it finishes, so an interrupted run keeps its progress.
-   L1 done (1/1), saved
-
-== L1 [named calls] Which analysts asked questions in the Microsoft FY15 Fourth Quarter earnings call?
-   kb_graph         recall 0.70  precision 0.58   13.8s  grounding   5775 tok  kb   1363 tok  sources {'graph': 1, 'graph-provenance': 10}
-                    transcripts FY14Q4, FY15Q2, FY16Q3, FY16Q4, FY18Q3, FY18Q4, FY19Q2, FY19Q3 ...
-                    GQL [Success] MATCH (analyst:`Person`)<-[r1:`answeredQuestionFrom`]-(executive:`Person`), (analyst)-[r2:`worksFor`]->(organization:`Organization`) RETURN DISTINCT analyst.nam
-                    missed: Brent Thill, Daniel Ives, Walter Pritchard
-                    extra:  Brad Reback, Jennifer Lowe, Mark Murphy, Gregg Moskowitz, Brent Bracelin
-
-== Summary
-   scope resolver: 14/14 questions resolved to the expected calls, 6.8s on average
-   arm              recall  prec premise evidence on-call  latency grounding  kb tok  GQL
-   hybrid             0.21  0.48     1/2     0.67    0.10     8.3s      4088       0    0
-                    by category: named calls 0.07, described period 0.00, whole collection 0.40, wrong premise 0.50
-   hybrid_topics      0.18  0.42     1/2     0.56    0.09     6.4s      4145       0    0
-                    by category: named calls 0.00, described period 0.00, whole collection 0.65, wrong premise 0.00
-   kb_plain           0.28  0.56     1/2     0.86    0.03    13.9s     24461   55503    0
-                    by category: named calls 0.07, described period 0.06, whole collection 0.83, wrong premise 0.00
-   kb_graph           0.43  0.58     0/2     0.56    0.02    33.8s     15378    1422   14
-                    by category: named calls 0.56, described period 0.06, whole collection 0.75, wrong premise 0.00
-   hybrid_scoped      0.63  0.67     2/2     1.00    1.00    14.8s      4325       0    0
-                    by category: named calls 0.83, described period 0.68, whole collection 0.40, wrong premise 0.50
-   kb_plain_scoped    0.77  0.77     1/2     1.00    1.00    23.2s     19303   45720    0
-                    by category: named calls 1.00, described period 0.82, whole collection 0.83, wrong premise 0.00
-   graph_scoped       0.67  0.64     0/2     1.00    1.00    37.6s      6133    1422   14
-                    by category: named calls 0.70, described period 0.98, whole collection 0.75, wrong premise 0.00
-   -> recall = share of expected items the judge found in the answer; prec = on complete-list questions, share of the items given that were expected; evidence = share of the expected transcripts retrieved; on-call = share of passages from those transcripts.
-   saved artifacts\eval\results.json
-
-# finished OK in 22.2s
-
-######## part 3 of 4: re-grade with the final judge prompt (--rejudge)
-
-# 08_evaluate: Graph vs no graph on the same questions
-# started 2026-12-09T10:06:59+00:00
-
-== Re-grade saved answers
-   -> Retrieval and answers are kept as saved; only the judge runs again, with the current JUDGE_PROMPT.
-   Q3 re-graded 7 answers; recall changed: hybrid_scoped 0.667->0.333
-   Q4 re-graded 7 answers
-   Q2 re-graded 7 answers; recall changed: graph_scoped 0.75->0.625
-   Q1 re-graded 7 answers; recall changed: hybrid 0.2->0.0
-   L2 re-graded 7 answers
-   Q5 re-graded 7 answers
-   L3 re-graded 7 answers
-   L1 re-graded 7 answers
-   L4 re-graded 7 answers
-   L5 re-graded 7 answers; recall changed: hybrid_topics 0.0->1.0
-   L6 re-graded 7 answers
-   L7 re-graded 7 answers
-   L9 re-graded 7 answers
-   L8 re-graded 7 answers; recall changed: hybrid_scoped 0.2->0.267, kb_plain_scoped 0.8->0.733
-
-== Summary
-   scope resolver: 14/14 questions resolved to the expected calls, 6.8s on average
-   arm              recall  prec premise evidence on-call  latency grounding  kb tok  GQL
-   hybrid             0.19  1.00     1/2     0.67    0.10     8.3s      4088       0    0
-                    by category: named calls 0.03, described period 0.00, whole collection 0.40, wrong premise 0.50
-   hybrid_topics      0.26  1.00     1/2     0.56    0.09     6.4s      4145       0    0
-                    by category: named calls 0.00, described period 0.00, whole collection 0.65, wrong premise 0.50
-   kb_plain           0.28  1.00     1/2     0.86    0.03    13.9s     24461   55503    0
-                    by category: named calls 0.07, described period 0.06, whole collection 0.83, wrong premise 0.00
-   kb_graph           0.43  0.66     0/2     0.56    0.02    33.8s     15378    1422   14
-                    by category: named calls 0.56, described period 0.06, whole collection 0.75, wrong premise 0.00
-   hybrid_scoped      0.61  1.00     2/2     1.00    1.00    14.8s      4325       0    0
-                    by category: named calls 0.76, described period 0.70, whole collection 0.40, wrong premise 0.50
-   kb_plain_scoped    0.77  1.00     1/2     1.00    1.00    23.2s     19303   45720    0
-                    by category: named calls 1.00, described period 0.80, whole collection 0.83, wrong premise 0.00
-   graph_scoped       0.66  0.87     0/2     1.00    1.00    37.6s      6133    1422   14
-                    by category: named calls 0.67, described period 0.98, whole collection 0.75, wrong premise 0.00
-   -> recall = share of expected items the judge found in the answer; prec = on complete-list questions, share of the items given that were expected; evidence = share of the expected transcripts retrieved; on-call = share of passages from those transcripts.
-   saved artifacts\eval\results.json
-
-# finished OK in 52.1s
-
-######## part 4 of 4: scoreboard (--summary)
-
-# 08_evaluate: Graph vs no graph on the same questions
-# started 2026-12-09T10:09:40+00:00
-
-== Summary
-   scope resolver: 14/14 questions resolved to the expected calls, 6.8s on average
-   arm              recall  prec lists wrong premise evidence on-call  latency grounding  kb tok  GQL
-   hybrid             0.19  1.00   3/9     0     1/2     0.67    0.10     8.3s      4088       0    0
-                    by category: named calls 0.03, described period 0.00, whole collection 0.40, wrong premise 0.50
-   hybrid_topics      0.26  1.00   3/9     0     1/2     0.56    0.09     6.4s      4145       0    0
-                    by category: named calls 0.00, described period 0.00, whole collection 0.65, wrong premise 0.50
-   kb_plain           0.28  1.00   5/9     0     1/2     0.86    0.03    13.9s     24461   55503    0
-                    by category: named calls 0.07, described period 0.06, whole collection 0.83, wrong premise 0.00
-   kb_graph           0.43  0.66   7/9    14     0/2     0.56    0.02    33.8s     15378    1422   14
-                    by category: named calls 0.56, described period 0.06, whole collection 0.75, wrong premise 0.00
-   hybrid_scoped      0.61  1.00   8/9     0     2/2     1.00    1.00    14.8s      4325       0    0
-                    by category: named calls 0.76, described period 0.70, whole collection 0.40, wrong premise 0.50
-   kb_plain_scoped    0.77  1.00   9/9     0     1/2     1.00    1.00    23.2s     19303   45720    0
-                    by category: named calls 1.00, described period 0.80, whole collection 0.83, wrong premise 0.00
-   graph_scoped       0.66  0.87   9/9     4     0/2     1.00    1.00    37.6s      6133    1422   14
-                    by category: named calls 0.67, described period 0.98, whole collection 0.75, wrong premise 0.00
+   scope resolver: 6/6 questions resolved to the expected calls, 3.2s on average
+   arm              correct  tokens recall  prec lists wrong premise evidence on-call  latency grounding  kb tok  GQL
+   kb_plain            0.26   79689   0.39  0.83  8/14     2     2/2     0.92    0.07    17.5s     24928   54927    0
+                    correct by category: Direct lookup 0.14, Counting and calculating 0.50, Source tracing 0.50, Patterns and outliers 0.00, Shared connections 0.50, Gaps and differences 0.00, Thematic 0.00, False premise 0.50
+   kb_graph            0.21   19667   0.43  0.72  9/14    23     1/2     0.61    0.07    30.8s     17625    1427   20
+                    correct by category: Direct lookup 0.14, Counting and calculating 0.50, Source tracing 1.00, Patterns and outliers 0.00, Shared connections 0.00, Gaps and differences 0.00, Thematic 0.00, False premise 0.00
+   kb_graph_topics     0.17   20835   0.42  0.56 10/12    31     0/2     0.67    0.13    37.8s     19410    1426   18
+                    correct by category: Direct lookup 0.17, Counting and calculating 0.00, Source tracing 1.00, Patterns and outliers 0.00, Shared connections 0.00, Gaps and differences 0.00, Thematic 0.00, False premise 0.00
+   hybrid              0.16    4083   0.24  0.80  5/14     1     1/2     0.74    0.20     8.8s      4070       0    0
+                    correct by category: Direct lookup 0.00, Counting and calculating 0.50, Source tracing 0.50, Patterns and outliers 0.00, Shared connections 0.00, Gaps and differences 0.00, Thematic 0.00, False premise 0.50
+   hybrid_topics       0.10    4134   0.30  0.86  7/13     1     1/2     0.59    0.16    10.6s      4134       0    0
+                    correct by category: Direct lookup 0.00, Counting and calculating 0.50, Source tracing 0.00, Patterns and outliers 0.00, Shared connections 0.00, Gaps and differences 0.00, Thematic 0.00, False premise 0.50
+   hybrid_scoped       0.40    4375   0.79  1.00   6/6     0       -     1.00    1.00    14.1s      4292       0    0
+                    correct by category: Direct lookup 0.40
+   kb_plain_scoped     0.60   39730   0.89  1.00   6/6     0       -     1.00    1.00    27.2s     12751   34343    0
+                    correct by category: Direct lookup 0.60
+   graph_scoped        0.80    6563   0.97  1.00   6/6     0       -     1.00    1.00    18.8s      5096    1435    6
+                    correct by category: Direct lookup 0.80
+   -> correct = share of main-suite answers with every expected item, no wrong items on a complete list and any false premise corrected (Microsoft's headline metric); tokens = mean grounding + Knowledge Base tokens per main-suite answer.
    -> recall = share of expected items the judge found in the answer; prec = on complete-list questions, share of the items given that were expected (answers that named nothing are left out: lists = how many named something; wrong = unexpected items named); evidence = share of the expected transcripts retrieved; on-call = share of passages from those transcripts.
    saved artifacts\eval\results.json
 
-# finished OK in 0.8s
+# FAILED after 1495.3s: RuntimeError: 1 question(s) failed: re-run them with --questions L15
+Traceback (most recent call last):
+  File ".\scripts\08_evaluate.py", line 472, in <module>
+    main()
+    ~~~~^^
+  File ".\scripts\08_evaluate.py", line 383, in main
+    raise RuntimeError(f"{len(failed)} question(s) failed: re-run them with --questions {','.join(failed)}")
+RuntimeError: 1 question(s) failed: re-run them with --questions L15
 
-######## 4 parts, each finished OK (837.4 + 22.2 + 52.1 + 0.8 s)
+# L15 (ReadTimeout above) and L2 on kb_graph_topics (HTTP 429 inside the Knowledge Base) were then
+# re-run with --questions L15 and --questions L2 --arms kb_graph_topics and merged into results.json.
 
-# finished OK in 912.5s across 4 parts
+# 08_evaluate: Graph vs no graph on the same questions
+# started 2026-12-09T15:52:16+00:00
+
+== Summary
+   scope resolver: 6/6 questions resolved to the expected calls, 3.2s on average
+   arm              correct  tokens recall  prec lists wrong premise evidence on-call  latency grounding  kb tok  GQL
+   kb_plain            0.30   79233   0.44  0.85  9/14     2     2/2     0.92    0.07    17.6s     24926   54307    0
+                    correct by category: Direct lookup 0.14, Counting and calculating 0.50, Source tracing 0.50, Patterns and outliers 0.00, Shared connections 0.67, Gaps and differences 0.00, Thematic 0.00, False premise 0.50
+   kb_graph            0.25   18992   0.48  0.75 10/14    23     1/2     0.67    0.08    30.6s     17568    1424   21
+                    correct by category: Direct lookup 0.14, Counting and calculating 0.50, Source tracing 1.00, Patterns and outliers 0.00, Shared connections 0.33, Gaps and differences 0.00, Thematic 0.00, False premise 0.00
+   kb_graph_topics     0.25   19353   0.48  0.63 12/14    31     0/2     0.67    0.13    35.1s     17932    1421   20
+                    correct by category: Direct lookup 0.29, Counting and calculating 0.00, Source tracing 1.00, Patterns and outliers 0.00, Shared connections 0.33, Gaps and differences 0.00, Thematic 0.00, False premise 0.00
+   hybrid              0.15    4104   0.24  0.67  6/14     3     1/2     0.72    0.18     8.7s      4104       0    0
+                    correct by category: Direct lookup 0.00, Counting and calculating 0.50, Source tracing 0.50, Patterns and outliers 0.00, Shared connections 0.00, Gaps and differences 0.00, Thematic 0.00, False premise 0.50
+   hybrid_topics       0.10    4154   0.34  0.81  8/14     2     1/2     0.59    0.16    10.3s      4154       0    0
+                    correct by category: Direct lookup 0.00, Counting and calculating 0.50, Source tracing 0.00, Patterns and outliers 0.00, Shared connections 0.00, Gaps and differences 0.00, Thematic 0.00, False premise 0.50
+   hybrid_scoped       0.40    4375   0.79  1.00   6/6     0       -     1.00    1.00    14.1s      4292       0    0
+                    correct by category: Direct lookup 0.40
+   kb_plain_scoped     0.60   39730   0.89  1.00   6/6     0       -     1.00    1.00    27.2s     12751   34343    0
+                    correct by category: Direct lookup 0.60
+   graph_scoped        0.80    6563   0.97  1.00   6/6     0       -     1.00    1.00    18.8s      5096    1435    6
+                    correct by category: Direct lookup 0.80
+   -> correct = share of main-suite answers with every expected item, no wrong items on a complete list and any false premise corrected (Microsoft's headline metric); tokens = mean grounding + Knowledge Base tokens per main-suite answer.
+   -> recall = share of expected items the judge found in the answer; prec = on complete-list questions, share of the items given that were expected (answers that named nothing are left out: lists = how many named something; wrong = unexpected items named); evidence = share of the expected transcripts retrieved; on-call = share of passages from those transcripts.
+   saved artifacts\eval\results.json
+
+# finished OK in 2.5s
