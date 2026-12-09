@@ -68,11 +68,13 @@ def clear_failed_environment(rg: str, name: str, location: str) -> None:
     """A Failed environment (or one in another region) blocks a retry, so delete it first."""
     found = subprocess.run([AZ, "resource", "show", "-g", rg, "-n", name, "--resource-type",
                             "Microsoft.App/managedEnvironments", "--query",
-                            "[properties.provisioningState, location]", "-o", "tsv"],
+                            "{status: properties.provisioningState, location: location}", "-o", "json"],
                            capture_output=True, text=True, encoding="utf-8", errors="replace")
     if found.returncode:
         return
-    status, where = (found.stdout.split() + ["", ""])[:2]
+    # JSON, not TSV: the location can be a display name with a space ("North Europe").
+    env = json.loads(found.stdout or "{}")
+    status, where = env.get("status") or "", env.get("location") or ""
     if status == "Failed" or where.replace(" ", "").lower() != location:
         note(f"Deleting environment {name} ({status}, {where}) so it can be created in {location}.")
         az("resource", "delete", "-g", rg, "-n", name, "--resource-type", "Microsoft.App/managedEnvironments")
