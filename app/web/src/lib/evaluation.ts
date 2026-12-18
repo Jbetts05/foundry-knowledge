@@ -68,6 +68,8 @@ export interface QuestionN {
   completeList: boolean;
   wrongPremise: boolean;
   hops: number | null;
+  benchmark: string | null;
+  scoringNote: string | null;
   suite: string[];
   period: string | null;
   results: Record<string, ArmResultN>;
@@ -280,6 +282,8 @@ export function normalizeEval(raw: unknown): EvalN {
     completeList: Boolean(pick(q, "completeList", "complete_list")),
     wrongPremise: Boolean(pick(q, "wrongPremise", "wrong_premise")),
     hops: num(q.hops),
+    benchmark: str(q.benchmark),
+    scoringNote: str(pick(q, "scoringNote", "scoring_note")),
     suite: strings(q.suite),
     period: str(q.period),
     results: normalizeResults(q.results),

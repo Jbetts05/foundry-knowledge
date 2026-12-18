@@ -1,23 +1,43 @@
 {
-  "version": "earnings-v1",
-  "file": "earnings-v1.jsonld",
+  "version": "earnings-v2",
+  "file": "earnings-v2.jsonld",
   "summary": {
     "classes": [
       {
         "name": "Person",
-        "comment": "A named individual who speaks on or is mentioned in a Microsoft earnings call, such as a Microsoft executive, the investor relations host or a sell-side analyst."
+        "comment": "A named individual speaking on or mentioned in an earnings call, such as a company executive, investor relations host, or analyst."
       },
       {
         "name": "Organization",
-        "comment": "A company or institution: Microsoft, an analyst's investment bank or research firm, a customer, partner, competitor or acquisition target."
+        "comment": "A company or institution, such as the reporting company, an analyst's firm, a customer, a partner, a competitor, or an acquisition target."
       },
       {
         "name": "Product",
-        "comment": "A named product, service, platform or AI offering, such as Azure, Microsoft 365 Copilot, GitHub Copilot, Dynamics 365, LinkedIn, Xbox or Fabric."
+        "comment": "A named product, cloud platform, service, or software offering discussed on an earnings call."
       },
       {
         "name": "BusinessSegment",
-        "comment": "One of Microsoft's financial reporting segments: Productivity and Business Processes, Intelligent Cloud, or More Personal Computing."
+        "comment": "A financial reporting segment used to group revenue and operating results."
+      },
+      {
+        "name": "ReportingPeriod",
+        "comment": "A fiscal period, quarter, half-year, or fiscal year. Normalize labels to canonical form such as 'FY20 Q1', 'H1 FY21', or 'FY22', using the transcript tag [Earnings call transcript: Microsoft FYxxQy] to identify the call's period."
+      },
+      {
+        "name": "MetricObservation",
+        "comment": "A reported financial figure or forward guidance statement, such as revenue, growth rate, margin, or capital expenditures."
+      },
+      {
+        "name": "CapacityConstraint",
+        "comment": "A stated supply, infrastructure, datacenter, compute, or operational capacity constraint where customer demand exceeds available supply, along with any stated outlook for relief."
+      },
+      {
+        "name": "CapacityAction",
+        "comment": "A management response, capital investment, infrastructure expansion, lease arrangement, or operational initiative taken to add or manage capacity."
+      },
+      {
+        "name": "AllocationPriority",
+        "comment": "A workload, product area, or internal priority competing for or receiving allocated infrastructure capacity."
       }
     ],
     "relationships": [
@@ -25,19 +45,25 @@
         "name": "worksFor",
         "domain": "Person",
         "range": "Organization",
-        "comment": "The organization the person represents on the call. For an analyst, the firm named when the operator introduces the question, for example 'Keith Weiss with Morgan Stanley'."
+        "comment": "The organization the person represents or works for on the call."
       },
       {
         "name": "answeredQuestionFrom",
         "domain": "Person",
         "range": "Person",
-        "comment": "A Microsoft executive (subject) responded to a question asked by an analyst (object). Use only when the transcript shows that executive answering that analyst."
+        "comment": "An executive (subject) responded to a question asked by an analyst (object)."
+      },
+      {
+        "name": "askedDuringPeriod",
+        "domain": "Person",
+        "range": "ReportingPeriod",
+        "comment": "An analyst asked a question during the earnings call for this reporting period (use the transcript tag's canonical period)."
       },
       {
         "name": "discussed",
         "domain": "Person",
         "range": "Product",
-        "comment": "A product or platform that the person talked about during the call."
+        "comment": "A product or service that the person discussed during the call."
       },
       {
         "name": "offers",
@@ -49,25 +75,79 @@
         "name": "reportedIn",
         "domain": "Product",
         "range": "BusinessSegment",
-        "comment": "The Microsoft reporting segment whose revenue includes the product, as stated in the call."
+        "comment": "The financial reporting segment whose revenue includes the product."
       },
       {
         "name": "partnersWith",
         "domain": "Organization",
         "range": "Organization",
-        "comment": "A commercial partnership between two organizations, such as Microsoft and OpenAI."
+        "comment": "A commercial, technology, or infrastructure partnership between two organizations."
       },
       {
         "name": "acquired",
         "domain": "Organization",
         "range": "Organization",
-        "comment": "An acquisition announced or completed by the first organization, such as Microsoft acquiring LinkedIn."
+        "comment": "An acquisition announced or completed by the subject organization."
       },
       {
         "name": "competesWith",
         "domain": "Organization",
         "range": "Organization",
-        "comment": "A competitor named or clearly implied in the call."
+        "comment": "A competitor named or compared against on the call."
+      },
+      {
+        "name": "metricForProduct",
+        "domain": "MetricObservation",
+        "range": "Product",
+        "comment": "The product or service measured by this financial result or guidance."
+      },
+      {
+        "name": "metricForSegment",
+        "domain": "MetricObservation",
+        "range": "BusinessSegment",
+        "comment": "The business segment measured by this financial result or guidance."
+      },
+      {
+        "name": "metricForPeriod",
+        "domain": "MetricObservation",
+        "range": "ReportingPeriod",
+        "comment": "The fiscal period to which this reported metric or forward guidance applies."
+      },
+      {
+        "name": "constraintReportedIn",
+        "domain": "CapacityConstraint",
+        "range": "ReportingPeriod",
+        "comment": "The earnings call reporting period in which management reported this capacity constraint or outlook update (use the transcript tag's canonical period)."
+      },
+      {
+        "name": "expectedReliefPeriod",
+        "domain": "CapacityConstraint",
+        "range": "ReportingPeriod",
+        "comment": "The fiscal period through which constraints are expected to persist or by which supply is expected to align with demand."
+      },
+      {
+        "name": "affectsProduct",
+        "domain": "CapacityConstraint",
+        "range": "Product",
+        "comment": "The product or service affected by the capacity constraint."
+      },
+      {
+        "name": "addressedBy",
+        "domain": "CapacityConstraint",
+        "range": "CapacityAction",
+        "comment": "A capital investment, expansion, lease, or operational action taken to mitigate this capacity constraint."
+      },
+      {
+        "name": "actionInPeriod",
+        "domain": "CapacityAction",
+        "range": "ReportingPeriod",
+        "comment": "The fiscal period in which this capacity action or capital investment was reported or takes effect."
+      },
+      {
+        "name": "allocatesCapacityTo",
+        "domain": "CapacityAction",
+        "range": "AllocationPriority",
+        "comment": "A workload or business priority receiving allocated infrastructure capacity."
       }
     ],
     "attributes": [
@@ -75,21 +155,73 @@
         "name": "jobTitle",
         "domain": "Person",
         "range": "string",
-        "comment": "The person's role as stated on the call, such as Chairman and Chief Executive Officer, Chief Financial Officer or Analyst."
+        "comment": "The person's role or title as stated on the call (bare text, no surrounding quotes)."
+      },
+      {
+        "name": "calendarDate",
+        "domain": "ReportingPeriod",
+        "range": "string",
+        "comment": "The calendar month and year or date of the earnings call or period end, e.g., 'October 2019' (bare text, no surrounding quotes)."
+      },
+      {
+        "name": "metricKind",
+        "domain": "MetricObservation",
+        "range": "string",
+        "comment": "Either reported or guidance (bare word, no surrounding quotes)."
+      },
+      {
+        "name": "metricValue",
+        "domain": "MetricObservation",
+        "range": "string",
+        "comment": "Concise reported figure or guidance range with units as stated in the transcript (bare text, no surrounding quotes)."
+      },
+      {
+        "name": "bottleneckCause",
+        "domain": "CapacityConstraint",
+        "range": "string",
+        "comment": "Specific stated cause or limiting factor behind the capacity constraint (bare text, no surrounding quotes)."
+      },
+      {
+        "name": "reliefOutlook",
+        "domain": "CapacityConstraint",
+        "range": "string",
+        "comment": "Concise summary of management's stated timeline for constraints or supply-demand balance (bare text, no surrounding quotes)."
+      },
+      {
+        "name": "actionSummary",
+        "domain": "CapacityAction",
+        "range": "string",
+        "comment": "Concise quantitative or operational detail of the capacity action or capital investment (bare text, no surrounding quotes)."
       }
     ],
-    "characters": 3237
+    "characters": 9070
   },
   "purpose": {
-    "worksFor": "Q2: which firm each analyst represents",
-    "answeredQuestionFrom": "Q1, Q3: which executive answered which analyst",
-    "discussed": "Q4: which products each executive talked about",
-    "offers": "who sells what (Microsoft, partners, competitors)",
-    "reportedIn": "which reporting segment a product's revenue lands in",
-    "partnersWith": "partnerships such as Microsoft and OpenAI",
-    "acquired": "Q5 style wrong-premise checks: who actually acquired whom",
-    "competesWith": "named competitors",
-    "jobTitle": "Q1, Q3: tell executives from analysts"
+    "worksFor": "Analyst firm and executive affiliation",
+    "answeredQuestionFrom": "Executive-to-analyst Q&A pairings",
+    "askedDuringPeriod": "Which reporting period an analyst asked a question in",
+    "discussed": "Products and platforms discussed by speakers",
+    "offers": "Products operated or sold by each organization",
+    "reportedIn": "Product-to-reporting-segment mapping",
+    "partnersWith": "Commercial, technology, and infrastructure partnerships",
+    "acquired": "Acquisitions and wrong-premise checks",
+    "competesWith": "Named competitors",
+    "metricForProduct": "Financial metrics and guidance tied to a product",
+    "metricForSegment": "Financial metrics and guidance tied to a segment",
+    "metricForPeriod": "Fiscal period a reported metric or guidance applies to",
+    "constraintReportedIn": "Call period in which a capacity constraint was reported",
+    "expectedReliefPeriod": "Forecast period for capacity relief or supply-demand balance",
+    "affectsProduct": "Cloud or AI product affected by a capacity constraint",
+    "addressedBy": "Capital investments, leases, or operational actions addressing a constraint",
+    "actionInPeriod": "Fiscal period a capacity investment or action applies to",
+    "allocatesCapacityTo": "Competing workloads and priorities receiving new capacity",
+    "jobTitle": "Distinguish executives from sell-side analysts",
+    "calendarDate": "Map fiscal periods to calendar dates",
+    "metricKind": "Separate reported actuals from forward guidance",
+    "metricValue": "Reported figure or guidance range",
+    "bottleneckCause": "Root cause behind a stated capacity constraint",
+    "reliefOutlook": "Stated timeline for constraints or relief",
+    "actionSummary": "Quantitative or operational summary of a capacity action"
   },
   "document": {
     "@context": {
@@ -102,59 +234,109 @@
       {
         "@id": "ex:Person",
         "@type": "owl:Class",
-        "rdfs:comment": "A named individual who speaks on or is mentioned in a Microsoft earnings call, such as a Microsoft executive, the investor relations host or a sell-side analyst."
+        "rdfs:label": "Person",
+        "rdfs:comment": "A named individual speaking on or mentioned in an earnings call, such as a company executive, investor relations host, or analyst."
       },
       {
         "@id": "ex:Organization",
         "@type": "owl:Class",
-        "rdfs:comment": "A company or institution: Microsoft, an analyst's investment bank or research firm, a customer, partner, competitor or acquisition target."
+        "rdfs:label": "Organization",
+        "rdfs:comment": "A company or institution, such as the reporting company, an analyst's firm, a customer, a partner, a competitor, or an acquisition target."
       },
       {
         "@id": "ex:Product",
         "@type": "owl:Class",
-        "rdfs:comment": "A named product, service, platform or AI offering, such as Azure, Microsoft 365 Copilot, GitHub Copilot, Dynamics 365, LinkedIn, Xbox or Fabric."
+        "rdfs:label": "Product",
+        "rdfs:comment": "A named product, cloud platform, service, or software offering discussed on an earnings call."
       },
       {
         "@id": "ex:BusinessSegment",
         "@type": "owl:Class",
-        "rdfs:comment": "One of Microsoft's financial reporting segments: Productivity and Business Processes, Intelligent Cloud, or More Personal Computing."
+        "rdfs:label": "BusinessSegment",
+        "rdfs:comment": "A financial reporting segment used to group revenue and operating results."
+      },
+      {
+        "@id": "ex:ReportingPeriod",
+        "@type": "owl:Class",
+        "rdfs:label": "ReportingPeriod",
+        "rdfs:comment": "A fiscal period, quarter, half-year, or fiscal year. Normalize labels to canonical form such as 'FY20 Q1', 'H1 FY21', or 'FY22', using the transcript tag [Earnings call transcript: Microsoft FYxxQy] to identify the call's period."
+      },
+      {
+        "@id": "ex:MetricObservation",
+        "@type": "owl:Class",
+        "rdfs:label": "MetricObservation",
+        "rdfs:comment": "A reported financial figure or forward guidance statement, such as revenue, growth rate, margin, or capital expenditures."
+      },
+      {
+        "@id": "ex:CapacityConstraint",
+        "@type": "owl:Class",
+        "rdfs:label": "CapacityConstraint",
+        "rdfs:comment": "A stated supply, infrastructure, datacenter, compute, or operational capacity constraint where customer demand exceeds available supply, along with any stated outlook for relief."
+      },
+      {
+        "@id": "ex:CapacityAction",
+        "@type": "owl:Class",
+        "rdfs:label": "CapacityAction",
+        "rdfs:comment": "A management response, capital investment, infrastructure expansion, lease arrangement, or operational initiative taken to add or manage capacity."
+      },
+      {
+        "@id": "ex:AllocationPriority",
+        "@type": "owl:Class",
+        "rdfs:label": "AllocationPriority",
+        "rdfs:comment": "A workload, product area, or internal priority competing for or receiving allocated infrastructure capacity."
       },
       {
         "@id": "ex:worksFor",
         "@type": "owl:ObjectProperty",
+        "rdfs:label": "worksFor",
         "rdfs:domain": {
           "@id": "ex:Person"
         },
         "rdfs:range": {
           "@id": "ex:Organization"
         },
-        "rdfs:comment": "The organization the person represents on the call. For an analyst, the firm named when the operator introduces the question, for example 'Keith Weiss with Morgan Stanley'."
+        "rdfs:comment": "The organization the person represents or works for on the call."
       },
       {
         "@id": "ex:answeredQuestionFrom",
         "@type": "owl:ObjectProperty",
+        "rdfs:label": "answeredQuestionFrom",
         "rdfs:domain": {
           "@id": "ex:Person"
         },
         "rdfs:range": {
           "@id": "ex:Person"
         },
-        "rdfs:comment": "A Microsoft executive (subject) responded to a question asked by an analyst (object). Use only when the transcript shows that executive answering that analyst."
+        "rdfs:comment": "An executive (subject) responded to a question asked by an analyst (object)."
+      },
+      {
+        "@id": "ex:askedDuringPeriod",
+        "@type": "owl:ObjectProperty",
+        "rdfs:label": "askedDuringPeriod",
+        "rdfs:domain": {
+          "@id": "ex:Person"
+        },
+        "rdfs:range": {
+          "@id": "ex:ReportingPeriod"
+        },
+        "rdfs:comment": "An analyst asked a question during the earnings call for this reporting period (use the transcript tag's canonical period)."
       },
       {
         "@id": "ex:discussed",
         "@type": "owl:ObjectProperty",
+        "rdfs:label": "discussed",
         "rdfs:domain": {
           "@id": "ex:Person"
         },
         "rdfs:range": {
           "@id": "ex:Product"
         },
-        "rdfs:comment": "A product or platform that the person talked about during the call."
+        "rdfs:comment": "A product or service that the person discussed during the call."
       },
       {
         "@id": "ex:offers",
         "@type": "owl:ObjectProperty",
+        "rdfs:label": "offers",
         "rdfs:domain": {
           "@id": "ex:Organization"
         },
@@ -166,57 +348,242 @@
       {
         "@id": "ex:reportedIn",
         "@type": "owl:ObjectProperty",
+        "rdfs:label": "reportedIn",
         "rdfs:domain": {
           "@id": "ex:Product"
         },
         "rdfs:range": {
           "@id": "ex:BusinessSegment"
         },
-        "rdfs:comment": "The Microsoft reporting segment whose revenue includes the product, as stated in the call."
+        "rdfs:comment": "The financial reporting segment whose revenue includes the product."
       },
       {
         "@id": "ex:partnersWith",
         "@type": "owl:ObjectProperty",
+        "rdfs:label": "partnersWith",
         "rdfs:domain": {
           "@id": "ex:Organization"
         },
         "rdfs:range": {
           "@id": "ex:Organization"
         },
-        "rdfs:comment": "A commercial partnership between two organizations, such as Microsoft and OpenAI."
+        "rdfs:comment": "A commercial, technology, or infrastructure partnership between two organizations."
       },
       {
         "@id": "ex:acquired",
         "@type": "owl:ObjectProperty",
+        "rdfs:label": "acquired",
         "rdfs:domain": {
           "@id": "ex:Organization"
         },
         "rdfs:range": {
           "@id": "ex:Organization"
         },
-        "rdfs:comment": "An acquisition announced or completed by the first organization, such as Microsoft acquiring LinkedIn."
+        "rdfs:comment": "An acquisition announced or completed by the subject organization."
       },
       {
         "@id": "ex:competesWith",
         "@type": "owl:ObjectProperty",
+        "rdfs:label": "competesWith",
         "rdfs:domain": {
           "@id": "ex:Organization"
         },
         "rdfs:range": {
           "@id": "ex:Organization"
         },
-        "rdfs:comment": "A competitor named or clearly implied in the call."
+        "rdfs:comment": "A competitor named or compared against on the call."
+      },
+      {
+        "@id": "ex:metricForProduct",
+        "@type": "owl:ObjectProperty",
+        "rdfs:label": "metricForProduct",
+        "rdfs:domain": {
+          "@id": "ex:MetricObservation"
+        },
+        "rdfs:range": {
+          "@id": "ex:Product"
+        },
+        "rdfs:comment": "The product or service measured by this financial result or guidance."
+      },
+      {
+        "@id": "ex:metricForSegment",
+        "@type": "owl:ObjectProperty",
+        "rdfs:label": "metricForSegment",
+        "rdfs:domain": {
+          "@id": "ex:MetricObservation"
+        },
+        "rdfs:range": {
+          "@id": "ex:BusinessSegment"
+        },
+        "rdfs:comment": "The business segment measured by this financial result or guidance."
+      },
+      {
+        "@id": "ex:metricForPeriod",
+        "@type": "owl:ObjectProperty",
+        "rdfs:label": "metricForPeriod",
+        "rdfs:domain": {
+          "@id": "ex:MetricObservation"
+        },
+        "rdfs:range": {
+          "@id": "ex:ReportingPeriod"
+        },
+        "rdfs:comment": "The fiscal period to which this reported metric or forward guidance applies."
+      },
+      {
+        "@id": "ex:constraintReportedIn",
+        "@type": "owl:ObjectProperty",
+        "rdfs:label": "constraintReportedIn",
+        "rdfs:domain": {
+          "@id": "ex:CapacityConstraint"
+        },
+        "rdfs:range": {
+          "@id": "ex:ReportingPeriod"
+        },
+        "rdfs:comment": "The earnings call reporting period in which management reported this capacity constraint or outlook update (use the transcript tag's canonical period)."
+      },
+      {
+        "@id": "ex:expectedReliefPeriod",
+        "@type": "owl:ObjectProperty",
+        "rdfs:label": "expectedReliefPeriod",
+        "rdfs:domain": {
+          "@id": "ex:CapacityConstraint"
+        },
+        "rdfs:range": {
+          "@id": "ex:ReportingPeriod"
+        },
+        "rdfs:comment": "The fiscal period through which constraints are expected to persist or by which supply is expected to align with demand."
+      },
+      {
+        "@id": "ex:affectsProduct",
+        "@type": "owl:ObjectProperty",
+        "rdfs:label": "affectsProduct",
+        "rdfs:domain": {
+          "@id": "ex:CapacityConstraint"
+        },
+        "rdfs:range": {
+          "@id": "ex:Product"
+        },
+        "rdfs:comment": "The product or service affected by the capacity constraint."
+      },
+      {
+        "@id": "ex:addressedBy",
+        "@type": "owl:ObjectProperty",
+        "rdfs:label": "addressedBy",
+        "rdfs:domain": {
+          "@id": "ex:CapacityConstraint"
+        },
+        "rdfs:range": {
+          "@id": "ex:CapacityAction"
+        },
+        "rdfs:comment": "A capital investment, expansion, lease, or operational action taken to mitigate this capacity constraint."
+      },
+      {
+        "@id": "ex:actionInPeriod",
+        "@type": "owl:ObjectProperty",
+        "rdfs:label": "actionInPeriod",
+        "rdfs:domain": {
+          "@id": "ex:CapacityAction"
+        },
+        "rdfs:range": {
+          "@id": "ex:ReportingPeriod"
+        },
+        "rdfs:comment": "The fiscal period in which this capacity action or capital investment was reported or takes effect."
+      },
+      {
+        "@id": "ex:allocatesCapacityTo",
+        "@type": "owl:ObjectProperty",
+        "rdfs:label": "allocatesCapacityTo",
+        "rdfs:domain": {
+          "@id": "ex:CapacityAction"
+        },
+        "rdfs:range": {
+          "@id": "ex:AllocationPriority"
+        },
+        "rdfs:comment": "A workload or business priority receiving allocated infrastructure capacity."
       },
       {
         "@id": "ex:jobTitle",
         "@type": "owl:DatatypeProperty",
+        "rdfs:label": "jobTitle",
         "rdfs:domain": {
           "@id": "ex:Person"
         },
         "rdfs:range": {
           "@id": "xsd:string"
         },
-        "rdfs:comment": "The person's role as stated on the call, such as Chairman and Chief Executive Officer, Chief Financial Officer or Analyst."
+        "rdfs:comment": "The person's role or title as stated on the call (bare text, no surrounding quotes)."
+      },
+      {
+        "@id": "ex:calendarDate",
+        "@type": "owl:DatatypeProperty",
+        "rdfs:label": "calendarDate",
+        "rdfs:domain": {
+          "@id": "ex:ReportingPeriod"
+        },
+        "rdfs:range": {
+          "@id": "xsd:string"
+        },
+        "rdfs:comment": "The calendar month and year or date of the earnings call or period end, e.g., 'October 2019' (bare text, no surrounding quotes)."
+      },
+      {
+        "@id": "ex:metricKind",
+        "@type": "owl:DatatypeProperty",
+        "rdfs:label": "metricKind",
+        "rdfs:domain": {
+          "@id": "ex:MetricObservation"
+        },
+        "rdfs:range": {
+          "@id": "xsd:string"
+        },
+        "rdfs:comment": "Either reported or guidance (bare word, no surrounding quotes)."
+      },
+      {
+        "@id": "ex:metricValue",
+        "@type": "owl:DatatypeProperty",
+        "rdfs:label": "metricValue",
+        "rdfs:domain": {
+          "@id": "ex:MetricObservation"
+        },
+        "rdfs:range": {
+          "@id": "xsd:string"
+        },
+        "rdfs:comment": "Concise reported figure or guidance range with units as stated in the transcript (bare text, no surrounding quotes)."
+      },
+      {
+        "@id": "ex:bottleneckCause",
+        "@type": "owl:DatatypeProperty",
+        "rdfs:label": "bottleneckCause",
+        "rdfs:domain": {
+          "@id": "ex:CapacityConstraint"
+        },
+        "rdfs:range": {
+          "@id": "xsd:string"
+        },
+        "rdfs:comment": "Specific stated cause or limiting factor behind the capacity constraint (bare text, no surrounding quotes)."
+      },
+      {
+        "@id": "ex:reliefOutlook",
+        "@type": "owl:DatatypeProperty",
+        "rdfs:label": "reliefOutlook",
+        "rdfs:domain": {
+          "@id": "ex:CapacityConstraint"
+        },
+        "rdfs:range": {
+          "@id": "xsd:string"
+        },
+        "rdfs:comment": "Concise summary of management's stated timeline for constraints or supply-demand balance (bare text, no surrounding quotes)."
+      },
+      {
+        "@id": "ex:actionSummary",
+        "@type": "owl:DatatypeProperty",
+        "rdfs:label": "actionSummary",
+        "rdfs:domain": {
+          "@id": "ex:CapacityAction"
+        },
+        "rdfs:range": {
+          "@id": "xsd:string"
+        },
+        "rdfs:comment": "Concise quantitative or operational detail of the capacity action or capital investment (bare text, no surrounding quotes)."
       }
     ]
   }

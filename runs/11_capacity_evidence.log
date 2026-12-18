@@ -1,0 +1,28 @@
+# 11_capacity_evidence: Thematic evidence recall; no answer synthesis
+# started 2026-12-18T15:34:35+00:00
+
+== Verify identical source passages
+   Identical: 1,545 passages across 49 transcripts
+   earnings-v2; topics topicgraph-earnings-bcd7e25f3f90; 24 local facts
+   Retrieval checkpoint (--resume-from): .\.lab\capacity-evidence-2hoioudc
+   trial 1 kb_plain: grading 66 sources
+   trial 1 kb_plain: evidence 10/24; grounding 25629 tokens; KB 56488
+   trial 1 kb_graph: grading 86 sources
+   trial 1 kb_graph: evidence 18/24; grounding 34356 tokens; KB 14932
+   trial 1 kb_graph_topics: grading 86 sources
+   trial 1 kb_graph_topics: evidence 18/24; grounding 34375 tokens; KB 14857
+   trial 2 kb_graph: grading 85 sources
+   trial 2 kb_graph: evidence 15/24; grounding 33973 tokens; KB 15007
+   trial 2 kb_graph_topics: grading 86 sources
+   trial 2 kb_graph_topics: evidence 19/24; grounding 34426 tokens; KB 14941
+   trial 2 kb_plain: grading 71 sources
+   trial 2 kb_plain: evidence 17/24; grounding 27632 tokens; KB 57177
+   trial 3 kb_graph_topics: grading 86 sources
+   trial 3 kb_graph_topics: evidence 17/24; grounding 34432 tokens; KB 14888
+   trial 3 kb_plain: grading 69 sources
+   trial 3 kb_plain: evidence 15/24; grounding 26606 tokens; KB 56298
+   trial 3 kb_graph: grading 85 sources
+   trial 3 kb_graph: evidence 18/24; grounding 34543 tokens; KB 15316
+   Saved artifacts\experiments\earnings-v2\capacity-evidence.json
+
+# finished OK in 208.9s

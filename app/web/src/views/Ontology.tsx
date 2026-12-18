@@ -38,17 +38,17 @@ export function Ontology() {
   const summary = useSummary();
   const s = summary.status === "ok" ? summary.data : null;
 
+  const ontologyFile = ontology.status === "ok" && ontology.data.file ? `ontology/${ontology.data.file}` : "ontology/earnings-v2.jsonld";
+
   return (
     <>
       <PageHead
         title="Ontology"
         lede={
           <>
-            The ontology is a small OWL file (<code className="inline-code">ontology/earnings-v1.jsonld</code>) naming the kinds
-            of things and relations that matter in an earnings call. Azure AI Search&rsquo;s{" "}
-            <code className="inline-code">TripleExtractionSkill</code> hands it to the chat model with every chunk, so the
-            model extracts only these entity types and relationships instead of inventing its own vocabulary. Comments
-            matter: they are the model&rsquo;s only definition of each term.
+            Inline JSON-LD schema (<code className="inline-code">{ontologyFile}</code>) supplied to Azure AI
+            Search&rsquo;s <code className="inline-code">TripleExtractionSkill</code>. Each class, relationship, and
+            attribute comment defines what extraction captures from every chunk.
           </>
         }
       />

@@ -33,7 +33,11 @@ class _Tee:
 
 def console(text: str) -> None:
     """Print to the screen only; never saved to the run log."""
-    print(text, file=_console, flush=True)
+    try:
+        print(text, file=_console, flush=True)
+    except UnicodeEncodeError:
+        enc = getattr(_console, "encoding", None) or "utf-8"
+        print(text.encode(enc, errors="replace").decode(enc, errors="replace"), file=_console, flush=True)
 
 
 @contextmanager

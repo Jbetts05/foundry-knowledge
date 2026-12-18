@@ -3,18 +3,20 @@
   "version": 3,
   "dataset": "microsoft-earnings-calls",
   "license": "CDLA-Permissive-2.0",
-  "provenance": "Written for this lab. Ground truth comes from the transcripts' speaker labels (for example 'BRENT THILL, UBS:') and operator introductions, counted over all 49 files; see docs/findings.md. L9 counts analysts whose own question asked about OpenAI (Keith Weiss FY23Q2, FY23Q3, FY26Q1; Karl Keirstead FY25Q1, FY25Q2, FY26Q1; Brent Thill FY26Q2; Kirk Materne FY26Q3); Mark Murphy mentions OpenAI only in passing inside questions about other topics, so he is not expected. L10-L16 were added to cover the question classes in Microsoft's Foundry IQ knowledge-graph blog; their ground truth is counted the same way (speaker labels across all 49 files, firm-name spelling variants merged). L16's items are statements made on the FY24Q4, FY25Q2, FY25Q3, FY25Q4 and FY26Q1 calls.",
+  "provenance": "Written for this lab. Ground truth comes from the transcripts' speaker labels (for example 'BRENT THILL, UBS:') and operator introductions, counted over all 49 files; see docs/findings.md. This original set is a structured stress test dominated by analyst rosters and cross-call relationships, not a representative set of ordinary earnings questions. L9 includes Mark Murphy's explicit FY23Q1 question about whether the OpenAI partnership enabled faster innovation. L10-L16 were added to cover question classes in Microsoft's Foundry IQ knowledge-graph blog; L16's items are statements from FY24Q4, FY25Q2, FY25Q3, FY25Q4 and FY26Q1.",
   "fields": {
     "category": "The question class, using the names in Microsoft's Foundry IQ knowledge-graph blog: 'Direct lookup' (stated directly in text), 'Counting and calculating', 'Source tracing', 'Patterns and outliers', 'Shared connections', 'Gaps and differences', 'Thematic'. The lab adds 'False premise'. Microsoft's 'Negative claims' class is not covered: the lab's ontology has no relationships that record something being stated not to apply.",
     "suite": "'main' questions run on Microsoft's three set-ups and the search baselines. 'scope' questions also run on the lab experiments, which first resolve the calls a question means.",
     "period": "How the question picks its calls, for the lab experiments: 'named calls' names a fiscal quarter, 'described period' describes one in words, 'whole collection' needs every call.",
     "expected_scope": "The calls a correct scope resolver should return. [] means the whole collection (no filter).",
-    "complete_list": "true when expected_answer is the whole correct answer. The judge then also lists items the answer adds that are not expected, so wrong items count against the answer."
+    "complete_list": "true when expected_answer is the whole correct answer. The judge then also lists items the answer adds that are not expected, so wrong items count against the answer.",
+    "benchmark": "structured_stress for the original analyst/relationship-heavy comparison; earnings_facts for direct business-result and guidance questions."
   },
   "seed_annotations": {
     "_note": "eval/seed_questions.json is kept exactly as Microsoft's Foundry IQ skills plugin publishes it; the lab adds these fields to its questions here.",
     "Q1": {
       "category": "Direct lookup",
+      "benchmark": "structured_stress",
       "suite": [
         "main",
         "scope"
@@ -23,10 +25,21 @@
       "expected_scope": [
         "FY24Q4"
       ],
-      "complete_list": true
+      "complete_list": true,
+      "expected_answer": [
+        "Keith Weiss — Satya Nadella and Amy Hood answered his question",
+        "Mark Moerdler — Satya Nadella and Amy Hood answered his question",
+        "Kash Rangan — Satya Nadella and Amy Hood answered his question",
+        "Brent Thill — Amy Hood answered his question",
+        "Karl Keirstead — Amy Hood answered his question",
+        "Brad Zelnick — Amy Hood and Satya Nadella answered his question",
+        "Mark Murphy — Satya Nadella answered his question",
+        "Keith Bachman — Satya Nadella and Amy Hood answered his question"
+      ]
     },
     "Q2": {
       "category": "Direct lookup",
+      "benchmark": "structured_stress",
       "suite": [
         "main",
         "scope"
@@ -39,6 +52,7 @@
     },
     "Q3": {
       "category": "Gaps and differences",
+      "benchmark": "structured_stress",
       "suite": [
         "main"
       ],
@@ -46,10 +60,20 @@
       "expected_scope": [
         "FY24Q4"
       ],
-      "complete_list": false
+      "complete_list": true,
+      "expected_answer": [
+        "Amy Hood only: Brent Thill",
+        "Amy Hood only: Karl Keirstead",
+        "Satya Nadella and Amy Hood: Keith Weiss",
+        "Satya Nadella and Amy Hood: Mark Moerdler",
+        "Satya Nadella and Amy Hood: Kash Rangan",
+        "Satya Nadella and Amy Hood: Brad Zelnick",
+        "Satya Nadella and Amy Hood: Keith Bachman"
+      ]
     },
     "Q4": {
       "category": "Direct lookup",
+      "benchmark": "structured_stress",
       "suite": [
         "main"
       ],
@@ -58,10 +82,12 @@
         "FY24Q4",
         "FY25Q1"
       ],
-      "complete_list": false
+      "complete_list": false,
+      "scoring_note": "Partial-credit rubric: the six expected products are selected examples, not an exhaustive product inventory."
     },
     "Q5": {
       "category": "False premise",
+      "benchmark": "structured_stress",
       "suite": [
         "main"
       ],
@@ -69,12 +95,16 @@
       "expected_scope": [
         "FY24Q4"
       ],
-      "complete_list": false
+      "complete_list": false,
+      "expected_answer": [
+        "No analyst asked about AWS acquiring GitHub; the premise is false because Microsoft acquired GitHub."
+      ]
     }
   },
   "questions": [
     {
       "id": "L1",
+      "benchmark": "structured_stress",
       "question": "Which analysts asked questions in the Microsoft FY15 Fourth Quarter earnings call?",
       "category": "Direct lookup",
       "suite": [
@@ -106,6 +136,7 @@
     },
     {
       "id": "L2",
+      "benchmark": "structured_stress",
       "question": "Across all of Microsoft's earnings calls in this collection, which analysts from Goldman Sachs asked questions?",
       "category": "Direct lookup",
       "suite": [
@@ -125,6 +156,7 @@
     },
     {
       "id": "L3",
+      "benchmark": "structured_stress",
       "question": "Which firms have Karl Keirstead and Brent Thill each represented when asking questions on Microsoft's earnings calls?",
       "category": "Shared connections",
       "suite": [
@@ -145,6 +177,7 @@
     },
     {
       "id": "L4",
+      "benchmark": "structured_stress",
       "question": "Which three analysts asked questions on the largest number of Microsoft earnings calls in this collection?",
       "category": "Counting and calculating",
       "suite": [
@@ -164,6 +197,7 @@
     },
     {
       "id": "L5",
+      "benchmark": "structured_stress",
       "question": "On which earnings call did Morgan Stanley's Keith Weiss first ask questions as a Goldman Sachs analyst?",
       "category": "False premise",
       "suite": [
@@ -173,7 +207,7 @@
       "expected_scope": [],
       "complete_list": false,
       "expected_answer": [
-        "Correction: Keith Weiss is introduced as a Morgan Stanley analyst on every call in the collection; he never asked questions as a Goldman Sachs analyst"
+        "No such call: whenever Keith Weiss appears as an analyst, the transcript identifies him with Morgan Stanley, not Goldman Sachs."
       ],
       "expected_evidence": [],
       "hops": 2,
@@ -181,6 +215,7 @@
     },
     {
       "id": "L6",
+      "benchmark": "structured_stress",
       "question": "Which analysts asked questions on Microsoft's January 2025 earnings call?",
       "category": "Direct lookup",
       "suite": [
@@ -210,6 +245,7 @@
     },
     {
       "id": "L7",
+      "benchmark": "structured_stress",
       "question": "Who asked questions on the most recent earnings call in this collection, and which firm did each represent?",
       "category": "Direct lookup",
       "suite": [
@@ -237,6 +273,7 @@
     },
     {
       "id": "L8",
+      "benchmark": "structured_stress",
       "question": "Which analysts asked questions on the earnings calls Microsoft held during calendar year 2024?",
       "category": "Direct lookup",
       "suite": [
@@ -278,7 +315,8 @@
     },
     {
       "id": "L9",
-      "question": "Which analysts asked about Microsoft's OpenAI relationship or investment on the earnings calls in this collection?",
+      "benchmark": "structured_stress",
+      "question": "Which analysts explicitly asked about Microsoft's partnership or investment in OpenAI, rather than mentioning OpenAI as one of several Azure products or growth factors?",
       "category": "Source tracing",
       "suite": [
         "main"
@@ -290,7 +328,8 @@
         "Keith Weiss",
         "Karl Keirstead",
         "Brent Thill",
-        "Kirk Materne"
+        "Kirk Materne",
+        "Mark Murphy"
       ],
       "expected_evidence": [],
       "hops": 2,
@@ -298,6 +337,7 @@
     },
     {
       "id": "L10",
+      "benchmark": "structured_stress",
       "question": "Which investment firm had an analyst asking questions on the largest number of Microsoft earnings calls in this collection?",
       "category": "Counting and calculating",
       "suite": [
@@ -315,6 +355,7 @@
     },
     {
       "id": "L11",
+      "benchmark": "structured_stress",
       "question": "On which Microsoft earnings calls did Brad Zelnick ask questions as a Credit Suisse analyst?",
       "category": "Source tracing",
       "suite": [
@@ -338,6 +379,7 @@
     },
     {
       "id": "L12",
+      "benchmark": "structured_stress",
       "question": "Which analysts asked questions on Microsoft's earnings calls while representing more than one investment firm over time?",
       "category": "Patterns and outliers",
       "suite": [
@@ -362,6 +404,7 @@
     },
     {
       "id": "L13",
+      "benchmark": "structured_stress",
       "question": "Which analysts asked questions on both the FY24 Fourth Quarter and the FY25 First Quarter earnings calls?",
       "category": "Shared connections",
       "suite": [
@@ -390,6 +433,7 @@
     },
     {
       "id": "L14",
+      "benchmark": "structured_stress",
       "question": "Which analysts asked questions on the FY24 Fourth Quarter earnings call but not on the FY25 First Quarter call?",
       "category": "Gaps and differences",
       "suite": [
@@ -414,6 +458,7 @@
     },
     {
       "id": "L15",
+      "benchmark": "structured_stress",
       "question": "Which investment firm have both Karl Keirstead and Brent Thill represented on Microsoft's earnings calls?",
       "category": "Shared connections",
       "suite": [
@@ -431,6 +476,7 @@
     },
     {
       "id": "L16",
+      "benchmark": "structured_stress",
       "question": "How did Microsoft respond when demand for AI outgrew its datacenter capacity, and how did its expectation of when the constraint would end change from call to call?",
       "category": "Thematic",
       "suite": [
@@ -442,12 +488,11 @@
       "expected_answer": [
         "Raised capital expenditure because of AI demand and capacity constraints (FY24 Q4)",
         "Signed third-party partners / leases to add AI capacity (FY24 Q4)",
-        "Expected AI capacity constraints through the first half of FY25 (FY24 Q4)",
-        "Short of power and space, so spend pivoted to long-lived assets such as datacenter sites (FY25 Q2)",
-        "Pulled in capacity delivery dates because weeks matter when constrained (FY25 Q2)",
-        "Expected some AI capacity constraints beyond June 2025 (FY25 Q3)",
-        "Expected to stay capacity constrained through the first half of FY26 (FY25 Q4)",
-        "Balancing scarce capacity across Azure, first-party apps, R&D and server replacements (FY26 Q1)"
+        "At FY24 Q4, AI capacity constraints were expected through the first half of FY25, with Azure growth expected to accelerate in the second half as investment added capacity.",
+        "At FY25 Q2, Microsoft said it was short of power and space, shifted investment toward long-lived infrastructure, and pulled in delivery dates by weeks.",
+        "At FY25 Q3, demand for AI services was growing faster than datacenter capacity coming online, so some AI capacity constraints were expected beyond June.",
+        "At FY25 Q4, Microsoft expected to remain capacity constrained through the first half of FY26.",
+        "At FY26 Q1, Microsoft expected constraints through at least fiscal year-end and said it would balance capacity across Azure, first-party apps and AI, R&D, and end-of-life server replacements."
       ],
       "expected_evidence": [
         "FY24Q4.txt",

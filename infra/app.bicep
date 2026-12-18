@@ -12,11 +12,11 @@ param foundryName string
 param storageName string
 param containerName string
 param chatDeployment string
-param knowledgeSource string = 'ks-earnings-v1'
-param plainKnowledgeSource string = 'ks-earnings-plain'
+param knowledgeSource string = 'ks-earnings-v2'
+param plainKnowledgeSource string = 'ks-earnings-v2-plain'
 param semanticConfig string = '${knowledgeSource}-semantic-configuration'
-param kbGraph string = 'kb-earnings-graph'
-param kbPlain string = 'kb-earnings-plain'
+param kbGraph string = 'kb-earnings-v2-graph'
+param kbPlain string = 'kb-earnings-v2-plain'
 param deployApp bool = false
 param image string = ''
 @description('1 lets visitors run live queries (each one spends Search and Azure OpenAI capacity).')
@@ -116,6 +116,7 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = if (deployApp) {
             { name: 'OPENAI_ENDPOINT', value: 'https://${foundryName}.openai.azure.com' }
             { name: 'CHAT_DEPLOYMENT', value: chatDeployment }
             { name: 'KNOWLEDGE_SOURCE', value: knowledgeSource }
+            { name: 'GRAPH_INDEX', value: '${knowledgeSource}-graph-index' }
             { name: 'PLAIN_KNOWLEDGE_SOURCE', value: plainKnowledgeSource }
             { name: 'SEMANTIC_CONFIG', value: semanticConfig }
             { name: 'KB_GRAPH', value: kbGraph }

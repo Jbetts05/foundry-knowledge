@@ -5,6 +5,11 @@ export const TYPE_COLORS: Record<string, string> = {
   Organization: "#3B5BDB",
   Product: "#C2410C",
   BusinessSegment: "#6B8E23",
+  ReportingPeriod: "#0369A1",
+  MetricObservation: "#B45309",
+  CapacityConstraint: "#BE123C",
+  CapacityAction: "#047857",
+  AllocationPriority: "#6D28D9",
   literal: "#7C3AED",
 };
 

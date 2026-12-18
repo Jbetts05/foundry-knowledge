@@ -4,10 +4,9 @@ People rarely name a file when they ask about a call. They say "the January 2025
 recent call" or "the calls in 2024". To scope retrieval to the right transcripts, something has to
 know, for every document, the fiscal quarter it reports and the date the call was held.
 
-In your own index you would store that as filterable fields when you upload each document
-(fiscal_year, quarter, call_date). The index a knowledge source builds for you has a fixed schema
-with no such fields, so the lab keeps the catalog beside it (artifacts/calls.json) and filters on
-blob_url, which that index does have.
+The lab stores fiscal_year and call_id as custom Blob metadata. The managed ingestion pipeline
+projects them into filterable fields on every chunk; the catalog still supplies call dates and
+human-readable quarter descriptions for the scope resolver.
 
 The catalog is derived, not typed in: the file name gives the fiscal quarter (FY24Q4.txt) and the
 transcript header gives the call date ("Tuesday, July 30, 2024"). Microsoft's fiscal year starts on
@@ -75,7 +74,8 @@ def catalog_lines(catalog: list[dict]) -> str:
                      for c in catalog)
 
 
-def blob_filter(container_url: str, calls: list[str]) -> str:
-    """An OData filter for these calls' chunks. search.in takes one comma-separated list of values."""
-    urls = ",".join(f"{container_url}/{c}.txt" for c in calls)
-    return f"search.in(blob_url, '{urls}', ',')"
+def call_filter(calls: list[str]) -> str:
+    """An OData filter for these calls' chunks using their indexed Blob metadata."""
+    if any(not _ID.fullmatch(call_id) for call_id in calls):
+        raise ValueError("call filters must contain valid transcript IDs")
+    return f"search.in(call_id, '{','.join(calls)}', ',')"

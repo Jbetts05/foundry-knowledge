@@ -1,0 +1,32 @@
+{
+  "id": "ai-capacity-evidence-v1",
+  "source": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/knowledge-graphs-in-foundry-iq-improve-evidence-recall-with-fewer-tokens/4573663",
+  "provenance": "Local reconstruction of the thematic earnings example, not Microsoft's original prompt or 24 reference facts. Each reference has a call, an example source chunk, and a supporting span. Only the question is passed to retrieval.",
+  "question": "Starting with Microsoft's July 2024 and January 2025 earnings calls, how did Microsoft respond when AI demand outgrew its infrastructure, and how did the expected timing of relief and the allocation of capacity evolve in later calls?",
+  "facts": [
+    {"id":"F01","claim":"In FY24 Q4, AI services demand exceeded available capacity.","chunk":"FY24Q4#11","span":"AI services where demand remained higher than our available capacity"},
+    {"id":"F02","claim":"In FY24 Q4 Microsoft guided to FY25 Q1 Azure growth of 28% to 29% in constant currency.","chunk":"FY24Q4#16","span":"In Azure, we expect Q1 revenue growth to be 28% to 29% in constant currency"},
+    {"id":"F03","claim":"At FY24 Q4, management expected the AI and Azure constraints to continue in the first half of FY25.","chunk":"FY24Q4#26","span":"capacity constraints, particularly on AI and Azure, remained in Q4 and will remain in H1"},
+    {"id":"F04","claim":"At FY24 Q4, Azure growth was expected to accelerate in the second half of FY25 as invested capital added AI capacity.","chunk":"FY24Q4#16","span":"in H2, we expect Azure growth to accelerate as our capital investments create an increase in available AI capacity"},
+    {"id":"F05","claim":"At FY24 Q4 Microsoft expected FY25 capital expenditures to exceed FY24 to serve cloud and AI demand.","chunk":"FY24Q4#14","span":"To meet the growing demand signal for our AI and cloud products, we will scale our infrastructure investments with FY25 capital expenditures expected to be higher than FY24"},
+    {"id":"F06","claim":"At FY24 Q4 Microsoft had contracted with third parties because it was behind on AI capacity leases.","chunk":"FY24Q4#26","span":"have signed up with third parties to help us as we are behind with some leases on AI capacity"},
+    {"id":"F07","claim":"In FY24 Q4, roughly half of cloud and AI capital spending was for infrastructure including datacenters built or leased for 15 or more years of monetization.","chunk":"FY24Q4#13","span":"roughly half is for infrastructure needs where we continue to build and lease datacenters that will support monetization over the next 15 years and beyond"},
+    {"id":"F08","claim":"In FY24 Q4 the rest of cloud and AI capital spending was mainly for CPUs and GPUs purchased against demand signals.","chunk":"FY24Q4#13","span":"The remaining cloud and AI related spend is primarily for servers, both CPUs and GPUs, to serve customers based on demand signals"},
+    {"id":"F09","claim":"By FY25 Q2 overall datacenter capacity had more than doubled over three years.","chunk":"FY25Q2#2","span":"We have more than doubled our overall data center capacity in the last three years"},
+    {"id":"F10","claim":"In FY25 Q2 Microsoft identified both power and space as bottlenecks.","chunk":"FY25Q2#19","span":"We have been short power and space"},
+    {"id":"F11","claim":"At FY25 Q2 Microsoft said more than half of cloud and AI spending went to long-lived assets.","chunk":"FY25Q2#12","span":"More than half of our cloud and AI related spend was on long-lived assets"},
+    {"id":"F12","claim":"In FY25 Q2 operating teams brought some Azure AI delivery dates forward by weeks, improving the results.","chunk":"FY25Q2#18","span":"Our Azure AI results were better than we thought due to very good work by the operating teams pulling in some delivery dates, even by weeks"},
+    {"id":"F13","claim":"At FY25 Q2 Microsoft expected still to be AI capacity constrained in FY25 Q3.","chunk":"FY25Q2#14","span":"we expect to be AI capacity constrained in Q3"},
+    {"id":"F14","claim":"At FY25 Q2 management expected capacity roughly to match near-term demand by the end of FY25 (June 2025).","chunk":"FY25Q2#14","span":"by the end of FY25 we should be roughly in line with near-term demand given our significant capital investments"},
+    {"id":"F15","claim":"At FY25 Q3 AI demand was growing faster even though datacenter capacity was coming online as planned.","chunk":"FY25Q3#14","span":"In our AI services, while we continue to bring datacenter capacity online as planned, demand is growing a bit faster"},
+    {"id":"F16","claim":"At FY25 Q3 the forecast moved to some AI constraints persisting beyond June 2025.","chunk":"FY25Q3#14","span":"we now expect to have some AI capacity constraints beyond June"},
+    {"id":"F17","claim":"By FY25 Q4 Microsoft had brought more than two gigawatts of new capacity online over the previous twelve months.","chunk":"FY25Q4#2","span":"We stood up more than two gigawatts of new capacity over the past 12 months alone"},
+    {"id":"F18","claim":"At FY25 Q4 management expected constraints through the first half of FY26 (through December 2025).","chunk":"FY25Q4#15","span":"we currently expect to remain capacity constrained through the first half of our fiscal year"},
+    {"id":"F19","claim":"At FY26 Q1 Microsoft expected to increase total AI capacity by more than 80% that year.","chunk":"FY26Q1#2","span":"We will increase our total AI capacity by over 80% this year"},
+    {"id":"F20","claim":"At FY26 Q1 management pushed the constraint horizon to at least the end of FY26.","chunk":"FY26Q1#15","span":"we now expect to be capacity constrained through at least the end of our fiscal year"},
+    {"id":"F21","claim":"At FY26 Q1 Azure revenue growth was one of the priorities for additional capacity.","chunk":"FY26Q1#15","span":"we will continue to balance Azure revenue growth with the growing needs across our first-party apps and AI solutions"},
+    {"id":"F22","claim":"At FY26 Q1 first-party apps and AI solutions competed for the new capacity.","chunk":"FY26Q1#15","span":"the growing needs across our first-party apps and AI solutions"},
+    {"id":"F23","claim":"At FY26 Q1 internal R&D also needed a share of capacity.","chunk":"FY26Q1#15","span":"first-party apps and AI solutions, our own R&D efforts"},
+    {"id":"F24","claim":"At FY26 Q1 replacing end-of-life servers was another demand on capacity.","chunk":"FY26Q1#15","span":"our own R&D efforts, and the end of life server replacements"}
+  ]
+}

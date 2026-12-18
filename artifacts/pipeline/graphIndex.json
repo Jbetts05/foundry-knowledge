@@ -1,8 +1,8 @@
 {
   "@odata.context": "https://srch-fiqgraph-05e3fa.search.windows.net/$metadata#indexes/$entity",
-  "@odata.etag": "\"0x8DF554F9F690704\"",
-  "name": "ks-earnings-v1-graph-index",
-  "description": "Managed graph index for knowledge source 'ks-earnings-v1'.",
+  "@odata.etag": "\"0x8DF5D1476AC46CD\"",
+  "name": "ks-earnings-v2-graph-index",
+  "description": "Managed graph index for knowledge source 'ks-earnings-v2'.",
   "defaultScoringProfile": null,
   "permissionFilterOption": null,
   "purviewEnabled": false,
@@ -600,7 +600,7 @@
   "oneLakeSecuritySource": null,
   "graphProfile": {
     "kind": "edgeList",
-    "provenanceIndexName": "ks-earnings-v1-index",
+    "provenanceIndexName": "ks-earnings-v2-index",
     "fields": {
       "assertionIdField": "id",
       "factIdField": "edge_hash",

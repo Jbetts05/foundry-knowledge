@@ -33,9 +33,10 @@ Questions
     eval/seed_questions.json   Q1-Q5, from Microsoft's Foundry IQ skills plugin (CDLA-Permissive-2.0),
                                kept verbatim; the lab's category and expected_scope for them live
                                in lab_questions.json under seed_annotations
-    eval/lab_questions.json    L1-L16, written for this lab so every question class in Microsoft's
-                               Foundry IQ knowledge-graph blog is covered (except negative claims),
-                               plus calls described in words for the lab experiments
+    eval/lab_questions.json    L1-L16, written for this lab; this original set is a structured
+                               stress test dominated by analyst rosters and cross-call relationships
+    eval/earnings_questions.json  E1-E9, direct questions about reported results, outlook and
+                               management explanations, each grounded in one transcript
 """
 from __future__ import annotations
 
@@ -53,7 +54,8 @@ from lab.retrieval import ARM_BY_ID, ARMS, BASELINES, LAB, MICROSOFT, Config, ju
 from lab.runlog import note, run, step  # noqa: E402
 from lab.search import Search, SearchError  # noqa: E402
 
-QUESTION_FILES = ["eval/seed_questions.json", "eval/lab_questions.json"]
+QUESTION_FILES = ["eval/seed_questions.json", "eval/lab_questions.json", "eval/earnings_questions.json"]
+BENCHMARKS = {"structured_stress", "earnings_facts"}
 RETRIEVAL_INSTRUCTIONS = (
     # The wording Microsoft's Foundry IQ skills plugin gives a Knowledge Base that has a graph source.
     "Use *_graph_search tools for structured questions about entities, their properties, and relationships, "
@@ -85,10 +87,13 @@ def load_questions() -> list[dict]:
     for path, data in files.items():
         for q in data["questions"]:
             q = {**q, **notes.get(q["id"], {}), "source": path}
+            q.setdefault("scoring_note", None)
             if (q.get("category") not in CATEGORIES or not set(q.get("suite") or []) <= set(SUITES)
-                    or not q.get("suite") or "expected_scope" not in q or "complete_list" not in q):
+                    or not q.get("suite") or "expected_scope" not in q or "complete_list" not in q
+                    or q.get("benchmark") not in BENCHMARKS):
                 raise ValueError(f"{q['id']} needs a category ({', '.join(CATEGORIES)}), a suite "
-                                 f"({', '.join(SUITES)}), an expected_scope and complete_list")
+                                 f"({', '.join(SUITES)}), benchmark ({', '.join(sorted(BENCHMARKS))}), "
+                                 "expected_scope and complete_list")
             questions.append(q)
     return questions
 
@@ -120,7 +125,8 @@ def write_catalog() -> list[dict]:
         "calls": calls})
     note(f"{len(calls)} calls, {calls[0]['label']} ({calls[0]['heldOn']}) to {calls[-1]['label']} "
          f"({calls[-1]['heldOn']}). The scope resolver reads this list; your own index would store these "
-         "as filterable fields (fiscal_year, quarter, call_date) on every chunk.")
+         "as filterable fields (fiscal_year and call_id) on every chunk; the transcript catalog "
+         "continues to provide call dates and quarter descriptions.")
     undated = [c["id"] for c in calls if not c["heldOn"]]
     if undated:
         note(f"No call date found for {', '.join(undated)}: the resolver can still match them by quarter.")
@@ -157,14 +163,15 @@ def ensure(search: Search, path: str, body: dict, why: str) -> None:
     search.put(path, body)
 
 
-def ensure_resources(search: Search, cfg: Config) -> None:
+def ensure_resources(search: Search, cfg: Config, *, persist: bool = True) -> None:
     step("Comparison resources")
     ensure(search, f"/knowledgesources('{cfg.plain_knowledge_source}')", {
         "name": cfg.plain_knowledge_source, "kind": "searchIndex",
         "description": "Same chunk index, no graph.",
         "searchIndexParameters": {
             "searchIndexName": cfg.chunk_index, "semanticConfigurationName": cfg.semantic_config,
-            "sourceDataFields": [{"name": "uid"}, {"name": "blob_url"}, {"name": "snippet"}],
+            "sourceDataFields": [{"name": "uid"}, {"name": "blob_url"}, {"name": "snippet"},
+                                 {"name": "fiscal_year"}, {"name": "call_id"}],
             "searchFields": [{"name": "snippet"}]}},
         "A searchIndex knowledge source reads an existing index and adds nothing to it, so the "
         "'no graph' Knowledge Base sees exactly the chunks the graph one does.")
@@ -176,8 +183,9 @@ def ensure_resources(search: Search, cfg: Config) -> None:
         "name": cfg.kb_graph, "knowledgeSources": [{"name": cfg.graph_knowledge_source}],
         "retrievalInstructions": RETRIEVAL_INSTRUCTIONS, **common},
         "retrievalInstructions tell the planner when graph_search is the right tool.")
-    state.update(plainKnowledgeSource=cfg.plain_knowledge_source, kbPlain=cfg.kb_plain,
-                 kbGraph=cfg.kb_graph, semanticConfig=cfg.semantic_config)
+    if persist:
+        state.update(plainKnowledgeSource=cfg.plain_knowledge_source, kbPlain=cfg.kb_plain,
+                     kbGraph=cfg.kb_graph, semanticConfig=cfg.semantic_config)
 
 
 def evidence_scores(q: dict, sources: list[dict]) -> tuple[float | None, float | None]:
@@ -433,6 +441,21 @@ def summarise(summary: dict, path: Path) -> None:
               f"{fmt(a['meanGroundingTokens'], '9.0f')} {fmt(a['meanKbTokens'], '7.0f')} {a['graphQueries']:>4}")
         print(f"   {'':<16} correct by category: " + ", ".join(
             f"{c} {v:.2f}" for c, v in (a.get("correctByCategory") or {}).items() if v is not None))
+    saved = state.load_artifact("eval/results")
+    saved_results = {q["id"]: q.get("results", {}) for q in saved.get("questions", [])}
+    definitions = load_questions()
+    for benchmark in sorted({q["benchmark"] for q in definitions}):
+        cohort = [q for q in definitions if q["benchmark"] == benchmark]
+        cohort_scores = aggregate(cohort, saved_results, list(summary))
+        print(f"   {benchmark} benchmark:")
+        for arm_id in SUITES["main"]:
+            metrics = cohort_scores.get(arm_id)
+            if not metrics or not metrics["mainQuestions"]:
+                continue
+            n = metrics["mainQuestions"]
+            correct = round((metrics["correct"] or 0) * n)
+            print(f"     {arm_id:<16} correct {correct}/{n} "
+                  f"recall {metrics['meanRecall']:.2f} tokens {metrics['meanTotalTokens']:.0f}")
     note("correct = share of main-suite answers with every expected item, no wrong items on a complete "
          "list and any false premise corrected (Microsoft's headline metric); tokens = mean grounding + "
          "Knowledge Base tokens per main-suite answer.")
@@ -459,7 +482,8 @@ def save(questions: list[dict], new: dict, cfg: Config, scopes: dict | None = No
                   "basis": a.basis, "docs": a.docs, "twin": a.twin} for a in ARMS if a.id in all_arms],
         "categories": CATEGORIES,
         "suites": SUITES,
-        "questions": [{k: q[k] for k in ("id", "question", "category", "suite", "period", "expected_scope",
+        "questions": [{k: q[k] for k in ("id", "question", "category", "benchmark", "scoring_note",
+                                          "suite", "period", "expected_scope",
                                           "complete_list",
                                           "expected_answer",
                                           "expected_evidence", "hops", "wrong_premise", "source")}

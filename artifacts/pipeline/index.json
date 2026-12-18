@@ -1,8 +1,8 @@
 {
   "@odata.context": "https://srch-fiqgraph-05e3fa.search.windows.net/$metadata#indexes/$entity",
-  "@odata.etag": "\"0x8DF554F9EEAFE28\"",
-  "name": "ks-earnings-v1-index",
-  "description": "Search index for knowledge source 'ks-earnings-v1'",
+  "@odata.etag": "\"0x8DF5D1C77CFF824\"",
+  "name": "ks-earnings-v2-index",
+  "description": "Search index for knowledge source 'ks-earnings-v2'",
   "defaultScoringProfile": null,
   "permissionFilterOption": null,
   "purviewEnabled": false,
@@ -152,7 +152,59 @@
       "analyzer": null,
       "normalizer": null,
       "dimensions": 3072,
-      "vectorSearchProfile": "ks-earnings-v1-vector-search-profile",
+      "vectorSearchProfile": "ks-earnings-v2-vector-search-profile",
+      "topicGraphProfile": "topicgraph-84f0e4dace09",
+      "vectorEncoding": null,
+      "permissionFilter": null,
+      "sensitivityLabelId": null,
+      "sensitivityLabelName": null,
+      "sourceDocumentId": null,
+      "sharepointSiteUrl": null,
+      "organizationAccessExpiration": null,
+      "synonymMaps": []
+    },
+    {
+      "name": "fiscal_year",
+      "type": "Edm.String",
+      "searchable": false,
+      "filterable": true,
+      "retrievable": true,
+      "stored": true,
+      "sortable": false,
+      "facetable": false,
+      "key": false,
+      "indexAnalyzer": null,
+      "searchAnalyzer": null,
+      "analyzer": null,
+      "normalizer": null,
+      "dimensions": null,
+      "vectorSearchProfile": null,
+      "topicGraphProfile": null,
+      "vectorEncoding": null,
+      "permissionFilter": null,
+      "sensitivityLabelId": null,
+      "sensitivityLabelName": null,
+      "sourceDocumentId": null,
+      "sharepointSiteUrl": null,
+      "organizationAccessExpiration": null,
+      "synonymMaps": []
+    },
+    {
+      "name": "call_id",
+      "type": "Edm.String",
+      "searchable": false,
+      "filterable": true,
+      "retrievable": true,
+      "stored": true,
+      "sortable": false,
+      "facetable": false,
+      "key": false,
+      "indexAnalyzer": null,
+      "searchAnalyzer": null,
+      "analyzer": null,
+      "normalizer": null,
+      "dimensions": null,
+      "vectorSearchProfile": null,
       "topicGraphProfile": null,
       "vectorEncoding": null,
       "permissionFilter": null,
@@ -179,10 +231,10 @@
     "b": null
   },
   "semantic": {
-    "defaultConfiguration": "ks-earnings-v1-semantic-configuration",
+    "defaultConfiguration": "ks-earnings-v2-semantic-configuration",
     "configurations": [
       {
-        "name": "ks-earnings-v1-semantic-configuration",
+        "name": "ks-earnings-v2-semantic-configuration",
         "flightingOptIn": false,
         "rankingOrder": "BoostedRerankerScore",
         "prioritizedFields": {
@@ -200,7 +252,7 @@
   "vectorSearch": {
     "algorithms": [
       {
-        "name": "ks-earnings-v1-vector-search-algorithm",
+        "name": "ks-earnings-v2-vector-search-algorithm",
         "kind": "hnsw",
         "hnswParameters": {
           "metric": "cosine",
@@ -213,15 +265,15 @@
     ],
     "profiles": [
       {
-        "name": "ks-earnings-v1-vector-search-profile",
-        "algorithm": "ks-earnings-v1-vector-search-algorithm",
-        "vectorizer": "ks-earnings-v1-vectorizer",
-        "compression": "ks-earnings-v1-vector-search-scalar-quantization"
+        "name": "ks-earnings-v2-vector-search-profile",
+        "algorithm": "ks-earnings-v2-vector-search-algorithm",
+        "vectorizer": "ks-earnings-v2-vectorizer",
+        "compression": "ks-earnings-v2-vector-search-scalar-quantization"
       }
     ],
     "vectorizers": [
       {
-        "name": "ks-earnings-v1-vectorizer",
+        "name": "ks-earnings-v2-vectorizer",
         "kind": "azureOpenAI",
         "azureOpenAIParameters": {
           "resourceUri": "https://ai-fiqgraph-05e3fa.openai.azure.com",
@@ -237,7 +289,7 @@
     ],
     "compressions": [
       {
-        "name": "ks-earnings-v1-vector-search-scalar-quantization",
+        "name": "ks-earnings-v2-vector-search-scalar-quantization",
         "kind": "scalarQuantization",
         "truncationDimension": null,
         "scalarQuantizationParameters": {
@@ -250,7 +302,14 @@
         }
       }
     ],
-    "topicGraphProfiles": []
+    "topicGraphProfiles": [
+      {
+        "name": "topicgraph-84f0e4dace09",
+        "indexName": "topicgraph-earnings-bcd7e25f3f90",
+        "defaultKind": "none",
+        "defaultMinDiversityPoolSize": null
+      }
+    ]
   },
   "sharePointConnectorAppRegistration": null,
   "oneLakeSecuritySource": null

@@ -44,7 +44,7 @@ from dataclasses import dataclass, field
 
 from openai import AzureOpenAI
 
-from .calls import blob_filter, catalog_lines, load_catalog
+from .calls import call_filter, catalog_lines, load_catalog
 from .graph import chunk_key, page_through
 from .search import Search, SearchError, bearer
 
@@ -281,12 +281,23 @@ def hybrid(search: Search, cfg: Config, question: str, *, topics: bool = False,
     body = {"search": question, "queryType": "semantic", "semanticConfiguration": cfg.semantic_config,
             "top": HYBRID_TOP, "select": "uid,blob_url,snippet", "vectorQueries": [vector]}
     if calls:
-        body["filter"] = blob_filter(cfg.blob_container_url, calls)
+        body["filter"] = call_filter(calls)
     started = time.perf_counter()
     docs = search.post(f"/indexes('{cfg.chunk_index}')/docs/search", body, show_body=False)["value"]
     return Retrieval(sources=[_passage(d, "search") for d in docs], request=body,
                      retrieval_ms=(time.perf_counter() - started) * 1000,
                      scope=", ".join(calls) if calls else None)
+
+
+def activity_tokens(activity: list[dict]) -> int:
+    """Sum token counters in a Knowledge Base activity log, including nested graph_search counters."""
+    total = 0
+    for a in activity or []:
+        total += sum(a.get(k) or 0 for k in ("inputTokens", "outputTokens", "reasoningTokens"))
+        args = a.get("graphSearchArguments")
+        if isinstance(args, dict):
+            total += sum(args.get(k) or 0 for k in ("inputTokens", "outputTokens", "reasoningTokens"))
+    return total
 
 
 def knowledge_base(search: Search, cfg: Config, question: str, *, graph: bool,
@@ -298,7 +309,7 @@ def knowledge_base(search: Search, cfg: Config, question: str, *, graph: bool,
         if graph:
             # The service answers HTTP 400: "Property 'filterAddOn' is not allowed" for kind azureBlob.
             raise ValueError("filterAddOn only applies to searchIndex knowledge sources; use graph_scoped")
-        params["filterAddOn"] = blob_filter(cfg.blob_container_url, calls)
+        params["filterAddOn"] = call_filter(calls)
     content = [{"type": "text", "text": question}]
     if graph:
         params["graphParameters"] = GRAPH_PARAMETERS
@@ -324,14 +335,18 @@ def knowledge_base(search: Search, cfg: Config, question: str, *, graph: bool,
                     scope=", ".join(calls) if calls else None)
     activity = resp.get("activity") or []
     by_id = {a.get("id"): a for a in activity}
+    out.kb_tokens = activity_tokens(activity)
     for a in activity:
-        out.kb_tokens += sum(a.get(k) or 0 for k in ("inputTokens", "outputTokens", "reasoningTokens"))
         args = a.get("graphSearchArguments")
         if args:
             error = (a.get("error") or {}).get("message")
-            out.graph_queries.append({"question": args.get("naturalLanguageQuery"), "gql": args.get("gql"),
-                                      "outcome": args.get("outcome") or ("Error" if error else None),
-                                      "warning": a.get("warning") or error, "elapsedMs": a.get("elapsedMs")})
+            entry = {"question": args.get("naturalLanguageQuery"), "gql": args.get("gql"),
+                     "outcome": args.get("outcome") or ("Error" if error else None),
+                     "warning": a.get("warning") or error, "elapsedMs": a.get("elapsedMs")}
+            for k in ("attempts", "inputTokens", "outputTokens"):
+                if args.get(k) is not None:
+                    entry[k] = args[k]
+            out.graph_queries.append(entry)
         out.activity.append({k: v for k, v in a.items() if k not in ("startedAt", "completedAt")})
     seen = set()
     for ref in resp.get("references") or []:

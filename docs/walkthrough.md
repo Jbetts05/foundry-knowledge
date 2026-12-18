@@ -1,63 +1,31 @@
 # Walkthrough
 
-This is the long version of the README's step table. For each script it says what to run, what
-happens in Azure, what to look at afterwards and what it teaches. Every script:
+Step-by-step reference for running the lab end to end. Every script prints its REST calls, writes a redacted log to `runs/<script>.log`, saves JSON snapshots to `artifacts/`, and can be re-run safely.
 
-- prints what it is doing, including each REST call it makes, and mirrors that to `runs/<script>.log`
-  with subscription and tenant IDs, names, emails and local paths masked (`lab/redact.py`);
-- saves what it learned as JSON under `artifacts/`, which the explorer app reads;
-- is safe to re-run: it picks up where it left off or skips work that is already done.
-
-The logs and artifacts from our own run are committed, so you can read every step (or open the
-explorer) without an Azure subscription.
-
-| Step | Script | Time | Explorer view |
+| Step | Script | Typical time | Explorer view |
 | --- | --- | --- | --- |
-| 01 | `01_provision.py` | ~10 min first run, ~2 min re-run | Overview |
-| 02 | `02_fetch_corpus.py` | seconds | Overview |
+| 01 | `01_provision.py` | ~10 min | Overview |
+| 02 | `02_fetch_corpus.py` | < 10 s | Overview |
 | 03 | `03_upload_corpus.py` | ~2 min | Run logs |
-| (check) | `verify_ingestion.py` | ~7 min | Run logs |
 | 04 | `04_ontology.py` | instant | Ontology |
-| 05 | `05_entity_graph.py` | ~70 min | Ingestion |
+| 05 | `05_entity_graph.py` | ~50 min | Ingestion |
 | 06 | `06_explore_graph.py` | < 1 min | Entities, Graph, Queries |
 | 07 | `07_topics.py` | ~15 min | Topics |
-| 08 | `08_evaluate.py` | ~14 min | Compare |
-| 09 | `09_deploy_app.py` | ~10 min | (publishes the explorer) |
-
-Times are from our run in Sweden Central. Step 05 dominates: extraction calls the chat model for
-every chunk, two pages at a time.
+| 08 | `08_evaluate.py` | ~5 min | Compare |
+| 09 | `09_deploy_app.py` | ~8 min | Live app |
+| 10 | `10_ontology_experiment.py` | ~55 min | `artifacts/experiments/` |
+| 11 | `11_capacity_evidence.py` | ~3 min | Compare |
 
 ---
 
 ## 01 · Provision
 
 ```powershell
-python scripts/01_provision.py            # print the plan; nothing is created
-python scripts/01_provision.py --apply    # create or update it
+python scripts/01_provision.py            # print plan
+python scripts/01_provision.py --apply    # deploy rg-foundry-iq-graph-lab
 ```
 
-**What happens.** One resource group (`rg-foundry-iq-graph-lab`, in `swedencentral` unless you pass
-`--location`) gets:
-
-| Resource | Why |
-| --- | --- |
-| Azure AI Search, **Basic**, semantic ranker on | Hosts the knowledge source, the chunk index, the graph index, the topic index and the knowledge bases |
-| Foundry resource with `gpt-5.6-luna` (GlobalStandard) and `text-embedding-3-large` | The chat model extracts triples, names topics, plans KB queries and answers; the embedding model vectorises chunks |
-| Storage account with an `earnings-calls` container | The transcripts. Shared keys and anonymous access are off |
-| Small VNet, Blob private endpoint, private DNS, NAT gateway | Only used by step 03's one-shot upload container |
-| Role assignments | Search reads Blob and calls the models with its own identity; you get the data-plane roles the other scripts need |
-
-No keys or connection strings are created or stored. Resource names and endpoints go to
-`.lab/state.json` (git-ignored), which every later script reads.
-
-**Look at.** `runs/01_provision.log`, then the resource group in the portal.
-
-**Learn.**
-- Everything is Entra ID: the Search service's managed identity reads Blob and calls Azure OpenAI.
-- Graph extraction is a *managed ingestion* feature. If Blob's public endpoint is disabled, managed
-  ingestion needs private mode, which needs Search S2 or above. The lab keeps the public endpoint on
-  but firewalls it to this Search service only. If a policy forces it off, the script adds a
-  narrowly scoped waiver. Details and the reasoning: [storage-network.md](storage-network.md).
+Deploys Azure AI Search (Basic, semantic ranker enabled), Microsoft Foundry (`gpt-5.6-luna` + `text-embedding-3-large`), Storage (`earnings-calls` container, shared keys off), an upload VNet with a Blob private endpoint, and Entra ID RBAC assignments. Resource names are stored in `.lab/state.json` (git-ignored). See [storage-network.md](storage-network.md) for the storage firewall and Azure Policy waiver flow.
 
 ## 02 · Fetch the corpus
 
@@ -65,13 +33,7 @@ No keys or connection strings are created or stored. Resource names and endpoint
 python scripts/02_fetch_corpus.py
 ```
 
-Downloads the 49 Microsoft earnings-call transcripts (FY14 Q4 onward, about 2.5 MB) from
-[Azure-Samples/azure-search-sample-data](https://github.com/Azure-Samples/azure-search-sample-data)
-into `data/corpus/` and checks every SHA-256 against `data/corpus_manifest.json`. This copy is for you
-to read; step 03 uploads its own.
-
-**Learn.** Why this corpus: the Foundry IQ graph blog evaluates on it, and the same analysts,
-executives and products recur across dozens of calls, which is exactly where a graph should help.
+Downloads the 49 Microsoft earnings-call transcripts (FY14 Q4–FY26 Q4) into `data/corpus/` and verifies every SHA-256 against `data/corpus_manifest.json`.
 
 ## 03 · Upload the corpus
 
@@ -79,14 +41,7 @@ executives and products recur across dozens of calls, which is exactly where a g
 python scripts/03_upload_corpus.py
 ```
 
-Your laptop can't reach the storage account, so the script deploys a one-shot container into the lab
-VNet. It downloads the same files, verifies them, uploads them through the private endpoint with its
-own managed identity, reads each blob back and exits. The script prints the container's log, then
-deletes the container.
-
-Optional: `python scripts/verify_ingestion.py` creates a throwaway knowledge source over the container,
-waits for every transcript to be processed, checks real chunks are searchable, then deletes everything
-it made. Run it if you changed the networking.
+Runs a one-shot container inside the lab VNet to upload the transcripts over the private endpoint and attach `fiscal_year` and `call_id` Blob metadata, verifies readback, then deletes the container. Optional smoke test: `python scripts/verify_ingestion.py`.
 
 ## 04 · Ontology
 
@@ -94,58 +49,32 @@ it made. Run it if you changed the networking.
 python scripts/04_ontology.py
 ```
 
-`ontology/earnings-v1.jsonld` is the schema that tells extraction what to look for:
+Validates `ontology/earnings-v2.jsonld` against Azure AI Search limits (flat `@graph`, ≤ 128 declarations, ≤ 65,536 UTF-16 code units, zero orphan classes) and saves `artifacts/ontology.json`.
 
-| Classes | Relationships | Attribute |
+| Classes (9) | Relationships (18) | Attributes (7) |
 | --- | --- | --- |
-| Person, Organization, Product, BusinessSegment | worksFor, answeredQuestionFrom, discussed, offers, reportedIn, partnersWith, acquired, competesWith | jobTitle |
-
-The script validates it against the limits Search enforces, prints it as tables, maps each
-relationship to the evaluation questions it should help with, and saves `artifacts/ontology.json`.
-No Azure calls.
-
-**Explorer:** *Ontology*.
-
-**Learn.**
-- An ontology is just OWL classes and object properties in JSON-LD. Extraction only produces triples
-  whose subject, relationship and object fit it, so the ontology is where you decide what the graph
-  can ever answer.
-- Design it from the questions. `answeredQuestionFrom` exists because "who answered which analyst" is
-  a seed question. Without it, no amount of retrieval can recover that from the graph.
-- You can't change the ontology of an existing knowledge source without a reprocessing cache, so the
-  version is part of its name (`earnings-v1` → `ks-earnings-v1`). To try your own, copy the file and
-  run steps 04–06 with `--ontology ontology/my-v2.jsonld`.
+| `Person`, `Organization`, `Product`, `BusinessSegment`, `ReportingPeriod`, `MetricObservation`, `CapacityConstraint`, `CapacityAction`, `AllocationPriority` | `worksFor`, `answeredQuestionFrom`, `askedDuringPeriod`, `discussed`, `offers`, `reportedIn`, `partnersWith`, `acquired`, `competesWith`, `metricForProduct`, `metricForSegment`, `metricForPeriod`, `constraintReportedIn`, `expectedReliefPeriod`, `affectsProduct`, `addressedBy`, `actionInPeriod`, `allocatesCapacityTo` | `jobTitle`, `calendarDate`, `metricKind`, `metricValue`, `bottleneckCause`, `reliefOutlook`, `actionSummary` |
 
 ## 05 · Entity graph
 
 ```powershell
-python scripts/05_entity_graph.py               # create and wait (resumes watching if it exists)
-python scripts/05_entity_graph.py --no-wait     # create and return; re-run later to keep watching
+python scripts/05_entity_graph.py               # create, configure, and wait
+python scripts/05_entity_graph.py --no-wait     # return immediately
+python scripts/05_entity_graph.py --reindex     # force a full reset and run
 ```
 
-**What happens.** One `PUT /knowledgesources('ks-earnings-v1')` with `graphExtraction` set. Search
-then generates and runs a whole pipeline for you:
+Creates the `azureBlob` knowledge source (`ks-earnings-v2`) with managed graph extraction, then applies three pipeline enhancements:
+
+1. Projects `fiscal_year` and `call_id` Blob metadata onto every chunk in the search index.
+2. Wires built-in `CallIdAsList` + `AttachCallContext` (`MergeSkill`) to append `[Earnings call transcript: Microsoft FYxxQy]` to pages sent into `TripleExtractionSkill`, while keeping indexed chunk snippets untouched.
+3. Clears the default daily `P1D` indexer schedule so static transcripts do not partially re-index.
 
 ```
-data source → indexer → skillset: SplitSkill → AzureOpenAIEmbeddingSkill → TripleExtractionSkill
-                                   │                                         │
-                                   ▼                                         ▼
-                   ks-earnings-v1-index (chunks + vectors)     ks-earnings-v1-graph-index (triples)
+Blob → SplitSkill (2,000 chars) → EmbeddingSkill ────────────────────► ks-earnings-v2-index (chunks)
+                                 └─► MergeSkill (+call_id) ─► TripleExtractionSkill ─► ks-earnings-v2-graph-index
 ```
 
-The script saves every generated definition to `artifacts/pipeline/` and polls the indexer until all
-49 transcripts are processed. Our run: **1,545 chunks and 6,801 triples, 0 failures, 67 minutes**.
-
-**Explorer:** *Ingestion* shows the generated resources, the skillset and the indexer history.
-
-**Learn.**
-- You write no extraction code and no prompts. Read `artifacts/pipeline/skillset.json` to see what
-  Search built: 2,000-character pages with 200 overlap, 3,072-dimension embeddings, and a
-  `TripleExtractionSkill` whose settings you can read (extraction at temperature 0.3, then an
-  *alignment* pass in `lenient` mode that maps extracted predicates onto the ontology when it is at
-  least 0.5 confident). Then see how pages and triples are projected into two indexes.
-- Each triple keeps a pointer to the chunk it came from. That provenance is what makes the graph
-  checkable, and what step 08 uses to scope answers to specific calls.
+Saves generated pipeline definitions to `artifacts/pipeline/`. Output: **1,545 chunks and 14,786 triples, 0 failures**.
 
 ## 06 · Explore the graph
 
@@ -153,177 +82,60 @@ The script saves every generated definition to `artifacts/pipeline/` and polls t
 python scripts/06_explore_graph.py
 ```
 
-Reads every triple and chunk back, merges them into entities, and runs a set of worked GQL queries
-with their evidence. Saves `artifacts/graph/{summary,entities,edges,gql}.json` and `artifacts/chunks.json`.
-
-Our graph: **1,001 entities** (764 products, 160 organisations, 69 people, 7 business segments) and
-1,740 distinct relationships. The busiest relationship is `discussed` (2,497 triples), then `offers`,
-`worksFor`, `reportedIn` and `answeredQuestionFrom`. It found the LinkedIn, Nuance, GitHub, Citus Data
-and Affirmed Networks acquisitions.
-
-**Explorer:** *Entities* (search, filter by type, open an entity to see every fact and the passage it
-came from), *Graph* (neighbourhood view), *Queries* (each GQL query, its rows and evidence).
-
-**Learn: read the data-quality panel.** Extraction is an LLM reading transcripts, and it shows:
-- **Near-duplicates are not merged.** The summary lists 62 pairs such as "Satya Nadella" / "SATYA
-  NADELL" and "Karl Keirstead" / "KARL KIERSTEAD" (transcripts shout speaker names in capitals and
-  sometimes truncate them). Count-style questions ("on how many calls…") inherit these splits.
-- **Direction errors.** For FY15 Q4 the graph says *Mark Moerdler answeredQuestionFrom Satya Nadella*
-  (and Amy Hood), the reverse of what happened; Keith Weiss gets edges in both directions.
-- **Gaps.** FY15 Q4 had 10 analysts. Brent Thill (UBS) is in the graph for that call through
-  `worksFor`, but no `answeredQuestionFrom` edge mentions him, so a "who asked questions" traversal
-  misses him.
-- **Off-ontology leftovers.** Lenient alignment lets the odd triple through that doesn't quite fit
-  (one `discussed` edge with a malformed object type, one entity of type `Unknown`).
-
-None of this is hidden by the explorer: every fact links to its evidence chunk so you can judge it.
+Pages through all triples and chunks, groups resolved entities and distinct edges, runs 11 worked GQL queries with passage provenance, and writes `artifacts/graph/{summary,entities,edges,gql}.json` plus `artifacts/chunks.json`. Output: **2,651 entities, 4,552 distinct edges, 0 unused schema predicates**.
 
 ## 07 · Topic graph
 
 ```powershell
-python scripts/07_topics.py           # inspect, plan, approve, build, verify, publish, export
-python scripts/07_topics.py --yes     # approve the plan cards without prompting
+python scripts/07_topics.py           # plan, approve, build, publish, bind, export
+python scripts/07_topics.py --yes     # auto-approve plan cards
 ```
 
-**What happens.** The script fetches Microsoft's Foundry IQ skills plugin (pinned commit, into
-`.cache/`) and drives its native topic-graph builder over the chunk index from step 05:
+Uses the pinned Foundry IQ skills plugin (`.cache/`) to cluster the chunk embeddings into a 2-level topic hierarchy (**62 topics: 16 top-level, 46 subtopics**), binds the topic index to `snippet_vector` with `defaultKind: none` (so only queries requesting `topicGraph: balanced` use it), and exports `artifacts/topics/`.
 
-1. `inspect` checks the chunk vectors are usable.
-2. `plan` prices the build and prints an approval card; nothing is written until you approve.
-3. `apply` clusters every chunk vector into a hierarchy, names each topic with your chat deployment,
-   and writes a topic index.
-4. `verify` reads it back; `publish` makes it the current generation.
-5. `configure-retrieval` binds the topic index to the chunk index's vector field, so a hybrid query
-   can ask for **topic-balanced** results (`topicGraph: balanced`). The stored default stays off.
-6. The tree and each topic's member chunks are exported to `artifacts/topics/`.
-
-**Explorer:** *Topics*.
-
-Our run: **62 topics on two levels (16 top-level topics, 46 subtopics)**, named by gpt-5.6-luna.
-The build itself took 7 minutes; the whole step, including setup, plan cards and retrieval binding,
-about 11. The member export (`--export` re-runs only that part) adds a few more minutes, as it
-pages through each subtopic. The largest top-level topics are *Microsoft Cloud Growth and Economics*
-(347 passages) and *Microsoft Quarterly Business Outlook* (160).
-
-**Learn.**
-- Topics are a second, independent lens on the same chunks. They come from the vectors, not the
-  ontology or the entity graph. No schema to design, but also no typed relationships to query.
-- The builder warns that 1,545 chunks is below its recommended 2,000 for clustering quality. With a
-  small corpus expect broad topics; that's an honest result, not a bug.
-- Topics describe what the calls *talk about* (guidance, cloud margins, gaming), which the
-  ontology deliberately doesn't model. Entities describe *who and what* is involved. They complement
-  each other; neither replaces the other.
-- Our committed `runs/07_topics.log` ends in an error: an earlier version of the export asked for
-  more sitemap nodes than the consumer allows (2,000). The build, verify, publish and retrieval
-  binding before it had all succeeded, so `runs/07_topics_export.log` shows the export re-run on its own.
-
-## 08 · Evaluate: is the graph worth it?
+## 08 · Evaluate retrieval
 
 ```powershell
-python scripts/08_evaluate.py                        # every question through every set-up
-python scripts/08_evaluate.py --questions Q1,L6      # a subset (merged into saved results)
-python scripts/08_evaluate.py --rejudge              # re-grade the saved answers, no retrieval
-python scripts/08_evaluate.py --summary              # reprint the scoreboard, no model calls
+python scripts/08_evaluate.py                        # all 30 questions, 8 arms
+python scripts/08_evaluate.py --questions E1,L2      # subset merge
+python scripts/08_evaluate.py --rejudge              # re-grade saved answers only
+python scripts/08_evaluate.py --summary              # reprint scoreboard
 ```
 
-This step reruns the comparison in Microsoft's post
-[Knowledge graphs in Foundry IQ](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/knowledge-graphs-in-foundry-iq-improve-evidence-recall-with-fewer-tokens/4573663):
-the same three set-ups, the same question classes, scored by correct answers and tokens. Each set-up
-only retrieves; the same prompt and model answer from whatever it found, and an LLM judge grades the
-answer against the expected items.
+Compares 8 retrieval arms using the same answer model (`gpt-5.6-luna`) and prompt:
 
-**Set-ups.** Named as in the post, plus two plain Search baselines.
+- **Knowledge Base arms:** `kb_plain` (RAG), `kb_graph` (RAG + Entities), `kb_graph_topics` (RAG + Entities + Topics).
+- **Search baselines:** `hybrid`, `hybrid_topics` (single Search query, top 10 chunks).
+- **Call-scoped lab arms:** `hybrid_scoped`, `kb_plain_scoped` (`filterAddOn`), `graph_scoped` (triple-provenance post-filter after resolving call periods via `artifacts/calls.json`).
 
-| Group | Set-up | Id | What it does |
-| --- | --- | --- | --- |
-| Microsoft's comparison | RAG | `kb_plain` | Knowledge Base over a searchIndex knowledge source on the chunk index: the model plans sub-queries, no graph. |
-| | RAG + Entities | `kb_graph` | Knowledge Base over the graph knowledge source: the model also calls `graph_search` (natural language → GQL). |
-| | RAG + Entities + Topics | `kb_graph_topics` | The same with `topicGraph: balanced` on the knowledge source. |
-| Search baselines | Hybrid search | `hybrid` | One Search query: BM25 + vectors, fused and semantically re-ranked. Top 10 chunks. |
-| | Hybrid + topics | `hybrid_topics` | Hybrid with `topicGraph: balanced` on the vector query. |
+Scores two separate benchmarks in `artifacts/eval/results.json`: **20 structured relationship questions** (`eval/lab_questions.json`) and **9 direct earnings questions** (`eval/earnings_questions.json`), plus 1 scope-only calendar-year question (`L8`).
 
-**Questions.** Twenty, in Microsoft's classes: direct lookup, counting and calculating, source
-tracing, patterns and outliers, shared connections, gaps and differences, thematic, and false
-premise (`eval/lab_questions.json`). Q1–Q5 come from Microsoft's Foundry IQ skills plugin
-(`eval/seed_questions.json`). The post's negative-claim class is left out: this ontology has no
-relationship for something that didn't happen.
-
-**Metrics.** *Correct* (every expected item, nothing unexpected on a complete list, any false
-premise corrected) and *tokens* (grounding + Knowledge Base tokens per answer) are Microsoft's
-headline metrics. Recall, precision, evidence and latency are shown beside them. Our recall is
-judged on the answer; Microsoft's is measured on the retrieved documents.
-
-**Lab experiments.** A second suite of six questions asks about a period ("the January 2025 call",
-"the most recent call"). Step 08 writes `artifacts/calls.json`, a catalog of the 49 calls (fiscal
-quarter, the months it covers, the date it was held; Microsoft's fiscal year starts on 1 July). A
-*scope resolver*, one model call, reads the question and the catalog and returns the calls it means.
-Three lab set-ups then restrict retrieval to those calls: `hybrid_scoped` (a Search `filter`),
-`kb_plain_scoped` (`filterAddOn` on the knowledge source) and `graph_scoped` (RAG + Entities, keeping
-only graph rows the resolved calls' own triples state, because graph knowledge sources reject
-`filterAddOn`). In a real index you'd put `fiscal_year`, `quarter` and `call_date` on every chunk at
-ingestion and filter on those; managed ingestion generates this index, so the lab filters on the
-blob URL.
-
-**What you'll see.** The run takes about 25 minutes (three questions in parallel) and ends with a
-scoreboard: correct, tokens, recall, precision, lists answered and wrong items, premise handling,
-evidence, latency, then correct by class. Each question also prints the GQL the Knowledge Base
-generated, which transcripts each set-up retrieved and which expected items the judge found missing.
-`--questions` and `--arms` re-run cells and merge them into the saved results; `--rejudge` re-grades
-the saved answers; `--summary` recomputes the scoreboard from `artifacts/eval/results.json`.
-
-**What to learn.**
-
-- The graph's token saving is real: about 6,000 tokens instead of 70,000 to 89,000 on questions one
-  GQL query answers. Correct answers didn't rise with it, because merged entities pad lists with
-  people and firms from other calls. Measure precision or correct, not recall alone.
-- The graph only helps if its rows reach the answer. The Knowledge Base fits everything it retrieved
-  into `maxOutputSize`, and a `graph_search` result that doesn't fit is dropped, with a warning in
-  that activity entry. Setting `hydrateDocuments.select` to `uid,snippet,snippet_parent_id,blob_url`
-  (as Microsoft's example does) keeps provenance small. Always read the activity warnings.
-- A Knowledge Base can answer with HTTP 206 (partial content): when the service's own GQL-generation
-  call is throttled, the graph step is empty and has an `error`. The lab retries those, otherwise the
-  graph set-up is scored on no graph at all.
-- The graph only knows what the ontology models. Calls aren't entities here, so counting calls and
-  comparing two calls fail in every set-up. Model what you need to count or scope.
-
-**Explorer:** *Compare* shows Microsoft's comparison first (correct, tokens, recall and the rest, then
-correct by class), a matrix of every answer, and each set-up's answer, grade, evidence and tokens
-side by side. For graph set-ups, **What the graph returned** draws the entities and relationships the
-GQL query returned, with the ones the answer named ringed in amber. The lab experiments and the
-resolver's decisions follow in their own section. With live mode on you can ask your own question;
-tick *Also run the lab experiments* to add the scoped set-ups and pick calls yourself.
-
-The results and what we make of them: [findings.md](findings.md).
-
-## 09 · Publish the explorer
+## 09 · Deploy the explorer
 
 ```powershell
-python scripts/09_deploy_app.py                               # print the plan
-python scripts/09_deploy_app.py --apply                       # build in Azure and deploy
-python scripts/09_deploy_app.py --apply --app-location northeurope
-python scripts/09_deploy_app.py --apply --image explorer:mine   # no ACR Tasks: see app/README.md
+python scripts/09_deploy_app.py                     # print plan
+python scripts/09_deploy_app.py --apply             # build in ACR Tasks and deploy
+python scripts/09_deploy_app.py --apply --no-live   # static snapshots only
 ```
 
-Adds a container registry, a managed identity with read-only roles and a Container Apps environment
-to the lab's resource group, builds the image with ACR Tasks (no local Docker) and deploys one
-container app that scales to zero. The image bakes in `artifacts/` and `runs/`, so re-run it after
-re-running any step. The URL is printed and saved to `.lab/state.json` as `appUrl`.
+Deploys `infra/app.bicep` (ACR Basic, user-assigned managed identity with read-only Search and OpenAI roles, Consumption Container App scaling `0..1`). The image bakes in `artifacts/`, `runs/`, `scripts/`, and `docs/`. Pass `--app-location <region>` if Container Apps lacks capacity in your primary region.
 
-If Azure answers `ManagedEnvironmentCapacityHeavyUsageError`, Container Apps has no room for new
-environments in that region; pass `--app-location` with another region (the app only calls public
-endpoints, so it can live anywhere). Ours runs in North Europe for that reason.
-
-**Live mode is on by default and the app has no sign-in**: anyone with the URL can run GQL and
-comparisons that spend your Search and Azure OpenAI capacity. Use `--no-live` for a snapshot-only
-app, or delete the app when you're done.
-
-## Run the explorer locally instead
+## 10 · Side-by-side ontology experiment
 
 ```powershell
-npm --prefix app/web install
-npm --prefix app/web run build
-python -m uvicorn app.api.main:app
+python scripts/10_ontology_experiment.py --ontology ontology/earnings-v2.jsonld --phase build --replace
+python scripts/10_ontology_experiment.py --ontology ontology/earnings-v2.jsonld --phase evaluate --workers 4
 ```
 
-Open http://127.0.0.1:8000. Without any Azure resources it shows the committed snapshots; set
-`LIVE_QUERIES=1` to query your own lab (see [app/README.md](../app/README.md)).
+Builds or replaces an isolated knowledge source (`ks-<name>`), verifies byte-identical chunk parity with the active index, and runs a fresh head-to-head `RAG` vs `RAG + Entities` comparison across all 29 main-suite questions. Results go to `artifacts/experiments/<name>/`.
+
+## 11 · Thematic evidence recall
+
+```powershell
+python scripts/11_capacity_evidence.py                # 3 fresh trials per arm
+python scripts/11_capacity_evidence.py --bind-topics  # bind step 07 centroids first if unbound
+```
+
+Evaluates `RAG`, `RAG + Entities`, and `RAG + Entities + Topics` on a cross-call AI-capacity question (`eval/capacity_evidence.json`, 24 transcript-grounded claims) **before answer synthesis**, rotating arm order across 3 trials. Exact reference spans from the target call receive automatic credit; remaining claims are checked by the judge with mandatory verbatim citations from returned evidence. Outputs `artifacts/experiments/earnings-v2/capacity-evidence.json`.
+
+See [findings.md](findings.md) for all benchmark results and analysis.

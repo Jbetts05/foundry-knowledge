@@ -165,6 +165,8 @@ export interface EvalQuestion {
   id: string;
   question: string;
   kind?: string;
+  benchmark?: string;
+  scoringNote?: string;
   expected?: string[];
   expectedEvidence?: string[];
   wrongPremise?: boolean;

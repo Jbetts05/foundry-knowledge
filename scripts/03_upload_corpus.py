@@ -6,9 +6,10 @@ Your laptop can't reach the storage account (its firewall admits only the Search
 script deploys a one-shot Azure Container Instance into the lab VNet (infra/upload-run.bicep). The
 container downloads the same public transcripts as step 02, checks each SHA-256 against
 data/corpus_manifest.json, uploads them through the Blob private endpoint with its own managed
-identity, reads every blob back to verify it, and exits. The script prints the container's log (also
-saved to runs/03_upload_corpus.log) and deletes the container. Unchanged blobs are skipped, so it is
-safe to re-run. See docs/storage-network.md for why the network is set up this way.
+identity, sets filterable call metadata on each blob, reads every blob back to verify content and
+metadata, and exits. The script prints the container's log (also saved to runs/03_upload_corpus.log)
+and deletes the container. Unchanged content is not re-uploaded; metadata is changed only when
+needed. See docs/storage-network.md for why the network is set up this way.
 """
 import json
 import shutil

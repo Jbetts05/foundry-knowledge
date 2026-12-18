@@ -1,5 +1,5 @@
 import { Fragment, useMemo, useState } from "react";
-import { postJson, useArtifact, useManifest } from "../lib/api";
+import { artifactUrl, postJson, useArtifact, useManifest } from "../lib/api";
 import { computeAggregate, isCorrect, normalizeEval, normalizeResults, normalizeScope, type AggregateN, type ArmResultN, type EvalN, type EvalSourceN, type QuestionN, type ScopeN } from "../lib/evaluation";
 import { fmtDate, fmtInt, fmtMs, fmtPct, sortTranscripts } from "../lib/format";
 import { href, navigate } from "../lib/router";
@@ -18,19 +18,17 @@ const LAB = "Lab experiments";
 
 const LEDE = (
   <>
-    Microsoft&rsquo;s{" "}
+    Retrieval comparison across <strong>RAG</strong>, <strong>RAG + Entities</strong>, and{" "}
+    <strong>RAG + Entities + Topics</strong> (plus hybrid search and call-scoped baselines), following{" "}
     <a href={BLOG} target="_blank" rel="noreferrer">
-      Foundry IQ knowledge-graph post
-    </a>{" "}
-    compares three set-ups: <strong>RAG</strong>, <strong>RAG + Entities</strong> and <strong>RAG + Entities + Topics</strong>, on
-    question classes such as counting, source tracing and shared connections, scored by correct answers and tokens. This page reruns
-    that comparison on the same kind of corpus (Microsoft earnings calls), with two plain Search baselines beside it. The same model
-    writes every answer; a judge checks it against the expected items.
+      Microsoft&rsquo;s Foundry IQ knowledge-graph benchmark
+    </a>
+    .
   </>
 );
 
 const GROUP_NOTES: Record<string, string> = {
-  [MICROSOFT]: "Microsoft's three set-ups, named as in the post. Each is a Foundry IQ Knowledge Base; only the knowledge source changes.",
+  [MICROSOFT]: "Set-ups named as in the post. The graph source enables graph search; the topics variant also requests balanced passage sampling.",
   [BASELINES]: "One Azure AI Search query with no Knowledge Base: what you get without agentic retrieval.",
   [LAB]: "Not in Microsoft's comparison. A model maps the question to earnings calls first, then retrieval is limited to them.",
 };
@@ -70,9 +68,41 @@ const scopeText = (calls: string[] | null | undefined) => (!calls ? "—" : call
 export function Compare({ selected }: { selected: string | null }) {
   const raw = useArtifact<unknown>("eval/results.json");
   const manifest = useManifest();
+  const studyPath = "experiments/earnings-v2/capacity-evidence.json";
+  const thematic = useArtifact<{
+    question: string;
+    trialsPerArm: number;
+    meanEvidenceRecall: Record<string, number>;
+    trials: {
+      arm: string; found: number; total: number; groundingTokensEstimate: number; reportedKbTokens: number;
+      sources: { via: string; rows?: unknown[] }[];
+    }[];
+  }>(manifest?.artifacts.includes(studyPath) ? studyPath : null);
   return (
     <>
       <PageHead title="Compare" lede={LEDE} />
+      {manifest?.artifacts.includes(studyPath) && <Load value={thematic} what="The capacity evidence study">
+        {(s) => <Panel title="AI capacity: retrieved evidence" meta={`Refined v2 ontology · ${s.trialsPerArm} trials per method`}>
+          <p>{s.question}</p>
+          <div className="table-scroll"><table className="table compact">
+            <thead><tr><th>Set-up</th><th>Facts found per trial</th><th>Mean evidence recall</th>
+              <th>Trials returning graph rows</th><th>Mean grounding tokens (est.)</th><th>Mean KB tokens (reported)</th></tr></thead>
+            <tbody>{Object.entries({ kb_plain: "RAG", kb_graph: "RAG + Entities", kb_graph_topics: "RAG + Entities + Topics" }).map(([id, label]) => {
+              const rows = s.trials.filter(r => r.arm === id);
+              const withGraphRows = rows.filter(r => r.sources.some(src => src.via === "graph" && src.rows?.length)).length;
+              const meanTokens = (key: "groundingTokensEstimate" | "reportedKbTokens") =>
+                fmtInt(Math.round(rows.reduce((sum, r) => sum + r[key], 0) / rows.length));
+              return <tr key={id}><td>{label}</td><td>{rows.map(r => `${r.found}/${r.total}`).join(", ")}</td>
+                <td>{fmtPct(s.meanEvidenceRecall[id], 1)}</td><td>{id === "kb_plain" ? "—" : `${withGraphRows}/${rows.length}`}</td>
+                <td>{meanTokens("groundingTokensEstimate")}</td>
+                <td>{meanTokens("reportedKbTokens")}</td></tr>;
+            })}</tbody>
+          </table></div>
+          <p className="small">Pre-answer evidence recall against 24 transcript-grounded claims (local reconstruction).
+            Tokens include grounding plus reported KB planning, reasoning, and graph-search counters.{" "}
+            <a href={artifactUrl(studyPath)}>Inspect requests and citations</a>.</p>
+        </Panel>}
+      </Load>}
       <Load value={raw} what="The retrieval comparison (eval/results.json)" script="08_evaluate">
         {(data) => <CompareBody data={data} selected={selected} />}
       </Load>
@@ -90,8 +120,8 @@ interface Metric {
 }
 
 const M: Record<string, Metric> = {
-  correct: { key: "correct", label: "Correct", hint: "Microsoft's headline metric: share of answers that are fully right (every expected item, no wrong extras on a complete list, a false premise corrected).", kind: "share" },
-  tokens: { key: "totalTokens", label: "Tokens", hint: "Mean tokens per question: retrieved text handed to the answer model plus what the Knowledge Base reports for planning and reasoning. Its graph_search call reports none, so the graph set-ups are slightly under-counted.", kind: "tokens" },
+  correct: { key: "correct", label: "Correct", hint: "Share of answers that are fully right (every expected item, no wrong extras on a complete list, a false premise corrected).", kind: "share" },
+  tokens: { key: "totalTokens", label: "Tokens", hint: "Mean tokens per question: retrieved text handed to the answer model plus what the Knowledge Base reports for planning, reasoning, and graph_search.", kind: "tokens" },
   recall: { key: "recall", label: "Recall", hint: "Share of expected items the judge found in the answer. Microsoft measures recall on the retrieved documents instead.", kind: "share" },
   precision: { key: "precision", label: "Precision", hint: "Complete-list questions only: of the items the answer listed, the share that were expected.", kind: "share" },
   evidence: { key: "evidenceHit", label: "Evidence", hint: "Share of the expected transcripts that appear in the grounding.", kind: "share" },
@@ -117,6 +147,8 @@ function CompareBody({ data, selected }: { data: unknown; selected: string | nul
   const question = selected ? ev.questions.find((q) => q.id === selected) : undefined;
   const inSuite = (q: QuestionN, s: string) => (q.suite.length ? q.suite.includes(s) : s === "main");
   const mainQs = ev.questions.filter((q) => inSuite(q, "main"));
+  const stressQs = mainQs.filter((q) => q.benchmark !== "earnings_facts");
+  const earningsQs = mainQs.filter((q) => q.benchmark === "earnings_facts");
   const scopeQs = ev.questions.filter((q) => inSuite(q, "scope"));
   const mainArms = ev.arms.filter((a) => a.group === MICROSOFT || a.group === BASELINES || !a.group);
   const labIds = new Set(ev.arms.filter((a) => a.group === LAB).flatMap((a) => [a.id, a.twin ?? ""]));
@@ -128,23 +160,47 @@ function CompareBody({ data, selected }: { data: unknown; selected: string | nul
   return (
     <div className="stack">
       <ArmTable
-        title="Microsoft's comparison, rerun"
+        title="Structured stress test"
         meta={
           <>
-            {fmtInt(mainQs.length)} questions{ev.chatModel && <> · answers by <span className="num">{ev.chatModel}</span></>}
+            {fmtInt(stressQs.length)} questions · analyst rosters and cross-call relationships
+            {ev.chatModel && <> · answers by <span className="num">{ev.chatModel}</span></>}
             {ev.generatedAt && <> · {fmtDate(ev.generatedAt)}</>}
           </>
         }
         arms={mainArms}
-        questions={ev.questions}
+        questions={stressQs}
         suite="main"
         metrics={[M.correct, M.tokens, M.recall, M.precision, M.evidence, M.latency]}
         byClass
         categories={ev.categories}
         note={<MicrosoftNote />}
       />
-      <QuestionMatrix title="Answers per question" questions={mainQs} arms={mainArms} selected={question?.id ?? null} />
-      {question && inSuite(question, "main") ? detail : !question && hint}
+      <QuestionMatrix title="Answers per stress-test question" questions={stressQs} arms={mainArms} selected={question?.id ?? null} />
+      {question && question.benchmark !== "earnings_facts" && inSuite(question, "main") ? detail : !question && hint}
+
+      {earningsQs.length > 0 && (
+        <>
+          <ArmTable
+            title="Direct earnings questions"
+            meta={
+              <>
+                {fmtInt(earningsQs.length)} questions · one cited transcript per question
+                {ev.chatModel && <> · answers by <span className="num">{ev.chatModel}</span></>}
+              </>
+            }
+            arms={mainArms}
+            questions={earningsQs}
+            suite="main"
+            metrics={[M.correct, M.tokens, M.recall, M.precision, M.evidence, M.latency]}
+            byClass
+            categories={ev.categories}
+            note={<p className="panel-note small">A separate, transcript-grounded set of reported results, outlook, and management explanations. Scores here are not pooled with the analyst-heavy stress test or with Microsoft's published benchmark.</p>}
+          />
+          <QuestionMatrix title="Answers per direct earnings question" questions={earningsQs} arms={mainArms} selected={question?.id ?? null} />
+          {question?.benchmark === "earnings_facts" ? detail : null}
+        </>
+      )}
 
       {labArms.length > 0 && scopeQs.length > 0 && (
         <section className="stack lab-section" aria-labelledby="lab-head">
@@ -177,11 +233,8 @@ function CompareBody({ data, selected }: { data: unknown; selected: string | nul
 function MicrosoftNote() {
   return (
     <p className="panel-note small">
-      <strong>What Microsoft reported</strong> on its thematic example (&ldquo;AI demand outgrew infrastructure&rdquo;, also on Microsoft
-      earnings calls): evidence recall <span className="num">64.2% → 81.2% → 92.0%</span> and tokens{" "}
-      <span className="num">212,718 → 147,781 → 102,288</span> from RAG to RAG + Entities + Topics. Two differences here: recall is judged on
-      the answer, not the retrieved documents, and there are no negative-claim questions, because this graph&rsquo;s ontology has no
-      relationship that records something not happening. The graph set-ups ran a graph query on every question; open one to see it.
+      Answer correctness on 20 structured relationship questions (analyst rosters, shared connections, source tracing,
+      false premises). Open any question to inspect the generated GQL and graph slice.
     </p>
   );
 }
@@ -490,6 +543,7 @@ function QuestionDetail({ q, arms, scope }: { q: QuestionN; arms: EvalArm[]; sco
             evidence expected in <span className="num">{sortTranscripts(q.expectedEvidence).join(", ")}</span>
           </span>
         )}
+        {q.scoringNote && <p className="small muted">{q.scoringNote}</p>}
       </div>
       {q.expected.length > 0 && (
         <div className="expected">

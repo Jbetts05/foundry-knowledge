@@ -160,12 +160,11 @@ export function Overview() {
         title="Foundry IQ graph lab"
         lede={
           <>
-            Microsoft&rsquo;s quarterly earnings calls ({corpus.total ? fmtInt(corpus.total) : "a few dozen"} transcripts) go
-            into Azure AI Search. A managed knowledge source splits them into
-            chunks and, guided by a four-class ontology, extracts an <em>entity graph</em> of people, companies and
-            products with every fact linked to the passage it came from. The same chunks are also clustered into a{" "}
-            <em>topic graph</em>. Finally the lab asks questions with and without those graphs to see whether they help.
-            Each view here is one of those steps, built from the JSON the scripts saved.
+            {corpus.total ? fmtInt(corpus.total) : "49"} Microsoft earnings-call transcripts indexed in Azure AI Search.
+            Managed ingestion extracts a{" "}
+            {o?.classes?.length ? `${o.classes.length}-class` : "structured"} <em>entity graph</em> with passage-level
+            provenance and clusters the same chunks into a <em>topic graph</em>. Each view inspects one stage of the
+            pipeline and compares retrieval with and without graphs.
           </>
         }
       />

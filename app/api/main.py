@@ -40,7 +40,8 @@ DIST = (CODE_ROOT / "app" / "web" / "dist").resolve()
 
 LIVE = os.environ.get("LIVE_QUERIES") == "1"
 SEARCH_ENDPOINT = os.environ.get("SEARCH_ENDPOINT", "")
-GRAPH_INDEX = os.environ.get("GRAPH_INDEX", "ks-earnings-v1-graph-index")
+KNOWLEDGE_SOURCE = os.environ.get("KNOWLEDGE_SOURCE", "ks-earnings-v2")
+GRAPH_INDEX = os.environ.get("GRAPH_INDEX") or f"{KNOWLEDGE_SOURCE}-graph-index"
 
 # The live console is read-only: refuse anything that could change the graph.
 WRITE_KEYWORDS = re.compile(r"\b(CREATE|DELETE|SET|MERGE|REMOVE|DROP|INSERT)\b", re.IGNORECASE)

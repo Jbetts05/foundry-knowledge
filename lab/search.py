@@ -54,7 +54,7 @@ class Search:
         self.verbose = verbose
 
     def request(self, method: str, path: str, body: dict | None = None, *, ok=(200, 201, 204),
-                api_version: str = API_VERSION, show_body: bool = True) -> dict | None:
+                api_version: str = API_VERSION, show_body: bool = True, if_match: str | None = None) -> dict | None:
         url = f"{self.endpoint}{path}"
         sep = "&" if "?" in url else "?"
         url = f"{url}{sep}api-version={api_version}"
@@ -67,7 +67,8 @@ class Search:
             try:
                 resp = requests.request(
                     method, url, json=body, timeout=300,
-                    headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+                    headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
+                             **({"If-Match": if_match} if if_match is not None else {})},
                 )
             except requests.ConnectionError as exc:  # a dropped connection or DNS blip; worth another try
                 if attempt == 5:

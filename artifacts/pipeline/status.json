@@ -2,19 +2,19 @@
   "@odata.context": "https://srch-fiqgraph-05e3fa.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.KnowledgeSources.KnowledgeSourceStatus",
   "kind": "azureBlob",
   "synchronizationStatus": "active",
-  "synchronizationInterval": "1d",
+  "synchronizationInterval": null,
   "currentSynchronizationState": null,
   "lastSynchronizationState": {
-    "startTime": "2026-12-08T17:21:06.63Z",
-    "endTime": "2026-12-08T18:38:17.473Z",
-    "itemsUpdatesProcessed": 49,
+    "startTime": "2026-12-18T15:33:55.826Z",
+    "endTime": "2026-12-18T15:33:56.022Z",
+    "itemsUpdatesProcessed": 0,
     "itemsUpdatesFailed": 0,
     "itemsSkipped": 0,
     "errors": []
   },
   "statistics": {
-    "totalSynchronization": 1,
-    "averageSynchronizationDuration": "PT1H17M10.8434039S",
-    "averageItemsProcessedPerSynchronization": 49
+    "totalSynchronization": 3,
+    "averageSynchronizationDuration": "PT18M24.1982018S",
+    "averageItemsProcessedPerSynchronization": 16
   }
 }

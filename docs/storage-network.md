@@ -6,7 +6,7 @@ keys and anonymous access are off, so both callers also need an Entra identity w
 
 | Caller | Route to Blob | Identity and purpose |
 | --- | --- | --- |
-| One-shot Azure Container Instance (`scripts/03_upload_corpus.py`) | Lab VNet → private DNS → Blob private endpoint | User-assigned identity, **Storage Blob Data Contributor** on `earnings-calls` only. Fetches the public sample from GitHub using outbound NAT, checks the manifest, then reads each stored transcript back and verifies its SHA-256. |
+| One-shot Azure Container Instance (`scripts/03_upload_corpus.py`) | Lab VNet → private DNS → Blob private endpoint | User-assigned identity, **Storage Blob Data Contributor** on `earnings-calls` only. Fetches the public sample from GitHub using outbound NAT, checks the manifest, sets `fiscal_year` and `call_id` custom metadata, then verifies each stored transcript's SHA-256 and metadata. |
 | Search managed ingestion (knowledge sources, entity graph) | Blob public endpoint; the firewall admits only this Search service | Search system identity, **Storage Blob Data Reader** on the storage account. Knowledge sources omit `networkAccessMode` (the default, public mode). |
 
 Storage settings: public network access **Enabled**, firewall default **Deny**, bypass **None**,

@@ -1,8 +1,8 @@
 {
   "@odata.context": "https://srch-fiqgraph-05e3fa.search.windows.net/$metadata#skillsets/$entity",
-  "@odata.etag": "\"0x8DF554F9F7AE3AF\"",
-  "name": "ks-earnings-v1-skillset",
-  "description": "Skillset for knowledge source 'ks-earnings-v1'",
+  "@odata.etag": "\"0x8DF5D148CF707C1\"",
+  "name": "ks-earnings-v2-skillset",
+  "description": "Skillset for knowledge source 'ks-earnings-v2'",
   "skills": [
     {
       "@odata.type": "#Microsoft.Skills.Text.SplitSkill",
@@ -58,19 +58,74 @@
       "authIdentity": null
     },
     {
+      "@odata.type": "#Microsoft.Skills.Text.SplitSkill",
+      "name": "CallIdAsList",
+      "description": "Wrap Blob call_id metadata in a single-item list for MergeSkill",
+      "context": "/document",
+      "defaultLanguageCode": "en",
+      "textSplitMode": "pages",
+      "maximumPageLength": 300,
+      "pageOverlapLength": 0,
+      "maximumPagesToTake": 0,
+      "unit": "characters",
+      "inputs": [
+        {
+          "name": "text",
+          "source": "/document/call_id",
+          "sourceContext": null,
+          "inputs": []
+        }
+      ],
+      "outputs": [
+        {
+          "name": "textItems",
+          "targetName": "call_id_list"
+        }
+      ],
+      "azureOpenAITokenizerParameters": null
+    },
+    {
+      "@odata.type": "#Microsoft.Skills.Text.MergeSkill",
+      "name": "AttachCallContext",
+      "description": "Append transcript call_id to each chunk for graph extraction only",
+      "context": "/document/pages/*",
+      "insertPreTag": "\n[Earnings call transcript: Microsoft ",
+      "insertPostTag": "]",
+      "inputs": [
+        {
+          "name": "text",
+          "source": "/document/pages/*",
+          "sourceContext": null,
+          "inputs": []
+        },
+        {
+          "name": "itemsToInsert",
+          "source": "/document/call_id_list",
+          "sourceContext": null,
+          "inputs": []
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mergedText",
+          "targetName": "contextualized_page"
+        }
+      ]
+    },
+    {
       "@odata.type": "#Microsoft.Skills.Graph.TripleExtractionSkill",
       "name": "TripleExtractionSkill",
       "description": "Extract knowledge-graph triples from chunk text.",
       "context": "/document/pages/*",
       "graphName": "earnings",
-      "schemaId": "424c3ec34f4a6adf57159d27e3fd4ac8",
+      "schemaId": "9856d8383f76ed45c4f893452da7e6eb",
       "minEdgeConfidence": null,
-      "pageDegreeOfParallelism": 2,
+      "pageDegreeOfParallelism": 8,
       "groundingDegreeOfParallelism": 16,
       "inputs": [
         {
           "name": "text",
-          "source": "/document/pages/*",
+          "source": "/document/pages/*/contextualized_page",
           "sourceContext": null,
           "inputs": []
         },
@@ -108,7 +163,7 @@
       },
       "ontology": {
         "indexName": null,
-        "inlineJsonLd": "{\"@context\":{\"owl\":\"http://www.w3.org/2002/07/owl#\",\"rdfs\":\"http://www.w3.org/2000/01/rdf-schema#\",\"xsd\":\"http://www.w3.org/2001/XMLSchema#\",\"ex\":\"https://schema.search.azure.com/entities#\"},\"@graph\":[{\"@id\":\"ex:Person\",\"@type\":\"owl:Class\",\"rdfs:comment\":\"A named individual who speaks on or is mentioned in a Microsoft earnings call, such as a Microsoft executive, the investor relations host or a sell-side analyst.\"},{\"@id\":\"ex:Organization\",\"@type\":\"owl:Class\",\"rdfs:comment\":\"A company or institution: Microsoft, an analyst's investment bank or research firm, a customer, partner, competitor or acquisition target.\"},{\"@id\":\"ex:Product\",\"@type\":\"owl:Class\",\"rdfs:comment\":\"A named product, service, platform or AI offering, such as Azure, Microsoft 365 Copilot, GitHub Copilot, Dynamics 365, LinkedIn, Xbox or Fabric.\"},{\"@id\":\"ex:BusinessSegment\",\"@type\":\"owl:Class\",\"rdfs:comment\":\"One of Microsoft's financial reporting segments: Productivity and Business Processes, Intelligent Cloud, or More Personal Computing.\"},{\"@id\":\"ex:worksFor\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Person\"},\"rdfs:range\":{\"@id\":\"ex:Organization\"},\"rdfs:comment\":\"The organization the person represents on the call. For an analyst, the firm named when the operator introduces the question, for example 'Keith Weiss with Morgan Stanley'.\"},{\"@id\":\"ex:answeredQuestionFrom\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Person\"},\"rdfs:range\":{\"@id\":\"ex:Person\"},\"rdfs:comment\":\"A Microsoft executive (subject) responded to a question asked by an analyst (object). Use only when the transcript shows that executive answering that analyst.\"},{\"@id\":\"ex:discussed\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Person\"},\"rdfs:range\":{\"@id\":\"ex:Product\"},\"rdfs:comment\":\"A product or platform that the person talked about during the call.\"},{\"@id\":\"ex:offers\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Organization\"},\"rdfs:range\":{\"@id\":\"ex:Product\"},\"rdfs:comment\":\"A product or service that the organization sells or operates.\"},{\"@id\":\"ex:reportedIn\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Product\"},\"rdfs:range\":{\"@id\":\"ex:BusinessSegment\"},\"rdfs:comment\":\"The Microsoft reporting segment whose revenue includes the product, as stated in the call.\"},{\"@id\":\"ex:partnersWith\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Organization\"},\"rdfs:range\":{\"@id\":\"ex:Organization\"},\"rdfs:comment\":\"A commercial partnership between two organizations, such as Microsoft and OpenAI.\"},{\"@id\":\"ex:acquired\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Organization\"},\"rdfs:range\":{\"@id\":\"ex:Organization\"},\"rdfs:comment\":\"An acquisition announced or completed by the first organization, such as Microsoft acquiring LinkedIn.\"},{\"@id\":\"ex:competesWith\",\"@type\":\"owl:ObjectProperty\",\"rdfs:domain\":{\"@id\":\"ex:Organization\"},\"rdfs:range\":{\"@id\":\"ex:Organization\"},\"rdfs:comment\":\"A competitor named or clearly implied in the call.\"},{\"@id\":\"ex:jobTitle\",\"@type\":\"owl:DatatypeProperty\",\"rdfs:domain\":{\"@id\":\"ex:Person\"},\"rdfs:range\":{\"@id\":\"xsd:string\"},\"rdfs:comment\":\"The person's role as stated on the call, such as Chairman and Chief Executive Officer, Chief Financial Officer or Analyst.\"}]}",
+        "inlineJsonLd": "{\"@context\":{\"owl\":\"http://www.w3.org/2002/07/owl#\",\"rdfs\":\"http://www.w3.org/2000/01/rdf-schema#\",\"xsd\":\"http://www.w3.org/2001/XMLSchema#\",\"ex\":\"https://schema.search.azure.com/entities#\"},\"@graph\":[{\"@id\":\"ex:Person\",\"@type\":\"owl:Class\",\"rdfs:label\":\"Person\",\"rdfs:comment\":\"A named individual speaking on or mentioned in an earnings call, such as a company executive, investor relations host, or analyst.\"},{\"@id\":\"ex:Organization\",\"@type\":\"owl:Class\",\"rdfs:label\":\"Organization\",\"rdfs:comment\":\"A company or institution, such as the reporting company, an analyst's firm, a customer, a partner, a competitor, or an acquisition target.\"},{\"@id\":\"ex:Product\",\"@type\":\"owl:Class\",\"rdfs:label\":\"Product\",\"rdfs:comment\":\"A named product, cloud platform, service, or software offering discussed on an earnings call.\"},{\"@id\":\"ex:BusinessSegment\",\"@type\":\"owl:Class\",\"rdfs:label\":\"BusinessSegment\",\"rdfs:comment\":\"A financial reporting segment used to group revenue and operating results.\"},{\"@id\":\"ex:ReportingPeriod\",\"@type\":\"owl:Class\",\"rdfs:label\":\"ReportingPeriod\",\"rdfs:comment\":\"A fiscal period, quarter, half-year, or fiscal year. Normalize labels to canonical form such as 'FY20 Q1', 'H1 FY21', or 'FY22', using the transcript tag [Earnings call transcript: Microsoft FYxxQy] to identify the call's period.\"},{\"@id\":\"ex:MetricObservation\",\"@type\":\"owl:Class\",\"rdfs:label\":\"MetricObservation\",\"rdfs:comment\":\"A reported financial figure or forward guidance statement, such as revenue, growth rate, margin, or capital expenditures.\"},{\"@id\":\"ex:CapacityConstraint\",\"@type\":\"owl:Class\",\"rdfs:label\":\"CapacityConstraint\",\"rdfs:comment\":\"A stated supply, infrastructure, datacenter, compute, or operational capacity constraint where customer demand exceeds available supply, along with any stated outlook for relief.\"},{\"@id\":\"ex:CapacityAction\",\"@type\":\"owl:Class\",\"rdfs:label\":\"CapacityAction\",\"rdfs:comment\":\"A management response, capital investment, infrastructure expansion, lease arrangement, or operational initiative taken to add or manage capacity.\"},{\"@id\":\"ex:AllocationPriority\",\"@type\":\"owl:Class\",\"rdfs:label\":\"AllocationPriority\",\"rdfs:comment\":\"A workload, product area, or internal priority competing for or receiving allocated infrastructure capacity.\"},{\"@id\":\"ex:worksFor\",\"@type\":\"owl:ObjectProperty\",\"rdfs:label\":\"worksFor\",\"rdfs:domain\":{\"@id\":\"ex:Person\"},\"rdfs:range\":{\"@id\":\"ex:Organization\"},\"rdfs:comment\":\"The organization the person represents or works for on the call.\"},{\"@id\":\"ex:answeredQuestionFrom\",\"@type\":\"owl:ObjectProperty\",\"rdfs:label\":\"answeredQuestionFrom\",\"rdfs:domain\":{\"@id\":\"ex:Person\"},\"rdfs:range\":{\"@id\":\"ex:Person\"},\"rdfs:comment\":\"An executive (subject) responded to a question asked by an analyst (object).\"},{\"@id\":\"ex:askedDuringPeriod\",\"@type\":\"owl:ObjectProperty\",\"rdfs:label\":\"askedDuringPeriod\",\"rdfs:domain\":{\"@id\":\"ex:Person\"},\"rdfs:range\":{\"@id\":\"ex:ReportingPeriod\"},\"rdfs:comment\":\"An analyst asked a question during the earnings call for this reporting period (use the transcript tag's canonical period).\"},{\"@id\":\"ex:discussed\",\"@type\":\"owl:ObjectProperty\",\"rdfs:label\":\"discussed\",\"rdfs:domain\":{\"@id\":\"ex:Person\"},\"rdfs:range\":{\"@id\":\"ex:Product\"},\"rdfs:comment\":\"A product or service that the person discussed during the call.\"},{\"@id\":\"ex:offers\",\"@type\":\"owl:ObjectProperty\",\"rdfs:label\":\"offers\",\"rdfs:domain\":{\"@id\":\"ex:Organization\"},\"rdfs:range\":{\"@id\":\"ex:Product\"},\"rdfs:comment\":\"A product or service that the organization sells or operates.\"},{\"@id\":\"ex:reportedIn\",\"@type\":\"owl:ObjectProperty\",\"rdfs:label\":\"reportedIn\",\"rdfs:domain\":{\"@id\":\"ex:Product\"},\"rdfs:range\":{\"@id\":\"ex:BusinessSegment\"},\"rdfs:comment\":\"The financial reporting segment whose revenue includes the product.\"},{\"@id\":\"ex:partnersWith\",\"@type\":\"owl:ObjectProperty\",\"rdfs:label\":\"partnersWith\",\"rdfs:domain\":{\"@id\":\"ex:Organization\"},\"rdfs:range\":{\"@id\":\"ex:Organization\"},\"rdfs:comment\":\"A commercial, technology, or infrastructure partnership between two organizations.\"},{\"@id\":\"ex:acquired\",\"@type\":\"owl:ObjectProperty\",\"rdfs:label\":\"acquired\",\"rdfs:domain\":{\"@id\":\"ex:Organization\"},\"rdfs:range\":{\"@id\":\"ex:Organization\"},\"rdfs:comment\":\"An acquisition announced or completed by the subject organization.\"},{\"@id\":\"ex:competesWith\",\"@type\":\"owl:ObjectProperty\",\"rdfs:label\":\"competesWith\",\"rdfs:domain\":{\"@id\":\"ex:Organization\"},\"rdfs:range\":{\"@id\":\"ex:Organization\"},\"rdfs:comment\":\"A competitor named or compared against on the call.\"},{\"@id\":\"ex:metricForProduct\",\"@type\":\"owl:ObjectProperty\",\"rdfs:label\":\"metricForProduct\",\"rdfs:domain\":{\"@id\":\"ex:MetricObservation\"},\"rdfs:range\":{\"@id\":\"ex:Product\"},\"rdfs:comment\":\"The product or service measured by this financial result or guidance.\"},{\"@id\":\"ex:metricForSegment\",\"@type\":\"owl:ObjectProperty\",\"rdfs:label\":\"metricForSegment\",\"rdfs:domain\":{\"@id\":\"ex:MetricObservation\"},\"rdfs:range\":{\"@id\":\"ex:BusinessSegment\"},\"rdfs:comment\":\"The business segment measured by this financial result or guidance.\"},{\"@id\":\"ex:metricForPeriod\",\"@type\":\"owl:ObjectProperty\",\"rdfs:label\":\"metricForPeriod\",\"rdfs:domain\":{\"@id\":\"ex:MetricObservation\"},\"rdfs:range\":{\"@id\":\"ex:ReportingPeriod\"},\"rdfs:comment\":\"The fiscal period to which this reported metric or forward guidance applies.\"},{\"@id\":\"ex:constraintReportedIn\",\"@type\":\"owl:ObjectProperty\",\"rdfs:label\":\"constraintReportedIn\",\"rdfs:domain\":{\"@id\":\"ex:CapacityConstraint\"},\"rdfs:range\":{\"@id\":\"ex:ReportingPeriod\"},\"rdfs:comment\":\"The earnings call reporting period in which management reported this capacity constraint or outlook update (use the transcript tag's canonical period).\"},{\"@id\":\"ex:expectedReliefPeriod\",\"@type\":\"owl:ObjectProperty\",\"rdfs:label\":\"expectedReliefPeriod\",\"rdfs:domain\":{\"@id\":\"ex:CapacityConstraint\"},\"rdfs:range\":{\"@id\":\"ex:ReportingPeriod\"},\"rdfs:comment\":\"The fiscal period through which constraints are expected to persist or by which supply is expected to align with demand.\"},{\"@id\":\"ex:affectsProduct\",\"@type\":\"owl:ObjectProperty\",\"rdfs:label\":\"affectsProduct\",\"rdfs:domain\":{\"@id\":\"ex:CapacityConstraint\"},\"rdfs:range\":{\"@id\":\"ex:Product\"},\"rdfs:comment\":\"The product or service affected by the capacity constraint.\"},{\"@id\":\"ex:addressedBy\",\"@type\":\"owl:ObjectProperty\",\"rdfs:label\":\"addressedBy\",\"rdfs:domain\":{\"@id\":\"ex:CapacityConstraint\"},\"rdfs:range\":{\"@id\":\"ex:CapacityAction\"},\"rdfs:comment\":\"A capital investment, expansion, lease, or operational action taken to mitigate this capacity constraint.\"},{\"@id\":\"ex:actionInPeriod\",\"@type\":\"owl:ObjectProperty\",\"rdfs:label\":\"actionInPeriod\",\"rdfs:domain\":{\"@id\":\"ex:CapacityAction\"},\"rdfs:range\":{\"@id\":\"ex:ReportingPeriod\"},\"rdfs:comment\":\"The fiscal period in which this capacity action or capital investment was reported or takes effect.\"},{\"@id\":\"ex:allocatesCapacityTo\",\"@type\":\"owl:ObjectProperty\",\"rdfs:label\":\"allocatesCapacityTo\",\"rdfs:domain\":{\"@id\":\"ex:CapacityAction\"},\"rdfs:range\":{\"@id\":\"ex:AllocationPriority\"},\"rdfs:comment\":\"A workload or business priority receiving allocated infrastructure capacity.\"},{\"@id\":\"ex:jobTitle\",\"@type\":\"owl:DatatypeProperty\",\"rdfs:label\":\"jobTitle\",\"rdfs:domain\":{\"@id\":\"ex:Person\"},\"rdfs:range\":{\"@id\":\"xsd:string\"},\"rdfs:comment\":\"The person's role or title as stated on the call (bare text, no surrounding quotes).\"},{\"@id\":\"ex:calendarDate\",\"@type\":\"owl:DatatypeProperty\",\"rdfs:label\":\"calendarDate\",\"rdfs:domain\":{\"@id\":\"ex:ReportingPeriod\"},\"rdfs:range\":{\"@id\":\"xsd:string\"},\"rdfs:comment\":\"The calendar month and year or date of the earnings call or period end, e.g., 'October 2019' (bare text, no surrounding quotes).\"},{\"@id\":\"ex:metricKind\",\"@type\":\"owl:DatatypeProperty\",\"rdfs:label\":\"metricKind\",\"rdfs:domain\":{\"@id\":\"ex:MetricObservation\"},\"rdfs:range\":{\"@id\":\"xsd:string\"},\"rdfs:comment\":\"Either reported or guidance (bare word, no surrounding quotes).\"},{\"@id\":\"ex:metricValue\",\"@type\":\"owl:DatatypeProperty\",\"rdfs:label\":\"metricValue\",\"rdfs:domain\":{\"@id\":\"ex:MetricObservation\"},\"rdfs:range\":{\"@id\":\"xsd:string\"},\"rdfs:comment\":\"Concise reported figure or guidance range with units as stated in the transcript (bare text, no surrounding quotes).\"},{\"@id\":\"ex:bottleneckCause\",\"@type\":\"owl:DatatypeProperty\",\"rdfs:label\":\"bottleneckCause\",\"rdfs:domain\":{\"@id\":\"ex:CapacityConstraint\"},\"rdfs:range\":{\"@id\":\"xsd:string\"},\"rdfs:comment\":\"Specific stated cause or limiting factor behind the capacity constraint (bare text, no surrounding quotes).\"},{\"@id\":\"ex:reliefOutlook\",\"@type\":\"owl:DatatypeProperty\",\"rdfs:label\":\"reliefOutlook\",\"rdfs:domain\":{\"@id\":\"ex:CapacityConstraint\"},\"rdfs:range\":{\"@id\":\"xsd:string\"},\"rdfs:comment\":\"Concise summary of management's stated timeline for constraints or supply-demand balance (bare text, no surrounding quotes).\"},{\"@id\":\"ex:actionSummary\",\"@type\":\"owl:DatatypeProperty\",\"rdfs:label\":\"actionSummary\",\"rdfs:domain\":{\"@id\":\"ex:CapacityAction\"},\"rdfs:range\":{\"@id\":\"xsd:string\"},\"rdfs:comment\":\"Concise quantitative or operational detail of the capacity action or capital investment (bare text, no surrounding quotes).\"}]}",
         "version": "v1",
         "endpoint": null,
         "apiKey": null,
@@ -147,7 +202,7 @@
   "indexProjections": {
     "selectors": [
       {
-        "targetIndexName": "ks-earnings-v1-index",
+        "targetIndexName": "ks-earnings-v2-index",
         "parentKeyFieldName": "snippet_parent_id",
         "sourceContext": "/document/pages/*",
         "mappings": [
@@ -168,11 +223,23 @@
             "source": "/document/blob_url",
             "sourceContext": null,
             "inputs": []
+          },
+          {
+            "name": "fiscal_year",
+            "source": "/document/fiscal_year",
+            "sourceContext": null,
+            "inputs": []
+          },
+          {
+            "name": "call_id",
+            "source": "/document/call_id",
+            "sourceContext": null,
+            "inputs": []
           }
         ]
       },
       {
-        "targetIndexName": "ks-earnings-v1-graph-index",
+        "targetIndexName": "ks-earnings-v2-graph-index",
         "parentKeyFieldName": "chunk_id",
         "sourceContext": "/document/pages/*/raw_triples/*",
         "mappings": [

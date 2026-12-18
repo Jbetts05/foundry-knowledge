@@ -18,19 +18,34 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from lab import ontology, state  # noqa: E402
 from lab.runlog import note, run, step  # noqa: E402
 
-DEFAULT = state.ROOT / "ontology" / "earnings-v1.jsonld"
+DEFAULT = state.ROOT / "ontology" / "earnings-v2.jsonld"
 
-# Why each relationship is in v1: the question it should make answerable.
 PURPOSE = {
-    "worksFor": "Q2: which firm each analyst represents",
-    "answeredQuestionFrom": "Q1, Q3: which executive answered which analyst",
-    "discussed": "Q4: which products each executive talked about",
-    "offers": "who sells what (Microsoft, partners, competitors)",
-    "reportedIn": "which reporting segment a product's revenue lands in",
-    "partnersWith": "partnerships such as Microsoft and OpenAI",
-    "acquired": "Q5 style wrong-premise checks: who actually acquired whom",
-    "competesWith": "named competitors",
-    "jobTitle": "Q1, Q3: tell executives from analysts",
+    "worksFor": "Analyst firm and executive affiliation",
+    "answeredQuestionFrom": "Executive-to-analyst Q&A pairings",
+    "askedDuringPeriod": "Which reporting period an analyst asked a question in",
+    "discussed": "Products and platforms discussed by speakers",
+    "offers": "Products operated or sold by each organization",
+    "reportedIn": "Product-to-reporting-segment mapping",
+    "partnersWith": "Commercial, technology, and infrastructure partnerships",
+    "acquired": "Acquisitions and wrong-premise checks",
+    "competesWith": "Named competitors",
+    "metricForProduct": "Financial metrics and guidance tied to a product",
+    "metricForSegment": "Financial metrics and guidance tied to a segment",
+    "metricForPeriod": "Fiscal period a reported metric or guidance applies to",
+    "constraintReportedIn": "Call period in which a capacity constraint was reported",
+    "expectedReliefPeriod": "Forecast period for capacity relief or supply-demand balance",
+    "affectsProduct": "Cloud or AI product affected by a capacity constraint",
+    "addressedBy": "Capital investments, leases, or operational actions addressing a constraint",
+    "actionInPeriod": "Fiscal period a capacity investment or action applies to",
+    "allocatesCapacityTo": "Competing workloads and priorities receiving new capacity",
+    "jobTitle": "Distinguish executives from sell-side analysts",
+    "calendarDate": "Map fiscal periods to calendar dates",
+    "metricKind": "Separate reported actuals from forward guidance",
+    "metricValue": "Reported figure or guidance range",
+    "bottleneckCause": "Root cause behind a stated capacity constraint",
+    "reliefOutlook": "Stated timeline for constraints or relief",
+    "actionSummary": "Quantitative or operational summary of a capacity action",
 }
 
 

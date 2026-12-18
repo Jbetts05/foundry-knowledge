@@ -58,6 +58,18 @@ QUERIES = [
     ("Who acquired GitHub? (Q5 wrong premise)",
      "Q5 claims AWS acquired GitHub. The graph should say otherwise.",
      "MATCH (a:Organization)-[:`acquired`]->(b:Organization) WHERE b.name = 'GitHub' RETURN a.name AS acquirer LIMIT 20"),
+    ("Capacity constraints and expected relief",
+     "Dated supply constraints linked to their reported call period and forecast relief horizon.",
+     "MATCH (c:`CapacityConstraint`)-[:`constraintReportedIn`]->(reported:`ReportingPeriod`) "
+     "RETURN c.name AS constraint, reported.name AS period, c.bottleneckCause AS cause, c.reliefOutlook AS outlook LIMIT 100"),
+    ("Capacity relief timeline",
+     "Track how expected supply-demand balance shifts across fiscal periods.",
+     "MATCH (c:`CapacityConstraint`)-[:`expectedReliefPeriod`]->(relief:`ReportingPeriod`) "
+     "RETURN c.name AS constraint, relief.name AS expected_relief, c.reliefOutlook AS outlook LIMIT 100"),
+    ("Capacity actions and allocation priorities",
+     "Connect infrastructure investments and operational responses to the workloads they serve.",
+     "MATCH (a:`CapacityAction`)-[:`allocatesCapacityTo`]->(p:`AllocationPriority`) "
+     "RETURN a.name AS action, p.name AS priority, a.actionSummary AS summary LIMIT 100"),
     ("Partners",
      "Organization -> Organization relationships.",
      "MATCH (a:Organization)-[:`partnersWith`]->(b:Organization) RETURN a.name AS organization, b.name AS partner LIMIT 200"),
