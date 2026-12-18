@@ -136,7 +136,7 @@ function fmtMetric(v: number | null | undefined, kind: Kind) {
 
 function heat(v: number | null | undefined): string {
   if (v === null || v === undefined) return "transparent";
-  return `color-mix(in srgb, var(--teal) ${Math.round(8 + v * 62)}%, white)`;
+  return `color-mix(in srgb, var(--teal) ${Math.round(5 + v * 33)}%, white)`;
 }
 
 function CompareBody({ data, selected }: { data: unknown; selected: string | null }) {
@@ -453,7 +453,7 @@ function QuestionMatrix({
   showRecall?: boolean;
 }) {
   return (
-    <Panel title={title} meta={showRecall ? "darker = more of the expected answer found" : "✓ fully right · darker = more of the expected answer found"} flush>
+    <Panel title={title} meta={showRecall ? "darker = more of the expected answer found" : "✓ fully right (100% recall, no wrong extras) · darker = higher recall"} flush>
       <div className="table-scroll">
         <table className="table matrix">
           <thead>
@@ -487,12 +487,18 @@ function QuestionMatrix({
                 {arms.map((a) => {
                   const r = q.results[a.id];
                   const ok = r && !r.error && !showRecall ? isCorrect(q, r) : null;
+                  const extras = r && !r.error && q.completeList ? (r.extra?.length ?? 0) : 0;
+                  const tip = r?.sameAs
+                    ? `No calls picked, so this is ${r.sameAs}'s result`
+                    : r && !r.error
+                      ? `recall ${fmtPct(r.recall)}${extras ? ` · ${extras} unexpected extra item${extras === 1 ? "" : "s"}` : ""}`
+                      : undefined;
                   return (
                     <td
                       key={a.id}
                       className="num center heat-cell"
                       style={{ background: heat(r?.error ? null : r?.recall) }}
-                      title={r?.sameAs ? `No calls picked, so this is ${r.sameAs}'s result` : r && !r.error ? `recall ${fmtPct(r.recall)}` : undefined}
+                      title={tip}
                     >
                       {!r ? (
                         <span className="dim">—</span>
@@ -500,7 +506,7 @@ function QuestionMatrix({
                         <span className="danger-text">error</span>
                       ) : ok !== null ? (
                         <span className={ok ? "hit-mark" : undefined} aria-label={ok ? "correct" : "not fully correct"}>
-                          {ok ? "✓" : fmtPct(r.recall)}
+                          {ok ? "✓" : extras && r.recall === 1 ? `${fmtPct(r.recall)} (+${extras})` : fmtPct(r.recall)}
                         </span>
                       ) : (
                         fmtPct(r.recall)

@@ -83,7 +83,7 @@ export function baseStyle(options: { edgeLabels?: boolean; sparseLabels?: boolea
     },
     { selector: "node.focus", style: { "border-width": 3, "border-color": "#B7791F" } },
     { selector: "node:selected", style: { "border-width": 3, "border-color": "#B7791F" } },
-    { selector: "edge.hl", style: { "line-color": "#0F766E", "target-arrow-color": "#0F766E", opacity: 1, width: "mapData(width, 1, 6, 1.5, 6)", label: "data(label)", color: "#0F766E" } },
+    { selector: "edge.hl", style: { "line-color": "#B11F4B", "target-arrow-color": "#B11F4B", opacity: 1, width: "mapData(width, 1, 6, 1.5, 6)", label: "data(label)", color: "#B11F4B" } },
     { selector: ".faded", style: { opacity: 0.12 } },
     { selector: "edge.faded", style: { label: "" } },
   ] as cytoscape.StylesheetJson;

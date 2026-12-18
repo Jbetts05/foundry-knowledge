@@ -1,10 +1,10 @@
-/* Foundry IQ graph lab explorer: "field atlas" identity.
-   Paper ground, white survey sheets, hairline rules, teal for structure, ochre for attention. */
+/* Foundry IQ graph lab explorer.
+   Warm paper ground, white survey sheets, hairline rules, crimson brand accent, ochre for attention. */
 
 :root {
-  --paper: #f6f4ee;
-  --paper-deep: #efece3;
-  --paper-soft: #fbfaf6;
+  --paper: #f7f4ef;
+  --paper-deep: #efebe3;
+  --paper-soft: #fcfbf8;
   --surface: #ffffff;
   --ink: #1b2430;
   --ink-soft: #3a4452;
@@ -14,10 +14,10 @@
   --line-soft: #eeeae1;
   --line-strong: #d3cdbf;
 
-  --teal: #0f766e;
-  --teal-ink: #0b5e58;
-  --teal-wash: #e6f2f0;
-  --teal-line: #bfdcd8;
+  --teal: #b11f4b;
+  --teal-ink: #8f163b;
+  --teal-wash: #fbeff2;
+  --teal-line: #eab8c7;
   --ochre: #b7791f;
   --ochre-ink: #8a5a12;
   --ochre-wash: #fbf3e4;

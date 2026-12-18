@@ -1,15 +1,15 @@
 // Small pure helpers shared by the views: ordering, colours, labels, number formatting.
 
 export const TYPE_COLORS: Record<string, string> = {
-  Person: "#0F766E",
-  Organization: "#3B5BDB",
-  Product: "#C2410C",
-  BusinessSegment: "#6B8E23",
-  ReportingPeriod: "#0369A1",
+  Person: "#B11F4B",
+  Organization: "#2B59C3",
+  Product: "#C2590C",
+  BusinessSegment: "#475569",
+  ReportingPeriod: "#0078D4",
   MetricObservation: "#B45309",
-  CapacityConstraint: "#BE123C",
-  CapacityAction: "#047857",
-  AllocationPriority: "#6D28D9",
+  CapacityConstraint: "#7F1D1D",
+  CapacityAction: "#6D28D9",
+  AllocationPriority: "#9D174D",
   literal: "#7C3AED",
 };
 

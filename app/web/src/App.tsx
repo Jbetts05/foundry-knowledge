@@ -64,8 +64,8 @@ function Brand() {
   return (
     <a className="brand" href={href("overview")}>
       <svg viewBox="0 0 32 32" className="brand-mark" aria-hidden>
-        <rect width="32" height="32" rx="7" fill="#0F766E" />
-        <path d="M10 21.5L16 10.5l6.5 9.5M10 21.5h12.5" stroke="#E6F2F0" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+        <rect width="32" height="32" rx="7" fill="#B11F4B" />
+        <path d="M10 21.5L16 10.5l6.5 9.5M10 21.5h12.5" stroke="#FBEFF2" strokeWidth="1.6" fill="none" strokeLinecap="round" />
         <circle cx="10" cy="21.5" r="2.6" fill="#FFFFFF" />
         <circle cx="16" cy="10.5" r="2.6" fill="#FFFFFF" />
         <circle cx="22.5" cy="20" r="2.9" fill="#E9B44C" />
