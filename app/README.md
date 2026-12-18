@@ -1,14 +1,11 @@
 # Graph lab explorer
 
-A small web app for browsing everything the lab scripts produced: the ontology, the
-generated ingestion pipeline, the extracted entity graph, the saved GQL queries, the topic
-graph and the retrieval comparison. Every view reads the JSON snapshots in `artifacts/`
-and the run logs in `runs/`, so it works offline once the scripts have run. Views whose
-inputs are missing tell you which script produces them.
+Web explorer for the lab's ontology, ingestion pipeline, entity graph, worked GQL queries, topic
+hierarchy, and retrieval benchmarks. Reads JSON snapshots from `artifacts/` and logs from `runs/`,
+so it works offline once the scripts have run.
 
-It is a learning aid, not production software: there is no authentication. Run locally,
-live queries are off unless you turn them on; `scripts/09_deploy_app.py` turns them on
-unless you pass `--no-live`.
+Live mode is off locally by default (`scripts/09_deploy_app.py` enables it unless `--no-live` is
+passed; the app has no authentication).
 
 ```
 app/
@@ -64,7 +61,7 @@ queries and ask their own questions, set these before starting the server:
 ```powershell
 $env:LIVE_QUERIES = "1"
 $env:SEARCH_ENDPOINT = "https://<your-search-service>.search.windows.net"
-$env:GRAPH_INDEX = "ks-earnings-v1-graph-index"   # default
+$env:GRAPH_INDEX = "ks-earnings-v2-graph-index"   # default
 .\.venv\Scripts\python.exe -m uvicorn app.api.main:app
 ```
 

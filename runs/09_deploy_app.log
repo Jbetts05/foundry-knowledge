@@ -1,5 +1,5 @@
 # 09_deploy_app: Publish the explorer on Azure Container Apps
-# started 2026-12-18T21:56:31+00:00
+# started 2026-12-18T22:21:50+00:00
 
 == Plan
    + Container registry  crfiqgraph05e3fa           Basic, no admin user (pulls use the identity)
@@ -16,16 +16,16 @@
 == Build the image in Azure (ACR Tasks)
    -> Uploads the repo minus .dockerignore (.lab/, data/, .venv/ never leave your machine).
    -> Uploading the build context and building in ACR Tasks (about 5 minutes; the log follows when it ends).
-   run dta succeeded. Last lines of the build log:
+   run dtb succeeded. Last lines of the build log:
    |   - registry: registry.hub.docker.com
    |     repository: library/node
    |     tag: 20-alpine
    |     digest: sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
    |   git: {}
-   | Run ID: dta was successful after 1m15s
+   | Run ID: dtb was successful after 1m12s
 
 == Deploy the container app (deployApp=true)
-   image  explorer:20261218215731
+   image  explorer:20261218222242
    url    saved to .lab/state.json as appUrl
 
 == Check it answers
@@ -35,4 +35,4 @@
    -> Role assignments can take a few minutes to apply, so a 502 here usually clears on its own.
    POST /api/live/gql -> 200: 3 rows
 
-# finished OK in 259.8s
+# finished OK in 239.9s

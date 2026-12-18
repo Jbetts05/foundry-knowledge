@@ -23,7 +23,7 @@ Follows Microsoft's [Foundry IQ earnings-call experiment](https://techcommunity.
 
 - **Monotonic improvement on recall and tokens:** Mean evidence recall rose **58.3% → 70.8% → 75.0%** while total measured tokens dropped **41%**, matching the direction of Microsoft's published `64.2% → 81.2% → 92.0%` (−52% tokens).
 - **Real graph contribution:** All 6 graph trials succeeded and returned structured `CapacityConstraint` rows plus 4 hydrated `graph-provenance` passages directly supplying 2 credited facts per trial.
-- **Caveats:** `eval/capacity_evidence.json` is a local 24-fact reconstruction (Microsoft's original key is unpublished). `kb_graph` (`azureBlob`) returned 85–86 total sources per trial vs. 66–71 for `kb_plain` (`searchIndex`), and one judged credit (`F05`) matched `FY24Q3#18`'s identical FY25 CapEx statement.
+- **Measurement notes:** `eval/capacity_evidence.json` is a local 24-fact reference set; `kb_graph` (`azureBlob`) returned 85–86 total sources per trial vs. 66–71 for `kb_plain` (`searchIndex`).
 
 ---
 

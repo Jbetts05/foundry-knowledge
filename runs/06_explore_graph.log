@@ -1,5 +1,5 @@
 # 06_explore_graph: Explore the entity graph
-# started 2026-12-18T16:09:24+00:00
+# started 2026-12-18T22:18:33+00:00
 
 == Read every triple from ks-earnings-v2-graph-index
    POST /indexes('ks-earnings-v2-graph-index')/docs/search  (search=*, orderby=id, pages of 1000)
@@ -109,7 +109,7 @@
 
    Analysts and their firms (Q2)
    MATCH (p:Person)-[r:`worksFor`]->(o:Organization) RETURN p.name AS person, o.name AS organization LIMIT 200
-   -> 90 rows in 78 ms
+   -> 90 rows in 94 ms
       {'person': 'RICK SHERLUND', 'organization': 'Nomura'}  evidence ['FY14Q4#21', 'FY15Q1#18']
       {'person': 'Satya Nadella', 'organization': 'Microsoft'}  evidence ['FY14Q4#0', 'FY14Q4#10']
       {'person': 'Mark Moerdler', 'organization': 'Bernstein Research'}  evidence ['FY15Q4#18', 'FY15Q4#20']
@@ -127,7 +127,7 @@
 
    Two hops: executive -> analyst -> firm
    MATCH (e:Person)-[:`answeredQuestionFrom`]->(a:Person)-[:`worksFor`]->(o:Organization) RETURN e.name AS executive, a.name AS analyst, o.name AS firm LIMIT 300
-   -> 170 rows in 101 ms
+   -> 170 rows in 107 ms
       {'executive': 'SATYA NADELLA', 'analyst': 'ED MAGUIRE', 'firm': 'CLSA'}  evidence ['FY14Q4#24', 'FY14Q4#25']
       {'executive': 'Chris Suh', 'analyst': 'Karl Keirstead', 'firm': 'Deutsche Bank'}  evidence ['FY15Q1#25', 'FY15Q4#26']
       {'executive': 'Chris Suh', 'analyst': 'Karl Keirstead', 'firm': 'UBS'}  evidence ['FY16Q3#23', 'FY24Q1#25']
@@ -136,7 +136,7 @@
 
    What Satya Nadella discussed (Q4)
    MATCH (p:Person)-[:`discussed`]->(x:Product) WHERE p.name = 'Satya Nadella' RETURN x.name AS product LIMIT 200
-   -> 200 rows in 112 ms
+   -> 200 rows in 124 ms
       {'product': 'Windows OS'}  evidence ['FY14Q4#10']
       {'product': 'Lumia 930'}  evidence ['FY14Q4#11']
       {'product': 'Xbox'}  evidence ['FY14Q4#11', 'FY14Q4#12']
@@ -145,7 +145,7 @@
 
    Products by reporting segment
    MATCH (x:Product)-[:`reportedIn`]->(s:BusinessSegment) RETURN s.name AS segment, x.name AS product LIMIT 300
-   -> 276 rows in 41 ms
+   -> 276 rows in 37 ms
       {'segment': 'Intelligent Cloud', 'product': 'Azure IoT suite'}  evidence ['FY16Q3#4']
       {'segment': 'Personal Computing', 'product': 'Gaming'}  evidence ['FY16Q2#26']
       {'segment': 'Intelligent Cloud', 'product': 'Azure'}  evidence ['FY16Q1#5', 'FY16Q1#6']
@@ -153,13 +153,13 @@
       {'segment': 'Intelligent Cloud', 'product': 'Enterprise Services'}  evidence ['FY17Q1#11', 'FY17Q1#15']
 
    Acquisitions
-   MATCH (a:Organization)-[:`acquired`]->(b:Organization) RETURN a.name AS acquirer, b.name AS acquired LIMIT 200
-   -> 50 rows in 13 ms
-      {'acquirer': 'Fantasy Sales Team', 'acquired': 'Microsoft'}  evidence ['FY16Q1#11']
-      {'acquirer': 'Microsoft', 'acquired': 'LinkedIn'}  evidence ['FY16Q4#4', 'FY17Q2#0']
-      {'acquirer': 'Microsoft', 'acquired': 'Revolution Analytics'}  evidence ['FY15Q2#2', 'FY15Q4#2']
-      {'acquirer': 'Microsoft', 'acquired': 'ZeniMax Media'}  evidence ['FY21Q1#9', 'FY21Q3#9']
-      {'acquirer': 'Microsoft', 'acquired': 'MINE-it'}  evidence ['FY22Q3#3']
+   MATCH (a:Organization)-[:`acquired`]->(b:Organization) WHERE a.name = 'Microsoft' RETURN a.name AS acquirer, b.name AS acquired ORDER BY acquired ASC LIMIT 200
+   -> 44 rows in 11 ms
+      {'acquirer': 'Microsoft', 'acquired': 'Acompli'}  evidence ['FY15Q2#3']
+      {'acquirer': 'Microsoft', 'acquired': 'Activision'}  evidence ['FY24Q1#15', 'FY24Q1#18']
+      {'acquirer': 'Microsoft', 'acquired': 'Activision Blizzard'}  evidence ['FY24Q1#0', 'FY24Q2#0']
+      {'acquirer': 'Microsoft', 'acquired': 'Activision Blizzard King'}  evidence ['FY24Q1#8', 'FY24Q1#9']
+      {'acquirer': 'Microsoft', 'acquired': 'Adallom'}  evidence ['FY16Q1#4', 'FY16Q1#6']
 
    Who acquired GitHub? (Q5 wrong premise)
    MATCH (a:Organization)-[:`acquired`]->(b:Organization) WHERE b.name = 'GitHub' RETURN a.name AS acquirer LIMIT 20
@@ -168,7 +168,7 @@
 
    Capacity constraints and expected relief
    MATCH (c:`CapacityConstraint`)-[:`constraintReportedIn`]->(reported:`ReportingPeriod`) RETURN c.name AS constraint, reported.name AS period, c.bottleneckCause AS cause, c.reliefOutlook AS outlook LIMIT 100
-   -> 45 rows in 30 ms
+   -> 45 rows in 22 ms
       {'constraint': 'COVID-19 related supply chain constraints', 'period': 'FY20 Q3', 'cause': None, 'outlook': None}  evidence ['FY20Q3#10', 'FY20Q3#8']
       {'constraint': 'AI services demand higher than available capacity', 'period': 'FY24 Q4', 'cause': 'demand remained higher than our available capacity', 'outlook': None}  evidence ['FY24Q4#11']
       {'constraint': 'existing AI capacity constraints', 'period': 'FY24 Q4', 'cause': None, 'outlook': None}  evidence ['FY24Q4#15']
@@ -177,7 +177,7 @@
 
    Capacity relief timeline
    MATCH (c:`CapacityConstraint`)-[:`expectedReliefPeriod`]->(relief:`ReportingPeriod`) RETURN c.name AS constraint, relief.name AS expected_relief, c.reliefOutlook AS outlook LIMIT 100
-   -> 12 rows in 16 ms
+   -> 12 rows in 9 ms
       {'constraint': 'Capacity constraint', 'expected_relief': 'FY26', 'outlook': 'spend will increase sequentially, and FY26 growth rate will be higher than FY25'}  evidence ['FY26Q1#14', 'FY26Q1#15']
       {'constraint': 'Azure capacity constraint', 'expected_relief': 'FY25', 'outlook': 'available capacity is below demand'}  evidence ['FY25Q2#14']
       {'constraint': 'remain capacity constrained through the first half of our fiscal year', 'expected_relief': 'H1 FY26', 'outlook': 'capacity constrained through the first half of our fiscal year'}  evidence ['FY25Q4#15']
@@ -186,7 +186,7 @@
 
    Capacity actions and allocation priorities
    MATCH (a:`CapacityAction`)-[:`allocatesCapacityTo`]->(p:`AllocationPriority`) RETURN a.name AS action, p.name AS priority, a.actionSummary AS summary LIMIT 100
-   -> 65 rows in 15 ms
+   -> 65 rows in 12 ms
       {'action': 'capital investment', 'priority': 'cloud solutions', 'summary': None}  evidence ['FY18Q1#14']
       {'action': 'CapEx', 'priority': 'inference', 'summary': '2.9 billion in cash on property and equipment'}  evidence ['FY25Q2#24']
       {'action': 'pulling even some of that space to be ready earlier', 'priority': 'customers', 'summary': None}  evidence ['FY25Q3#18']
@@ -210,4 +210,4 @@
    artifacts\chunks.json
    artifacts/DATA-LICENSE.txt (CDLA-Permissive-2.0, travels with the chunk text)
 
-# finished OK in 36.7s
+# finished OK in 51.0s

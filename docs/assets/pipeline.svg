@@ -1,35 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-labelledby="t d">
   <title id="t">Foundry IQ graph lab pipeline</title>
-  <desc id="d">Earnings-call transcripts are uploaded to Blob storage. An ontology guides Azure AI Search managed ingestion, which splits, embeds and extracts triples into a chunk index and an entity graph. A topic graph is clustered from the chunk vectors. Microsoft's three knowledge-graph set-ups (RAG, RAG + Entities, RAG + Entities + Topics), two Search baselines and three scope-first lab experiments are compared in an explorer app.</desc>
+  <desc id="d">Earnings-call transcripts are uploaded to Blob storage. A 9-class ontology guides Azure AI Search managed ingestion, which splits, embeds, injects call context, and extracts triples into a chunk index and entity graph. A topic graph is clustered from the chunk vectors. RAG, RAG + Entities, RAG + Entities + Topics, hybrid baselines, and call-scoped arms are compared in an explorer app.</desc>
   <style>
-    .bg { fill: #f6f4ee; }
+    .bg { fill: #f7f4ef; }
     .card { fill: #ffffff; stroke: #d3cdbf; stroke-width: 1; }
-    .card.teal { stroke: #bfdcd8; }
+    .card.teal { stroke: #eab8c7; }
     .card.ochre { stroke: #ebd9b5; }
-    .band { fill: #efece3; }
+    .band { fill: #efebe3; }
     .step { font: 600 11px "JetBrains Mono", ui-monospace, Consolas, monospace; letter-spacing: .06em; fill: #8b8578; }
     .h { font: 650 16px Inter, "Segoe UI", system-ui, sans-serif; fill: #1b2430; }
     .p { font: 400 12.5px Inter, "Segoe UI", system-ui, sans-serif; fill: #5b6573; }
     .tag { font: 500 10px Inter, "Segoe UI", system-ui, sans-serif; fill: #8a5a12; }
-    .num { font: 600 12.5px "JetBrains Mono", ui-monospace, Consolas, monospace; fill: #0b5e58; }
+    .num { font: 600 12.5px "JetBrains Mono", ui-monospace, Consolas, monospace; fill: #8f163b; }
     .num.o { fill: #8a5a12; }
     .title { font: 700 22px Inter, "Segoe UI", system-ui, sans-serif; fill: #1b2430; }
     .sub { font: 400 13.5px Inter, "Segoe UI", system-ui, sans-serif; fill: #5b6573; }
     .foot { font: 400 12px "JetBrains Mono", ui-monospace, Consolas, monospace; fill: #5b6573; }
     .code { font: 400 10.5px "JetBrains Mono", ui-monospace, Consolas, monospace; fill: #5b6573; }
     .wire { fill: none; stroke: #e3dfd5; stroke-width: 2; }
-    .flow { fill: none; stroke: #0f766e; stroke-width: 2; stroke-dasharray: 6 10; animation: flow 1.6s linear infinite; }
+    .flow { fill: none; stroke: #b11f4b; stroke-width: 2; stroke-dasharray: 6 10; animation: flow 1.6s linear infinite; }
     .flow.o { stroke: #b7791f; }
-    .dot { fill: #0f766e; }
+    .dot { fill: #b11f4b; }
     .dot.o { fill: #b7791f; }
-    .node { fill: #0f766e; animation: pulse 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .node { fill: #b11f4b; animation: pulse 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
     .node.o { fill: #b7791f; }
-    .node.i { fill: #3b5bdb; }
-    .edge { stroke: #bfdcd8; stroke-width: 1.4; }
-    .blob { fill: #e6f2f0; stroke: #bfdcd8; animation: breathe 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .node.i { fill: #2b59c3; }
+    .edge { stroke: #eab8c7; stroke-width: 1.4; }
+    .blob { fill: #fbeff2; stroke: #eab8c7; animation: breathe 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
     .blob.o { fill: #fbf3e4; stroke: #ebd9b5; }
     .blob.i { fill: #eef1fd; stroke: #d3dbf8; }
-    .bar { fill: #0f766e; animation: grow 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom; }
+    .bar { fill: #b11f4b; animation: grow 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom; }
     .bar.o { fill: #b7791f; }
     .meter { animation: fill 5s ease-in-out infinite; transform-box: fill-box; transform-origin: left; }
     .d1 { animation-delay: -.4s; } .d2 { animation-delay: -.8s; } .d3 { animation-delay: -1.2s; }
@@ -48,8 +48,8 @@
   <rect class="bg" width="1200" height="470" rx="14"/>
   <path class="band" d="M0 428 H1200 V456 a14 14 0 0 1 -14 14 H14 a14 14 0 0 1 -14 -14 Z"/>
 
-  <text class="title" x="40" y="50">Foundry IQ graph lab</text>
-  <text class="sub" x="40" y="74">Nine numbered scripts take 49 Microsoft earnings calls to an entity graph, a topic graph and a rerun of Microsoft's graph comparison.</text>
+  <text class="title" x="40" y="50">Foundry IQ Graph Lab</text>
+  <text class="sub" x="40" y="74">49 Microsoft earnings calls indexed into an entity graph, topic graph, and interactive retrieval comparison.</text>
 
   <g>
     <path id="w1" class="wire" d="M190 245 H222"/>
@@ -92,19 +92,19 @@
     <rect x="58" y="0" width="58" height="18" rx="9" fill="#fbf3e4" stroke="#ebd9b5"/>
     <text x="87" y="12.5" text-anchor="middle" class="tag">Product</text>
     <rect x="0" y="24" width="78" height="18" rx="9" fill="#fbf3e4" stroke="#ebd9b5"/>
-    <text x="39" y="36.5" text-anchor="middle" class="tag">Organization</text>
+    <text x="39" y="36.5" text-anchor="middle" class="tag">Capacity</text>
     <rect x="84" y="24" width="32" height="18" rx="9" fill="#fbf3e4" stroke="#ebd9b5"/>
-    <text x="100" y="36.5" text-anchor="middle" class="tag">+1</text>
+    <text x="100" y="36.5" text-anchor="middle" class="tag">+6</text>
   </g>
-  <text class="num o" x="238" y="290">4 classes</text>
-  <text class="num o" x="238" y="306">8 relationships</text>
+  <text class="num o" x="238" y="290">9 classes</text>
+  <text class="num o" x="238" y="306">18 relationships</text>
 
   <!-- 05 managed ingestion -->
   <rect class="card teal" x="404" y="165" width="190" height="160" rx="8"/>
   <text class="step" x="420" y="190">05 · MANAGED INGESTION</text>
   <text class="h" x="420" y="215">Managed pipeline</text>
-  <text class="p" x="420" y="240">split → embed → extract</text>
-  <text class="p" x="420" y="258">triples that fit the ontology</text>
+  <text class="p" x="420" y="240">split → embed → context</text>
+  <text class="p" x="420" y="258">→ extract ontology triples</text>
   <g transform="translate(420 268)">
     <rect class="bar" x="0" y="0" width="10" height="20" rx="2"/>
     <rect class="bar d1" x="14" y="0" width="10" height="20" rx="2"/>
@@ -138,7 +138,7 @@
     <circle class="node o d1" cx="60" cy="58" r="5"/>
     <circle class="node d5" cx="132" cy="56" r="5"/>
   </g>
-  <text class="num o" x="654" y="388">1,001 entities</text>
+  <text class="num o" x="654" y="388">2,651 entities</text>
 
   <!-- 07 topic graph -->
   <rect class="card teal" x="840" y="106" width="150" height="120" rx="8"/>
@@ -149,7 +149,7 @@
     <circle class="blob o d4" cx="100" cy="34" r="13"/>
     <circle class="blob d1" cx="60" cy="50" r="10"/>
   </g>
-  <text class="num" x="856" y="212">clustered chunks</text>
+  <text class="num" x="856" y="212">62 topics</text>
 
   <!-- GQL -->
   <rect class="card ochre" x="840" y="276" width="150" height="120" rx="8"/>
@@ -167,9 +167,9 @@
     <rect x="0" y="0" width="110" height="9" rx="4.5" fill="#efece3"/>
     <rect class="meter" x="0" y="0" width="96" height="9" rx="4.5" fill="#b7791f"/>
     <rect x="0" y="16" width="110" height="9" rx="4.5" fill="#efece3"/>
-    <rect class="meter d2" x="0" y="16" width="72" height="9" rx="4.5" fill="#0f766e"/>
-    <rect x="0" y="32" width="110" height="9" rx="4.5" fill="#efece3"/>
-    <rect class="meter d4" x="0" y="32" width="84" height="9" rx="4.5" fill="#3b5bdb"/>
+    <rect class="meter d2" x="0" y="16" width="72" height="9" rx="4.5" fill="#b11f4b"/>
+    <rect x="0" y="32" width="110" height="9" rx="4.5" fill="#efebe3"/>
+    <rect class="meter d4" x="0" y="32" width="84" height="9" rx="4.5" fill="#2b59c3"/>
   </g>
   <text class="p" x="1036" y="290">explorer app</text>
   <text class="num" x="1036" y="306">8 set-ups</text>

@@ -1,17 +1,17 @@
-# 05_entity_graph: Entity graph from earnings-v1
-# started 2026-12-09T22:04:52+00:00
+# 05_entity_graph: Entity graph from earnings-v2
+# started 2026-12-18T22:19:42+00:00
 
 == Validate the ontology
-   4 entity types, 8 relationships, 1 attributes
+   9 entity types, 18 relationships, 7 attributes
 
-== Create knowledge source ks-earnings-v1
-   GET /knowledgesources('ks-earnings-v1')
+== Create knowledge source ks-earnings-v2
+   GET /knowledgesources('ks-earnings-v2')
    <- HTTP 200
    -> Already exists with this ontology; watching it instead of recreating it. Its definition:
    {
-     "name": "ks-earnings-v1",
+     "name": "ks-earnings-v2",
      "kind": "azureBlob",
-     "description": "Microsoft earnings-call transcripts with an entity graph (earnings-v1 ontology).",
+     "description": "Isolated ontology experiment: earnings-v2",
      "resultsProcessing": "none",
      "encryptionKey": null,
      "azureBlobParameters": {
@@ -45,239 +45,186 @@
        },
        "graphExtraction": {
          "graphName": "earnings",
-         "pageDegreeOfParallelism": 2,
+         "pageDegreeOfParallelism": 8,
          "ontology": {
            "kind": "inline",
-           "name": "earnings-v1",
-           "value": "{\"@context\":{\"owl\":\"http://www.w3.org/2002/07/owl#\",\"rdfs\":\"http://www.w3.org/20... (3,237 chars)"
+           "name": "earnings-v2",
+           "value": "{\"@context\":{\"owl\":\"http://www.w3.org/2002/07/owl#\",\"rdfs\":\"http://www.w3.org/20... (9,070 chars)"
          },
          "grounding": null
        },
        "createdResources": {
-         "datasource": "ks-earnings-v1-datasource",
-         "indexer": "ks-earnings-v1-indexer",
-         "skillset": "ks-earnings-v1-skillset",
-         "index": "ks-earnings-v1-index",
-         "graphIndex": "ks-earnings-v1-graph-index"
+         "datasource": "ks-earnings-v2-datasource",
+         "indexer": "ks-earnings-v2-indexer",
+         "skillset": "ks-earnings-v2-skillset",
+         "index": "ks-earnings-v2-index",
+         "graphIndex": "ks-earnings-v2-graph-index"
        }
      }
    }
-   GET /knowledgesources('ks-earnings-v1')
+   GET /knowledgesources('ks-earnings-v2')
    <- HTTP 200
-   GET /datasources('ks-earnings-v1-datasource')
+   GET /datasources('ks-earnings-v2-datasource')
    <- HTTP 200
-   GET /skillsets('ks-earnings-v1-skillset')
+   GET /skillsets('ks-earnings-v2-skillset')
    <- HTTP 200
-   GET /indexers('ks-earnings-v1-indexer')
+   GET /indexers('ks-earnings-v2-indexer')
    <- HTTP 200
-   GET /indexes('ks-earnings-v1-index')
+   GET /indexes('ks-earnings-v2-index')
    <- HTTP 200
-   GET /indexes('ks-earnings-v1-graph-index')
+   GET /indexes('ks-earnings-v2-graph-index')
    <- HTTP 200
 
-== Ensure custom Blob metadata is projected into chunks
-   GET /indexes('ks-earnings-v1-index')
+== Configure metadata projection, call context, and indexer schedule
+   GET /indexers('ks-earnings-v2-indexer')
    <- HTTP 200
-   PUT /indexes('ks-earnings-v1-index')
-   <- HTTP 204
-   -> Added filterable fields fiscal_year and call_id to ks-earnings-v1-index.
-   GET /indexers('ks-earnings-v1-indexer')
+   GET /indexes('ks-earnings-v2-index')
    <- HTTP 200
-   PUT /indexers('ks-earnings-v1-indexer')
-   <- HTTP 204
-   GET /skillsets('ks-earnings-v1-skillset')
+   GET /indexers('ks-earnings-v2-indexer')
    <- HTTP 200
-   PUT /skillsets('ks-earnings-v1-skillset')
-   <- HTTP 204
-   GET /knowledgesources('ks-earnings-v1')
+   GET /skillsets('ks-earnings-v2-skillset')
    <- HTTP 200
-   GET /datasources('ks-earnings-v1-datasource')
+   GET /skillsets('ks-earnings-v2-skillset')
    <- HTTP 200
-   GET /skillsets('ks-earnings-v1-skillset')
+   GET /knowledgesources('ks-earnings-v2')
    <- HTTP 200
-   GET /indexers('ks-earnings-v1-indexer')
+   GET /datasources('ks-earnings-v2-datasource')
    <- HTTP 200
-   GET /indexes('ks-earnings-v1-index')
+   GET /skillsets('ks-earnings-v2-skillset')
    <- HTTP 200
-   GET /indexes('ks-earnings-v1-graph-index')
+   GET /indexers('ks-earnings-v2-indexer')
+   <- HTTP 200
+   GET /indexes('ks-earnings-v2-index')
+   <- HTTP 200
+   GET /indexes('ks-earnings-v2-graph-index')
    <- HTTP 200
 
 == What Search generated (saved to artifacts/pipeline/)
-   datasource   ks-earnings-v1-datasource
-   indexer      ks-earnings-v1-indexer
-   skillset     ks-earnings-v1-skillset
-   index        ks-earnings-v1-index
-   graphIndex   ks-earnings-v1-graph-index
+   datasource   ks-earnings-v2-datasource
+   indexer      ks-earnings-v2-indexer
+   skillset     ks-earnings-v2-skillset
+   index        ks-earnings-v2-index
+   graphIndex   ks-earnings-v2-graph-index
    skill: SplitSkill                   Split document content into chunks
    skill: AzureOpenAIEmbeddingSkill    Generate embeddings
+   skill: SplitSkill                   Wrap Blob call_id metadata in a single-item list for MergeSkill
+   skill: MergeSkill                   Append transcript call_id to each chunk for graph extraction only
    skill: TripleExtractionSkill        Extract knowledge-graph triples from chunk text.
    -> Split into pages, embed each page, extract triples from each page, then project pages into the chunk index and triples into the graph index.
 
-== Wait for extraction over 49 transcripts (roughly a minute per transcript)
-   Polling GET /knowledgesources('ks-earnings-v1')/status and GET /indexers('ks-earnings-v1-indexer')/status every 30s
+== Wait for extraction over 49 transcripts
+   Polling GET /knowledgesources('ks-earnings-v2')/status and GET /indexers('ks-earnings-v2-indexer')/status every 30s
    [  0.0 min] indexer success: 0/49 transcripts, 0 failed
-
-== Reindex chunks with metadata projection
-   POST /indexers('ks-earnings-v1-indexer')/reset
-   <- HTTP 204
-   POST /indexers('ks-earnings-v1-indexer')/run
-   <- HTTP 202
-   Polling GET /knowledgesources('ks-earnings-v1')/status and GET /indexers('ks-earnings-v1-indexer')/status every 30s
-   [  0.0 min] indexer inProgress: 0/49 transcripts, 0 failed
-   [  2.7 min] indexer inProgress: 1/49 transcripts, 0 failed
-   [  4.9 min] indexer inProgress: 2/49 transcripts, 0 failed
-   [  6.0 min] indexer inProgress: 3/49 transcripts, 0 failed
-   [  8.3 min] indexer inProgress: 4/49 transcripts, 0 failed
-   [  9.4 min] indexer inProgress: 6/49 transcripts, 0 failed
-   [ 11.5 min] indexer inProgress: 7/49 transcripts, 0 failed
-   [ 13.7 min] indexer inProgress: 8/49 transcripts, 0 failed
-   [ 14.7 min] indexer inProgress: 9/49 transcripts, 0 failed
-   [ 15.8 min] indexer inProgress: 10/49 transcripts, 0 failed
-   [ 18.0 min] indexer inProgress: 11/49 transcripts, 0 failed
-   [ 19.0 min] indexer inProgress: 12/49 transcripts, 0 failed
-   [ 20.7 min] indexer inProgress: 13/49 transcripts, 0 failed
-   [ 21.8 min] indexer inProgress: 14/49 transcripts, 0 failed
-   [ 23.9 min] indexer inProgress: 15/49 transcripts, 0 failed
-   [ 25.0 min] indexer inProgress: 16/49 transcripts, 0 failed
-   [ 26.1 min] indexer inProgress: 17/49 transcripts, 0 failed
-   [ 27.2 min] indexer inProgress: 18/49 transcripts, 0 failed
-   [ 28.3 min] indexer inProgress: 19/49 transcripts, 0 failed
-   [ 30.4 min] indexer inProgress: 20/49 transcripts, 0 failed
-   [ 32.0 min] indexer inProgress: 21/49 transcripts, 0 failed
-   [ 33.1 min] indexer inProgress: 22/49 transcripts, 0 failed
-   [ 34.2 min] indexer inProgress: 23/49 transcripts, 0 failed
-   [ 35.3 min] indexer inProgress: 24/49 transcripts, 0 failed
-   [ 36.3 min] indexer inProgress: 25/49 transcripts, 0 failed
-   [ 38.5 min] indexer inProgress: 26/49 transcripts, 0 failed
-   [ 39.6 min] indexer inProgress: 27/49 transcripts, 0 failed
-   [ 40.7 min] indexer inProgress: 28/49 transcripts, 0 failed
-   [ 42.3 min] indexer inProgress: 29/49 transcripts, 0 failed
-   [ 44.4 min] indexer inProgress: 31/49 transcripts, 0 failed
-   [ 46.6 min] indexer inProgress: 32/49 transcripts, 0 failed
-   [ 47.6 min] indexer inProgress: 33/49 transcripts, 0 failed
-   [ 48.7 min] indexer inProgress: 35/49 transcripts, 0 failed
-   [ 51.9 min] indexer inProgress: 36/49 transcripts, 0 failed
-   [ 53.0 min] indexer inProgress: 37/49 transcripts, 0 failed
-   [ 54.6 min] indexer inProgress: 38/49 transcripts, 0 failed
-   [ 56.8 min] indexer inProgress: 39/49 transcripts, 0 failed
-   [ 57.9 min] indexer inProgress: 40/49 transcripts, 0 failed
-   [ 58.9 min] indexer inProgress: 41/49 transcripts, 0 failed
-   [ 61.1 min] indexer inProgress: 42/49 transcripts, 0 failed
-   [ 62.2 min] indexer inProgress: 44/49 transcripts, 0 failed
-   [ 64.3 min] indexer inProgress: 45/49 transcripts, 0 failed
-   [ 65.4 min] indexer inProgress: 46/49 transcripts, 0 failed
-   [ 66.5 min] indexer inProgress: 47/49 transcripts, 0 failed
-   [ 67.6 min] indexer success: 49/49 transcripts, 0 failed
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
    -> Verified fiscal_year and call_id on chunks from all 49 transcripts.
-   finished 2026-12-09T23:12:37.807Z: 49 processed, 0 failed
-   GET /indexers('ks-earnings-v1-indexer')/status
+   finished 2026-12-18T15:33:56.022Z: 0 processed, 0 failed
+   GET /indexers('ks-earnings-v2-indexer')/status
    <- HTTP 200
 
 == Result
-   POST /indexes('ks-earnings-v1-index')/docs/search
+   POST /indexes('ks-earnings-v2-index')/docs/search
    <- HTTP 200
-   POST /indexes('ks-earnings-v1-graph-index')/docs/search
+   POST /indexes('ks-earnings-v2-graph-index')/docs/search
    <- HTTP 200
-   1,545 chunks in ks-earnings-v1-index
-   7,049 triples in ks-earnings-v1-graph-index
+   1,545 chunks in ks-earnings-v2-index
+   14,786 triples in ks-earnings-v2-graph-index
    -> Next: scripts/06_explore_graph.py exports entities and triples and runs GQL with provenance.
 
-# finished OK in 4130.6s
+# finished OK in 69.9s

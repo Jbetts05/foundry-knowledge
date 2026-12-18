@@ -1031,8 +1031,8 @@
       "queryCount": 1,
       "documentsFetched": 1890,
       "isEstimated": false,
-      "totalMs": 78,
-      "searchMs": 78,
+      "totalMs": 94,
+      "searchMs": 94,
       "planningMs": 0
     },
     "diagnostics": [
@@ -4183,8 +4183,8 @@
       "queryCount": 2,
       "documentsFetched": 2322,
       "isEstimated": false,
-      "totalMs": 101,
-      "searchMs": 101,
+      "totalMs": 107,
+      "searchMs": 107,
       "planningMs": 0
     },
     "diagnostics": [
@@ -6198,8 +6198,8 @@
       "queryCount": 1,
       "documentsFetched": 2935,
       "isEstimated": false,
-      "totalMs": 112,
-      "searchMs": 112,
+      "totalMs": 124,
+      "searchMs": 124,
       "planningMs": 0
     },
     "diagnostics": [
@@ -9129,8 +9129,8 @@
       "queryCount": 1,
       "documentsFetched": 877,
       "isEstimated": false,
-      "totalMs": 41,
-      "searchMs": 41,
+      "totalMs": 37,
+      "searchMs": 37,
       "planningMs": 0
     },
     "diagnostics": [
@@ -9146,60 +9146,16 @@
   },
   {
     "title": "Acquisitions",
-    "lesson": "Use the graph to check a premise before answering it.",
-    "gql": "MATCH (a:Organization)-[:`acquired`]->(b:Organization) RETURN a.name AS acquirer, b.name AS acquired LIMIT 200",
+    "lesson": "Organizations acquired by Microsoft, ordered alphabetically with source chunks.",
+    "gql": "MATCH (a:Organization)-[:`acquired`]->(b:Organization) WHERE a.name = 'Microsoft' RETURN a.name AS acquirer, b.name AS acquired ORDER BY acquired ASC LIMIT 200",
     "rows": [
       {
         "row": {
-          "acquirer": "Fantasy Sales Team",
-          "acquired": "Microsoft"
-        },
-        "evidence": [
-          "FY16Q1#11"
-        ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
           "acquirer": "Microsoft",
-          "acquired": "LinkedIn"
+          "acquired": "Acompli"
         },
         "evidence": [
-          "FY16Q4#4",
-          "FY17Q2#0",
-          "FY17Q3#0"
-        ],
-        "evidenceCount": 4
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "Revolution Analytics"
-        },
-        "evidence": [
-          "FY15Q2#2",
-          "FY15Q4#2"
-        ],
-        "evidenceCount": 2
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "ZeniMax Media"
-        },
-        "evidence": [
-          "FY21Q1#9",
-          "FY21Q3#9"
-        ],
-        "evidenceCount": 2
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "MINE-it"
-        },
-        "evidence": [
-          "FY22Q3#3"
+          "FY15Q2#3"
         ],
         "evidenceCount": 1
       },
@@ -9218,50 +9174,6 @@
       {
         "row": {
           "acquirer": "Microsoft",
-          "acquired": "Adallom"
-        },
-        "evidence": [
-          "FY16Q1#4",
-          "FY16Q1#6"
-        ],
-        "evidenceCount": 2
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "Softomotive"
-        },
-        "evidence": [
-          "FY20Q4#4"
-        ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "ZeniMax"
-        },
-        "evidence": [
-          "FY21Q3#10",
-          "FY22Q1#14"
-        ],
-        "evidenceCount": 2
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "Nuance"
-        },
-        "evidence": [
-          "FY21Q3#22",
-          "FY21Q3#6",
-          "FY22Q1#15"
-        ],
-        "evidenceCount": 4
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
           "acquired": "Activision Blizzard"
         },
         "evidence": [
@@ -9273,37 +9185,48 @@
       },
       {
         "row": {
-          "acquirer": "Activision",
-          "acquired": "Microsoft"
+          "acquirer": "Microsoft",
+          "acquired": "Activision Blizzard King"
         },
         "evidence": [
-          "FY24Q2#18",
-          "FY24Q3#17",
-          "FY24Q3#18"
+          "FY24Q1#8",
+          "FY24Q1#9",
+          "FY24Q2#8"
         ],
         "evidenceCount": 4
       },
       {
         "row": {
           "acquirer": "Microsoft",
-          "acquired": "Nokia"
+          "acquired": "Adallom"
         },
         "evidence": [
-          "FY14Q4#0",
-          "FY14Q4#13",
-          "FY14Q4#4"
+          "FY16Q1#4",
+          "FY16Q1#6"
         ],
-        "evidenceCount": 4
+        "evidenceCount": 2
       },
       {
         "row": {
           "acquirer": "Microsoft",
-          "acquired": "Citus Data"
+          "acquired": "Affirmed"
         },
         "evidence": [
-          "FY19Q2#7"
+          "FY20Q4#2"
         ],
         "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Affirmed Networks"
+        },
+        "evidence": [
+          "FY20Q3#17",
+          "FY20Q3#18",
+          "FY20Q3#7"
+        ],
+        "evidenceCount": 3
       },
       {
         "row": {
@@ -9318,42 +9241,141 @@
       {
         "row": {
           "acquirer": "Microsoft",
-          "acquired": "Xandr"
+          "acquired": "Aorato"
         },
         "evidence": [
-          "FY22Q2#8",
-          "FY22Q4#11",
-          "FY22Q4#14"
+          "FY15Q2#2",
+          "FY15Q4#24"
         ],
-        "evidenceCount": 4
+        "evidenceCount": 2
       },
       {
         "row": {
           "acquirer": "Microsoft",
-          "acquired": "Xander"
+          "acquired": "Beam"
         },
         "evidence": [
-          "FY23Q1#28"
-        ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "Mojang"
-        },
-        "evidence": [
-          "FY15Q1#4"
+          "FY17Q1#8"
         ],
         "evidenceCount": 1
       },
       {
         "row": {
           "acquirer": "Microsoft",
-          "acquired": "Maluuba"
+          "acquired": "Bluestripe"
         },
         "evidence": [
-          "FY17Q2#2"
+          "FY15Q4#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Citus"
+        },
+        "evidence": [
+          "FY19Q2#25"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Citus Data"
+        },
+        "evidence": [
+          "FY19Q2#7"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "CloudKnox"
+        },
+        "evidence": [
+          "FY21Q4#8"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Cruise"
+        },
+        "evidence": [
+          "FY25Q2#12"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "CyberX"
+        },
+        "evidence": [
+          "FY20Q4#8"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Datazen"
+        },
+        "evidence": [
+          "FY15Q4#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "EduBrite"
+        },
+        "evidence": [
+          "FY23Q1#7"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Equivio"
+        },
+        "evidence": [
+          "FY15Q2#3"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Express Logic"
+        },
+        "evidence": [
+          "FY19Q3#6"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "FieldOne"
+        },
+        "evidence": [
+          "FY15Q4#3"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "FieldOne Systems"
+        },
+        "evidence": [
+          "FY15Q4#29"
         ],
         "evidenceCount": 1
       },
@@ -9382,14 +9404,88 @@
       {
         "row": {
           "acquirer": "Microsoft",
-          "acquired": "Affirmed Networks"
+          "acquired": "LinkedIn"
         },
         "evidence": [
-          "FY20Q3#17",
-          "FY20Q3#18",
-          "FY20Q3#7"
+          "FY16Q4#4",
+          "FY17Q2#0",
+          "FY17Q3#0"
         ],
-        "evidenceCount": 3
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "MINE-it"
+        },
+        "evidence": [
+          "FY22Q3#3"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Maluuba"
+        },
+        "evidence": [
+          "FY17Q2#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Metaswitch"
+        },
+        "evidence": [
+          "FY20Q4#2"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Mojang"
+        },
+        "evidence": [
+          "FY15Q1#4"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Nokia"
+        },
+        "evidence": [
+          "FY14Q4#0",
+          "FY14Q4#13",
+          "FY14Q4#4"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Nuance"
+        },
+        "evidence": [
+          "FY21Q3#22",
+          "FY21Q3#6",
+          "FY22Q1#15"
+        ],
+        "evidenceCount": 4
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "PlayFab"
+        },
+        "evidence": [
+          "FY18Q2#7"
+        ],
+        "evidenceCount": 1
       },
       {
         "row": {
@@ -9398,6 +9494,57 @@
         },
         "evidence": [
           "FY21Q4#8"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Revolution Analytics"
+        },
+        "evidence": [
+          "FY15Q2#2",
+          "FY15Q4#2"
+        ],
+        "evidenceCount": 2
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "RiskIQ"
+        },
+        "evidence": [
+          "FY21Q4#8"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Semmle"
+        },
+        "evidence": [
+          "FY20Q1#3"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "Softomotive"
+        },
+        "evidence": [
+          "FY20Q4#4"
+        ],
+        "evidenceCount": 1
+      },
+      {
+        "row": {
+          "acquirer": "Microsoft",
+          "acquired": "VoloMetrix"
+        },
+        "evidence": [
+          "FY16Q1#4"
         ],
         "evidenceCount": 1
       },
@@ -9415,135 +9562,46 @@
       {
         "row": {
           "acquirer": "Microsoft",
-          "acquired": "Equivio"
+          "acquired": "Xander"
         },
         "evidence": [
-          "FY15Q2#3"
+          "FY23Q1#28"
         ],
         "evidenceCount": 1
       },
       {
         "row": {
           "acquirer": "Microsoft",
-          "acquired": "RiskIQ"
+          "acquired": "Xandr"
         },
         "evidence": [
-          "FY21Q4#8"
-        ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "Activision Blizzard King"
-        },
-        "evidence": [
-          "FY24Q1#8",
-          "FY24Q1#9",
-          "FY24Q2#8"
+          "FY22Q2#8",
+          "FY22Q4#11",
+          "FY22Q4#14"
         ],
         "evidenceCount": 4
       },
       {
         "row": {
           "acquirer": "Microsoft",
-          "acquired": "Semmle"
+          "acquired": "ZeniMax"
         },
         "evidence": [
-          "FY20Q1#3"
-        ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "Beam"
-        },
-        "evidence": [
-          "FY17Q1#8"
-        ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "Aorato"
-        },
-        "evidence": [
-          "FY15Q2#2",
-          "FY15Q4#24"
+          "FY21Q3#10",
+          "FY22Q1#14"
         ],
         "evidenceCount": 2
       },
       {
         "row": {
           "acquirer": "Microsoft",
-          "acquired": "FieldOne Systems"
+          "acquired": "ZeniMax Media"
         },
         "evidence": [
-          "FY15Q4#29"
+          "FY21Q1#9",
+          "FY21Q3#9"
         ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "Affirmed"
-        },
-        "evidence": [
-          "FY20Q4#2"
-        ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "CloudKnox"
-        },
-        "evidence": [
-          "FY21Q4#8"
-        ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "Metaswitch"
-        },
-        "evidence": [
-          "FY20Q4#2"
-        ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "Datazen"
-        },
-        "evidence": [
-          "FY15Q4#2"
-        ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "CyberX"
-        },
-        "evidence": [
-          "FY20Q4#8"
-        ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "EduBrite"
-        },
-        "evidence": [
-          "FY23Q1#7"
-        ],
-        "evidenceCount": 1
+        "evidenceCount": 2
       },
       {
         "row": {
@@ -9554,126 +9612,6 @@
           "FY20Q3#5"
         ],
         "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "Zenimax",
-          "acquired": "Microsoft"
-        },
-        "evidence": [
-          "FY21Q2#15"
-        ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "GitHub",
-          "acquired": "Microsoft"
-        },
-        "evidence": [
-          "FY24Q1#3"
-        ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "Cruise"
-        },
-        "evidence": [
-          "FY25Q2#12"
-        ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "Bluestripe"
-        },
-        "evidence": [
-          "FY15Q4#2"
-        ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "PlayFab"
-        },
-        "evidence": [
-          "FY18Q2#7"
-        ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "OpenAI",
-          "acquired": "Microsoft"
-        },
-        "evidence": [
-          "FY25Q1#18"
-        ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "FieldOne"
-        },
-        "evidence": [
-          "FY15Q4#3"
-        ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "Citus"
-        },
-        "evidence": [
-          "FY19Q2#25"
-        ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "Express Logic"
-        },
-        "evidence": [
-          "FY19Q3#6"
-        ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "Acompli"
-        },
-        "evidence": [
-          "FY15Q2#3"
-        ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "FieldOne",
-          "acquired": "Microsoft"
-        },
-        "evidence": [
-          "FY16Q1#11"
-        ],
-        "evidenceCount": 1
-      },
-      {
-        "row": {
-          "acquirer": "Microsoft",
-          "acquired": "VoloMetrix"
-        },
-        "evidence": [
-          "FY16Q1#4"
-        ],
-        "evidenceCount": 1
       }
     ],
     "statistics": {
@@ -9681,8 +9619,8 @@
       "queryCount": 1,
       "documentsFetched": 143,
       "isEstimated": false,
-      "totalMs": 13,
-      "searchMs": 13,
+      "totalMs": 11,
+      "searchMs": 11,
       "planningMs": 0
     },
     "diagnostics": [
@@ -10290,8 +10228,8 @@
       "queryCount": 3,
       "documentsFetched": 88,
       "isEstimated": false,
-      "totalMs": 30,
-      "searchMs": 30,
+      "totalMs": 22,
+      "searchMs": 22,
       "planningMs": 0
     },
     "diagnostics": []
@@ -10442,8 +10380,8 @@
       "queryCount": 2,
       "documentsFetched": 25,
       "isEstimated": false,
-      "totalMs": 16,
-      "searchMs": 16,
+      "totalMs": 9,
+      "searchMs": 9,
       "planningMs": 0
     },
     "diagnostics": []
@@ -11177,8 +11115,8 @@
       "queryCount": 2,
       "documentsFetched": 93,
       "isEstimated": false,
-      "totalMs": 15,
-      "searchMs": 15,
+      "totalMs": 12,
+      "searchMs": 12,
       "planningMs": 0
     },
     "diagnostics": [
