@@ -12,3 +12,4 @@ data/corpus/
 
 app/web/node_modules/
 app/web/dist/
+runs/*.tmp

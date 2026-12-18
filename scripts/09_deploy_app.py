@@ -140,12 +140,24 @@ def main() -> None:
                    "(skips ACR Tasks)")
     args = p.parse_args()
 
-    with run("09_deploy_app", "Publish the explorer on Azure Container Apps"):
+    with run("09_deploy_app", "Publish the explorer on Azure Container Apps", atomic=True):
         s = state.load()
         rg = s["resourceGroup"]
         suffix = s["searchName"].rsplit("-", 1)[-1]
         live = "0" if args.no_live else "1"
         app_location = (args.app_location or s.get("appLocation") or s["location"]).replace(" ", "").lower()
+
+        bad_logs = []
+        for log_path in sorted(state.RUNS.glob("*.log")):
+            if log_path.stem.startswith("_"):
+                continue
+            lines = log_path.read_text(encoding="utf-8", errors="replace").splitlines()
+            last = next((ln for ln in reversed(lines) if ln.strip()), "")
+            if not last.startswith("# finished OK"):
+                bad_logs.append((log_path.name, last[:100] or "(empty)"))
+        if bad_logs:
+            details = "\n".join(f"   - {n}: {msg}" for n, msg in bad_logs)
+            raise SystemExit(f"Refusing to deploy with failed or incomplete run logs in runs/:\n{details}")
 
         step("Plan")
         for line in (
@@ -188,8 +200,6 @@ def main() -> None:
         else:
             image = f"explorer:{datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')}"
             note("Uploads the repo minus .dockerignore (.lab/, data/, .venv/ never leave your machine).")
-            note("The image's copy of this log ends here; the full log is runs/09_deploy_app.log in the repo.")
-            sys.stdout.flush()  # so the uploaded runs/09_deploy_app.log isn't empty
             build_image(outputs["registryName"], image)
 
         step("Deploy the container app (deployApp=true)")

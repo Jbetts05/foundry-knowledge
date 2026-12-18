@@ -215,7 +215,7 @@ def main() -> None:
                    "--embedding-model-id", cfg.get("embeddingModel", "text-embedding-3-large"), "--json"]
     short = "topic-graph-build <service and source flags>"
 
-    with run("07_topics_export" if args.export else "07_topics", "Topic graph over the chunk index"):
+    with run("07_topics", "Topic graph over the chunk index", append=args.export):
         step("Fetch the Foundry IQ skills plugin and set up its topic runtime")
         root = foundry_iq.plugin_root()
         ready = foundry_iq.setup("topicgraph")

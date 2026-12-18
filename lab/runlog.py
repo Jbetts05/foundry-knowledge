@@ -41,16 +41,20 @@ def console(text: str) -> None:
 
 
 @contextmanager
-def run(name: str, summary: str, append: bool = False):
+def run(name: str, summary: str, append: bool = False, atomic: bool = False):
     """Wrap a script's main body. Usage: `with run("03_upload_corpus", "Upload corpus") as log:`
 
     append=True adds this run after the existing log (for partial re-runs) instead of replacing it.
+    atomic=True writes to a temporary file and swaps it into place on exit so concurrent readers
+    (such as a Docker build reading runs/) never see a truncated, in-progress log.
     """
     global _console
     RUNS.mkdir(exist_ok=True)
     path = RUNS / f"{name}.log"
+    target = RUNS / f"_{name}.log.tmp" if atomic else path
     started = time.time()
-    with open(path, "a" if append and path.exists() else "w", encoding="utf-8") as fh:
+    mode = "a" if (append and not atomic and path.exists()) else "w"
+    with open(target, mode, encoding="utf-8") as fh:
         original = _console = sys.stdout
         sys.stdout = _Tee(original, fh)
         try:
@@ -65,6 +69,8 @@ def run(name: str, summary: str, append: bool = False):
             raise
         finally:
             sys.stdout = original
+    if atomic:
+        target.replace(path)
 
 
 def step(title: str) -> None:

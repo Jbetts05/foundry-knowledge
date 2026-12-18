@@ -15,3 +15,4 @@ app/web/dist
 **/__pycache__
 **/*.pyc
 infra/**/*.tfstate*
+runs/*.tmp
