@@ -1,0 +1,159 @@
+{
+  "name": "microsoft-earnings-calls-direct-facts",
+  "version": 1,
+  "dataset": "microsoft-earnings-calls",
+  "provenance": "New direct factual questions grounded in one cited transcript each. Questions ask for reported results, guidance, or management explanations rather than cross-call analyst rosters. Expected items were checked against the cited source passages.",
+  "questions": [
+    {
+      "id": "E1",
+      "benchmark": "earnings_facts",
+      "question": "In Microsoft's FY25 Fourth Quarter earnings call, what were total revenue and its year-over-year growth?",
+      "category": "Direct lookup",
+      "suite": ["main", "scope"],
+      "period": "named calls",
+      "expected_scope": ["FY25Q4"],
+      "complete_list": false,
+      "expected_answer": ["Revenue was $76.4 billion", "Revenue increased 18% year-over-year"],
+      "expected_evidence": ["FY25Q4.txt"],
+      "hops": 1,
+      "wrong_premise": false
+    },
+    {
+      "id": "E2",
+      "benchmark": "earnings_facts",
+      "question": "In Microsoft's FY25 Second Quarter earnings call, what was Microsoft Cloud revenue and its year-over-year growth?",
+      "category": "Direct lookup",
+      "suite": ["main", "scope"],
+      "period": "named calls",
+      "expected_scope": ["FY25Q2"],
+      "complete_list": false,
+      "expected_answer": ["Microsoft Cloud revenue was $40.9 billion", "Microsoft Cloud grew 21% year-over-year"],
+      "expected_evidence": ["FY25Q2.txt"],
+      "hops": 1,
+      "wrong_premise": false
+    },
+    {
+      "id": "E3",
+      "benchmark": "earnings_facts",
+      "question": "In FY25 Q3, what were Intelligent Cloud revenue and growth, and what drove the result?",
+      "category": "Direct lookup",
+      "suite": ["main", "scope"],
+      "period": "named calls",
+      "expected_scope": ["FY25Q3"],
+      "complete_list": false,
+      "expected_answer": [
+        "Intelligent Cloud revenue was $26.8 billion",
+        "Revenue grew 21% year-over-year and 22% in constant currency",
+        "The result was ahead of expectations, driven by Azure"
+      ],
+      "expected_evidence": ["FY25Q3.txt"],
+      "hops": 1,
+      "wrong_premise": false
+    },
+    {
+      "id": "E4",
+      "benchmark": "earnings_facts",
+      "question": "In FY25 Q2, what were More Personal Computing revenue and the factors behind its better-than-expected results?",
+      "category": "Direct lookup",
+      "suite": ["main", "scope"],
+      "period": "named calls",
+      "expected_scope": ["FY25Q2"],
+      "complete_list": false,
+      "expected_answer": [
+        "More Personal Computing revenue was $14.7 billion and was relatively unchanged year-over-year",
+        "Better-than-expected results were driven by Windows OEM pre-builds",
+        "Better-than-expected results were driven by usage from a third-party Search partnership",
+        "Better-than-expected results were driven by Call of Duty launch performance in Gaming"
+      ],
+      "expected_evidence": ["FY25Q2.txt"],
+      "hops": 1,
+      "wrong_premise": false
+    },
+    {
+      "id": "E5",
+      "benchmark": "earnings_facts",
+      "question": "In FY25 Q2, what was Microsoft Cloud's gross margin percentage, how did it change year-over-year, and what drove the change?",
+      "category": "Direct lookup",
+      "suite": ["main", "scope"],
+      "period": "named calls",
+      "expected_scope": ["FY25Q2"],
+      "complete_list": false,
+      "expected_answer": [
+        "Microsoft Cloud gross margin percentage was 70%",
+        "It decreased 2 percentage points year-over-year",
+        "The decrease was driven by scaling AI infrastructure"
+      ],
+      "expected_evidence": ["FY25Q2.txt"],
+      "hops": 1,
+      "wrong_premise": false
+    },
+    {
+      "id": "E6",
+      "benchmark": "earnings_facts",
+      "question": "In FY24 Q4, what Azure revenue growth did Microsoft guide for FY25 Q1, and when did it expect growth to accelerate?",
+      "category": "Direct lookup",
+      "suite": ["main", "scope"],
+      "period": "named calls",
+      "expected_scope": ["FY24Q4"],
+      "complete_list": false,
+      "expected_answer": [
+        "Azure revenue growth was expected to be 28% to 29% in constant currency for FY25 Q1",
+        "Azure growth was expected to accelerate in the second half of FY25 as capital investments increased available AI capacity"
+      ],
+      "expected_evidence": ["FY24Q4.txt"],
+      "hops": 1,
+      "wrong_premise": false
+    },
+    {
+      "id": "E7",
+      "benchmark": "earnings_facts",
+      "question": "In FY25 Q3, what Azure revenue growth did Microsoft guide for Q4, and how long did it expect AI capacity constraints to last?",
+      "category": "Direct lookup",
+      "suite": ["main", "scope"],
+      "period": "named calls",
+      "expected_scope": ["FY25Q3"],
+      "complete_list": false,
+      "expected_answer": [
+        "Azure revenue growth was expected to be 34% to 35% in constant currency for Q4",
+        "Some AI capacity constraints were expected beyond June because demand was growing faster than datacenter capacity coming online"
+      ],
+      "expected_evidence": ["FY25Q3.txt"],
+      "hops": 1,
+      "wrong_premise": false
+    },
+    {
+      "id": "E8",
+      "benchmark": "earnings_facts",
+      "question": "In FY26 Q1, what Azure revenue growth did Microsoft guide for Q2, how long did it expect capacity constraints to persist, and how would it balance capacity?",
+      "category": "Direct lookup",
+      "suite": ["main", "scope"],
+      "period": "named calls",
+      "expected_scope": ["FY26Q1"],
+      "complete_list": false,
+      "expected_answer": [
+        "Azure revenue growth was expected to be approximately 37% in constant currency for Q2",
+        "Capacity constraints were expected through at least the end of the fiscal year",
+        "Capacity would be balanced across Azure revenue growth, first-party apps and AI solutions, R&D, and end-of-life server replacements"
+      ],
+      "expected_evidence": ["FY26Q1.txt"],
+      "hops": 1,
+      "wrong_premise": false
+    },
+    {
+      "id": "E9",
+      "benchmark": "earnings_facts",
+      "question": "In the FY25 Q2 earnings-call Q&A, why were Azure AI results better than Microsoft expected?",
+      "category": "Direct lookup",
+      "suite": ["main", "scope"],
+      "period": "named calls",
+      "expected_scope": ["FY25Q2"],
+      "complete_list": false,
+      "expected_answer": [
+        "The operating teams pulled in some Azure AI capacity delivery dates by weeks"
+      ],
+      "expected_evidence": ["FY25Q2.txt"],
+      "hops": 1,
+      "wrong_premise": false
+    }
+  ]
+}

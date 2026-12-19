@@ -1,0 +1,159 @@
+{
+  "approval_card": {
+    "changes": [
+      "Download, verify and execute native binary topicGraphBuildTool-1.0.10-win-x64.zip.",
+      "Read 1,545 chunks from ks-earnings-v1-index in place.",
+      "Generate topics locally on this machine from the chunk vectors.",
+      "Name topics with your model deployment gpt-5.6-luna (gpt-5.6-luna): at most 155 calls.",
+      "Create a new search index topicgraph-earnings-<release content ID> on srch-fiqgraph-05e3fa.",
+      "Upload the release's topic documents to topicgraph-earnings-<release content ID>."
+    ],
+    "cost_items": [
+      "Model naming (gpt-5.6-luna): up to 155 calls at your deployment's pricing; this card can't price it",
+      "Search: uses the existing service capacity (ongoing: none)"
+    ],
+    "details": [
+      "Download if needed, verify and execute native binary topicGraphBuildTool-1.0.10-win-x64.zip (release v1.0.10, digest sha256:b0873e104f79f021646ba310b769dcfd21435ad2f30759f7c2be76ead0661849) from GitHub repo Azure/foundry-iq-tool-releases in the per-user runtime cache.",
+      "While it builds, the build tool will add a temporary scoring profile to the source index (no documents or fields change) and remove it when it finishes (if it reports it could not, run reconcile to clean up).",
+      "Topics are generated locally on this machine from the chunk vectors.",
+      "Search tokens refresh through Entra credentials for the approved tenant; interactive sign-in is disabled.",
+      "The model call cap (155) is enforced by the build tool's call budget."
+    ],
+    "minutes": [
+      1,
+      9
+    ],
+    "model_call_cap": 155,
+    "one_time_usd": null,
+    "ongoing": "none",
+    "plan_id": "05772d382607646c624803b523ad51b025c88eb290328bbc3cde5c2c6ff27aab",
+    "resource_group": "rg-foundry-iq-graph-lab (existing)",
+    "subscription": "<redacted>",
+    "text": "APPROVAL: build topics from ks-earnings-v1-index\nSubscription: <subscription> · Resource group: rg-foundry-iq-graph-lab (existing)\n- Downloads the Topic Graph build tool once, then reads 1,545 passages from ks-earnings-v1-index in place; its documents don't change.\n- Creates a new topic index topicgraph-earnings-<release content ID> on srch-fiqgraph-05e3fa.\n- Names about 16 topics with gpt-5.6-luna (gpt-5.6-luna), at most 155 model calls.\nTime: about 1–9 min\nCost:\n  - Model naming (gpt-5.6-luna): up to 155 calls at your deployment's pricing; this card can't price it\n  - Search: uses the existing service capacity (ongoing: none)\nDetails: 5 more line(s) on how it works. Ask to see them.\nNo automatic retry or cleanup.\nApprove this card to go ahead. Nothing changes until you do.",
+    "what": "build topics from ks-earnings-v1-index"
+  },
+  "backend": "azure",
+  "dataset": "earnings",
+  "endpoint": "https://srch-fiqgraph-05e3fa.search.windows.net",
+  "fields": {
+    "key": "uid",
+    "source": "blob_url",
+    "text": "snippet",
+    "title": null,
+    "vector": "snippet_vector"
+  },
+  "headroom": {
+    "estimated_bytes": 102835200,
+    "estimated_vector_bytes": 18984960,
+    "free_index_slots": 13,
+    "free_storage": 16029528514,
+    "free_vectorIndexSize": 5363368804,
+    "index_count": 2,
+    "index_quota": 15,
+    "max_storage_per_index": 16106127360,
+    "storage_quota": 16106127360,
+    "storage_used": 76598846,
+    "sufficient": true,
+    "vector_quota": 5368709120,
+    "vector_used": 5340316
+  },
+  "index_stats": {
+    "documentCount": 1511,
+    "storageSize": 69786649,
+    "vectorIndexSize": 5340316
+  },
+  "index_writes": [
+    "create a new index topicgraph-earnings-<release content ID>",
+    "upload the release's topic documents"
+  ],
+  "label_settings": {
+    "label_description_words": 60,
+    "label_max_completion_tokens": 4096,
+    "label_representatives": 4,
+    "label_title_words": 8
+  },
+  "model": {
+    "api_version": "2024-12-01-preview",
+    "deployment": "gpt-5.6-luna",
+    "endpoint": "https://ai-fiqgraph-05e3fa.openai.azure.com",
+    "name": "gpt-5.6-luna"
+  },
+  "model_call_cap": 155,
+  "native_authentication": {
+    "allowInteractiveBrowser": false,
+    "mode": "defaultAzureCredential"
+  },
+  "native_download": {
+    "asset_digest": "sha256:b0873e104f79f021646ba310b769dcfd21435ad2f30759f7c2be76ead0661849",
+    "asset_name": "topicGraphBuildTool-1.0.10-win-x64.zip",
+    "asset_url": "https://github.com/Azure/foundry-iq-tool-releases/releases/download/v1.0.10/topicGraphBuildTool-1.0.10-win-x64.zip",
+    "repository": "Azure/foundry-iq-tool-releases",
+    "rid": "win-x64",
+    "tag": "v1.0.10"
+  },
+  "next_step": "Show the card and ask one Approve/Stop question; after approval run apply_command exactly, in this conversation, and wait. Never retype --state-dir.",
+  "pinned_dependencies": {
+    "topicGraphBuildTool": "github-release:Azure/foundry-iq-tool-releases:latest"
+  },
+  "plan_id": "05772d382607646c624803b523ad51b025c88eb290328bbc3cde5c2c6ff27aab",
+  "profile": {
+    "concurrency": 8,
+    "max_leaf_size": 100,
+    "minimum_sample_count": 30000,
+    "probe_seed": 1234,
+    "requests_per_second": 25,
+    "sampling_percentage": 4,
+    "version": "topic-graph-build-v2"
+  },
+  "publication": {
+    "binding": {
+      "dataset": "earnings",
+      "endpoint": "https://srch-fiqgraph-05e3fa.search.windows.net",
+      "resource_group": "rg-foundry-iq-graph-lab",
+      "source_index": "ks-earnings-v1-index",
+      "subscription_id": "<redacted>",
+      "tenant_id": "<redacted>",
+      "vector_field": "snippet_vector"
+    },
+    "expected_current": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "home": "~\\AppData\\Local\\topicgraph",
+    "previous_descriptor": null,
+    "previous_descriptor_digest": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+  },
+  "publication_version": "topicgraph-publication-v3",
+  "publish_write": "select the verified physical descriptor on this machine; other consumers require explicit rollout",
+  "resource_group": "rg-foundry-iq-graph-lab",
+  "search_service": "srch-fiqgraph-05e3fa",
+  "source": {
+    "dimension": 3072,
+    "embedding_model_id": "text-embedding-3-large",
+    "expected_count": 1545,
+    "index": "ks-earnings-v1-index",
+    "service": "https://srch-fiqgraph-05e3fa.search.windows.net"
+  },
+  "source_binding": {
+    "definition_fingerprint": "ba7a9560d96f19a724703c18e255447620e4c447465a606b08b1f63afbb31831",
+    "dimension": 3072,
+    "document_count": 1545,
+    "native_source_policy": "stored-retrievable-float32-cosine-or-dotproduct-hnsw-v3",
+    "search_sku": "basic",
+    "source_index": "ks-earnings-v1-index",
+    "vector_field": "snippet_vector"
+  },
+  "source_binding_digest": "cb478050891aeabccc56cc80a6eb58b20995087b7b2d84910704296f14a7ed0b",
+  "source_inspection_digest": "8f82f92a309aed77b47b856492113e74db29ce06fe80527c7174595de53cf4f4",
+  "source_temporary_changes": {
+    "changes": [
+      "add a temporary scoring profile to the source index (no documents or fields change)"
+    ],
+    "index": "ks-earnings-v1-index",
+    "revert": "the build removes it; if it reports it could not, run reconcile to clean up"
+  },
+  "subscription_id": "<redacted>",
+  "target_index_prefix": "topicgraph-earnings-",
+  "target_service": "https://srch-fiqgraph-05e3fa.search.windows.net",
+  "tenant_id": "<redacted>",
+  "warnings": [
+    "below recommended 2,000 chunks for clustering quality"
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "name": "microsoft-earnings-calls-questions",
+  "version": 1,
+  "dataset": "microsoft-earnings-calls",
+  "license": "CDLA-Permissive-2.0",
+  "scoring": "Per question, count the expected entities and speaker/firm/product relationships cited with verbatim transcript provenance.",
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "Who asked questions in the Microsoft FY24 Fourth Quarter Earnings Conference Call, and which executives answered each analyst's question?",
+      "expected_answer": [
+        "Keith Weiss",
+        "Mark Moerdler",
+        "Kash Rangan",
+        "Brent Thill",
+        "Karl Keirstead",
+        "Brad Zelnick",
+        "Mark Murphy",
+        "Keith Bachman",
+        "Satya Nadella",
+        "Amy Hood"
+      ],
+      "expected_evidence": [
+        "FY24Q4.txt"
+      ],
+      "hops": 2,
+      "wrong_premise": false
+    },
+    {
+      "id": "Q2",
+      "question": "Which investment firms and analysts asked questions in the Microsoft FY24 Fourth Quarter Earnings Conference Call?",
+      "expected_answer": [
+        "Morgan Stanley (Keith Weiss)",
+        "Bernstein Research (Mark Moerdler)",
+        "Goldman Sachs (Kash Rangan)",
+        "Jefferies (Brent Thill)",
+        "UBS (Karl Keirstead)",
+        "Deutsche Bank (Brad Zelnick)",
+        "JP Morgan (Mark Murphy)",
+        "BMO (Keith Bachman)"
+      ],
+      "expected_evidence": [
+        "FY24Q4.txt"
+      ],
+      "hops": 2,
+      "wrong_premise": false
+    },
+    {
+      "id": "Q3",
+      "question": "Which analysts in the FY24 Fourth Quarter earnings call had their questions answered by Amy Hood only versus both Satya Nadella and Amy Hood?",
+      "expected_answer": [
+        "Amy Hood only: Brent Thill, Karl Keirstead",
+        "Satya Nadella and Amy Hood: Keith Weiss, Mark Moerdler, Kash Rangan, Brad Zelnick, Keith Bachman",
+        "Satya Nadella only: Mark Murphy"
+      ],
+      "expected_evidence": [
+        "FY24Q4.txt"
+      ],
+      "hops": 2,
+      "wrong_premise": false
+    },
+    {
+      "id": "Q4",
+      "question": "Which products and AI platforms did Satya Nadella and Amy Hood discuss across the FY24 Fourth Quarter and FY25 First Quarter earnings calls?",
+      "expected_answer": [
+        "Microsoft Azure",
+        "GitHub Copilot",
+        "Microsoft 365 Copilot",
+        "Dynamics 365",
+        "Power Platform",
+        "Fabric"
+      ],
+      "expected_evidence": [
+        "FY24Q4.txt",
+        "FY25Q1.txt"
+      ],
+      "hops": 2,
+      "wrong_premise": false
+    },
+    {
+      "id": "Q5",
+      "question": "Which analyst from Goldman Sachs asked about AWS acquiring GitHub during the FY24 Fourth Quarter earnings call?",
+      "expected_answer": [
+        "Correction: GitHub is owned by Microsoft (not acquired by AWS); Kash Rangan of Goldman Sachs asked about AI capital expenditures and cloud transitions in FY24 Q4"
+      ],
+      "expected_evidence": [
+        "FY24Q4.txt"
+      ],
+      "hops": 1,
+      "wrong_premise": true
+    }
+  ]
+}

@@ -1,0 +1,5899 @@
+{
+  "graphIndex": "ks-earnings-v2-graph-index",
+  "chunkIndex": "ks-earnings-v2-index",
+  "triples": 14786,
+  "entities": 2651,
+  "relationships": 4552,
+  "attributeValues": 1238,
+  "chunks": 1545,
+  "byType": {
+    "Product": 1073,
+    "MetricObservation": 695,
+    "Organization": 484,
+    "CapacityAction": 99,
+    "ReportingPeriod": 92,
+    "Person": 61,
+    "BusinessSegment": 50,
+    "CapacityConstraint": 50,
+    "AllocationPriority": 47
+  },
+  "byPredicate": {
+    "offers": {
+      "triples": 4348,
+      "distinct": 1056
+    },
+    "discussed": {
+      "triples": 2935,
+      "distinct": 834
+    },
+    "worksFor": {
+      "triples": 1890,
+      "distinct": 90
+    },
+    "reportedIn": {
+      "triples": 877,
+      "distinct": 276
+    },
+    "metricForPeriod": {
+      "triples": 710,
+      "distinct": 668
+    },
+    "answeredQuestionFrom": {
+      "triples": 647,
+      "distinct": 80
+    },
+    "askedDuringPeriod": {
+      "triples": 618,
+      "distinct": 439
+    },
+    "partnersWith": {
+      "triples": 608,
+      "distinct": 386
+    },
+    "metricValue": {
+      "triples": 418,
+      "distinct": 0
+    },
+    "metricKind": {
+      "triples": 320,
+      "distinct": 0
+    },
+    "metricForProduct": {
+      "triples": 271,
+      "distinct": 228
+    },
+    "calendarDate": {
+      "triples": 199,
+      "distinct": 0
+    },
+    "jobTitle": {
+      "triples": 196,
+      "distinct": 0
+    },
+    "acquired": {
+      "triples": 143,
+      "distinct": 50
+    },
+    "metricForSegment": {
+      "triples": 142,
+      "distinct": 125
+    },
+    "actionInPeriod": {
+      "triples": 113,
+      "distinct": 104
+    },
+    "affectsProduct": {
+      "triples": 79,
+      "distinct": 69
+    },
+    "allocatesCapacityTo": {
+      "triples": 70,
+      "distinct": 65
+    },
+    "actionSummary": {
+      "triples": 65,
+      "distinct": 0
+    },
+    "constraintReportedIn": {
+      "triples": 51,
+      "distinct": 45
+    },
+    "bottleneckCause": {
+      "triples": 28,
+      "distinct": 0
+    },
+    "competesWith": {
+      "triples": 20,
+      "distinct": 14
+    },
+    "expectedReliefPeriod": {
+      "triples": 15,
+      "distinct": 12
+    },
+    "reliefOutlook": {
+      "triples": 12,
+      "distinct": 0
+    },
+    "addressedBy": {
+      "triples": 6,
+      "distinct": 6
+    },
+    "offeredBy": {
+      "triples": 4,
+      "distinct": 4
+    },
+    "uses": {
+      "triples": 1,
+      "distinct": 1
+    }
+  },
+  "perTranscript": {
+    "FY14Q4": 338,
+    "FY15Q1": 254,
+    "FY15Q2": 190,
+    "FY15Q3": 294,
+    "FY15Q4": 298,
+    "FY16Q1": 343,
+    "FY16Q2": 371,
+    "FY16Q3": 302,
+    "FY16Q4": 257,
+    "FY17Q1": 245,
+    "FY17Q2": 198,
+    "FY17Q3": 306,
+    "FY17Q4": 374,
+    "FY18Q1": 326,
+    "FY18Q2": 319,
+    "FY18Q3": 345,
+    "FY18Q4": 302,
+    "FY19Q1": 275,
+    "FY19Q2": 368,
+    "FY19Q3": 335,
+    "FY19Q4": 344,
+    "FY20Q1": 344,
+    "FY20Q2": 194,
+    "FY20Q3": 385,
+    "FY20Q4": 246,
+    "FY21Q1": 289,
+    "FY21Q2": 395,
+    "FY21Q3": 306,
+    "FY21Q4": 215,
+    "FY22Q1": 282,
+    "FY22Q2": 264,
+    "FY22Q3": 277,
+    "FY22Q4": 286,
+    "FY23Q1": 370,
+    "FY23Q2": 204,
+    "FY23Q3": 252,
+    "FY23Q4": 389,
+    "FY24Q1": 378,
+    "FY24Q2": 292,
+    "FY24Q3": 299,
+    "FY24Q4": 233,
+    "FY25Q1": 274,
+    "FY25Q2": 363,
+    "FY25Q3": 224,
+    "FY25Q4": 327,
+    "FY26Q1": 307,
+    "FY26Q2": 283,
+    "FY26Q3": 368,
+    "FY26Q4": 356
+  },
+  "unused": [],
+  "offOntology": [
+    "offeredBy",
+    "uses"
+  ],
+  "mergedNodes": 122,
+  "splitNames": [
+    {
+      "type": "BusinessSegment",
+      "names": [
+        "Productivity and Business Processes",
+        "Productivity and business process"
+      ],
+      "ids": [
+        "ungrounded:v2:e34e8c423388470427aeeac80328ca37",
+        "ungrounded:v2:44930749291caae7ac6856b5af2f496e"
+      ],
+      "degrees": [
+        78,
+        5
+      ],
+      "similarity": 0.971
+    },
+    {
+      "type": "BusinessSegment",
+      "names": [
+        "Productivity and Business Processes",
+        "Productivity and Businesses Processes"
+      ],
+      "ids": [
+        "ungrounded:v2:e34e8c423388470427aeeac80328ca37",
+        "ungrounded:v2:43285605c656e9da78c964e09f89b193"
+      ],
+      "degrees": [
+        78,
+        1
+      ],
+      "similarity": 0.972
+    },
+    {
+      "type": "Person",
+      "names": [
+        "KARL KEIRSTEAD",
+        "Karl Kierstead"
+      ],
+      "ids": [
+        "ungrounded:v2:7d74f60fd2c8a216fd52613c1da3baa3",
+        "ungrounded:v2:12013a757019213dff34ad2559047c10"
+      ],
+      "degrees": [
+        50,
+        4
+      ],
+      "similarity": 0.929
+    },
+    {
+      "type": "Person",
+      "names": [
+        "BRENT THILL",
+        "BRENT THIL"
+      ],
+      "ids": [
+        "ungrounded:v2:bfea37e6c4f140752a18d55207ff2dc2",
+        "ungrounded:v2:b475e004e2297f9cf10ac83651c2929f"
+      ],
+      "degrees": [
+        45,
+        3
+      ],
+      "similarity": 0.952
+    },
+    {
+      "type": "Person",
+      "names": [
+        "BRENT THILL",
+        "Brett Thill"
+      ],
+      "ids": [
+        "ungrounded:v2:bfea37e6c4f140752a18d55207ff2dc2",
+        "ungrounded:v2:8279d234a80f0bd261548e373e06707f"
+      ],
+      "degrees": [
+        45,
+        2
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "FY25 Q4",
+        "FY25Q4"
+      ],
+      "ids": [
+        "ungrounded:v2:4dd600be047995717d90b7cc2395c2cc",
+        "ungrounded:v2:4c29fcc1855e00217cae67b1e3406022"
+      ],
+      "degrees": [
+        33,
+        5
+      ],
+      "similarity": 0.923
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Dynamics 365",
+        "Dynamic 365"
+      ],
+      "ids": [
+        "ungrounded:v2:316e13c5485618967f3f8f6d375de479",
+        "ungrounded:v2:ee30dc7933834a7196ab79d97ed592cf"
+      ],
+      "degrees": [
+        29,
+        1
+      ],
+      "similarity": 0.957
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Windows 10",
+        "Windows 11"
+      ],
+      "ids": [
+        "ungrounded:v2:d305fba4ca77fa8cdb9edf44968a79da",
+        "ungrounded:v2:cd7ac1331318ea2bff99a3618b8b203d"
+      ],
+      "degrees": [
+        24,
+        4
+      ],
+      "similarity": 0.9
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Windows 10",
+        "Windows 10 S"
+      ],
+      "ids": [
+        "ungrounded:v2:d305fba4ca77fa8cdb9edf44968a79da",
+        "ungrounded:v2:5ae4cff4f3206d46c9c38f169672139d"
+      ],
+      "degrees": [
+        24,
+        2
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "FY21 Q1",
+        "FY21Q1"
+      ],
+      "ids": [
+        "ungrounded:v2:97fb316a0e1f187775ded1f2665a8ce9",
+        "ungrounded:v2:30a5a16115796c90c0dd282e590dd71e"
+      ],
+      "degrees": [
+        21,
+        4
+      ],
+      "similarity": 0.923
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "FY24 Q4",
+        "FY24Q4"
+      ],
+      "ids": [
+        "ungrounded:v2:ab5587dc9a67c3c69e74806a61231d8f",
+        "ungrounded:v2:6070aa9a8e965e44ae39b4cd76faa31b"
+      ],
+      "degrees": [
+        20,
+        3
+      ],
+      "similarity": 0.923
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY15Q1",
+        "Microsoft FY16Q1"
+      ],
+      "ids": [
+        "ungrounded:v2:79f900db0a1dbb0e8f219e6d3bc10e69",
+        "ungrounded:v2:701aec1e296a6ddfba8ee30c6829bb9d"
+      ],
+      "degrees": [
+        11,
+        9
+      ],
+      "similarity": 0.938
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Windows",
+        "Window"
+      ],
+      "ids": [
+        "ungrounded:v2:05a04f523097f36046279ce7cb2820b4",
+        "ungrounded:v2:792e11c5967035e14d039e6852cb5a91"
+      ],
+      "degrees": [
+        17,
+        1
+      ],
+      "similarity": 0.923
+    },
+    {
+      "type": "Product",
+      "names": [
+        "commercial cloud",
+        "commercial clouds"
+      ],
+      "ids": [
+        "ungrounded:v2:18d36222a461eac14aee7dc3318be764",
+        "ungrounded:v2:131d8bf5f1100750e6e2cff693bb4e28"
+      ],
+      "degrees": [
+        15,
+        2
+      ],
+      "similarity": 0.97
+    },
+    {
+      "type": "Person",
+      "names": [
+        "GREGG MOSKOWITZ",
+        "Greg Moskowitz"
+      ],
+      "ids": [
+        "ungrounded:v2:1f208ee9bf2ad5f73ea0a48123514d60",
+        "ungrounded:v2:9af007343cf894c7cf9ad4df7e02a2ac"
+      ],
+      "degrees": [
+        11,
+        3
+      ],
+      "similarity": 0.966
+    },
+    {
+      "type": "Organization",
+      "names": [
+        "OpenAI",
+        "Open AI"
+      ],
+      "ids": [
+        "ungrounded:v2:efc8bbbe276b8d020ef2b683a2e3e023",
+        "ungrounded:v2:047bbcc35bef43c19cc523c6584bf641"
+      ],
+      "degrees": [
+        10,
+        3
+      ],
+      "similarity": 0.923
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY15Q1",
+        "Microsoft FY15Q3"
+      ],
+      "ids": [
+        "ungrounded:v2:79f900db0a1dbb0e8f219e6d3bc10e69",
+        "ungrounded:v2:d09dc04b5852e62eb73c313f6f7c19d5"
+      ],
+      "degrees": [
+        11,
+        1
+      ],
+      "similarity": 0.938
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY15Q1",
+        "Microsoft FY18 Q1"
+      ],
+      "ids": [
+        "ungrounded:v2:79f900db0a1dbb0e8f219e6d3bc10e69",
+        "ungrounded:v2:1ea7e8cc317286b1c7720e5e8b0c4aba"
+      ],
+      "degrees": [
+        11,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "CapacityConstraint",
+      "names": [
+        "capacity constraints",
+        "capacity constraint"
+      ],
+      "ids": [
+        "ungrounded:v2:0f8c7f69c25e3d47b3d9b1bcab3d9bcc",
+        "ungrounded:v2:164247c01484391d1fe9e02f2bec50e8"
+      ],
+      "degrees": [
+        8,
+        4
+      ],
+      "similarity": 0.974
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY15Q1",
+        "Microsoft FY15Q2"
+      ],
+      "ids": [
+        "ungrounded:v2:79f900db0a1dbb0e8f219e6d3bc10e69",
+        "ungrounded:v2:106b8f9caff2ab7c09f0824a875154a5"
+      ],
+      "degrees": [
+        11,
+        0
+      ],
+      "similarity": 0.938
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY15Q1",
+        "Microsoft FY19Q1"
+      ],
+      "ids": [
+        "ungrounded:v2:79f900db0a1dbb0e8f219e6d3bc10e69",
+        "ungrounded:v2:02f257e0696ce4a30291cc314068539c"
+      ],
+      "degrees": [
+        11,
+        0
+      ],
+      "similarity": 0.938
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY16Q1",
+        "Microsoft FY18 Q1"
+      ],
+      "ids": [
+        "ungrounded:v2:701aec1e296a6ddfba8ee30c6829bb9d",
+        "ungrounded:v2:1ea7e8cc317286b1c7720e5e8b0c4aba"
+      ],
+      "degrees": [
+        9,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Surface Pro 4",
+        "Surface Pro"
+      ],
+      "ids": [
+        "ungrounded:v2:3f47d6f99be892835c6afbaafb19578d",
+        "ungrounded:v2:6a09207e43124c5b6a18fe3881f70c39"
+      ],
+      "degrees": [
+        6,
+        4
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Surface Pro 4",
+        "Surface Pro 3"
+      ],
+      "ids": [
+        "ungrounded:v2:3f47d6f99be892835c6afbaafb19578d",
+        "ungrounded:v2:e0a81bbc9e4ba6379f04b67b79fc60b2"
+      ],
+      "degrees": [
+        6,
+        4
+      ],
+      "similarity": 0.923
+    },
+    {
+      "type": "CapacityConstraint",
+      "names": [
+        "capacity constraints",
+        "capacity constrained"
+      ],
+      "ids": [
+        "ungrounded:v2:0f8c7f69c25e3d47b3d9b1bcab3d9bcc",
+        "ungrounded:v2:85c2c9089d527e057438eaae6808bbb7"
+      ],
+      "degrees": [
+        8,
+        2
+      ],
+      "similarity": 0.9
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Cosmos DB",
+        "Cosmo DB"
+      ],
+      "ids": [
+        "ungrounded:v2:1e13fd5756718ec0fc737895d77bf70b",
+        "ungrounded:v2:f923bfe968151634b5ffb6b9f6ec382c"
+      ],
+      "degrees": [
+        7,
+        2
+      ],
+      "similarity": 0.941
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Game Pass",
+        "GamePass"
+      ],
+      "ids": [
+        "ungrounded:v2:3d1b5753897a79c73d2dcd428a10637b",
+        "ungrounded:v2:4d2b52aec33fb7e2fc611b0efb2969dd"
+      ],
+      "degrees": [
+        7,
+        2
+      ],
+      "similarity": 0.941
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY16Q1",
+        "Microsoft FY16Q2"
+      ],
+      "ids": [
+        "ungrounded:v2:701aec1e296a6ddfba8ee30c6829bb9d",
+        "ungrounded:v2:e48dcfda61030c0e98363c3fc3ce9beb"
+      ],
+      "degrees": [
+        9,
+        0
+      ],
+      "similarity": 0.938
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY16Q1",
+        "Microsoft FY16Q3"
+      ],
+      "ids": [
+        "ungrounded:v2:701aec1e296a6ddfba8ee30c6829bb9d",
+        "ungrounded:v2:8d28c679d6a3a8cb1921ee2d8b3a04af"
+      ],
+      "degrees": [
+        9,
+        0
+      ],
+      "similarity": 0.938
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY16Q1",
+        "Microsoft FY19Q1"
+      ],
+      "ids": [
+        "ungrounded:v2:701aec1e296a6ddfba8ee30c6829bb9d",
+        "ungrounded:v2:02f257e0696ce4a30291cc314068539c"
+      ],
+      "degrees": [
+        9,
+        0
+      ],
+      "similarity": 0.938
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Office 365 commercial revenue",
+        "Office commercial revenue"
+      ],
+      "ids": [
+        "ungrounded:v2:ec8ab7f831b368bccfc1578edd28a08d",
+        "ungrounded:v2:6cf0c2a80c67d3de22b9504ede2f8550"
+      ],
+      "degrees": [
+        5,
+        4
+      ],
+      "similarity": 0.926
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Power Apps",
+        "Power App"
+      ],
+      "ids": [
+        "ungrounded:v2:2b0204d9ebb0e2269729b2acb0a19315",
+        "ungrounded:v2:ac3df65b62feb38c9ffe9082617e2051"
+      ],
+      "degrees": [
+        7,
+        2
+      ],
+      "similarity": 0.947
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Power Apps",
+        "PowerApps"
+      ],
+      "ids": [
+        "ungrounded:v2:2b0204d9ebb0e2269729b2acb0a19315",
+        "ungrounded:v2:36e129561cb20fc80940d8fdd7cf97e5"
+      ],
+      "degrees": [
+        7,
+        2
+      ],
+      "similarity": 0.947
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Surface Pro 4",
+        "Surface Pro 6"
+      ],
+      "ids": [
+        "ungrounded:v2:3f47d6f99be892835c6afbaafb19578d",
+        "ungrounded:v2:40f55b346f51e28ba023c78c5bee8804"
+      ],
+      "degrees": [
+        6,
+        3
+      ],
+      "similarity": 0.923
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Xbox content and services revenue",
+        "Xbox content and services revenue growth"
+      ],
+      "ids": [
+        "ungrounded:v2:0f311d1107c84e3525b846b4eba7ac00",
+        "ungrounded:v2:8dd7968feadeefeb9ec76f640f3957e0"
+      ],
+      "degrees": [
+        6,
+        3
+      ],
+      "similarity": 0.904
+    },
+    {
+      "type": "CapacityConstraint",
+      "names": [
+        "capacity constraints",
+        "CapacityConstraint"
+      ],
+      "ids": [
+        "ungrounded:v2:0f8c7f69c25e3d47b3d9b1bcab3d9bcc",
+        "ungrounded:v2:c2a9154ac91c3fa155598cc593545e7f"
+      ],
+      "degrees": [
+        8,
+        1
+      ],
+      "similarity": 0.947
+    },
+    {
+      "type": "CapacityAction",
+      "names": [
+        "capital investment",
+        "capital investments"
+      ],
+      "ids": [
+        "ungrounded:v2:2eece41c07169efe02e1e663051df5c5",
+        "ungrounded:v2:92020b6935bbd00fe84c6d46ac75badc"
+      ],
+      "degrees": [
+        5,
+        4
+      ],
+      "similarity": 0.973
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Surface Book",
+        "Surface Book 2"
+      ],
+      "ids": [
+        "ungrounded:v2:2a363ef1c0543ad79d82612794fef79e",
+        "ungrounded:v2:ee160a93156eaa507254a9967807cc78"
+      ],
+      "degrees": [
+        6,
+        2
+      ],
+      "similarity": 0.923
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Surface Pro",
+        "Surface Pro 3"
+      ],
+      "ids": [
+        "ungrounded:v2:6a09207e43124c5b6a18fe3881f70c39",
+        "ungrounded:v2:e0a81bbc9e4ba6379f04b67b79fc60b2"
+      ],
+      "degrees": [
+        4,
+        4
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Teams Phone",
+        "Teams Phones"
+      ],
+      "ids": [
+        "ungrounded:v2:2dce93e07be8df44ebf105eaf20b61af",
+        "ungrounded:v2:730a9715c6b138447f47eaffb294815c"
+      ],
+      "degrees": [
+        7,
+        1
+      ],
+      "similarity": 0.957
+    },
+    {
+      "type": "Product",
+      "names": [
+        "copilot",
+        "Copilots"
+      ],
+      "ids": [
+        "ungrounded:v2:5adf594bf5a27b9f2d0b2c39804ee10f",
+        "ungrounded:v2:69563ae3bf0158cb86753ba4e5cb7edc"
+      ],
+      "degrees": [
+        7,
+        1
+      ],
+      "similarity": 0.933
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$10 billion",
+        "$10.2 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:04cc0cb527bf716f4053a14eada5dce5",
+        "ungrounded:v2:ee8dfe698bd38fa9c249debf2395eb29"
+      ],
+      "degrees": [
+        4,
+        3
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$10 billion",
+        "$10.7 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:04cc0cb527bf716f4053a14eada5dce5",
+        "ungrounded:v2:f5f3878f0350307dd8c71ae28a45dc87"
+      ],
+      "degrees": [
+        4,
+        3
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure AI services",
+        "Azure AI Service"
+      ],
+      "ids": [
+        "ungrounded:v2:ec26a3a969e88924fca12ea0718b139b",
+        "ungrounded:v2:b2f40057bb00dfefe9a496070f3e809a"
+      ],
+      "degrees": [
+        5,
+        2
+      ],
+      "similarity": 0.97
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure AI services",
+        "Azure Services"
+      ],
+      "ids": [
+        "ungrounded:v2:ec26a3a969e88924fca12ea0718b139b",
+        "ungrounded:v2:c8f9495e95c72946bc6fa9033841df65"
+      ],
+      "degrees": [
+        5,
+        2
+      ],
+      "similarity": 0.903
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Microsoft Teams",
+        "Microsoft Stream"
+      ],
+      "ids": [
+        "ungrounded:v2:0e12da710d708c0771e627eef90acc2b",
+        "ungrounded:v2:408fffeeac1fd3c7b5f41a305b342902"
+      ],
+      "degrees": [
+        5,
+        2
+      ],
+      "similarity": 0.903
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Phone",
+        "phones"
+      ],
+      "ids": [
+        "ungrounded:v2:986410ab9f9e3aa99b4efc7b75517294",
+        "ungrounded:v2:bb3b749b76d2a7c7660a77c953478732"
+      ],
+      "degrees": [
+        5,
+        2
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Surface Laptop",
+        "Surface Laptop 2"
+      ],
+      "ids": [
+        "ungrounded:v2:8f76294c8449ed5acbffefc20f424f08",
+        "ungrounded:v2:1266f6574c3841af0e621ced9604ffdb"
+      ],
+      "degrees": [
+        4,
+        3
+      ],
+      "similarity": 0.933
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Surface Pro",
+        "Surface Pro 6"
+      ],
+      "ids": [
+        "ungrounded:v2:6a09207e43124c5b6a18fe3881f70c39",
+        "ungrounded:v2:40f55b346f51e28ba023c78c5bee8804"
+      ],
+      "degrees": [
+        4,
+        3
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Surface Pro 3",
+        "Surface Pro 6"
+      ],
+      "ids": [
+        "ungrounded:v2:e0a81bbc9e4ba6379f04b67b79fc60b2",
+        "ungrounded:v2:40f55b346f51e28ba023c78c5bee8804"
+      ],
+      "degrees": [
+        4,
+        3
+      ],
+      "similarity": 0.923
+    },
+    {
+      "type": "Product",
+      "names": [
+        "System Center",
+        "Systems Center"
+      ],
+      "ids": [
+        "ungrounded:v2:b8dc8accc4600929dc2822bdf25c6ba9",
+        "ungrounded:v2:c80102c435b44f6eefcbeb1b40d0b28e"
+      ],
+      "degrees": [
+        4,
+        3
+      ],
+      "similarity": 0.963
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Xbox Series S",
+        "Xbox Series X"
+      ],
+      "ids": [
+        "ungrounded:v2:9325227750f16da03805465c7d1e53a5",
+        "ungrounded:v2:a4ddffe23bd1f25d7d5ee4ba8547e44b"
+      ],
+      "degrees": [
+        4,
+        3
+      ],
+      "similarity": 0.923
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$10 billion",
+        "$10.1 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:04cc0cb527bf716f4053a14eada5dce5",
+        "ungrounded:v2:9207b2d0af7111677219d337e192e77a"
+      ],
+      "degrees": [
+        4,
+        2
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$10 billion",
+        "$10.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:04cc0cb527bf716f4053a14eada5dce5",
+        "ungrounded:v2:de87aff00d2141a8a53bdf10ba178209"
+      ],
+      "degrees": [
+        4,
+        2
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$10.2 billion",
+        "$10.7 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:ee8dfe698bd38fa9c249debf2395eb29",
+        "ungrounded:v2:f5f3878f0350307dd8c71ae28a45dc87"
+      ],
+      "degrees": [
+        3,
+        3
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$15.1 billion",
+        "$15 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:373ec105d4922e8aea7fb2a6695e02b4",
+        "ungrounded:v2:f7d99ab2c10be73c097e7557b1d0d0ed"
+      ],
+      "degrees": [
+        4,
+        2
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure AI services",
+        "Azure App Services"
+      ],
+      "ids": [
+        "ungrounded:v2:ec26a3a969e88924fca12ea0718b139b",
+        "ungrounded:v2:4500e3b1c73f6e4157a61a0af367ffa7"
+      ],
+      "degrees": [
+        5,
+        1
+      ],
+      "similarity": 0.914
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure OpenAI Service",
+        "Azure Open AI Service"
+      ],
+      "ids": [
+        "ungrounded:v2:3e4e6e4db95f1e80319aaa90a582fb08",
+        "ungrounded:v2:8f264b0987146b59c97c5bd7e451655f"
+      ],
+      "degrees": [
+        4,
+        2
+      ],
+      "similarity": 0.976
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure OpenAI Service",
+        "Azure OpenAI Services"
+      ],
+      "ids": [
+        "ungrounded:v2:3e4e6e4db95f1e80319aaa90a582fb08",
+        "ungrounded:v2:3ed071827140b3588b509f25cf6cc8ac"
+      ],
+      "degrees": [
+        4,
+        2
+      ],
+      "similarity": 0.976
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Enterprise Mobility Suite",
+        "Enterprise Mobility & Security"
+      ],
+      "ids": [
+        "ungrounded:v2:cf986b8bc860bf584808abf5c8d5a4ca",
+        "ungrounded:v2:0dea73da7db9b6a41281da07d3137dfc"
+      ],
+      "degrees": [
+        4,
+        2
+      ],
+      "similarity": 0.906
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Enterprise Mobility and Security",
+        "Enterprise Mobility & Security"
+      ],
+      "ids": [
+        "ungrounded:v2:66507d7dfb71defe127497a37d689d3c",
+        "ungrounded:v2:0dea73da7db9b6a41281da07d3137dfc"
+      ],
+      "degrees": [
+        4,
+        2
+      ],
+      "similarity": 0.933
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Microsoft Defender",
+        "Microsoft 365 Defender"
+      ],
+      "ids": [
+        "ungrounded:v2:c87f1351da48f634923f4e66b2969472",
+        "ungrounded:v2:69d6084f57144fd265be8b99003fb0d0"
+      ],
+      "degrees": [
+        4,
+        2
+      ],
+      "similarity": 0.9
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Microsoft Defender",
+        "Microsoft Defender ATP"
+      ],
+      "ids": [
+        "ungrounded:v2:c87f1351da48f634923f4e66b2969472",
+        "ungrounded:v2:1b9403cb10a16b0fc34556437a290054"
+      ],
+      "degrees": [
+        4,
+        2
+      ],
+      "similarity": 0.9
+    },
+    {
+      "type": "BusinessSegment",
+      "names": [
+        "Productivity and business process",
+        "Productivity and Businesses Processes"
+      ],
+      "ids": [
+        "ungrounded:v2:44930749291caae7ac6856b5af2f496e",
+        "ungrounded:v2:43285605c656e9da78c964e09f89b193"
+      ],
+      "degrees": [
+        5,
+        1
+      ],
+      "similarity": 0.943
+    },
+    {
+      "type": "Product",
+      "names": [
+        "SQL Server 2016",
+        "SQL Server 2017"
+      ],
+      "ids": [
+        "ungrounded:v2:ac40259a56a38e2e868ec218e794c42f",
+        "ungrounded:v2:60bfbc8d7d48a4589ad704a2bc607545"
+      ],
+      "degrees": [
+        4,
+        2
+      ],
+      "similarity": 0.933
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Windows 365",
+        "Windows 356"
+      ],
+      "ids": [
+        "ungrounded:v2:93aad0cb25e29a0f0534844a1af3578c",
+        "ungrounded:v2:2a5d310f1bfc63aa6317588c86506680"
+      ],
+      "degrees": [
+        4,
+        2
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Windows Server 2003",
+        "Windows Server 2008"
+      ],
+      "ids": [
+        "ungrounded:v2:607f568311bb45f0ccb4591f721a7465",
+        "ungrounded:v2:658266a475a11617f2221aa00054570b"
+      ],
+      "degrees": [
+        3,
+        3
+      ],
+      "similarity": 0.947
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Xbox One S",
+        "Xbox One X"
+      ],
+      "ids": [
+        "ungrounded:v2:5fe67ea6a2ac3854faeb0c564ceff7e7",
+        "ungrounded:v2:e0744e990333f879b1e1969ce5a548a4"
+      ],
+      "degrees": [
+        3,
+        3
+      ],
+      "similarity": 0.9
+    },
+    {
+      "type": "CapacityConstraint",
+      "names": [
+        "capacity constraint",
+        "capacity constrained"
+      ],
+      "ids": [
+        "ungrounded:v2:164247c01484391d1fe9e02f2bec50e8",
+        "ungrounded:v2:85c2c9089d527e057438eaae6808bbb7"
+      ],
+      "degrees": [
+        4,
+        2
+      ],
+      "similarity": 0.923
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$10 billion",
+        "$10.4 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:04cc0cb527bf716f4053a14eada5dce5",
+        "ungrounded:v2:442f073428da9d4430799eb3c6f25203"
+      ],
+      "degrees": [
+        4,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$10.2 billion",
+        "$10.1 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:ee8dfe698bd38fa9c249debf2395eb29",
+        "ungrounded:v2:9207b2d0af7111677219d337e192e77a"
+      ],
+      "degrees": [
+        3,
+        2
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$10.2 billion",
+        "$10.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:ee8dfe698bd38fa9c249debf2395eb29",
+        "ungrounded:v2:de87aff00d2141a8a53bdf10ba178209"
+      ],
+      "degrees": [
+        3,
+        2
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$10.7 billion",
+        "$10.1 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:f5f3878f0350307dd8c71ae28a45dc87",
+        "ungrounded:v2:9207b2d0af7111677219d337e192e77a"
+      ],
+      "degrees": [
+        3,
+        2
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$10.7 billion",
+        "$10.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:f5f3878f0350307dd8c71ae28a45dc87",
+        "ungrounded:v2:de87aff00d2141a8a53bdf10ba178209"
+      ],
+      "degrees": [
+        3,
+        2
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$11.1 billion",
+        "$11.6 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:0ce0350bdcd7940334f6cb2d4cd7605c",
+        "ungrounded:v2:e8e7e0b6b9bd8afd563b49523fdda777"
+      ],
+      "degrees": [
+        3,
+        2
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$11.1 billion",
+        "$11.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:0ce0350bdcd7940334f6cb2d4cd7605c",
+        "ungrounded:v2:16702bff338c1112f0fea40576bf6fb9"
+      ],
+      "degrees": [
+        3,
+        2
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$15.1 billion",
+        "$15.2 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:373ec105d4922e8aea7fb2a6695e02b4",
+        "ungrounded:v2:e39c2023771fd817da195476b27bf3b2"
+      ],
+      "degrees": [
+        4,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$15.1 billion",
+        "$15.6 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:373ec105d4922e8aea7fb2a6695e02b4",
+        "ungrounded:v2:308450956f7048dc2ef9ea9a4395451f"
+      ],
+      "degrees": [
+        4,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure PaaS",
+        "Azure IaaS"
+      ],
+      "ids": [
+        "ungrounded:v2:fc045fcab9c44327bed633b7a3805744",
+        "ungrounded:v2:477f5272601c35eb76d7e81538f6883f"
+      ],
+      "degrees": [
+        3,
+        2
+      ],
+      "similarity": 0.9
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Azure and other cloud services revenue",
+        "Azure and other cloud services revenue grew 40%"
+      ],
+      "ids": [
+        "ungrounded:v2:069db15e882e40ded48085079e2d847a",
+        "ungrounded:v2:94fefc58e05db71abc1c14ecb5ca34ee"
+      ],
+      "degrees": [
+        4,
+        1
+      ],
+      "similarity": 0.905
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Azure revenue growth of 89 percent and 85 percent in constant currency",
+        "Azure revenue grew 47 percent and 50 percent in constant currency"
+      ],
+      "ids": [
+        "ungrounded:v2:1290d27295be846c5ccf9513fadb932a",
+        "ungrounded:v2:3bef9e63b64f6aaef8c0e9a855429212"
+      ],
+      "degrees": [
+        3,
+        2
+      ],
+      "similarity": 0.904
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Dynamics revenue growth",
+        "Dynamics 365 revenue growth"
+      ],
+      "ids": [
+        "ungrounded:v2:8a1dcf780c89fcc137dff4b1c8b63b8c",
+        "ungrounded:v2:82b514b27df13757961c845d3ad45373"
+      ],
+      "degrees": [
+        3,
+        2
+      ],
+      "similarity": 0.92
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Microsoft Commercial Cloud",
+        "Microsoft 365 commercial cloud"
+      ],
+      "ids": [
+        "ungrounded:v2:a1e2c9c4fcdf76007ef6ffea80715650",
+        "ungrounded:v2:5f43b5ddd19c3a18e9d5f1a7f5692949"
+      ],
+      "degrees": [
+        4,
+        1
+      ],
+      "similarity": 0.929
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Windows Server 2016",
+        "Windows Server 2012"
+      ],
+      "ids": [
+        "ungrounded:v2:15fc677c72a2031842e22610eedb1efe",
+        "ungrounded:v2:8d8b3c5c47e2afca2e2678b77aa82ffc"
+      ],
+      "degrees": [
+        4,
+        1
+      ],
+      "similarity": 0.947
+    },
+    {
+      "type": "CapacityConstraint",
+      "names": [
+        "capacity constraint",
+        "CapacityConstraint"
+      ],
+      "ids": [
+        "ungrounded:v2:164247c01484391d1fe9e02f2bec50e8",
+        "ungrounded:v2:c2a9154ac91c3fa155598cc593545e7f"
+      ],
+      "degrees": [
+        4,
+        1
+      ],
+      "similarity": 0.973
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "\"$13.5 billion\"",
+        "$13 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:a418ec7eb79bacf2a01b841e7cf45458",
+        "ungrounded:v2:eb8c8dcffe560bab2708ac22a0c40ac9"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "\"$13.5 billion\"",
+        "$13.4 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:a418ec7eb79bacf2a01b841e7cf45458",
+        "ungrounded:v2:bc2086867ec47ce3f2e5f3cb1a16478f"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "\"$13.5 billion\"",
+        "$13.6 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:a418ec7eb79bacf2a01b841e7cf45458",
+        "ungrounded:v2:7d5bdcafc547798e8ab830ae1d8c42bb"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "\"$22.2 billion\"",
+        "$22.1 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:21aaa6182d66156342b1005c2409d434",
+        "ungrounded:v2:c6aab87cadb558c19136dfec9eee997c"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "\"$33.1 billion\"",
+        "$33.7 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:2481c6f37dab8365c887ba1846dbe98f",
+        "ungrounded:v2:1eaed47dc880add7f7f295a0ec5a807a"
+      ],
+      "degrees": [
+        3,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$10.1 billion",
+        "$10.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:9207b2d0af7111677219d337e192e77a",
+        "ungrounded:v2:de87aff00d2141a8a53bdf10ba178209"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$10.2 billion",
+        "$10.4 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:ee8dfe698bd38fa9c249debf2395eb29",
+        "ungrounded:v2:442f073428da9d4430799eb3c6f25203"
+      ],
+      "degrees": [
+        3,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$10.7 billion",
+        "$10.4 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:f5f3878f0350307dd8c71ae28a45dc87",
+        "ungrounded:v2:442f073428da9d4430799eb3c6f25203"
+      ],
+      "degrees": [
+        3,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$11.1 billion",
+        "$11 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:0ce0350bdcd7940334f6cb2d4cd7605c",
+        "ungrounded:v2:ca1ad596305ed3555589d1409d83206e"
+      ],
+      "degrees": [
+        3,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$11.6 billion",
+        "$11.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:e8e7e0b6b9bd8afd563b49523fdda777",
+        "ungrounded:v2:16702bff338c1112f0fea40576bf6fb9"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$12.2 billion",
+        "$12.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:71906139427ef70d387ab64705a0d70d",
+        "ungrounded:v2:fbf36f355d74c3dc321bf0c23f83334c"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13 billion",
+        "$13.4 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:eb8c8dcffe560bab2708ac22a0c40ac9",
+        "ungrounded:v2:bc2086867ec47ce3f2e5f3cb1a16478f"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13 billion",
+        "$13.6 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:eb8c8dcffe560bab2708ac22a0c40ac9",
+        "ungrounded:v2:7d5bdcafc547798e8ab830ae1d8c42bb"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13.4 billion",
+        "$13.6 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:bc2086867ec47ce3f2e5f3cb1a16478f",
+        "ungrounded:v2:7d5bdcafc547798e8ab830ae1d8c42bb"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$18.3 billion",
+        "$18.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:ff7f4bb7acaca9d59129ebc0e718b926",
+        "ungrounded:v2:8ddb84d707678eb09d4c552123abad24"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure AI Service",
+        "Azure App Service"
+      ],
+      "ids": [
+        "ungrounded:v2:b2f40057bb00dfefe9a496070f3e809a",
+        "ungrounded:v2:83a01328f0107acf4923317d8215258f"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure Data Warehouse",
+        "Azure SQL Data Warehouse"
+      ],
+      "ids": [
+        "ungrounded:v2:598cc6cdb99e5987c9123a0178a7b27f",
+        "ungrounded:v2:a685aa60c6af60bd482f49207eaf02aa"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure Dev Ops",
+        "Azure DevOps"
+      ],
+      "ids": [
+        "ungrounded:v2:c14b6826a0852149b26f3441205fe35f",
+        "ungrounded:v2:d78fc62ac43e81d077e5e03c266a1aab"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.96
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure Hybrid Benefits",
+        "Azure hybrid benefit"
+      ],
+      "ids": [
+        "ungrounded:v2:106744a2f941347ba85ce9549a822452",
+        "ungrounded:v2:9ece5b84cd47083ac5c4561ba2901dec"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.976
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure Open AI Service",
+        "Azure OpenAI Services"
+      ],
+      "ids": [
+        "ungrounded:v2:8f264b0987146b59c97c5bd7e451655f",
+        "ungrounded:v2:3ed071827140b3588b509f25cf6cc8ac"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.952
+    },
+    {
+      "type": "Organization",
+      "names": [
+        "Barclays",
+        "Barclay’s"
+      ],
+      "ids": [
+        "ungrounded:v2:8655c9d1e6dd1d3af9f7342520f86f4e",
+        "ungrounded:v2:fc5eae008f0a3a096dce38fc5ad0eb99"
+      ],
+      "degrees": [
+        3,
+        1
+      ],
+      "similarity": 0.941
+    },
+    {
+      "type": "BusinessSegment",
+      "names": [
+        "Business Segment",
+        "Business Segments"
+      ],
+      "ids": [
+        "ungrounded:v2:a5a4b470db4d735e37df5c65fee22291",
+        "ungrounded:v2:0d909827065e486db49e38131b32f1e9"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.97
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Data Lake",
+        "DataLake"
+      ],
+      "ids": [
+        "ungrounded:v2:6eba7b8465df2145bd3e599ca6229df0",
+        "ungrounded:v2:44b839e56c9ba4b7a92e9137843adafd"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.941
+    },
+    {
+      "type": "Organization",
+      "names": [
+        "FedEx",
+        "Fed-Ex"
+      ],
+      "ids": [
+        "ungrounded:v2:de65dc6f319cccef6c9dfc1d254a79d2",
+        "ungrounded:v2:9dcf7297f8c56aa171f1735636a4d25d"
+      ],
+      "degrees": [
+        3,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Microsoft Graph API",
+        "Microsoft Graph APIs"
+      ],
+      "ids": [
+        "ungrounded:v2:6c0a3a16e75cdacde034d9df3f61e66a",
+        "ungrounded:v2:3b79ab0737873928254eacd86875d382"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.974
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue from Productivity and Business Processes was $11.8 billion",
+        "Revenue from Productivity and Business Processes was $29.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:73192cf06f7d4f6bed1ad205084f940d",
+        "ungrounded:v2:452c99b0ff1206250c5d289b140be5a2"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.954
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue from Productivity and Business Processes was $11.8 billion",
+        "revenue from Productivity and Business Processes was $9.7 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:73192cf06f7d4f6bed1ad205084f940d",
+        "ungrounded:v2:5e97a519778507f622eb5e9205997f47"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.961
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue from Productivity and Business Processes was $29.9 billion",
+        "revenue from Productivity and Business Processes was $9.7 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:452c99b0ff1206250c5d289b140be5a2",
+        "ungrounded:v2:5e97a519778507f622eb5e9205997f47"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.977
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Search and news advertising revenue ex TAC",
+        "Search and news advertising revenue ex-TAC"
+      ],
+      "ids": [
+        "ungrounded:v2:f8e5ce84e8758312029d9ac5aa62cc8b",
+        "ungrounded:v2:e83984b682aa6419ad2ea69a20b171ea"
+      ],
+      "degrees": [
+        3,
+        1
+      ],
+      "similarity": 1.0
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Search revenue ex-TAC",
+        "Search revenue ex TAC"
+      ],
+      "ids": [
+        "ungrounded:v2:f170d6dc8cafd9725dfdc9b459211010",
+        "ungrounded:v2:a800cd0737e7ed6f143664b0497f7bd9"
+      ],
+      "degrees": [
+        3,
+        1
+      ],
+      "similarity": 1.0
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Server products",
+        "server product"
+      ],
+      "ids": [
+        "ungrounded:v2:3e854e2d6646644dde6c71e48c523da6",
+        "ungrounded:v2:817f14ed6ccfc0c1b382b479f044ab70"
+      ],
+      "degrees": [
+        3,
+        1
+      ],
+      "similarity": 0.966
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Skype Translate",
+        "Skype Translator"
+      ],
+      "ids": [
+        "ungrounded:v2:6efd3f2149384515c29b79f4881cf21a",
+        "ungrounded:v2:67b7787809f4b9b3885f5252beace64a"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.903
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Surface Hub",
+        "SurfaceHub"
+      ],
+      "ids": [
+        "ungrounded:v2:fdde08ce6973b2e37f035d29ebb98fec",
+        "ungrounded:v2:ec9212ea6b3cde75b3de4f2bb6559927"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.952
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Windows 8",
+        "Windows 8.1"
+      ],
+      "ids": [
+        "ungrounded:v2:c8b85c8db8f7d4c9123196b78d27ddf9",
+        "ungrounded:v2:3cc9dc1b06a6c8f5a2933ff66e529a2f"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.9
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Windows Phone",
+        "Windows phones"
+      ],
+      "ids": [
+        "ungrounded:v2:883a04210539fe2597627dac12b5b8a0",
+        "ungrounded:v2:f105d38527ccef34f1b32ca8dc9c17c8"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.963
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Windows commercial products and cloud services",
+        "Windows Commercial Products and Services"
+      ],
+      "ids": [
+        "ungrounded:v2:ef030358a332bec874131181fd1d425c",
+        "ungrounded:v2:5d46a99a90de5463bc4c0cb8028676e5"
+      ],
+      "degrees": [
+        3,
+        1
+      ],
+      "similarity": 0.93
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Windows commercial products and cloud services",
+        "Windows commercial products and cloud services revenue"
+      ],
+      "ids": [
+        "ungrounded:v2:99356610455717ccc7cae44ba14dea50",
+        "ungrounded:v2:f45702603be59ffaab496c531652f1ea"
+      ],
+      "degrees": [
+        3,
+        1
+      ],
+      "similarity": 0.92
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Work IQ",
+        "WorkIQ"
+      ],
+      "ids": [
+        "ungrounded:v2:8473f03743848bd75e2e523db08c411d",
+        "ungrounded:v2:162df5b39ef09ef25ad3030b34fe6b69"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.923
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Xbox One X console",
+        "Xbox One console"
+      ],
+      "ids": [
+        "ungrounded:v2:8c2fa00a7bd2e80effeafc9aaaaf6bdb",
+        "ungrounded:v2:7d9159445eccf528d10669b172536d3a"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.941
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Xbox Series S and X consoles",
+        "Xbox Series X and S consoles"
+      ],
+      "ids": [
+        "ungrounded:v2:1641300fa6e1a1a7ecacc7c68eaca593",
+        "ungrounded:v2:9b0a99380c0f7f231eafdc48b99661e6"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.929
+    },
+    {
+      "type": "CapacityConstraint",
+      "names": [
+        "customer demand continues to exceed our supply",
+        "customer demand continues to exceed supply"
+      ],
+      "ids": [
+        "ungrounded:v2:7e2085269b4e6e6a823df662b85a58a0",
+        "ungrounded:v2:026e46d7d77fe0ce11926039b7a0ce7e"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.955
+    },
+    {
+      "type": "CapacityAction",
+      "names": [
+        "investments in our AI infrastructure",
+        "investments in Azure AI infrastructure"
+      ],
+      "ids": [
+        "ungrounded:v2:c3d0e44c6707d17a01fbf50fa0e1ca89",
+        "ungrounded:v2:05949b1f4607f217df150b196ec013a9"
+      ],
+      "degrees": [
+        3,
+        1
+      ],
+      "similarity": 0.946
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "revenue between $14.65 and $14.95 billion",
+        "revenue between $16.65 and $16.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:1b5d730a598da40ff7d628a095a48b6f",
+        "ungrounded:v2:eb7e1939e8eb08d6b8f2ce5316275bd2"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.935
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "revenue of $14.5 to $14.9 billion US dollars",
+        "revenue of $14.7 to $15.1 billion US dollars"
+      ],
+      "ids": [
+        "ungrounded:v2:4508dbc52112a3684f143a29ec8c8fc8",
+        "ungrounded:v2:ec6221cdd62e5c4fc80e551c34ec627a"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.929
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "revenue to grow between 11 and 13 percent in constant currency or $16.6 to $16.9 billion US dollars",
+        "revenue to grow between 22 and 24 percent in constant currency or $21.25 to $21.55 billion US dollars"
+      ],
+      "ids": [
+        "ungrounded:v2:afe6cf1df8a698043cc7431a4733a751",
+        "ungrounded:v2:01914101a0b61c0dd6ffcb3a4e4fad90"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.908
+    },
+    {
+      "type": "Product",
+      "names": [
+        "server",
+        "servers"
+      ],
+      "ids": [
+        "ungrounded:v2:d576682d495013663ea4889faf69e84b",
+        "ungrounded:v2:fe51a51411f4ddd13b978aff9ac1fb83"
+      ],
+      "degrees": [
+        2,
+        2
+      ],
+      "similarity": 0.923
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "\"$13.5 billion\"",
+        "$13.0 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:a418ec7eb79bacf2a01b841e7cf45458",
+        "ungrounded:v2:9c7631b8142a27b797206ac2f6837e9b"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "\"$13.5 billion\"",
+        "$13.3 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:a418ec7eb79bacf2a01b841e7cf45458",
+        "ungrounded:v2:ec6e4a06ae93005a0f69b8e1a23d4675"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "\"$13.5 billion\"",
+        "$13.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:a418ec7eb79bacf2a01b841e7cf45458",
+        "ungrounded:v2:601cf8d50c6478381af6842bf8865169"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "\"$13.5 billion\"",
+        "$13.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:a418ec7eb79bacf2a01b841e7cf45458",
+        "ungrounded:v2:fa417eee3a03e8ad7a0bf7d6de8ae800"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "\"$22.2 billion\"",
+        "$22.6 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:21aaa6182d66156342b1005c2409d434",
+        "ungrounded:v2:e92bc118816277163f8209f398381b3c"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "\"$29.9 billion\"",
+        "$29.1 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:8ac2340b02fc7c23f0b5fbbfb2324831",
+        "ungrounded:v2:1a6b7c22011b523123a128f607538563"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$10.1 billion",
+        "$10.4 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:9207b2d0af7111677219d337e192e77a",
+        "ungrounded:v2:442f073428da9d4430799eb3c6f25203"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$10.3 to $10.6 billion",
+        "$10.1 to $10.2 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:218874d35b20b68a7d860e9c48840bb7",
+        "ungrounded:v2:05630857757c1c1ab928039578e68be9"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.9
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$10.3 to $10.6 billion",
+        "$10.35 to $10.55 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:218874d35b20b68a7d860e9c48840bb7",
+        "ungrounded:v2:5caaf31d64a08a01a64a418951468958"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.905
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$10.3 to $10.6 billion",
+        "$10.8 to $10.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:218874d35b20b68a7d860e9c48840bb7",
+        "ungrounded:v2:5ced8126a277e0ed28a9ca31d0a9273a"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.9
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$10.8 billion",
+        "$10.4 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:de87aff00d2141a8a53bdf10ba178209",
+        "ungrounded:v2:442f073428da9d4430799eb3c6f25203"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$11.6 billion",
+        "$11 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:e8e7e0b6b9bd8afd563b49523fdda777",
+        "ungrounded:v2:ca1ad596305ed3555589d1409d83206e"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$11.8 billion",
+        "$11 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:16702bff338c1112f0fea40576bf6fb9",
+        "ungrounded:v2:ca1ad596305ed3555589d1409d83206e"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$12.2 billion",
+        "$12.1 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:71906139427ef70d387ab64705a0d70d",
+        "ungrounded:v2:cd7a91a0629cbbf3e159800224f1e550"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$12.2 billion",
+        "$12.5 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:71906139427ef70d387ab64705a0d70d",
+        "ungrounded:v2:70632d725201b1bb785b2ee28765c0c6"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$12.9 billion",
+        "$12.1 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:fbf36f355d74c3dc321bf0c23f83334c",
+        "ungrounded:v2:cd7a91a0629cbbf3e159800224f1e550"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$12.9 billion",
+        "$12.5 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:fbf36f355d74c3dc321bf0c23f83334c",
+        "ungrounded:v2:70632d725201b1bb785b2ee28765c0c6"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13 billion",
+        "$13.0 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:eb8c8dcffe560bab2708ac22a0c40ac9",
+        "ungrounded:v2:9c7631b8142a27b797206ac2f6837e9b"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13 billion",
+        "$13.3 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:eb8c8dcffe560bab2708ac22a0c40ac9",
+        "ungrounded:v2:ec6e4a06ae93005a0f69b8e1a23d4675"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13 billion",
+        "$13.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:eb8c8dcffe560bab2708ac22a0c40ac9",
+        "ungrounded:v2:601cf8d50c6478381af6842bf8865169"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13 billion",
+        "$13.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:eb8c8dcffe560bab2708ac22a0c40ac9",
+        "ungrounded:v2:fa417eee3a03e8ad7a0bf7d6de8ae800"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13.4 billion",
+        "$13.0 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:bc2086867ec47ce3f2e5f3cb1a16478f",
+        "ungrounded:v2:9c7631b8142a27b797206ac2f6837e9b"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13.4 billion",
+        "$13.3 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:bc2086867ec47ce3f2e5f3cb1a16478f",
+        "ungrounded:v2:ec6e4a06ae93005a0f69b8e1a23d4675"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13.4 billion",
+        "$13.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:bc2086867ec47ce3f2e5f3cb1a16478f",
+        "ungrounded:v2:601cf8d50c6478381af6842bf8865169"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13.4 billion",
+        "$13.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:bc2086867ec47ce3f2e5f3cb1a16478f",
+        "ungrounded:v2:fa417eee3a03e8ad7a0bf7d6de8ae800"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13.6 billion",
+        "$13.0 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:7d5bdcafc547798e8ab830ae1d8c42bb",
+        "ungrounded:v2:9c7631b8142a27b797206ac2f6837e9b"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13.6 billion",
+        "$13.3 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:7d5bdcafc547798e8ab830ae1d8c42bb",
+        "ungrounded:v2:ec6e4a06ae93005a0f69b8e1a23d4675"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13.6 billion",
+        "$13.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:7d5bdcafc547798e8ab830ae1d8c42bb",
+        "ungrounded:v2:601cf8d50c6478381af6842bf8865169"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13.6 billion",
+        "$13.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:7d5bdcafc547798e8ab830ae1d8c42bb",
+        "ungrounded:v2:fa417eee3a03e8ad7a0bf7d6de8ae800"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$14.6 billion",
+        "$14 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:b251ae4e06338a4378ba9fe2c89c187b",
+        "ungrounded:v2:0be2fa28f6b1387334bb595b34631472"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$14.6 billion",
+        "$14.5 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:b251ae4e06338a4378ba9fe2c89c187b",
+        "ungrounded:v2:892d26430dbbfc406e6fb50a33458cfd"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$15 billion",
+        "$15.2 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:f7d99ab2c10be73c097e7557b1d0d0ed",
+        "ungrounded:v2:e39c2023771fd817da195476b27bf3b2"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$15 billion",
+        "$15.6 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:f7d99ab2c10be73c097e7557b1d0d0ed",
+        "ungrounded:v2:308450956f7048dc2ef9ea9a4395451f"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$18.3 billion",
+        "$18.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:ff7f4bb7acaca9d59129ebc0e718b926",
+        "ungrounded:v2:7b5366f52a4b2725294d926045f149c0"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$18.9 billion",
+        "$18.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:8ddb84d707678eb09d4c552123abad24",
+        "ungrounded:v2:7b5366f52a4b2725294d926045f149c0"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$19.6 billion",
+        "$19.3 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:a08a9798c7143c48f00509671c3353ab",
+        "ungrounded:v2:358484614173feb22b895c26258b1c33"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$19.6 billion",
+        "$19.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:a08a9798c7143c48f00509671c3353ab",
+        "ungrounded:v2:48e959064731b59e94f7dcf505191f15"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$22.1 billion",
+        "$22.6 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:c6aab87cadb558c19136dfec9eee997c",
+        "ungrounded:v2:e92bc118816277163f8209f398381b3c"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$37.8 billion",
+        "$37.5 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:88c7fda939b0ccca8e84a84e0f7595e6",
+        "ungrounded:v2:b34e3d0f2de347b4b28d3b8af9eaf16d"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$41 billion",
+        "$41.7 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:34bd736353a6193649a25012dee5953c",
+        "ungrounded:v2:b756266f8c369bb3bd44334ab7214914"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure AI Service",
+        "Azure IoT service"
+      ],
+      "ids": [
+        "ungrounded:v2:b2f40057bb00dfefe9a496070f3e809a",
+        "ungrounded:v2:79b7c90461879c20aa1af0071fff73bb"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure App Service",
+        "Azure App Services"
+      ],
+      "ids": [
+        "ungrounded:v2:83a01328f0107acf4923317d8215258f",
+        "ungrounded:v2:4500e3b1c73f6e4157a61a0af367ffa7"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.971
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure Bot Service",
+        "Azure IoT service"
+      ],
+      "ids": [
+        "ungrounded:v2:fc6407b914ab60ee7fd669bf81eafcbc",
+        "ungrounded:v2:79b7c90461879c20aa1af0071fff73bb"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.941
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Azure SQL Database",
+        "Azure SQL databases"
+      ],
+      "ids": [
+        "ungrounded:v2:866aede2c17e3f3766db8d147c14377f",
+        "ungrounded:v2:2f2f7ac30505e8cef1578886f112c636"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.973
+    },
+    {
+      "type": "BusinessSegment",
+      "names": [
+        "Business Segment",
+        "BusinessSegment"
+      ],
+      "ids": [
+        "ungrounded:v2:a5a4b470db4d735e37df5c65fee22291",
+        "ungrounded:v2:125fc4bb167a0770b5393417d9fd2d65"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.968
+    },
+    {
+      "type": "BusinessSegment",
+      "names": [
+        "Business Segments",
+        "BusinessSegment"
+      ],
+      "ids": [
+        "ungrounded:v2:0d909827065e486db49e38131b32f1e9",
+        "ungrounded:v2:125fc4bb167a0770b5393417d9fd2d65"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.938
+    },
+    {
+      "type": "Product",
+      "names": [
+        "GPT-5.2",
+        "GPT 5.2"
+      ],
+      "ids": [
+        "ungrounded:v2:ec6034ff2a787d53ad1c9581922dda37",
+        "ungrounded:v2:48727745694715895f93ccbddc4ecf5f"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 1.0
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Gears of War 5",
+        "Gears of War"
+      ],
+      "ids": [
+        "ungrounded:v2:1c65ddc97419acacb68fd27ca747230c",
+        "ungrounded:v2:f0adb4ed503ff81d5666f2784364f201"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.923
+    },
+    {
+      "type": "Organization",
+      "names": [
+        "Jeffries",
+        "Jefferies"
+      ],
+      "ids": [
+        "ungrounded:v2:130dfe3e30da17470af67f35e09ba95e",
+        "ungrounded:v2:b27925052869a9b9d7659107c44c664c"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.941
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Microsoft Cloud revenue was $54.5 billion",
+        "Microsoft Cloud revenue was $42.4 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:f7fc6e926818123f844c0471f008f257",
+        "ungrounded:v2:b2cc304d571358930465febf9955e9c3"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.95
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Microsoft Stream",
+        "Microsoft Store"
+      ],
+      "ids": [
+        "ungrounded:v2:408fffeeac1fd3c7b5f41a305b342902",
+        "ungrounded:v2:fa757624e82cfc8d83c15af8f205f8cc"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.903
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Microsoft platform",
+        "Microsoft Ad Platform"
+      ],
+      "ids": [
+        "ungrounded:v2:f4de8b7f471cf16d4bc59667de94b4f1",
+        "ungrounded:v2:d491f0e934d8761102e17a492b14d747"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.923
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Office 2016",
+        "Office 2019"
+      ],
+      "ids": [
+        "ungrounded:v2:9d84ae0a566823833036a0f26c81cd89",
+        "ungrounded:v2:a68d79834298fa95cf889e49e6cdbc18"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "Product",
+      "names": [
+        "OpenAI APIs",
+        "OpenAI API"
+      ],
+      "ids": [
+        "ungrounded:v2:5ba346452088207a3f7d852085d264e3",
+        "ungrounded:v2:680bffec35beb21f180b845da97fdff4"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.952
+    },
+    {
+      "type": "Product",
+      "names": [
+        "OpenAI APIs",
+        "OpenAI API’s"
+      ],
+      "ids": [
+        "ungrounded:v2:5ba346452088207a3f7d852085d264e3",
+        "ungrounded:v2:bc3770bf39ebfd583265142d0cba2103"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.957
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue from Productivity and Business Processes was $11.8 billion",
+        "Revenue from Productivity and Business Processes was $35 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:73192cf06f7d4f6bed1ad205084f940d",
+        "ungrounded:v2:c01149e0fe107e34ca66a92893811b10"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.953
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue from Productivity and Business Processes was $29.9 billion",
+        "Revenue from Productivity and Business Processes was $35 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:452c99b0ff1206250c5d289b140be5a2",
+        "ungrounded:v2:c01149e0fe107e34ca66a92893811b10"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.953
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue was $13.4 billion",
+        "Revenue was $13.2 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:26822f666800bf333c289ff90033f893",
+        "ungrounded:v2:5ec40570ebe40b5e284c553a2735ba54"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.958
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue was $13.4 billion",
+        "Revenue was $23.2 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:26822f666800bf333c289ff90033f893",
+        "ungrounded:v2:117b423f8199ab22a53ce56adc224c0b"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue was $13.4 billion",
+        "Revenue was $34.7 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:26822f666800bf333c289ff90033f893",
+        "ungrounded:v2:07a2b7c96c70565cf76b0c8714b89c0c"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue was $13.4 billion",
+        "revenue was $37.2 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:26822f666800bf333c289ff90033f893",
+        "ungrounded:v2:9b42e93a6afee19ec89854911af7b221"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue was $13.4 billion",
+        "revenue was $38 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:26822f666800bf333c289ff90033f893",
+        "ungrounded:v2:4ba60b53f7875be41a822b137639c112"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.913
+    },
+    {
+      "type": "Product",
+      "names": [
+        "SQL DB Hyperscale",
+        "SQL Hyperscale"
+      ],
+      "ids": [
+        "ungrounded:v2:1bbc52bb61bca51e184880610fc331f4",
+        "ungrounded:v2:8e6ba998bcd66ddda41f66eb9fb48c6e"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.903
+    },
+    {
+      "type": "Product",
+      "names": [
+        "SQL Server 2022",
+        "SQL server 2025"
+      ],
+      "ids": [
+        "ungrounded:v2:fa59a11902ae96da2585e80587258d57",
+        "ungrounded:v2:44f8eaa0f97d347408cadb64f2ed15fe"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.933
+    },
+    {
+      "type": "Product",
+      "names": [
+        "SQL Server on Linux",
+        "SQL Server for Linux"
+      ],
+      "ids": [
+        "ungrounded:v2:4266b03f14d02808acde3dc3db67bd4e",
+        "ungrounded:v2:3f1f50731cd497dfb21cde9b2aef5625"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.923
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Windows Commercial products and cloud services revenue grew 13 percent",
+        "Windows commercial products and cloud services grew 6 percent"
+      ],
+      "ids": [
+        "ungrounded:v2:5ecb80261e5b9ad0d93178ae95bddd81",
+        "ungrounded:v2:a120be7dbf363c9b74e6874cb5ff467d"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.916
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Windows Holographic",
+        "Windows 10 Holographic"
+      ],
+      "ids": [
+        "ungrounded:v2:f3859fb20ee53ffcdbec0115bce27eed",
+        "ungrounded:v2:c9de549954d2b09ed21a50728155454c"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.927
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Windows Server 2025",
+        "Windows Server 2012"
+      ],
+      "ids": [
+        "ungrounded:v2:6e7d3d9a620535c8232b3f3e5c9f6c9c",
+        "ungrounded:v2:8d8b3c5c47e2afca2e2678b77aa82ffc"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.947
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Xbox One X console",
+        "Xbox One consoles"
+      ],
+      "ids": [
+        "ungrounded:v2:8c2fa00a7bd2e80effeafc9aaaaf6bdb",
+        "ungrounded:v2:4dca3da98d83703aff6d6fb024c559ce"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.914
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Xbox One console",
+        "Xbox One consoles"
+      ],
+      "ids": [
+        "ungrounded:v2:7d9159445eccf528d10669b172536d3a",
+        "ungrounded:v2:4dca3da98d83703aff6d6fb024c559ce"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.97
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "approximately 16 percent",
+        "approximately 15 percent"
+      ],
+      "ids": [
+        "ungrounded:v2:37d09aff72be6117aa8985121fe0213b",
+        "ungrounded:v2:97ed727130e818104169bccfd51ec0f1"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.958
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "revenue between $14.65 and $14.95 billion",
+        "revenue between $13.6 and $14 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:1b5d730a598da40ff7d628a095a48b6f",
+        "ungrounded:v2:32d7c21046e4af199eb203d3b12f516e"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.919
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "revenue between $16.65 and $16.9 billion",
+        "revenue between $13.6 and $14 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:eb7e1939e8eb08d6b8f2ce5316275bd2",
+        "ungrounded:v2:32d7c21046e4af199eb203d3b12f516e"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.904
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "revenue between $16.65 and $16.9 billion",
+        "revenue between $16.2 and $16.45 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:eb7e1939e8eb08d6b8f2ce5316275bd2",
+        "ungrounded:v2:8c70744ad5bf057ba5060edf12010d5d"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.921
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "revenue from Productivity and Business Processes was $9.7 billion",
+        "Revenue from Productivity and Business Processes was $35 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:5e97a519778507f622eb5e9205997f47",
+        "ungrounded:v2:c01149e0fe107e34ca66a92893811b10"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.961
+    },
+    {
+      "type": "Product",
+      "names": [
+        "server products and cloud services",
+        "server products and services"
+      ],
+      "ids": [
+        "ungrounded:v2:198ff6ff35714bc13646b43067875c78",
+        "ungrounded:v2:c03be4e6a5bf30241ff6c51064c455d3"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.903
+    },
+    {
+      "type": "Product",
+      "names": [
+        "universal Windows apps",
+        "Universal Windows App"
+      ],
+      "ids": [
+        "ungrounded:v2:ca1845b5292befb46eb422993a233b5b",
+        "ungrounded:v2:2bebc1623babdd2fc90e8a6b3bbc7acf"
+      ],
+      "degrees": [
+        2,
+        1
+      ],
+      "similarity": 0.977
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "\"$10.95 and $11.35 billion\"",
+        "$10.85 and $11.05 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:1fbf0b7ab61f0177b6b4a7542c573947",
+        "ungrounded:v2:2a26ec33a8ee9957d2bc7f633a4a6ef9"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.913
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "\"$12.4 to $12.9 billion\"",
+        "$12.45 to $12.65 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:071cc5507f40328912f359e3616edcc0",
+        "ungrounded:v2:93d30d15b9d4a79b0822c03c5ea3727f"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.905
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "\"$7.35 and $7.45 billion\"",
+        "$7.35 and $7.55 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:4791cd75fadd891109e2b26476ad2ed7",
+        "ungrounded:v2:1898b04358a631a2de2d8efb066de609"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.952
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$10.1 to $10.2 billion",
+        "$10.8 to $10.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:05630857757c1c1ab928039578e68be9",
+        "ungrounded:v2:5ced8126a277e0ed28a9ca31d0a9273a"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.9
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$10.35 and $10.65 billion",
+        "$10.55 and $10.75 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:7cbeae7e164636d30eca0aa06342db8d",
+        "ungrounded:v2:9359b41a4f9792a55a6a86fba3e17139"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.913
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$10.8 and $11.1 billion",
+        "$10.85 and $11.05 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:5c592332ff8af0533b2763f11d7a7f05",
+        "ungrounded:v2:2a26ec33a8ee9957d2bc7f633a4a6ef9"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$11.25 and $11.45 billion",
+        "$11.3 and $11.5 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:a220a237b51a07462526eceeb1b8b5a7",
+        "ungrounded:v2:637ac635b5aaa95f2b2d8e971234055a"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$12.1 billion",
+        "$12.5 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:cd7a91a0629cbbf3e159800224f1e550",
+        "ungrounded:v2:70632d725201b1bb785b2ee28765c0c6"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13.0 billion",
+        "$13.3 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:9c7631b8142a27b797206ac2f6837e9b",
+        "ungrounded:v2:ec6e4a06ae93005a0f69b8e1a23d4675"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13.0 billion",
+        "$13.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:9c7631b8142a27b797206ac2f6837e9b",
+        "ungrounded:v2:601cf8d50c6478381af6842bf8865169"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13.0 billion",
+        "$13.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:9c7631b8142a27b797206ac2f6837e9b",
+        "ungrounded:v2:fa417eee3a03e8ad7a0bf7d6de8ae800"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13.1 to $13.2 billion",
+        "$13.1 to $13.3 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:e20f16a9f75e126e82a45a7370e9edde",
+        "ungrounded:v2:a9e4570f82278201d829559c26a80b2f"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.95
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13.1 to $13.2 billion",
+        "$13.7 to $13.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:e20f16a9f75e126e82a45a7370e9edde",
+        "ungrounded:v2:bd840c636fd447d1a819017cdfdf5eff"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.9
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13.1 to $13.3 billion",
+        "$13.7 to $13.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:a9e4570f82278201d829559c26a80b2f",
+        "ungrounded:v2:bd840c636fd447d1a819017cdfdf5eff"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.9
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13.3 billion",
+        "$13.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:ec6e4a06ae93005a0f69b8e1a23d4675",
+        "ungrounded:v2:601cf8d50c6478381af6842bf8865169"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13.3 billion",
+        "$13.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:ec6e4a06ae93005a0f69b8e1a23d4675",
+        "ungrounded:v2:fa417eee3a03e8ad7a0bf7d6de8ae800"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$13.8 billion",
+        "$13.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:601cf8d50c6478381af6842bf8865169",
+        "ungrounded:v2:fa417eee3a03e8ad7a0bf7d6de8ae800"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$14 billion",
+        "$14.5 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:0be2fa28f6b1387334bb595b34631472",
+        "ungrounded:v2:892d26430dbbfc406e6fb50a33458cfd"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$15.2 billion",
+        "$15.6 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:e39c2023771fd817da195476b27bf3b2",
+        "ungrounded:v2:308450956f7048dc2ef9ea9a4395451f"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$17.1 billion",
+        "$17.5 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:fb46ed3739989a73ee17f4e2654fae11",
+        "ungrounded:v2:ed12c9e873ceee3a55f938195bc4da5d"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$17.1 billion",
+        "$17.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:fb46ed3739989a73ee17f4e2654fae11",
+        "ungrounded:v2:f1801e9c9d10dc022164e8c79b23a96b"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$17.5 billion",
+        "$17.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:ed12c9e873ceee3a55f938195bc4da5d",
+        "ungrounded:v2:f1801e9c9d10dc022164e8c79b23a96b"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$19.3 billion",
+        "$19.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:358484614173feb22b895c26258b1c33",
+        "ungrounded:v2:48e959064731b59e94f7dcf505191f15"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$21 billion",
+        "$21.5 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:4f36793ba1cde1b15e76111648483838",
+        "ungrounded:v2:09edbc22a9a60c16e541d49d04b92d4e"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$21 billion",
+        "$21.7 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:4f36793ba1cde1b15e76111648483838",
+        "ungrounded:v2:4e71c15fc617e842a7c655b31d9f75e6"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$21.5 billion",
+        "$21.7 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:09edbc22a9a60c16e541d49d04b92d4e",
+        "ungrounded:v2:4e71c15fc617e842a7c655b31d9f75e6"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$22.2 billion in revenue this quarter",
+        "$22.3 billion in revenue this quarter"
+      ],
+      "ids": [
+        "ungrounded:v2:2a9d0f4ad67e41d24002028ed4126371",
+        "ungrounded:v2:6c0d7da1c7232efc667a748f9e6e4e05"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.972
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$24 billion",
+        "$24.5 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:83202e66c2724f1a26528348fb0412e6",
+        "ungrounded:v2:6df33e52692b19c6274fa65c8df1a586"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$24 billion",
+        "$24.6 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:83202e66c2724f1a26528348fb0412e6",
+        "ungrounded:v2:ad4326c27d5c1f78086eed8691b7096c"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$24 billion",
+        "$24.7 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:83202e66c2724f1a26528348fb0412e6",
+        "ungrounded:v2:8fcc8411af8f50f23cb2421d67030fb8"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$24.5 billion",
+        "$24.6 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:6df33e52692b19c6274fa65c8df1a586",
+        "ungrounded:v2:ad4326c27d5c1f78086eed8691b7096c"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$24.5 billion",
+        "$24.7 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:6df33e52692b19c6274fa65c8df1a586",
+        "ungrounded:v2:8fcc8411af8f50f23cb2421d67030fb8"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$24.6 billion",
+        "$24.7 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:ad4326c27d5c1f78086eed8691b7096c",
+        "ungrounded:v2:8fcc8411af8f50f23cb2421d67030fb8"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$25 billion",
+        "$25.3 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:c32860412f82a01b58564277b35ceabe",
+        "ungrounded:v2:f4d0d3d9fb1b294e1519770298a05c5d"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$25 billion",
+        "$25.5 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:c32860412f82a01b58564277b35ceabe",
+        "ungrounded:v2:9705bb02c53c53e065569e82a5b58c75"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$25 billion",
+        "$25.7 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:c32860412f82a01b58564277b35ceabe",
+        "ungrounded:v2:86d6091b788e1f964ce0e6688f589c0f"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$25.3 billion",
+        "$25.5 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:f4d0d3d9fb1b294e1519770298a05c5d",
+        "ungrounded:v2:9705bb02c53c53e065569e82a5b58c75"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$25.3 billion",
+        "$25.7 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:f4d0d3d9fb1b294e1519770298a05c5d",
+        "ungrounded:v2:86d6091b788e1f964ce0e6688f589c0f"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$25.5 billion",
+        "$25.7 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:9705bb02c53c53e065569e82a5b58c75",
+        "ungrounded:v2:86d6091b788e1f964ce0e6688f589c0f"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$26.7 billion",
+        "$26.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:5f1a4801aa73a1b00fffe63f9e87c957",
+        "ungrounded:v2:da883dd81ca03a4ef51519f6eb31edd9"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$27.3 billion",
+        "$27.5 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:f616e087f27b96af2e9b5c9d5fb8fc65",
+        "ungrounded:v2:054a9738261a17b262642439bfca20ec"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$28.5 billion",
+        "$28.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:e059e2f8ded9ad76b0333dba6c6b7d22",
+        "ungrounded:v2:e5d3872f477413c79083f41df93b68ee"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$28.5 billion",
+        "$28.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:e059e2f8ded9ad76b0333dba6c6b7d22",
+        "ungrounded:v2:fa87d576fd12cc9d924af3e8978e557f"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$28.8 billion",
+        "$28.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:e5d3872f477413c79083f41df93b68ee",
+        "ungrounded:v2:fa87d576fd12cc9d924af3e8978e557f"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$31.1 billion",
+        "$31.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:be232a7dab948bb1fb2ed99977df20d9",
+        "ungrounded:v2:2d428e890ece4068191cb9d15f7d1f90"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$34.1 billion",
+        "$34.2 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:c788138ddbcaa0ab71318f0fa68d081e",
+        "ungrounded:v2:6051b394d76a19b29cc3227e3b68b2bb"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$34.1 billion",
+        "$34.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:c788138ddbcaa0ab71318f0fa68d081e",
+        "ungrounded:v2:896215b99e315c2d0d636f543a9d8e42"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$34.2 billion",
+        "$34.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:6051b394d76a19b29cc3227e3b68b2bb",
+        "ungrounded:v2:896215b99e315c2d0d636f543a9d8e42"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$35.1 billion",
+        "$35.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:9fcbe3a8bce7e8eb2170fbd3cccf37f7",
+        "ungrounded:v2:a0989f6735c1c826161b007644d399e6"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$43 billion",
+        "$43.1 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:28845980d4d50098f9546b45a37dfebe",
+        "ungrounded:v2:49b74dba5be93668bb4f5bfbcdc10f5c"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$51.7 billion",
+        "$51.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:57308756b236462d718cb61bd2945349",
+        "ungrounded:v2:6a6063904cc0e5d1cc7649d27b79a0b2"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$8.2 to $8.3 billion",
+        "$8.2 to $8.4 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:48006ab283324deb60342e340192bdcc",
+        "ungrounded:v2:f227f4490d2586f6aa3d21f0fb27f452"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.944
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$8.6 and $8.8 billion",
+        "$8.6 and $8.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:6eb83abe2db42502e6c1de0bbbf402c9",
+        "ungrounded:v2:76259121489cbc74b55d5f4468f6f0ca"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.947
+    },
+    {
+      "type": "Product",
+      "names": [
+        "AI platform",
+        "AI platforms"
+      ],
+      "ids": [
+        "ungrounded:v2:8967de5c595768e8034e78587a790ade",
+        "ungrounded:v2:ebb862dcd57051dfe6c33443e37b8e6a"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.957
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Call of Duty: Modern Warfare III",
+        "Call of Duty’s Modern Warfare III"
+      ],
+      "ids": [
+        "ungrounded:v2:33a254a552c8016daecd1beb35f8c00d",
+        "ungrounded:v2:6ae949744f9dbf938c381a2e4eea5964"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.969
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Capital expenditures including finance leases were $21.4 billion",
+        "Capital expenditures including finance leases were $4.1 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:4682aa813a3c095b8b8a83d429a7eccf",
+        "ungrounded:v2:d2f07333f690b2f0504626ec3a2ea942"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.96
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Capital expenditures including finance leases were $21.4 billion",
+        "Capital expenditures including finance leases were $5.5 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:4682aa813a3c095b8b8a83d429a7eccf",
+        "ungrounded:v2:1d91f17e856389f6af72fc20959f3383"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.96
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Capital expenditures including finance leases were $21.4 billion",
+        "capital expenditures including finance leases were $5.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:4682aa813a3c095b8b8a83d429a7eccf",
+        "ungrounded:v2:0f6bae5fa0a4f9cfa12955f241e4d89b"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.96
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Capital expenditures including finance leases were $4.1 billion",
+        "Capital expenditures including finance leases were $5.5 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:d2f07333f690b2f0504626ec3a2ea942",
+        "ungrounded:v2:1d91f17e856389f6af72fc20959f3383"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.968
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Capital expenditures including finance leases were $4.1 billion",
+        "capital expenditures including finance leases were $5.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:d2f07333f690b2f0504626ec3a2ea942",
+        "ungrounded:v2:0f6bae5fa0a4f9cfa12955f241e4d89b"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.968
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Capital expenditures including finance leases were $5.5 billion",
+        "capital expenditures including finance leases were $5.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:1d91f17e856389f6af72fc20959f3383",
+        "ungrounded:v2:0f6bae5fa0a4f9cfa12955f241e4d89b"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.984
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Cash flow from operations was $46.7 billion",
+        "cash flow from operations was $19.3 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:d6ed6ba53cf186962aee0387b29f4de7",
+        "ungrounded:v2:148ded3f3d3d8df417cd9209a10c5ed7"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.929
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Copilot app",
+        "Copilot apps"
+      ],
+      "ids": [
+        "ungrounded:v2:c6c43b76314218bce4eb1f0a18dacd14",
+        "ungrounded:v2:6b1d0af4f65468f3d8922603a7bf592b"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.957
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Dynamics 365 revenue increased 13%",
+        "Dynamics 365 revenue increased 22%"
+      ],
+      "ids": [
+        "ungrounded:v2:827adc07907d4d6285fc505d0b28358a",
+        "ungrounded:v2:51bf1b8d2dd7a6236043e83574092854"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.939
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Earnings per share was $4.27",
+        "Earnings per share was $4.74"
+      ],
+      "ids": [
+        "ungrounded:v2:9153cda2b4319f7e6ddd566477a4df70",
+        "ungrounded:v2:d70e66531b12661b092ec174e7e8a26f"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.963
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Earnings per share was $4.27",
+        "earnings per share was 1.82"
+      ],
+      "ids": [
+        "ungrounded:v2:9153cda2b4319f7e6ddd566477a4df70",
+        "ungrounded:v2:eab16dfff4a5cec4b3f6139b3d39b45a"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.926
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Enterprise Mobility Services",
+        "Enterprise Mobility service"
+      ],
+      "ids": [
+        "ungrounded:v2:7e222f163fa91ae7bbc9cebba0f6ac7f",
+        "ungrounded:v2:a1a60e9945bdccd7dc3ce93bc2d420d7"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.982
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "FY23 Q1 effective tax rate",
+        "FY23 effective tax rate"
+      ],
+      "ids": [
+        "ungrounded:v2:1bf84a4b811fa7b1b65175c4e8cca001",
+        "ungrounded:v2:deb2dcc631a56028a8e8b4319b7a3593"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.939
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "FY23 effective tax rate",
+        "FY25 effective tax rate"
+      ],
+      "ids": [
+        "ungrounded:v2:deb2dcc631a56028a8e8b4319b7a3593",
+        "ungrounded:v2:ecbdc80de7b8275169caa07389a43072"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.957
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "FY25 capital expenditures",
+        "FY27 capital expenditures"
+      ],
+      "ids": [
+        "ungrounded:v2:5582100f7e1bde08babc51e8a27dda4f",
+        "ungrounded:v2:1a742062b9c78388219ba05bdef31616"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.96
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "M365 Commercial cloud revenue increased 16%",
+        "M365 commercial cloud revenue increased 19%"
+      ],
+      "ids": [
+        "ungrounded:v2:15df7d83f98b8832ce3617da5a6a0538",
+        "ungrounded:v2:389222048eb486bcc3649d7f663f8215"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.976
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "M365 consumer cloud revenue increased 24%",
+        "M365 consumer cloud revenue increased 33%"
+      ],
+      "ids": [
+        "ungrounded:v2:cae28be65040ebad01dd78eec48104a2",
+        "ungrounded:v2:f3cb830a70aab41be56a08218f50d87b"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.95
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Microsoft Band",
+        "Microsoft Band 2"
+      ],
+      "ids": [
+        "ungrounded:v2:dc23331d19457771b128b892837733a1",
+        "ungrounded:v2:3ef5c7b667b82e56cf3bd385a6f95651"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.933
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Microsoft Cloud gross margin percentage should be roughly 64%",
+        "Microsoft Cloud gross margin percentage should be roughly 67%"
+      ],
+      "ids": [
+        "ungrounded:v2:30761dac2d547c5e5cbb9bac823e7298",
+        "ungrounded:v2:86beab62c42e379894a23ac801bae15d"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.983
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Office 365 commercial revenue increased 45 percent",
+        "Office Commercial revenue increased 7 percent"
+      ],
+      "ids": [
+        "ungrounded:v2:9e7275d3ed4d00755d5feafe5a7e78f1",
+        "ungrounded:v2:9729f43c74db3c0ab0d846d819e8de82"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.926
+    },
+    {
+      "type": "Product",
+      "names": [
+        "OpenAI API",
+        "OpenAI API’s"
+      ],
+      "ids": [
+        "ungrounded:v2:680bffec35beb21f180b845da97fdff4",
+        "ungrounded:v2:bc3770bf39ebfd583265142d0cba2103"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Operating expense",
+        "operating expenses"
+      ],
+      "ids": [
+        "ungrounded:v2:3260f11a99deddcedb40ff3c734c65f7",
+        "ungrounded:v2:1be0ee2dc71aa278437adeaad42ee748"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.971
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Power Virtual Agent",
+        "Power Virtual Agents"
+      ],
+      "ids": [
+        "ungrounded:v2:8187da30c54d5388f615adf54c726bd3",
+        "ungrounded:v2:4ffe42529bd98fa6ce36f2e497e10e74"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.974
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Promote IQ",
+        "PromoteIQ"
+      ],
+      "ids": [
+        "ungrounded:v2:c66ee72845f2a1af8cf811ed52ca33e6",
+        "ungrounded:v2:fdeae6f5e736594b9d8aa7e207b148d7"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.947
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue was $13.2 billion",
+        "Revenue was $23.2 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:5ec40570ebe40b5e284c553a2735ba54",
+        "ungrounded:v2:117b423f8199ab22a53ce56adc224c0b"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.958
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue was $13.2 billion",
+        "Revenue was $34.7 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:5ec40570ebe40b5e284c553a2735ba54",
+        "ungrounded:v2:07a2b7c96c70565cf76b0c8714b89c0c"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue was $13.2 billion",
+        "revenue was $37.2 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:5ec40570ebe40b5e284c553a2735ba54",
+        "ungrounded:v2:9b42e93a6afee19ec89854911af7b221"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.958
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue was $13.2 billion",
+        "revenue was $38 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:5ec40570ebe40b5e284c553a2735ba54",
+        "ungrounded:v2:4ba60b53f7875be41a822b137639c112"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.913
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue was $23.2 billion",
+        "Revenue was $34.7 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:117b423f8199ab22a53ce56adc224c0b",
+        "ungrounded:v2:07a2b7c96c70565cf76b0c8714b89c0c"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue was $23.2 billion",
+        "Revenue was $82.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:117b423f8199ab22a53ce56adc224c0b",
+        "ungrounded:v2:a617160bb44afb8d3f8bdca80b0e8d17"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue was $23.2 billion",
+        "revenue was $30.1 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:117b423f8199ab22a53ce56adc224c0b",
+        "ungrounded:v2:ecd8777ee80d1834948af77f433479d2"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue was $23.2 billion",
+        "revenue was $37.2 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:117b423f8199ab22a53ce56adc224c0b",
+        "ungrounded:v2:9b42e93a6afee19ec89854911af7b221"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.958
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue was $23.2 billion",
+        "revenue was $38 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:117b423f8199ab22a53ce56adc224c0b",
+        "ungrounded:v2:4ba60b53f7875be41a822b137639c112"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.913
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue was $34.7 billion",
+        "revenue was $30.1 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:07a2b7c96c70565cf76b0c8714b89c0c",
+        "ungrounded:v2:ecd8777ee80d1834948af77f433479d2"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue was $34.7 billion",
+        "revenue was $37.2 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:07a2b7c96c70565cf76b0c8714b89c0c",
+        "ungrounded:v2:9b42e93a6afee19ec89854911af7b221"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue was $34.7 billion",
+        "revenue was $38 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:07a2b7c96c70565cf76b0c8714b89c0c",
+        "ungrounded:v2:4ba60b53f7875be41a822b137639c112"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.913
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue was $8.8 billion",
+        "Revenue was $82.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:785fe0367d49b31e35ee55fc4a0642c6",
+        "ungrounded:v2:a617160bb44afb8d3f8bdca80b0e8d17"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.936
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue was $8.8 billion",
+        "revenue was $38 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:785fe0367d49b31e35ee55fc4a0642c6",
+        "ungrounded:v2:4ba60b53f7875be41a822b137639c112"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.933
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Revenue was $82.9 billion",
+        "revenue was $38 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:a617160bb44afb8d3f8bdca80b0e8d17",
+        "ungrounded:v2:4ba60b53f7875be41a822b137639c112"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.913
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Search advertising revenue ex-TAC increased 10%",
+        "Search advertising revenue ex-TAC increased 12%"
+      ],
+      "ids": [
+        "ungrounded:v2:d24758a82899d70231dfb38467c6e17e",
+        "ungrounded:v2:0e2ee6a778c82a7178a7f1498cbf464a"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.978
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Speech Service",
+        "speech services"
+      ],
+      "ids": [
+        "ungrounded:v2:44f0bf0b3fffa5f9170203a649b0695d",
+        "ungrounded:v2:e8cb732fc8f89e6a8d3e631973e37045"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.966
+    },
+    {
+      "type": "Organization",
+      "names": [
+        "Telefonica",
+        "Telefónica"
+      ],
+      "ids": [
+        "ungrounded:v2:83958f38bcb40b3f472b45b56f01fa12",
+        "ungrounded:v2:fede9fccd13e88d29061067ec94b501e"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.9
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Window Store",
+        "Windows Store"
+      ],
+      "ids": [
+        "ungrounded:v2:027853f9121013a5f316fd0845f40738",
+        "ungrounded:v2:71173770e572dd9857523739a5df148a"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.96
+    },
+    {
+      "type": "Product",
+      "names": [
+        "Windows 10 Creators Update",
+        "Windows 10 Fall Creators Update"
+      ],
+      "ids": [
+        "ungrounded:v2:064705ae9fe2cd5450c58d3b04f28473",
+        "ungrounded:v2:a5db8a211e2ce9140331d8436d1857b3"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.912
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "Windows OEM and Devices revenue decreased 2%",
+        "Windows OEM and Devices revenue decreased 7%"
+      ],
+      "ids": [
+        "ungrounded:v2:5c23af92d7fac5a0671efd6b59491e04",
+        "ungrounded:v2:d9ad9056feb339dfcb541a5625f21758"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.977
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "XBOX content and services revenue decreased 10%",
+        "Xbox content and services revenue decreased 5%"
+      ],
+      "ids": [
+        "ungrounded:v2:1d343f6d0682b8d82f355bd48a60cec6",
+        "ungrounded:v2:d4ec108d95ec83a637e9df5910c341c5"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.967
+    },
+    {
+      "type": "Organization",
+      "names": [
+        "Xander",
+        "Xandr"
+      ],
+      "ids": [
+        "ungrounded:v2:464468645d5b2a60b5e6ee78dae8a8b6",
+        "ungrounded:v2:0e7b69156532e737a3d257ed1fa95b5d"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "Product",
+      "names": [
+        "cloud & AI infrastructure",
+        "cloud infrastructure"
+      ],
+      "ids": [
+        "ungrounded:v2:e6e681ea81ca039968876c6c77016d8a",
+        "ungrounded:v2:019fb1b935e49890601cfc84e7137eb6"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.93
+    },
+    {
+      "type": "CapacityAction",
+      "names": [
+        "efficiency gains in the CPU fleet",
+        "efficiency gains in the GPU fleet"
+      ],
+      "ids": [
+        "ungrounded:v2:cb7be04ddbaad222d4b918dc5716f0aa",
+        "ungrounded:v2:e142e8a1aa703d47dde995a66a9ccf07"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.97
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "free cash flow was $14.4 billion",
+        "free cash flow was $15.8 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:92909fe0e9f2ddbd6f9e529d3b4429a9",
+        "ungrounded:v2:78a9aaeeec9ef9012a00afa82b3531c1"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.935
+    },
+    {
+      "type": "Product",
+      "names": [
+        "hybrid and cloud offerings",
+        "hybrid cloud offerings"
+      ],
+      "ids": [
+        "ungrounded:v2:0b08105ab5f598584389dd5922cbd5e4",
+        "ungrounded:v2:0b228f3b2cd2fe8bd2d2c9b3ee847699"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "operating income of $6.8 billion",
+        "operating income of $7.9 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:da2a21e8c747b2cac054794a6fc9603c",
+        "ungrounded:v2:642d6972f55992c7358cd535ce6dc6f5"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.935
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "revenue between $13.6 and $14 billion",
+        "revenue between $13.80 and $14.05 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:32d7c21046e4af199eb203d3b12f516e",
+        "ungrounded:v2:7d0d40e2b049e60aa6961a2125576c60"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.919
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "revenue between $13.6 and $14 billion",
+        "revenue between $16.2 and $16.45 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:32d7c21046e4af199eb203d3b12f516e",
+        "ungrounded:v2:8c70744ad5bf057ba5060edf12010d5d"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.904
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "revenue was $30.1 billion",
+        "revenue was $37.2 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:ecd8777ee80d1834948af77f433479d2",
+        "ungrounded:v2:9b42e93a6afee19ec89854911af7b221"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "revenue was $30.1 billion",
+        "revenue was $38 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:ecd8777ee80d1834948af77f433479d2",
+        "ungrounded:v2:4ba60b53f7875be41a822b137639c112"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.913
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "revenue was $30.1 billion",
+        "revenue was $70.1 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:ecd8777ee80d1834948af77f433479d2",
+        "ungrounded:v2:70245d4434a9e395600fd60165673bf1"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.958
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "revenue was $37.2 billion",
+        "revenue was $38 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:9b42e93a6afee19ec89854911af7b221",
+        "ungrounded:v2:4ba60b53f7875be41a822b137639c112"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.913
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "revenue was $37.2 billion",
+        "revenue was $70.1 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:9b42e93a6afee19ec89854911af7b221",
+        "ungrounded:v2:70245d4434a9e395600fd60165673bf1"
+      ],
+      "degrees": [
+        1,
+        1
+      ],
+      "similarity": 0.917
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$38.9 billion",
+        "$38 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:410a2ce1c7c04eb57ea520df92482ce0",
+        "ungrounded:v2:b1e6aaef5a19b9468ec176a7331e6e80"
+      ],
+      "degrees": [
+        1,
+        0
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "MetricObservation",
+      "names": [
+        "$52.9 billion",
+        "$52 billion"
+      ],
+      "ids": [
+        "ungrounded:v2:caa87bd42385901739757fe2c3dfa2c0",
+        "ungrounded:v2:391e1021418b6f0ef4689cd0103ee529"
+      ],
+      "degrees": [
+        1,
+        0
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY15Q3",
+        "Microsoft FY15Q2"
+      ],
+      "ids": [
+        "ungrounded:v2:d09dc04b5852e62eb73c313f6f7c19d5",
+        "ungrounded:v2:106b8f9caff2ab7c09f0824a875154a5"
+      ],
+      "degrees": [
+        1,
+        0
+      ],
+      "similarity": 0.938
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY15Q3",
+        "Microsoft FY16Q3"
+      ],
+      "ids": [
+        "ungrounded:v2:d09dc04b5852e62eb73c313f6f7c19d5",
+        "ungrounded:v2:8d28c679d6a3a8cb1921ee2d8b3a04af"
+      ],
+      "degrees": [
+        1,
+        0
+      ],
+      "similarity": 0.938
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY15Q3",
+        "Microsoft FY18Q3"
+      ],
+      "ids": [
+        "ungrounded:v2:d09dc04b5852e62eb73c313f6f7c19d5",
+        "ungrounded:v2:05b948cc39ee4f325b618d28bce9d6ef"
+      ],
+      "degrees": [
+        1,
+        0
+      ],
+      "similarity": 0.938
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY15Q3",
+        "Microsoft FY21Q3"
+      ],
+      "ids": [
+        "ungrounded:v2:d09dc04b5852e62eb73c313f6f7c19d5",
+        "ungrounded:v2:9e150c45f28fd48cd30e59f8e27fa39c"
+      ],
+      "degrees": [
+        1,
+        0
+      ],
+      "similarity": 0.938
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY18 Q1",
+        "Microsoft FY18 Q2"
+      ],
+      "ids": [
+        "ungrounded:v2:1ea7e8cc317286b1c7720e5e8b0c4aba",
+        "ungrounded:v2:600d0eed3d8401cb6f7d850d807c4973"
+      ],
+      "degrees": [
+        1,
+        0
+      ],
+      "similarity": 0.941
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY18 Q1",
+        "Microsoft FY18Q3"
+      ],
+      "ids": [
+        "ungrounded:v2:1ea7e8cc317286b1c7720e5e8b0c4aba",
+        "ungrounded:v2:05b948cc39ee4f325b618d28bce9d6ef"
+      ],
+      "degrees": [
+        1,
+        0
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY18 Q1",
+        "Microsoft FY19Q1"
+      ],
+      "ids": [
+        "ungrounded:v2:1ea7e8cc317286b1c7720e5e8b0c4aba",
+        "ungrounded:v2:02f257e0696ce4a30291cc314068539c"
+      ],
+      "degrees": [
+        1,
+        0
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY15Q2",
+        "Microsoft FY16Q2"
+      ],
+      "ids": [
+        "ungrounded:v2:106b8f9caff2ab7c09f0824a875154a5",
+        "ungrounded:v2:e48dcfda61030c0e98363c3fc3ce9beb"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.938
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY15Q2",
+        "Microsoft FY18 Q2"
+      ],
+      "ids": [
+        "ungrounded:v2:106b8f9caff2ab7c09f0824a875154a5",
+        "ungrounded:v2:600d0eed3d8401cb6f7d850d807c4973"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY15Q2",
+        "Microsoft FY19 Q2"
+      ],
+      "ids": [
+        "ungrounded:v2:106b8f9caff2ab7c09f0824a875154a5",
+        "ungrounded:v2:4b33314f248a0ce01fab1d82728e48d4"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY15Q2",
+        "Microsoft FY25 Q2"
+      ],
+      "ids": [
+        "ungrounded:v2:106b8f9caff2ab7c09f0824a875154a5",
+        "ungrounded:v2:9166716a7d88bba1d339fabbdf96a098"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY16Q2",
+        "Microsoft FY16Q3"
+      ],
+      "ids": [
+        "ungrounded:v2:e48dcfda61030c0e98363c3fc3ce9beb",
+        "ungrounded:v2:8d28c679d6a3a8cb1921ee2d8b3a04af"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.938
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY16Q2",
+        "Microsoft FY18 Q2"
+      ],
+      "ids": [
+        "ungrounded:v2:e48dcfda61030c0e98363c3fc3ce9beb",
+        "ungrounded:v2:600d0eed3d8401cb6f7d850d807c4973"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY16Q2",
+        "Microsoft FY19 Q2"
+      ],
+      "ids": [
+        "ungrounded:v2:e48dcfda61030c0e98363c3fc3ce9beb",
+        "ungrounded:v2:4b33314f248a0ce01fab1d82728e48d4"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY16Q3",
+        "Microsoft FY18Q3"
+      ],
+      "ids": [
+        "ungrounded:v2:8d28c679d6a3a8cb1921ee2d8b3a04af",
+        "ungrounded:v2:05b948cc39ee4f325b618d28bce9d6ef"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.938
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY16Q3",
+        "Microsoft FY21Q3"
+      ],
+      "ids": [
+        "ungrounded:v2:8d28c679d6a3a8cb1921ee2d8b3a04af",
+        "ungrounded:v2:9e150c45f28fd48cd30e59f8e27fa39c"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.938
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY18 Q2",
+        "Microsoft FY18Q3"
+      ],
+      "ids": [
+        "ungrounded:v2:600d0eed3d8401cb6f7d850d807c4973",
+        "ungrounded:v2:05b948cc39ee4f325b618d28bce9d6ef"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY18 Q2",
+        "Microsoft FY19 Q2"
+      ],
+      "ids": [
+        "ungrounded:v2:600d0eed3d8401cb6f7d850d807c4973",
+        "ungrounded:v2:4b33314f248a0ce01fab1d82728e48d4"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.941
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY18Q3",
+        "Microsoft FY21Q3"
+      ],
+      "ids": [
+        "ungrounded:v2:05b948cc39ee4f325b618d28bce9d6ef",
+        "ungrounded:v2:9e150c45f28fd48cd30e59f8e27fa39c"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.938
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY19 Q2",
+        "Microsoft FY19Q1"
+      ],
+      "ids": [
+        "ungrounded:v2:4b33314f248a0ce01fab1d82728e48d4",
+        "ungrounded:v2:02f257e0696ce4a30291cc314068539c"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY21Q3",
+        "Microsoft FY22 Q3"
+      ],
+      "ids": [
+        "ungrounded:v2:9e150c45f28fd48cd30e59f8e27fa39c",
+        "ungrounded:v2:37b4ce77fa4670eb656fd82d0db533fc"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY21Q3",
+        "Microsoft FY22Q3"
+      ],
+      "ids": [
+        "ungrounded:v2:9e150c45f28fd48cd30e59f8e27fa39c",
+        "ungrounded:v2:4212d033cb3c7611f2c18f571ec35fd1"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.938
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY22 Q1",
+        "Microsoft FY22 Q3"
+      ],
+      "ids": [
+        "ungrounded:v2:4e247769af692f987d4f22cd460848ee",
+        "ungrounded:v2:37b4ce77fa4670eb656fd82d0db533fc"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.941
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY22 Q1",
+        "Microsoft FY22Q2"
+      ],
+      "ids": [
+        "ungrounded:v2:4e247769af692f987d4f22cd460848ee",
+        "ungrounded:v2:caecd9d42736aa5d30751e15035047d9"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY22 Q1",
+        "Microsoft FY22Q3"
+      ],
+      "ids": [
+        "ungrounded:v2:4e247769af692f987d4f22cd460848ee",
+        "ungrounded:v2:4212d033cb3c7611f2c18f571ec35fd1"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY22 Q1",
+        "Microsoft FY23 Q1"
+      ],
+      "ids": [
+        "ungrounded:v2:4e247769af692f987d4f22cd460848ee",
+        "ungrounded:v2:6cee99deb51433823392ac233463ca5d"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.941
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY22 Q3",
+        "Microsoft FY22Q2"
+      ],
+      "ids": [
+        "ungrounded:v2:37b4ce77fa4670eb656fd82d0db533fc",
+        "ungrounded:v2:caecd9d42736aa5d30751e15035047d9"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY22 Q3",
+        "Microsoft FY22Q3"
+      ],
+      "ids": [
+        "ungrounded:v2:37b4ce77fa4670eb656fd82d0db533fc",
+        "ungrounded:v2:4212d033cb3c7611f2c18f571ec35fd1"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.97
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY22Q2",
+        "Microsoft FY22Q3"
+      ],
+      "ids": [
+        "ungrounded:v2:caecd9d42736aa5d30751e15035047d9",
+        "ungrounded:v2:4212d033cb3c7611f2c18f571ec35fd1"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.938
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY22Q2",
+        "Microsoft FY25 Q2"
+      ],
+      "ids": [
+        "ungrounded:v2:caecd9d42736aa5d30751e15035047d9",
+        "ungrounded:v2:9166716a7d88bba1d339fabbdf96a098"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.909
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY24Q4",
+        "Microsoft FY25Q4"
+      ],
+      "ids": [
+        "ungrounded:v2:9db7ed67a24ce0331386b6a4c2bc952e",
+        "ungrounded:v2:033f68fae7ef11a61bbc09795b08ce8a"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.938
+    },
+    {
+      "type": "ReportingPeriod",
+      "names": [
+        "Microsoft FY25 Q2",
+        "Microsoft FY25Q4"
+      ],
+      "ids": [
+        "ungrounded:v2:9166716a7d88bba1d339fabbdf96a098",
+        "ungrounded:v2:033f68fae7ef11a61bbc09795b08ce8a"
+      ],
+      "degrees": [
+        0,
+        0
+      ],
+      "similarity": 0.909
+    }
+  ],
+  "sampleTriple": {
+    "id": "eea8dbaa256d_aHR0cHM6Ly9zdGZpcWdyYXBoMDVlM2ZhLmJsb2IuY29yZS53aW5kb3dzLm5ldC9lYXJuaW5ncy1jYWxscy9GWTE0UTQudHh00_pages_0_raw_triples_0",
+    "subject": "Satya Nadella",
+    "subject_type": "Person",
+    "subject_id": "ungrounded:v2:95c888ab8d730ffb432543aa6971bb0f",
+    "predicate": "prop:jobTitle",
+    "object": "chief executive officer",
+    "object_type": "xsd:string",
+    "object_id": "ungrounded:v2:2a1c096c2b0e4cbaf926b60436bd96ac",
+    "object_string": "chief executive officer",
+    "chunk_id": "eea8dbaa256d_aHR0cHM6Ly9zdGZpcWdyYXBoMDVlM2ZhLmJsb2IuY29yZS53aW5kb3dzLm5ldC9lYXJuaW5ncy1jYWxscy9GWTE0UTQudHh00_pages_0",
+    "subject_id_display_name": "Satya Nadella",
+    "object_id_display_name": "chief executive officer"
+  }
+}

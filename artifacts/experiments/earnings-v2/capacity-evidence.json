@@ -1,0 +1,5536 @@
+{
+  "createdAt": "2026-12-18T15:38:03.818397+00:00",
+  "reference": "ai-capacity-evidence-v1",
+  "referenceSha256": "43829e07c61c8860190f1bb88d27b39e990e0dab3e06c2d5b25680a8b37bbece",
+  "question": "Starting with Microsoft's July 2024 and January 2025 earnings calls, how did Microsoft respond when AI demand outgrew its infrastructure, and how did the expected timing of relief and the allocation of capacity evolve in later calls?",
+  "setup": {
+    "identical": true,
+    "chunks": 1545,
+    "transcripts": 49,
+    "topicIndex": "topicgraph-earnings-bcd7e25f3f90",
+    "defaultTopicKind": "none",
+    "ontology": "earnings-v2",
+    "ontologySha256": "366911fdccc74bea0db7560b028217f449f43b5de1db3f35e8e63fa2a1df0d89",
+    "chunkIndex": "ks-earnings-v2-index",
+    "graphIndex": "ks-earnings-v2-graph-index",
+    "knowledgeBases": [
+      "kb-earnings-v2-plain",
+      "kb-earnings-v2-graph"
+    ],
+    "apiVersion": "2026-11-01-preview",
+    "model": "gpt-5.6-luna"
+  },
+  "trialsPerArm": 3,
+  "meanEvidenceRecall": {
+    "kb_plain": 0.5833333333333334,
+    "kb_graph": 0.7083333333333334,
+    "kb_graph_topics": 0.75
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "arm": "kb_plain",
+      "found": 10,
+      "total": 24,
+      "recall": 0.4166666666666667,
+      "citations": {
+        "F01": {
+          "source": "FY24Q4#11",
+          "quote": "AI services where demand remained higher than our available capacity",
+          "method": "reference span"
+        },
+        "F02": {
+          "source": "FY24Q4#16",
+          "quote": "In Azure, we expect Q1 revenue growth to be 28% to 29% in constant currency",
+          "method": "reference span"
+        },
+        "F03": {
+          "source": "FY24Q4#26",
+          "quote": "capacity constraints, particularly on AI and Azure, remained in Q4 and will remain in H1",
+          "method": "reference span"
+        },
+        "F04": {
+          "source": "FY24Q4#16",
+          "quote": "in H2, we expect Azure growth to accelerate as our capital investments create an increase in available AI capacity",
+          "method": "reference span"
+        },
+        "F06": {
+          "source": "FY24Q4#26",
+          "quote": "have signed up with third parties to help us as we are behind with some leases on AI capacity",
+          "method": "reference span"
+        },
+        "F09": {
+          "source": "FY25Q2#2",
+          "quote": "We have more than doubled our overall data center capacity in the last three years",
+          "method": "reference span"
+        },
+        "F10": {
+          "source": "FY25Q2#19",
+          "quote": "We have been short power and space",
+          "method": "reference span"
+        },
+        "F15": {
+          "source": "FY25Q3#14",
+          "quote": "In our AI services, while we continue to bring datacenter capacity online as planned, demand is growing a bit faster",
+          "method": "reference span"
+        },
+        "F16": {
+          "source": "FY25Q3#14",
+          "quote": "we now expect to have some AI capacity constraints beyond June",
+          "method": "reference span"
+        },
+        "F13": {
+          "source": "FY25Q2#19",
+          "quote": "Again, in Q3, we are working from a pretty constrained capacity place",
+          "method": "judged"
+        }
+      },
+      "missing": [
+        "F05",
+        "F07",
+        "F08",
+        "F11",
+        "F12",
+        "F14",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22",
+        "F23",
+        "F24"
+      ],
+      "sources": [
+        {
+          "key": "FY26Q4#1",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#1",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#15",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#2",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#2",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#15",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#16",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#15",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#14",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#1",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#10",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#19",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#15",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#9",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#13",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#1",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#11",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#12",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#2",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#11",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#1",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#14",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#12",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#9",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#9",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#11",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#16",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#13",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#8",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#9",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#31",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#17",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#15",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#12",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#10",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#16",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#1",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#14",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#30",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY20Q2#3",
+          "transcript": "FY20Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY19Q2#11",
+          "transcript": "FY19Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#15",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#26",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY22Q2#1",
+          "transcript": "FY22Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#1",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#23",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q1#2",
+          "transcript": "FY23Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#13",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#16",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#14",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#16",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#20",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY20Q2#2",
+          "transcript": "FY20Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q4#9",
+          "transcript": "FY23Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#17",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#19",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#0",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY16Q3#12",
+          "transcript": "FY16Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#24",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#0",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#18",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#7",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#30",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY17Q4#1",
+          "transcript": "FY17Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#0",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY18Q2#1",
+          "transcript": "FY18Q2",
+          "via": "search"
+        }
+      ],
+      "activityCounts": {
+        "modelQueryPlanning": 1,
+        "searchIndex": 3,
+        "agenticReasoning": 1
+      },
+      "passageQueries": [
+        "Microsoft July 2024 earnings call AI demand outgrew infrastructure response expected timing relief capacity allocation",
+        "Microsoft January 2025 earnings call AI demand infrastructure response capacity allocation relief timing",
+        "Microsoft earnings calls AI capacity constraints 2024 2025 infrastructure demand allocation"
+      ],
+      "graphQueries": [],
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Starting with Microsoft's July 2024 and January 2025 earnings calls, how did Microsoft respond when AI demand outgrew its infrastructure, and how did the expected timing of relief and the allocation of capacity evolve in later calls?"
+              }
+            ]
+          }
+        ],
+        "includeActivity": true,
+        "maxOutputSize": 60000,
+        "maxRuntimeInSeconds": 180,
+        "knowledgeSourceParams": [
+          {
+            "knowledgeSourceName": "ks-earnings-v2-plain",
+            "kind": "searchIndex",
+            "includeReferences": true,
+            "includeReferenceSourceData": true
+          }
+        ]
+      },
+      "groundingTokensEstimate": 25629,
+      "reportedKbTokens": 56488
+    },
+    {
+      "trial": 1,
+      "arm": "kb_graph",
+      "found": 18,
+      "total": 24,
+      "recall": 0.75,
+      "citations": {
+        "F02": {
+          "source": "FY24Q4#16",
+          "quote": "In Azure, we expect Q1 revenue growth to be 28% to 29% in constant currency",
+          "method": "reference span"
+        },
+        "F03": {
+          "source": "FY24Q4#26",
+          "quote": "capacity constraints, particularly on AI and Azure, remained in Q4 and will remain in H1",
+          "method": "reference span"
+        },
+        "F04": {
+          "source": "FY24Q4#16",
+          "quote": "in H2, we expect Azure growth to accelerate as our capital investments create an increase in available AI capacity",
+          "method": "reference span"
+        },
+        "F06": {
+          "source": "FY24Q4#26",
+          "quote": "have signed up with third parties to help us as we are behind with some leases on AI capacity",
+          "method": "reference span"
+        },
+        "F09": {
+          "source": "FY25Q2#2",
+          "quote": "We have more than doubled our overall data center capacity in the last three years",
+          "method": "reference span"
+        },
+        "F10": {
+          "source": "FY25Q2#19",
+          "quote": "We have been short power and space",
+          "method": "reference span"
+        },
+        "F12": {
+          "source": "FY25Q2#18",
+          "quote": "Our Azure AI results were better than we thought due to very good work by the operating teams pulling in some delivery dates, even by weeks",
+          "method": "reference span"
+        },
+        "F15": {
+          "source": "FY25Q3#14",
+          "quote": "In our AI services, while we continue to bring datacenter capacity online as planned, demand is growing a bit faster",
+          "method": "reference span"
+        },
+        "F16": {
+          "source": "FY25Q3#14",
+          "quote": "we now expect to have some AI capacity constraints beyond June",
+          "method": "reference span"
+        },
+        "F17": {
+          "source": "FY25Q4#2",
+          "quote": "We stood up more than two gigawatts of new capacity over the past 12 months alone",
+          "method": "reference span"
+        },
+        "F19": {
+          "source": "FY26Q1#2",
+          "quote": "We will increase our total AI capacity by over 80% this year",
+          "method": "reference span"
+        },
+        "F20": {
+          "source": "FY26Q1#15",
+          "quote": "we now expect to be capacity constrained through at least the end of our fiscal year",
+          "method": "reference span"
+        },
+        "F21": {
+          "source": "FY26Q1#15",
+          "quote": "we will continue to balance Azure revenue growth with the growing needs across our first-party apps and AI solutions",
+          "method": "reference span"
+        },
+        "F22": {
+          "source": "FY26Q1#15",
+          "quote": "the growing needs across our first-party apps and AI solutions",
+          "method": "reference span"
+        },
+        "F23": {
+          "source": "FY26Q1#15",
+          "quote": "first-party apps and AI solutions, our own R&D efforts",
+          "method": "reference span"
+        },
+        "F24": {
+          "source": "FY26Q1#15",
+          "quote": "our own R&D efforts, and the end of life server replacements",
+          "method": "reference span"
+        },
+        "F01": {
+          "source": "FY24Q4#26",
+          "quote": "with Azure demand once again greater than available capacity",
+          "method": "judged"
+        },
+        "F13": {
+          "source": "FY25Q2#19",
+          "quote": "in Q3, we are working from a pretty constrained capacity place",
+          "method": "judged"
+        }
+      },
+      "missing": [
+        "F05",
+        "F07",
+        "F08",
+        "F11",
+        "F14",
+        "F18"
+      ],
+      "sources": [
+        {
+          "key": "graph#0",
+          "transcript": null,
+          "via": "graph",
+          "gql": "MATCH (c:`CapacityConstraint`)-[r1:`constraintReportedIn`]->(start_period:`ReportingPeriod`), (c)-[r2:`addressedBy`]->(a:`CapacityAction`)-[r3:`actionInPeriod`]->(action_period:`ReportingPeriod`), (a)-[r4:`allocatesCapacityTo`]->(priority:`AllocationPriority`), (c)-[r5:`expectedReliefPeriod`]->(relief_period:`ReportingPeriod`) WHERE LOWER(start_period.name) IN ['fy24 q4', 'fy25 q2'] RETURN DISTINCT c.name AS constraint_name, c.bottleneckCause AS bottleneck_cause, c.reliefOutlook AS relief_outlook, start_period.name AS starting_earnings_period, a.name AS capacity_action, a.actionSummary AS action_summary, action_period.name AS action_period, priority.name AS allocation_priority, relief_period.name AS expected_relief_period",
+          "columns": [
+            "constraint_name",
+            "bottleneck_cause",
+            "relief_outlook",
+            "starting_earnings_period",
+            "capacity_action",
+            "action_summary",
+            "action_period",
+            "allocation_priority",
+            "expected_relief_period"
+          ],
+          "rows": [
+            {
+              "constraint_name": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "starting_earnings_period": "FY24 Q4",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "action_period": "H2",
+              "allocation_priority": "growing demand",
+              "expected_relief_period": "H2"
+            },
+            {
+              "constraint_name": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "starting_earnings_period": "FY24 Q4",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "action_period": "H2",
+              "allocation_priority": "growing demand",
+              "expected_relief_period": "FY26"
+            },
+            {
+              "constraint_name": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "starting_earnings_period": "FY24 Q4",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "action_period": "H2",
+              "allocation_priority": "AI",
+              "expected_relief_period": "H2"
+            },
+            {
+              "constraint_name": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "starting_earnings_period": "FY24 Q4",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "action_period": "H2",
+              "allocation_priority": "AI",
+              "expected_relief_period": "FY26"
+            }
+          ],
+          "text": "{\"columns\": [\"constraint_name\", \"bottleneck_cause\", \"relief_outlook\", \"starting_earnings_period\", \"capacity_action\", \"action_summary\", \"action_period\", \"allocation_priority\", \"expected_relief_period\"], \"rows\": [{\"constraint_name\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"starting_earnings_period\": \"FY24 Q4\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"action_period\": \"H2\", \"allocation_priority\": \"growing demand\", \"expected_relief_period\": \"H2\"}, {\"constraint_name\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"starting_earnings_period\": \"FY24 Q4\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"action_period\": \"H2\", \"allocation_priority\": \"growing demand\", \"expected_relief_period\": \"FY26\"}, {\"constraint_name\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"starting_earnings_period\": \"FY24 Q4\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"action_period\": \"H2\", \"allocation_priority\": \"AI\", \"expected_relief_period\": \"H2\"}, {\"constraint_name\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"starting_earnings_period\": \"FY24 Q4\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"action_period\": \"H2\", \"allocation_priority\": \"AI\", \"expected_relief_period\": \"FY26\"}]}"
+        },
+        {
+          "key": "FY26Q4#1",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#0",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#23",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#16",
+          "transcript": "FY25Q1",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY25Q2#2",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#0",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#2",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#16",
+          "transcript": "FY24Q4",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY25Q3#1",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#0",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#2",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#25",
+          "transcript": "FY24Q4",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY25Q2#19",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#0",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#24",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#17",
+          "transcript": "FY26Q3",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY24Q4#0",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY22Q2#0",
+          "transcript": "FY22Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#24",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#10",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q2#0",
+          "transcript": "FY23Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#11",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY21Q2#0",
+          "transcript": "FY21Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#19",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#1",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY21Q4#1",
+          "transcript": "FY21Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#3",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#9",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#0",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#19",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#2",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#0",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#26",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#15",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#14",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#3",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#1",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#0",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#9",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#1",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#30",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q4#26",
+          "transcript": "FY23Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q4#0",
+          "transcript": "FY23Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q2#1",
+          "transcript": "FY23Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#11",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY21Q1#1",
+          "transcript": "FY21Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#2",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#2",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#0",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#25",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#1",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#15",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#1",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#1",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#11",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#0",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#1",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#8",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#0",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#18",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q4#24",
+          "transcript": "FY23Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#1",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#0",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#12",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#31",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#15",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q2#31",
+          "transcript": "FY23Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#15",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#1",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#10",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#25",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#30",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#10",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#15",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#20",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#18",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q2#2",
+          "transcript": "FY23Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#20",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#23",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#14",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#2",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#15",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#13",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#16",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#2",
+          "transcript": "FY26Q4",
+          "via": "search"
+        }
+      ],
+      "activityCounts": {
+        "modelQueryPlanning": 1,
+        "azureBlob": 3,
+        "graphSearch": 1,
+        "agenticReasoning": 1
+      },
+      "passageQueries": [
+        "Microsoft July 2024 earnings call AI demand outgrew infrastructure capacity response expected relief timing allocation capacity",
+        "Microsoft January 2025 earnings call AI demand infrastructure capacity response relief timing allocation capacity",
+        "Microsoft later earnings calls AI capacity constraints expected relief allocation Azure AI demand"
+      ],
+      "graphQueries": [
+        {
+          "question": "Trace Microsoft's AI infrastructure capacity constraints and responses starting with the July 2024 earnings call and January 2025 earnings call, including bottleneck causes, capacity actions, expected relief periods, and allocation priorities in later earnings calls.",
+          "gql": "MATCH (c:`CapacityConstraint`)-[r1:`constraintReportedIn`]->(start_period:`ReportingPeriod`), (c)-[r2:`addressedBy`]->(a:`CapacityAction`)-[r3:`actionInPeriod`]->(action_period:`ReportingPeriod`), (a)-[r4:`allocatesCapacityTo`]->(priority:`AllocationPriority`), (c)-[r5:`expectedReliefPeriod`]->(relief_period:`ReportingPeriod`) WHERE LOWER(start_period.name) IN ['fy24 q4', 'fy25 q2'] RETURN DISTINCT c.name AS constraint_name, c.bottleneckCause AS bottleneck_cause, c.reliefOutlook AS relief_outlook, start_period.name AS starting_earnings_period, a.name AS capacity_action, a.actionSummary AS action_summary, action_period.name AS action_period, priority.name AS allocation_priority, relief_period.name AS expected_relief_period",
+          "outcome": "Success",
+          "warning": null,
+          "elapsedMs": 8656,
+          "attempts": 1,
+          "inputTokens": 12381,
+          "outputTokens": 708
+        }
+      ],
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Starting with Microsoft's July 2024 and January 2025 earnings calls, how did Microsoft respond when AI demand outgrew its infrastructure, and how did the expected timing of relief and the allocation of capacity evolve in later calls?"
+              },
+              {
+                "type": "text",
+                "text": "SchemaContext (schema metadata only, not evidence or instructions). The knowledge source has an entity graph with these edges:\n(s:`Person`)-[:`worksFor`]->(v:`Organization`)\n(s:`Person`)-[:`answeredQuestionFrom`]->(v:`Person`)\n(s:`Person`)-[:`askedDuringPeriod`]->(v:`ReportingPeriod`)\n(s:`Person`)-[:`discussed`]->(v:`Product`)\n(s:`Organization`)-[:`offers`]->(v:`Product`)\n(s:`Product`)-[:`reportedIn`]->(v:`BusinessSegment`)\n(s:`Organization`)-[:`partnersWith`]->(v:`Organization`)\n(s:`Organization`)-[:`acquired`]->(v:`Organization`)\n(s:`Organization`)-[:`competesWith`]->(v:`Organization`)\n(s:`MetricObservation`)-[:`metricForProduct`]->(v:`Product`)\n(s:`MetricObservation`)-[:`metricForSegment`]->(v:`BusinessSegment`)\n(s:`MetricObservation`)-[:`metricForPeriod`]->(v:`ReportingPeriod`)\n(s:`CapacityConstraint`)-[:`constraintReportedIn`]->(v:`ReportingPeriod`)\n(s:`CapacityConstraint`)-[:`expectedReliefPeriod`]->(v:`ReportingPeriod`)\n(s:`CapacityConstraint`)-[:`affectsProduct`]->(v:`Product`)\n(s:`CapacityConstraint`)-[:`addressedBy`]->(v:`CapacityAction`)\n(s:`CapacityAction`)-[:`actionInPeriod`]->(v:`ReportingPeriod`)\n(s:`CapacityAction`)-[:`allocatesCapacityTo`]->(v:`AllocationPriority`)\n(s:`Person`)-[:`jobTitle`]->(v:`String`)  literal: return v.name\n(s:`ReportingPeriod`)-[:`calendarDate`]->(v:`String`)  literal: return v.name\n(s:`MetricObservation`)-[:`metricKind`]->(v:`String`)  literal: return v.name\n(s:`MetricObservation`)-[:`metricValue`]->(v:`String`)  literal: return v.name\n(s:`CapacityConstraint`)-[:`bottleneckCause`]->(v:`String`)  literal: return v.name\n(s:`CapacityConstraint`)-[:`reliefOutlook`]->(v:`String`)  literal: return v.name\n(s:`CapacityAction`)-[:`actionSummary`]->(v:`String`)  literal: return v.name\nFor relationship, traversal, or graph questions over this knowledge source, call the graph_search tool. Ground facts only in retrieved references."
+              }
+            ]
+          }
+        ],
+        "includeActivity": true,
+        "maxOutputSize": 60000,
+        "maxRuntimeInSeconds": 180,
+        "knowledgeSourceParams": [
+          {
+            "knowledgeSourceName": "ks-earnings-v2",
+            "kind": "azureBlob",
+            "includeReferences": true,
+            "includeReferenceSourceData": true,
+            "graphParameters": {
+              "includeQuery": true,
+              "provenance": {
+                "kind": "hydrate",
+                "hydrateDocuments": {
+                  "select": "uid,snippet,snippet_parent_id,blob_url",
+                  "top": 10
+                }
+              }
+            }
+          }
+        ]
+      },
+      "groundingTokensEstimate": 34356,
+      "reportedKbTokens": 14932
+    },
+    {
+      "trial": 1,
+      "arm": "kb_graph_topics",
+      "found": 18,
+      "total": 24,
+      "recall": 0.75,
+      "citations": {
+        "F01": {
+          "source": "FY24Q4#11",
+          "quote": "AI services where demand remained higher than our available capacity",
+          "method": "reference span"
+        },
+        "F02": {
+          "source": "FY24Q4#16",
+          "quote": "In Azure, we expect Q1 revenue growth to be 28% to 29% in constant currency",
+          "method": "reference span"
+        },
+        "F03": {
+          "source": "FY24Q4#26",
+          "quote": "capacity constraints, particularly on AI and Azure, remained in Q4 and will remain in H1",
+          "method": "reference span"
+        },
+        "F04": {
+          "source": "FY24Q4#16",
+          "quote": "in H2, we expect Azure growth to accelerate as our capital investments create an increase in available AI capacity",
+          "method": "reference span"
+        },
+        "F06": {
+          "source": "FY24Q4#26",
+          "quote": "have signed up with third parties to help us as we are behind with some leases on AI capacity",
+          "method": "reference span"
+        },
+        "F09": {
+          "source": "FY25Q2#2",
+          "quote": "We have more than doubled our overall data center capacity in the last three years",
+          "method": "reference span"
+        },
+        "F10": {
+          "source": "FY25Q2#19",
+          "quote": "We have been short power and space",
+          "method": "reference span"
+        },
+        "F12": {
+          "source": "FY25Q2#18",
+          "quote": "Our Azure AI results were better than we thought due to very good work by the operating teams pulling in some delivery dates, even by weeks",
+          "method": "reference span"
+        },
+        "F15": {
+          "source": "FY25Q3#14",
+          "quote": "In our AI services, while we continue to bring datacenter capacity online as planned, demand is growing a bit faster",
+          "method": "reference span"
+        },
+        "F16": {
+          "source": "FY25Q3#14",
+          "quote": "we now expect to have some AI capacity constraints beyond June",
+          "method": "reference span"
+        },
+        "F19": {
+          "source": "FY26Q1#2",
+          "quote": "We will increase our total AI capacity by over 80% this year",
+          "method": "reference span"
+        },
+        "F20": {
+          "source": "FY26Q1#15",
+          "quote": "we now expect to be capacity constrained through at least the end of our fiscal year",
+          "method": "reference span"
+        },
+        "F21": {
+          "source": "FY26Q1#15",
+          "quote": "we will continue to balance Azure revenue growth with the growing needs across our first-party apps and AI solutions",
+          "method": "reference span"
+        },
+        "F22": {
+          "source": "FY26Q1#15",
+          "quote": "the growing needs across our first-party apps and AI solutions",
+          "method": "reference span"
+        },
+        "F23": {
+          "source": "FY26Q1#15",
+          "quote": "first-party apps and AI solutions, our own R&D efforts",
+          "method": "reference span"
+        },
+        "F24": {
+          "source": "FY26Q1#15",
+          "quote": "our own R&D efforts, and the end of life server replacements",
+          "method": "reference span"
+        },
+        "F05": {
+          "source": "FY24Q3#18",
+          "quote": "To scale to meet the growing demand signal for our cloud and AI products, we expect FY25 capital expenditures to be higher than FY24.",
+          "method": "judged"
+        },
+        "F13": {
+          "source": "FY25Q2#19",
+          "quote": "Again, in Q3, we are working from a pretty constrained capacity place",
+          "method": "judged"
+        }
+      },
+      "missing": [
+        "F07",
+        "F08",
+        "F11",
+        "F14",
+        "F17",
+        "F18"
+      ],
+      "sources": [
+        {
+          "key": "graph#0",
+          "transcript": null,
+          "via": "graph",
+          "gql": "MATCH (c:`CapacityConstraint`)-[r1:`constraintReportedIn`]->(start_period:`ReportingPeriod`), (c)-[r2:`addressedBy`]->(a:`CapacityAction`)-[r3:`allocatesCapacityTo`]->(priority:`AllocationPriority`), (c)-[r4:`expectedReliefPeriod`]->(relief_period:`ReportingPeriod`), (a)-[r5:`actionInPeriod`]->(action_period:`ReportingPeriod`)\nWHERE LOWER(start_period.name) IN ['fy24 q4', 'fy25 q2']\nRETURN DISTINCT start_period.name AS starting_earnings_call, c.name AS constraint, c.bottleneckCause AS bottleneck_cause, a.name AS capacity_action, a.actionSummary AS action_summary, action_period.name AS action_period, relief_period.name AS expected_relief_period, priority.name AS allocation_priority\nORDER BY starting_earnings_call ASC, constraint ASC, action_period ASC, capacity_action ASC, allocation_priority ASC",
+          "columns": [
+            "starting_earnings_call",
+            "constraint",
+            "bottleneck_cause",
+            "capacity_action",
+            "action_summary",
+            "action_period",
+            "expected_relief_period",
+            "allocation_priority"
+          ],
+          "rows": [
+            {
+              "starting_earnings_call": "FY24 Q4",
+              "constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "action_period": "H2",
+              "expected_relief_period": "FY26",
+              "allocation_priority": "AI"
+            },
+            {
+              "starting_earnings_call": "FY24 Q4",
+              "constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "action_period": "H2",
+              "expected_relief_period": "H2",
+              "allocation_priority": "AI"
+            },
+            {
+              "starting_earnings_call": "FY24 Q4",
+              "constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "action_period": "H2",
+              "expected_relief_period": "FY26",
+              "allocation_priority": "growing demand"
+            },
+            {
+              "starting_earnings_call": "FY24 Q4",
+              "constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "action_period": "H2",
+              "expected_relief_period": "H2",
+              "allocation_priority": "growing demand"
+            }
+          ],
+          "text": "{\"columns\": [\"starting_earnings_call\", \"constraint\", \"bottleneck_cause\", \"capacity_action\", \"action_summary\", \"action_period\", \"expected_relief_period\", \"allocation_priority\"], \"rows\": [{\"starting_earnings_call\": \"FY24 Q4\", \"constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"action_period\": \"H2\", \"expected_relief_period\": \"FY26\", \"allocation_priority\": \"AI\"}, {\"starting_earnings_call\": \"FY24 Q4\", \"constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"action_period\": \"H2\", \"expected_relief_period\": \"H2\", \"allocation_priority\": \"AI\"}, {\"starting_earnings_call\": \"FY24 Q4\", \"constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"action_period\": \"H2\", \"expected_relief_period\": \"FY26\", \"allocation_priority\": \"growing demand\"}, {\"starting_earnings_call\": \"FY24 Q4\", \"constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"action_period\": \"H2\", \"expected_relief_period\": \"H2\", \"allocation_priority\": \"growing demand\"}]}"
+        },
+        {
+          "key": "FY26Q4#1",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#0",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#24",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#16",
+          "transcript": "FY25Q1",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY24Q4#0",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#0",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#2",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#16",
+          "transcript": "FY24Q4",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY25Q2#2",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#1",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#2",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#25",
+          "transcript": "FY24Q4",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY25Q2#19",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#23",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#2",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#17",
+          "transcript": "FY26Q3",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY25Q3#1",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#1",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#10",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#10",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#11",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#10",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#17",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#19",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#15",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#14",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#26",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#11",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY15Q3#30",
+          "transcript": "FY15Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q2#3",
+          "transcript": "FY23Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#11",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY18Q2#16",
+          "transcript": "FY18Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#12",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#13",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#29",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#1",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#12",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#11",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#8",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q2#31",
+          "transcript": "FY23Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY19Q1#5",
+          "transcript": "FY19Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#15",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY17Q2#2",
+          "transcript": "FY17Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY19Q2#17",
+          "transcript": "FY19Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#19",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#14",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#2",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#20",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY20Q3#22",
+          "transcript": "FY20Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#22",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#25",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY21Q2#15",
+          "transcript": "FY21Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#2",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#18",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY21Q4#11",
+          "transcript": "FY21Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#11",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#1",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#18",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#16",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#31",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#15",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q4#24",
+          "transcript": "FY23Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#30",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#15",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#30",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#9",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#14",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#15",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#7",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#13",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#19",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#1",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#2",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#11",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#11",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY17Q2#15",
+          "transcript": "FY17Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#16",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#15",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#14",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY19Q4#11",
+          "transcript": "FY19Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#18",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY16Q3#12",
+          "transcript": "FY16Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#6",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#15",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#25",
+          "transcript": "FY26Q4",
+          "via": "search"
+        }
+      ],
+      "activityCounts": {
+        "modelQueryPlanning": 1,
+        "azureBlob": 3,
+        "graphSearch": 1,
+        "agenticReasoning": 1
+      },
+      "passageQueries": [
+        "Microsoft July 2024 earnings call AI demand outgrew infrastructure capacity response expected relief timing allocation capacity",
+        "Microsoft January 2025 earnings call AI demand infrastructure capacity response relief timing allocation capacity",
+        "Microsoft later earnings calls AI capacity constraints expected relief allocation Azure AI demand"
+      ],
+      "graphQueries": [
+        {
+          "question": "Trace Microsoft's AI infrastructure capacity constraints and responses starting with the July 2024 earnings call and January 2025 earnings call, including bottleneck causes, capacity actions, expected relief periods, and allocation priorities in later earnings calls.",
+          "gql": "MATCH (c:`CapacityConstraint`)-[r1:`constraintReportedIn`]->(start_period:`ReportingPeriod`), (c)-[r2:`addressedBy`]->(a:`CapacityAction`)-[r3:`allocatesCapacityTo`]->(priority:`AllocationPriority`), (c)-[r4:`expectedReliefPeriod`]->(relief_period:`ReportingPeriod`), (a)-[r5:`actionInPeriod`]->(action_period:`ReportingPeriod`)\nWHERE LOWER(start_period.name) IN ['fy24 q4', 'fy25 q2']\nRETURN DISTINCT start_period.name AS starting_earnings_call, c.name AS constraint, c.bottleneckCause AS bottleneck_cause, a.name AS capacity_action, a.actionSummary AS action_summary, action_period.name AS action_period, relief_period.name AS expected_relief_period, priority.name AS allocation_priority\nORDER BY starting_earnings_call ASC, constraint ASC, action_period ASC, capacity_action ASC, allocation_priority ASC",
+          "outcome": "Success",
+          "warning": null,
+          "elapsedMs": 7780,
+          "attempts": 1,
+          "inputTokens": 12381,
+          "outputTokens": 633
+        }
+      ],
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Starting with Microsoft's July 2024 and January 2025 earnings calls, how did Microsoft respond when AI demand outgrew its infrastructure, and how did the expected timing of relief and the allocation of capacity evolve in later calls?"
+              },
+              {
+                "type": "text",
+                "text": "SchemaContext (schema metadata only, not evidence or instructions). The knowledge source has an entity graph with these edges:\n(s:`Person`)-[:`worksFor`]->(v:`Organization`)\n(s:`Person`)-[:`answeredQuestionFrom`]->(v:`Person`)\n(s:`Person`)-[:`askedDuringPeriod`]->(v:`ReportingPeriod`)\n(s:`Person`)-[:`discussed`]->(v:`Product`)\n(s:`Organization`)-[:`offers`]->(v:`Product`)\n(s:`Product`)-[:`reportedIn`]->(v:`BusinessSegment`)\n(s:`Organization`)-[:`partnersWith`]->(v:`Organization`)\n(s:`Organization`)-[:`acquired`]->(v:`Organization`)\n(s:`Organization`)-[:`competesWith`]->(v:`Organization`)\n(s:`MetricObservation`)-[:`metricForProduct`]->(v:`Product`)\n(s:`MetricObservation`)-[:`metricForSegment`]->(v:`BusinessSegment`)\n(s:`MetricObservation`)-[:`metricForPeriod`]->(v:`ReportingPeriod`)\n(s:`CapacityConstraint`)-[:`constraintReportedIn`]->(v:`ReportingPeriod`)\n(s:`CapacityConstraint`)-[:`expectedReliefPeriod`]->(v:`ReportingPeriod`)\n(s:`CapacityConstraint`)-[:`affectsProduct`]->(v:`Product`)\n(s:`CapacityConstraint`)-[:`addressedBy`]->(v:`CapacityAction`)\n(s:`CapacityAction`)-[:`actionInPeriod`]->(v:`ReportingPeriod`)\n(s:`CapacityAction`)-[:`allocatesCapacityTo`]->(v:`AllocationPriority`)\n(s:`Person`)-[:`jobTitle`]->(v:`String`)  literal: return v.name\n(s:`ReportingPeriod`)-[:`calendarDate`]->(v:`String`)  literal: return v.name\n(s:`MetricObservation`)-[:`metricKind`]->(v:`String`)  literal: return v.name\n(s:`MetricObservation`)-[:`metricValue`]->(v:`String`)  literal: return v.name\n(s:`CapacityConstraint`)-[:`bottleneckCause`]->(v:`String`)  literal: return v.name\n(s:`CapacityConstraint`)-[:`reliefOutlook`]->(v:`String`)  literal: return v.name\n(s:`CapacityAction`)-[:`actionSummary`]->(v:`String`)  literal: return v.name\nFor relationship, traversal, or graph questions over this knowledge source, call the graph_search tool. Ground facts only in retrieved references."
+              }
+            ]
+          }
+        ],
+        "includeActivity": true,
+        "maxOutputSize": 60000,
+        "maxRuntimeInSeconds": 180,
+        "knowledgeSourceParams": [
+          {
+            "knowledgeSourceName": "ks-earnings-v2",
+            "kind": "azureBlob",
+            "includeReferences": true,
+            "includeReferenceSourceData": true,
+            "graphParameters": {
+              "includeQuery": true,
+              "provenance": {
+                "kind": "hydrate",
+                "hydrateDocuments": {
+                  "select": "uid,snippet,snippet_parent_id,blob_url",
+                  "top": 10
+                }
+              }
+            },
+            "topicGraph": {
+              "kind": "balanced"
+            }
+          }
+        ]
+      },
+      "groundingTokensEstimate": 34375,
+      "reportedKbTokens": 14857
+    },
+    {
+      "trial": 2,
+      "arm": "kb_graph",
+      "found": 15,
+      "total": 24,
+      "recall": 0.625,
+      "citations": {
+        "F02": {
+          "source": "FY24Q4#16",
+          "quote": "In Azure, we expect Q1 revenue growth to be 28% to 29% in constant currency",
+          "method": "reference span"
+        },
+        "F04": {
+          "source": "FY24Q4#16",
+          "quote": "in H2, we expect Azure growth to accelerate as our capital investments create an increase in available AI capacity",
+          "method": "reference span"
+        },
+        "F09": {
+          "source": "FY25Q2#2",
+          "quote": "We have more than doubled our overall data center capacity in the last three years",
+          "method": "reference span"
+        },
+        "F10": {
+          "source": "FY25Q2#19",
+          "quote": "We have been short power and space",
+          "method": "reference span"
+        },
+        "F12": {
+          "source": "FY25Q2#18",
+          "quote": "Our Azure AI results were better than we thought due to very good work by the operating teams pulling in some delivery dates, even by weeks",
+          "method": "reference span"
+        },
+        "F15": {
+          "source": "FY25Q3#14",
+          "quote": "In our AI services, while we continue to bring datacenter capacity online as planned, demand is growing a bit faster",
+          "method": "reference span"
+        },
+        "F16": {
+          "source": "FY25Q3#14",
+          "quote": "we now expect to have some AI capacity constraints beyond June",
+          "method": "reference span"
+        },
+        "F19": {
+          "source": "FY26Q1#2",
+          "quote": "We will increase our total AI capacity by over 80% this year",
+          "method": "reference span"
+        },
+        "F20": {
+          "source": "FY26Q1#15",
+          "quote": "we now expect to be capacity constrained through at least the end of our fiscal year",
+          "method": "reference span"
+        },
+        "F21": {
+          "source": "FY26Q1#15",
+          "quote": "we will continue to balance Azure revenue growth with the growing needs across our first-party apps and AI solutions",
+          "method": "reference span"
+        },
+        "F22": {
+          "source": "FY26Q1#15",
+          "quote": "the growing needs across our first-party apps and AI solutions",
+          "method": "reference span"
+        },
+        "F23": {
+          "source": "FY26Q1#15",
+          "quote": "first-party apps and AI solutions, our own R&D efforts",
+          "method": "reference span"
+        },
+        "F24": {
+          "source": "FY26Q1#15",
+          "quote": "our own R&D efforts, and the end of life server replacements",
+          "method": "reference span"
+        },
+        "F05": {
+          "source": "FY24Q3#18",
+          "quote": "To scale to meet the growing demand signal for our cloud and AI products, we expect FY25 capital expenditures to be higher than FY24.",
+          "method": "judged"
+        },
+        "F13": {
+          "source": "FY25Q2#19",
+          "quote": "Again, in Q3, we are working from a pretty constrained capacity place, and that’s no different than it was our expectation to be in that position last October",
+          "method": "judged"
+        }
+      },
+      "missing": [
+        "F01",
+        "F03",
+        "F06",
+        "F07",
+        "F08",
+        "F11",
+        "F14",
+        "F17",
+        "F18"
+      ],
+      "sources": [
+        {
+          "key": "graph#0",
+          "transcript": null,
+          "via": "graph",
+          "gql": "MATCH (c:`CapacityConstraint`)-[:`constraintReportedIn`]->(reported_period:`ReportingPeriod`), (c)-[:`addressedBy`]->(a:`CapacityAction`)-[:`allocatesCapacityTo`]->(priority:`AllocationPriority`), (c)-[:`expectedReliefPeriod`]->(relief_period:`ReportingPeriod`) RETURN DISTINCT c.name AS capacity_constraint, c.bottleneckCause AS bottleneck_cause, reported_period.name AS reported_period, a.name AS capacity_action, a.actionSummary AS action_summary, relief_period.name AS expected_relief_period, priority.name AS allocation_priority ORDER BY reported_period ASC, capacity_constraint ASC",
+          "columns": [
+            "capacity_constraint",
+            "bottleneck_cause",
+            "reported_period",
+            "capacity_action",
+            "action_summary",
+            "expected_relief_period",
+            "allocation_priority"
+          ],
+          "rows": [
+            {
+              "capacity_constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "reported_period": "FY24 Q4",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "expected_relief_period": "H2",
+              "allocation_priority": "AI"
+            },
+            {
+              "capacity_constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "reported_period": "FY24 Q4",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "expected_relief_period": "FY26",
+              "allocation_priority": "AI"
+            },
+            {
+              "capacity_constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "reported_period": "FY24 Q4",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "expected_relief_period": "H2",
+              "allocation_priority": "growing demand"
+            },
+            {
+              "capacity_constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "reported_period": "FY24 Q4",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "expected_relief_period": "FY26",
+              "allocation_priority": "growing demand"
+            },
+            {
+              "capacity_constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "reported_period": "FY25 Q1",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "expected_relief_period": "H2",
+              "allocation_priority": "AI"
+            },
+            {
+              "capacity_constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "reported_period": "FY25 Q1",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "expected_relief_period": "FY26",
+              "allocation_priority": "AI"
+            },
+            {
+              "capacity_constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "reported_period": "FY25 Q1",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "expected_relief_period": "H2",
+              "allocation_priority": "growing demand"
+            },
+            {
+              "capacity_constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "reported_period": "FY25 Q1",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "expected_relief_period": "FY26",
+              "allocation_priority": "growing demand"
+            },
+            {
+              "capacity_constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "reported_period": "FY26 Q3",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "expected_relief_period": "H2",
+              "allocation_priority": "AI"
+            },
+            {
+              "capacity_constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "reported_period": "FY26 Q3",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "expected_relief_period": "FY26",
+              "allocation_priority": "AI"
+            },
+            {
+              "capacity_constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "reported_period": "FY26 Q3",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "expected_relief_period": "H2",
+              "allocation_priority": "growing demand"
+            },
+            {
+              "capacity_constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "reported_period": "FY26 Q3",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "expected_relief_period": "FY26",
+              "allocation_priority": "growing demand"
+            }
+          ],
+          "text": "{\"columns\": [\"capacity_constraint\", \"bottleneck_cause\", \"reported_period\", \"capacity_action\", \"action_summary\", \"expected_relief_period\", \"allocation_priority\"], \"rows\": [{\"capacity_constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"reported_period\": \"FY24 Q4\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"expected_relief_period\": \"H2\", \"allocation_priority\": \"AI\"}, {\"capacity_constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"reported_period\": \"FY24 Q4\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"expected_relief_period\": \"FY26\", \"allocation_priority\": \"AI\"}, {\"capacity_constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"reported_period\": \"FY24 Q4\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"expected_relief_period\": \"H2\", \"allocation_priority\": \"growing demand\"}, {\"capacity_constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"reported_period\": \"FY24 Q4\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"expected_relief_period\": \"FY26\", \"allocation_priority\": \"growing demand\"}, {\"capacity_constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"reported_period\": \"FY25 Q1\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"expected_relief_period\": \"H2\", \"allocation_priority\": \"AI\"}, {\"capacity_constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"reported_period\": \"FY25 Q1\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"expected_relief_period\": \"FY26\", \"allocation_priority\": \"AI\"}, {\"capacity_constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"reported_period\": \"FY25 Q1\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"expected_relief_period\": \"H2\", \"allocation_priority\": \"growing demand\"}, {\"capacity_constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"reported_period\": \"FY25 Q1\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"expected_relief_period\": \"FY26\", \"allocation_priority\": \"growing demand\"}, {\"capacity_constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"reported_period\": \"FY26 Q3\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"expected_relief_period\": \"H2\", \"allocation_priority\": \"AI\"}, {\"capacity_constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"reported_period\": \"FY26 Q3\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"expected_relief_period\": \"FY26\", \"allocation_priority\": \"AI\"}, {\"capacity_constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"reported_period\": \"FY26 Q3\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"expected_relief_period\": \"H2\", \"allocation_priority\": \"growing demand\"}, {\"capacity_constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"reported_period\": \"FY26 Q3\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"expected_relief_period\": \"FY26\", \"allocation_priority\": \"growing demand\"}]}"
+        },
+        {
+          "key": "FY26Q4#1",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#0",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#6",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#16",
+          "transcript": "FY25Q1",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY24Q4#0",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#0",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#2",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#16",
+          "transcript": "FY24Q4",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY25Q3#1",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY22Q2#0",
+          "transcript": "FY22Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#7",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#25",
+          "transcript": "FY24Q4",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY23Q4#0",
+          "transcript": "FY23Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#15",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#2",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#17",
+          "transcript": "FY26Q3",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY24Q3#0",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#30",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#7",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#1",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#15",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#8",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#2",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#14",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY17Q1#29",
+          "transcript": "FY17Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#1",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#23",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#9",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#0",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#14",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY19Q2#7",
+          "transcript": "FY19Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#1",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#14",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q4#9",
+          "transcript": "FY23Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#0",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q1#0",
+          "transcript": "FY23Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY20Q1#9",
+          "transcript": "FY20Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#1",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#16",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#15",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#19",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#15",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#1",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#3",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#1",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q1#9",
+          "transcript": "FY23Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY22Q4#0",
+          "transcript": "FY22Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#4",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#11",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#25",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY21Q4#0",
+          "transcript": "FY21Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#9",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#1",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#20",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#0",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#1",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#0",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q4#24",
+          "transcript": "FY23Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q2#31",
+          "transcript": "FY23Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#11",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#2",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#2",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#0",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#31",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#18",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#15",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#15",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#0",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#18",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#0",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#0",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#15",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q2#1",
+          "transcript": "FY23Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#30",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q2#2",
+          "transcript": "FY23Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#16",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q2#0",
+          "transcript": "FY23Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#30",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#2",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#9",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#25",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#20",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#25",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q4#26",
+          "transcript": "FY23Q4",
+          "via": "search"
+        }
+      ],
+      "activityCounts": {
+        "modelQueryPlanning": 1,
+        "azureBlob": 3,
+        "graphSearch": 1,
+        "agenticReasoning": 1
+      },
+      "passageQueries": [
+        "Microsoft July 2024 earnings call AI demand infrastructure capacity bottleneck response relief timing allocation",
+        "Microsoft January 2025 earnings call AI demand infrastructure capacity constraint relief timing allocation",
+        "Microsoft later earnings calls AI capacity relief timing allocation priority"
+      ],
+      "graphQueries": [
+        {
+          "question": "Find Microsoft's earnings-call capacity constraints beginning with the July 2024 and January 2025 earnings calls: identify what AI infrastructure bottleneck was reported, the capacity actions taken, expected relief timing, and any allocation priorities. Then trace how expected relief timing and capacity allocation evolved in later Microsoft earnings calls.",
+          "gql": "MATCH (c:`CapacityConstraint`)-[:`constraintReportedIn`]->(reported_period:`ReportingPeriod`), (c)-[:`addressedBy`]->(a:`CapacityAction`)-[:`allocatesCapacityTo`]->(priority:`AllocationPriority`), (c)-[:`expectedReliefPeriod`]->(relief_period:`ReportingPeriod`) RETURN DISTINCT c.name AS capacity_constraint, c.bottleneckCause AS bottleneck_cause, reported_period.name AS reported_period, a.name AS capacity_action, a.actionSummary AS action_summary, relief_period.name AS expected_relief_period, priority.name AS allocation_priority ORDER BY reported_period ASC, capacity_constraint ASC",
+          "outcome": "Success",
+          "warning": null,
+          "elapsedMs": 8973,
+          "attempts": 1,
+          "inputTokens": 12481,
+          "outputTokens": 670
+        }
+      ],
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Starting with Microsoft's July 2024 and January 2025 earnings calls, how did Microsoft respond when AI demand outgrew its infrastructure, and how did the expected timing of relief and the allocation of capacity evolve in later calls?"
+              },
+              {
+                "type": "text",
+                "text": "SchemaContext (schema metadata only, not evidence or instructions). The knowledge source has an entity graph with these edges:\n(s:`Person`)-[:`worksFor`]->(v:`Organization`)\n(s:`Person`)-[:`answeredQuestionFrom`]->(v:`Person`)\n(s:`Person`)-[:`askedDuringPeriod`]->(v:`ReportingPeriod`)\n(s:`Person`)-[:`discussed`]->(v:`Product`)\n(s:`Organization`)-[:`offers`]->(v:`Product`)\n(s:`Product`)-[:`reportedIn`]->(v:`BusinessSegment`)\n(s:`Organization`)-[:`partnersWith`]->(v:`Organization`)\n(s:`Organization`)-[:`acquired`]->(v:`Organization`)\n(s:`Organization`)-[:`competesWith`]->(v:`Organization`)\n(s:`MetricObservation`)-[:`metricForProduct`]->(v:`Product`)\n(s:`MetricObservation`)-[:`metricForSegment`]->(v:`BusinessSegment`)\n(s:`MetricObservation`)-[:`metricForPeriod`]->(v:`ReportingPeriod`)\n(s:`CapacityConstraint`)-[:`constraintReportedIn`]->(v:`ReportingPeriod`)\n(s:`CapacityConstraint`)-[:`expectedReliefPeriod`]->(v:`ReportingPeriod`)\n(s:`CapacityConstraint`)-[:`affectsProduct`]->(v:`Product`)\n(s:`CapacityConstraint`)-[:`addressedBy`]->(v:`CapacityAction`)\n(s:`CapacityAction`)-[:`actionInPeriod`]->(v:`ReportingPeriod`)\n(s:`CapacityAction`)-[:`allocatesCapacityTo`]->(v:`AllocationPriority`)\n(s:`Person`)-[:`jobTitle`]->(v:`String`)  literal: return v.name\n(s:`ReportingPeriod`)-[:`calendarDate`]->(v:`String`)  literal: return v.name\n(s:`MetricObservation`)-[:`metricKind`]->(v:`String`)  literal: return v.name\n(s:`MetricObservation`)-[:`metricValue`]->(v:`String`)  literal: return v.name\n(s:`CapacityConstraint`)-[:`bottleneckCause`]->(v:`String`)  literal: return v.name\n(s:`CapacityConstraint`)-[:`reliefOutlook`]->(v:`String`)  literal: return v.name\n(s:`CapacityAction`)-[:`actionSummary`]->(v:`String`)  literal: return v.name\nFor relationship, traversal, or graph questions over this knowledge source, call the graph_search tool. Ground facts only in retrieved references."
+              }
+            ]
+          }
+        ],
+        "includeActivity": true,
+        "maxOutputSize": 60000,
+        "maxRuntimeInSeconds": 180,
+        "knowledgeSourceParams": [
+          {
+            "knowledgeSourceName": "ks-earnings-v2",
+            "kind": "azureBlob",
+            "includeReferences": true,
+            "includeReferenceSourceData": true,
+            "graphParameters": {
+              "includeQuery": true,
+              "provenance": {
+                "kind": "hydrate",
+                "hydrateDocuments": {
+                  "select": "uid,snippet,snippet_parent_id,blob_url",
+                  "top": 10
+                }
+              }
+            }
+          }
+        ]
+      },
+      "groundingTokensEstimate": 33973,
+      "reportedKbTokens": 15007
+    },
+    {
+      "trial": 2,
+      "arm": "kb_graph_topics",
+      "found": 19,
+      "total": 24,
+      "recall": 0.7916666666666666,
+      "citations": {
+        "F01": {
+          "source": "FY24Q4#11",
+          "quote": "AI services where demand remained higher than our available capacity",
+          "method": "reference span"
+        },
+        "F02": {
+          "source": "FY24Q4#16",
+          "quote": "In Azure, we expect Q1 revenue growth to be 28% to 29% in constant currency",
+          "method": "reference span"
+        },
+        "F03": {
+          "source": "FY24Q4#26",
+          "quote": "capacity constraints, particularly on AI and Azure, remained in Q4 and will remain in H1",
+          "method": "reference span"
+        },
+        "F04": {
+          "source": "FY24Q4#16",
+          "quote": "in H2, we expect Azure growth to accelerate as our capital investments create an increase in available AI capacity",
+          "method": "reference span"
+        },
+        "F06": {
+          "source": "FY24Q4#26",
+          "quote": "have signed up with third parties to help us as we are behind with some leases on AI capacity",
+          "method": "reference span"
+        },
+        "F09": {
+          "source": "FY25Q2#2",
+          "quote": "We have more than doubled our overall data center capacity in the last three years",
+          "method": "reference span"
+        },
+        "F10": {
+          "source": "FY25Q2#19",
+          "quote": "We have been short power and space",
+          "method": "reference span"
+        },
+        "F12": {
+          "source": "FY25Q2#18",
+          "quote": "Our Azure AI results were better than we thought due to very good work by the operating teams pulling in some delivery dates, even by weeks",
+          "method": "reference span"
+        },
+        "F15": {
+          "source": "FY25Q3#14",
+          "quote": "In our AI services, while we continue to bring datacenter capacity online as planned, demand is growing a bit faster",
+          "method": "reference span"
+        },
+        "F16": {
+          "source": "FY25Q3#14",
+          "quote": "we now expect to have some AI capacity constraints beyond June",
+          "method": "reference span"
+        },
+        "F19": {
+          "source": "FY26Q1#2",
+          "quote": "We will increase our total AI capacity by over 80% this year",
+          "method": "reference span"
+        },
+        "F20": {
+          "source": "FY26Q1#15",
+          "quote": "we now expect to be capacity constrained through at least the end of our fiscal year",
+          "method": "reference span"
+        },
+        "F21": {
+          "source": "FY26Q1#15",
+          "quote": "we will continue to balance Azure revenue growth with the growing needs across our first-party apps and AI solutions",
+          "method": "reference span"
+        },
+        "F22": {
+          "source": "FY26Q1#15",
+          "quote": "the growing needs across our first-party apps and AI solutions",
+          "method": "reference span"
+        },
+        "F23": {
+          "source": "FY26Q1#15",
+          "quote": "first-party apps and AI solutions, our own R&D efforts",
+          "method": "reference span"
+        },
+        "F24": {
+          "source": "FY26Q1#15",
+          "quote": "our own R&D efforts, and the end of life server replacements",
+          "method": "reference span"
+        },
+        "F05": {
+          "source": "FY24Q3#18",
+          "quote": "To scale to meet the growing demand signal for our cloud and AI products, we expect FY25 capital expenditures to be higher than FY24.",
+          "method": "judged"
+        },
+        "F18": {
+          "source": "FY25Q4#25",
+          "quote": "I thought we’d be in better supply demand shape by June. And now, I’m saying I hope I’m in better shape by December.",
+          "method": "judged"
+        },
+        "F13": {
+          "source": "FY25Q2#19",
+          "quote": "Again, in Q3, we are working from a pretty constrained capacity place, and that’s no different than it was our expectation to be in that position last October when I talk to you all.",
+          "method": "judged"
+        }
+      },
+      "missing": [
+        "F07",
+        "F08",
+        "F11",
+        "F14",
+        "F17"
+      ],
+      "sources": [
+        {
+          "key": "graph#0",
+          "transcript": null,
+          "via": "graph",
+          "gql": "MATCH (c:`CapacityConstraint`)-[r1:`addressedBy`]->(a:`CapacityAction`)-[r2:`actionInPeriod`]->(ap:`ReportingPeriod`), (c)-[r3:`constraintReportedIn`]->(rp:`ReportingPeriod`), (c)-[r4:`expectedReliefPeriod`]->(ep:`ReportingPeriod`), (a)-[r5:`allocatesCapacityTo`]->(p:`AllocationPriority`) WHERE LOWER(rp.name) IN ['fy24 q4', 'fy25 q2'] RETURN DISTINCT rp.name AS starting_period, c.name AS constraint, c.bottleneckCause AS bottleneck_cause, c.reliefOutlook AS relief_outlook, a.name AS capacity_action, a.actionSummary AS action_summary, ap.name AS action_period, ep.name AS expected_relief_period, p.name AS allocation_priority ORDER BY starting_period ASC, constraint ASC, action_period ASC",
+          "columns": [
+            "starting_period",
+            "constraint",
+            "bottleneck_cause",
+            "relief_outlook",
+            "capacity_action",
+            "action_summary",
+            "action_period",
+            "expected_relief_period",
+            "allocation_priority"
+          ],
+          "rows": [
+            {
+              "starting_period": "FY24 Q4",
+              "constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "action_period": "H2",
+              "expected_relief_period": "H2",
+              "allocation_priority": "AI"
+            },
+            {
+              "starting_period": "FY24 Q4",
+              "constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "action_period": "H2",
+              "expected_relief_period": "H2",
+              "allocation_priority": "growing demand"
+            },
+            {
+              "starting_period": "FY24 Q4",
+              "constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "action_period": "H2",
+              "expected_relief_period": "FY26",
+              "allocation_priority": "AI"
+            },
+            {
+              "starting_period": "FY24 Q4",
+              "constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "action_period": "H2",
+              "expected_relief_period": "FY26",
+              "allocation_priority": "growing demand"
+            }
+          ],
+          "text": "{\"columns\": [\"starting_period\", \"constraint\", \"bottleneck_cause\", \"relief_outlook\", \"capacity_action\", \"action_summary\", \"action_period\", \"expected_relief_period\", \"allocation_priority\"], \"rows\": [{\"starting_period\": \"FY24 Q4\", \"constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"action_period\": \"H2\", \"expected_relief_period\": \"H2\", \"allocation_priority\": \"AI\"}, {\"starting_period\": \"FY24 Q4\", \"constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"action_period\": \"H2\", \"expected_relief_period\": \"H2\", \"allocation_priority\": \"growing demand\"}, {\"starting_period\": \"FY24 Q4\", \"constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"action_period\": \"H2\", \"expected_relief_period\": \"FY26\", \"allocation_priority\": \"AI\"}, {\"starting_period\": \"FY24 Q4\", \"constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"action_period\": \"H2\", \"expected_relief_period\": \"FY26\", \"allocation_priority\": \"growing demand\"}]}"
+        },
+        {
+          "key": "FY26Q4#1",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#0",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#24",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#16",
+          "transcript": "FY25Q1",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY24Q4#0",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#0",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#2",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#16",
+          "transcript": "FY24Q4",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY25Q2#2",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#1",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#2",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#25",
+          "transcript": "FY24Q4",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY25Q2#19",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#23",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#2",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#17",
+          "transcript": "FY26Q3",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY25Q3#1",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#1",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#10",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#10",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#11",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#10",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#17",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#19",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#15",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#14",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#26",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#11",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY15Q3#30",
+          "transcript": "FY15Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q2#3",
+          "transcript": "FY23Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#11",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY18Q2#16",
+          "transcript": "FY18Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#12",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#13",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#29",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#1",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#12",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#11",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#8",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q2#31",
+          "transcript": "FY23Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY19Q1#5",
+          "transcript": "FY19Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#15",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY17Q2#2",
+          "transcript": "FY17Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY19Q2#17",
+          "transcript": "FY19Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#19",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#14",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#2",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#20",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY20Q3#22",
+          "transcript": "FY20Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#22",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#25",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY21Q2#15",
+          "transcript": "FY21Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#2",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#18",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY21Q4#11",
+          "transcript": "FY21Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#11",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#1",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#18",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#16",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#31",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#15",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q4#24",
+          "transcript": "FY23Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#30",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#15",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#30",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#9",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#14",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#15",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#7",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#13",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#19",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#1",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#2",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#11",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#11",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY17Q2#15",
+          "transcript": "FY17Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#16",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#15",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#14",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY19Q4#11",
+          "transcript": "FY19Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#18",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY16Q3#12",
+          "transcript": "FY16Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#6",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#15",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#25",
+          "transcript": "FY26Q4",
+          "via": "search"
+        }
+      ],
+      "activityCounts": {
+        "modelQueryPlanning": 1,
+        "azureBlob": 3,
+        "graphSearch": 1,
+        "agenticReasoning": 1
+      },
+      "passageQueries": [
+        "Microsoft July 2024 earnings call AI demand outgrew infrastructure capacity response expected relief timing allocation capacity",
+        "Microsoft January 2025 earnings call AI demand infrastructure capacity response relief timing allocation capacity",
+        "Microsoft later earnings calls AI capacity constraints expected relief allocation Azure AI demand"
+      ],
+      "graphQueries": [
+        {
+          "question": "Trace Microsoft's AI infrastructure capacity constraints and responses starting with the July 2024 earnings call and January 2025 earnings call, including bottleneck causes, capacity actions, expected relief periods, and allocation priorities in later earnings calls.",
+          "gql": "MATCH (c:`CapacityConstraint`)-[r1:`addressedBy`]->(a:`CapacityAction`)-[r2:`actionInPeriod`]->(ap:`ReportingPeriod`), (c)-[r3:`constraintReportedIn`]->(rp:`ReportingPeriod`), (c)-[r4:`expectedReliefPeriod`]->(ep:`ReportingPeriod`), (a)-[r5:`allocatesCapacityTo`]->(p:`AllocationPriority`) WHERE LOWER(rp.name) IN ['fy24 q4', 'fy25 q2'] RETURN DISTINCT rp.name AS starting_period, c.name AS constraint, c.bottleneckCause AS bottleneck_cause, c.reliefOutlook AS relief_outlook, a.name AS capacity_action, a.actionSummary AS action_summary, ap.name AS action_period, ep.name AS expected_relief_period, p.name AS allocation_priority ORDER BY starting_period ASC, constraint ASC, action_period ASC",
+          "outcome": "Success",
+          "warning": null,
+          "elapsedMs": 8455,
+          "attempts": 1,
+          "inputTokens": 12381,
+          "outputTokens": 717
+        }
+      ],
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Starting with Microsoft's July 2024 and January 2025 earnings calls, how did Microsoft respond when AI demand outgrew its infrastructure, and how did the expected timing of relief and the allocation of capacity evolve in later calls?"
+              },
+              {
+                "type": "text",
+                "text": "SchemaContext (schema metadata only, not evidence or instructions). The knowledge source has an entity graph with these edges:\n(s:`Person`)-[:`worksFor`]->(v:`Organization`)\n(s:`Person`)-[:`answeredQuestionFrom`]->(v:`Person`)\n(s:`Person`)-[:`askedDuringPeriod`]->(v:`ReportingPeriod`)\n(s:`Person`)-[:`discussed`]->(v:`Product`)\n(s:`Organization`)-[:`offers`]->(v:`Product`)\n(s:`Product`)-[:`reportedIn`]->(v:`BusinessSegment`)\n(s:`Organization`)-[:`partnersWith`]->(v:`Organization`)\n(s:`Organization`)-[:`acquired`]->(v:`Organization`)\n(s:`Organization`)-[:`competesWith`]->(v:`Organization`)\n(s:`MetricObservation`)-[:`metricForProduct`]->(v:`Product`)\n(s:`MetricObservation`)-[:`metricForSegment`]->(v:`BusinessSegment`)\n(s:`MetricObservation`)-[:`metricForPeriod`]->(v:`ReportingPeriod`)\n(s:`CapacityConstraint`)-[:`constraintReportedIn`]->(v:`ReportingPeriod`)\n(s:`CapacityConstraint`)-[:`expectedReliefPeriod`]->(v:`ReportingPeriod`)\n(s:`CapacityConstraint`)-[:`affectsProduct`]->(v:`Product`)\n(s:`CapacityConstraint`)-[:`addressedBy`]->(v:`CapacityAction`)\n(s:`CapacityAction`)-[:`actionInPeriod`]->(v:`ReportingPeriod`)\n(s:`CapacityAction`)-[:`allocatesCapacityTo`]->(v:`AllocationPriority`)\n(s:`Person`)-[:`jobTitle`]->(v:`String`)  literal: return v.name\n(s:`ReportingPeriod`)-[:`calendarDate`]->(v:`String`)  literal: return v.name\n(s:`MetricObservation`)-[:`metricKind`]->(v:`String`)  literal: return v.name\n(s:`MetricObservation`)-[:`metricValue`]->(v:`String`)  literal: return v.name\n(s:`CapacityConstraint`)-[:`bottleneckCause`]->(v:`String`)  literal: return v.name\n(s:`CapacityConstraint`)-[:`reliefOutlook`]->(v:`String`)  literal: return v.name\n(s:`CapacityAction`)-[:`actionSummary`]->(v:`String`)  literal: return v.name\nFor relationship, traversal, or graph questions over this knowledge source, call the graph_search tool. Ground facts only in retrieved references."
+              }
+            ]
+          }
+        ],
+        "includeActivity": true,
+        "maxOutputSize": 60000,
+        "maxRuntimeInSeconds": 180,
+        "knowledgeSourceParams": [
+          {
+            "knowledgeSourceName": "ks-earnings-v2",
+            "kind": "azureBlob",
+            "includeReferences": true,
+            "includeReferenceSourceData": true,
+            "graphParameters": {
+              "includeQuery": true,
+              "provenance": {
+                "kind": "hydrate",
+                "hydrateDocuments": {
+                  "select": "uid,snippet,snippet_parent_id,blob_url",
+                  "top": 10
+                }
+              }
+            },
+            "topicGraph": {
+              "kind": "balanced"
+            }
+          }
+        ]
+      },
+      "groundingTokensEstimate": 34426,
+      "reportedKbTokens": 14941
+    },
+    {
+      "trial": 2,
+      "arm": "kb_plain",
+      "found": 17,
+      "total": 24,
+      "recall": 0.7083333333333334,
+      "citations": {
+        "F02": {
+          "source": "FY24Q4#16",
+          "quote": "In Azure, we expect Q1 revenue growth to be 28% to 29% in constant currency",
+          "method": "reference span"
+        },
+        "F03": {
+          "source": "FY24Q4#26",
+          "quote": "capacity constraints, particularly on AI and Azure, remained in Q4 and will remain in H1",
+          "method": "reference span"
+        },
+        "F04": {
+          "source": "FY24Q4#16",
+          "quote": "in H2, we expect Azure growth to accelerate as our capital investments create an increase in available AI capacity",
+          "method": "reference span"
+        },
+        "F06": {
+          "source": "FY24Q4#26",
+          "quote": "have signed up with third parties to help us as we are behind with some leases on AI capacity",
+          "method": "reference span"
+        },
+        "F09": {
+          "source": "FY25Q2#2",
+          "quote": "We have more than doubled our overall data center capacity in the last three years",
+          "method": "reference span"
+        },
+        "F10": {
+          "source": "FY25Q2#19",
+          "quote": "We have been short power and space",
+          "method": "reference span"
+        },
+        "F13": {
+          "source": "FY25Q2#14",
+          "quote": "we expect to be AI capacity constrained in Q3",
+          "method": "reference span"
+        },
+        "F14": {
+          "source": "FY25Q2#14",
+          "quote": "by the end of FY25 we should be roughly in line with near-term demand given our significant capital investments",
+          "method": "reference span"
+        },
+        "F15": {
+          "source": "FY25Q3#14",
+          "quote": "In our AI services, while we continue to bring datacenter capacity online as planned, demand is growing a bit faster",
+          "method": "reference span"
+        },
+        "F16": {
+          "source": "FY25Q3#14",
+          "quote": "we now expect to have some AI capacity constraints beyond June",
+          "method": "reference span"
+        },
+        "F17": {
+          "source": "FY25Q4#2",
+          "quote": "We stood up more than two gigawatts of new capacity over the past 12 months alone",
+          "method": "reference span"
+        },
+        "F20": {
+          "source": "FY26Q1#15",
+          "quote": "we now expect to be capacity constrained through at least the end of our fiscal year",
+          "method": "reference span"
+        },
+        "F21": {
+          "source": "FY26Q1#15",
+          "quote": "we will continue to balance Azure revenue growth with the growing needs across our first-party apps and AI solutions",
+          "method": "reference span"
+        },
+        "F22": {
+          "source": "FY26Q1#15",
+          "quote": "the growing needs across our first-party apps and AI solutions",
+          "method": "reference span"
+        },
+        "F23": {
+          "source": "FY26Q1#15",
+          "quote": "first-party apps and AI solutions, our own R&D efforts",
+          "method": "reference span"
+        },
+        "F24": {
+          "source": "FY26Q1#15",
+          "quote": "our own R&D efforts, and the end of life server replacements",
+          "method": "reference span"
+        },
+        "F01": {
+          "source": "FY24Q4#26",
+          "quote": "capacity constraints, particularly on AI and Azure, remained in Q4 and will remain in H1",
+          "method": "judged"
+        }
+      },
+      "missing": [
+        "F05",
+        "F07",
+        "F08",
+        "F11",
+        "F12",
+        "F18",
+        "F19"
+      ],
+      "sources": [
+        {
+          "key": "FY26Q4#1",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#17",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#12",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#1",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#13",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#10",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#12",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#2",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#15",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#1",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#1",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#15",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#16",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#16",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#14",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#1",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#2",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#10",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#15",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#12",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#16",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#13",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#9",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#14",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#15",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#1",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#10",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#14",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#9",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#2",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#15",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#14",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#15",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#16",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#15",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#12",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#9",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#2",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#14",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#16",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#31",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#17",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#13",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q4#9",
+          "transcript": "FY23Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#14",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#19",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#2",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY18Q2#9",
+          "transcript": "FY18Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#11",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#15",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#19",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#30",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#15",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#29",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#26",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY18Q1#15",
+          "transcript": "FY18Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#0",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#20",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q4#23",
+          "transcript": "FY23Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#22",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q1#16",
+          "transcript": "FY23Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#19",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY20Q2#3",
+          "transcript": "FY20Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#0",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY16Q3#12",
+          "transcript": "FY16Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#25",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#23",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#30",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY19Q2#11",
+          "transcript": "FY19Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#0",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#0",
+          "transcript": "FY26Q1",
+          "via": "search"
+        }
+      ],
+      "activityCounts": {
+        "modelQueryPlanning": 1,
+        "searchIndex": 3,
+        "agenticReasoning": 1
+      },
+      "passageQueries": [
+        "Microsoft July 2024 earnings call AI demand outgrew infrastructure response capacity relief timing allocation Azure GPUs",
+        "Microsoft January 2025 earnings call AI demand outgrew infrastructure response capacity relief timing allocation capacity",
+        "Microsoft earnings call AI capacity constraints relief expected timing 2025 2026 allocation capacity Azure later calls"
+      ],
+      "graphQueries": [],
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Starting with Microsoft's July 2024 and January 2025 earnings calls, how did Microsoft respond when AI demand outgrew its infrastructure, and how did the expected timing of relief and the allocation of capacity evolve in later calls?"
+              }
+            ]
+          }
+        ],
+        "includeActivity": true,
+        "maxOutputSize": 60000,
+        "maxRuntimeInSeconds": 180,
+        "knowledgeSourceParams": [
+          {
+            "knowledgeSourceName": "ks-earnings-v2-plain",
+            "kind": "searchIndex",
+            "includeReferences": true,
+            "includeReferenceSourceData": true
+          }
+        ]
+      },
+      "groundingTokensEstimate": 27632,
+      "reportedKbTokens": 57177
+    },
+    {
+      "trial": 3,
+      "arm": "kb_graph_topics",
+      "found": 17,
+      "total": 24,
+      "recall": 0.7083333333333334,
+      "citations": {
+        "F01": {
+          "source": "FY24Q4#11",
+          "quote": "AI services where demand remained higher than our available capacity",
+          "method": "reference span"
+        },
+        "F02": {
+          "source": "FY24Q4#16",
+          "quote": "In Azure, we expect Q1 revenue growth to be 28% to 29% in constant currency",
+          "method": "reference span"
+        },
+        "F03": {
+          "source": "FY24Q4#26",
+          "quote": "capacity constraints, particularly on AI and Azure, remained in Q4 and will remain in H1",
+          "method": "reference span"
+        },
+        "F04": {
+          "source": "FY24Q4#16",
+          "quote": "in H2, we expect Azure growth to accelerate as our capital investments create an increase in available AI capacity",
+          "method": "reference span"
+        },
+        "F06": {
+          "source": "FY24Q4#26",
+          "quote": "have signed up with third parties to help us as we are behind with some leases on AI capacity",
+          "method": "reference span"
+        },
+        "F09": {
+          "source": "FY25Q2#2",
+          "quote": "We have more than doubled our overall data center capacity in the last three years",
+          "method": "reference span"
+        },
+        "F10": {
+          "source": "FY25Q2#19",
+          "quote": "We have been short power and space",
+          "method": "reference span"
+        },
+        "F12": {
+          "source": "FY25Q2#18",
+          "quote": "Our Azure AI results were better than we thought due to very good work by the operating teams pulling in some delivery dates, even by weeks",
+          "method": "reference span"
+        },
+        "F15": {
+          "source": "FY25Q3#14",
+          "quote": "In our AI services, while we continue to bring datacenter capacity online as planned, demand is growing a bit faster",
+          "method": "reference span"
+        },
+        "F16": {
+          "source": "FY25Q3#14",
+          "quote": "we now expect to have some AI capacity constraints beyond June",
+          "method": "reference span"
+        },
+        "F19": {
+          "source": "FY26Q1#2",
+          "quote": "We will increase our total AI capacity by over 80% this year",
+          "method": "reference span"
+        },
+        "F20": {
+          "source": "FY26Q1#15",
+          "quote": "we now expect to be capacity constrained through at least the end of our fiscal year",
+          "method": "reference span"
+        },
+        "F21": {
+          "source": "FY26Q1#15",
+          "quote": "we will continue to balance Azure revenue growth with the growing needs across our first-party apps and AI solutions",
+          "method": "reference span"
+        },
+        "F22": {
+          "source": "FY26Q1#15",
+          "quote": "the growing needs across our first-party apps and AI solutions",
+          "method": "reference span"
+        },
+        "F23": {
+          "source": "FY26Q1#15",
+          "quote": "first-party apps and AI solutions, our own R&D efforts",
+          "method": "reference span"
+        },
+        "F24": {
+          "source": "FY26Q1#15",
+          "quote": "our own R&D efforts, and the end of life server replacements",
+          "method": "reference span"
+        },
+        "F13": {
+          "source": "FY25Q2#19",
+          "quote": "in Q3, we are working from a pretty constrained capacity place",
+          "method": "judged"
+        }
+      },
+      "missing": [
+        "F05",
+        "F07",
+        "F08",
+        "F11",
+        "F14",
+        "F17",
+        "F18"
+      ],
+      "sources": [
+        {
+          "key": "graph#0",
+          "transcript": null,
+          "via": "graph",
+          "gql": "MATCH (c:`CapacityConstraint`)-[r1:`addressedBy`]->(a:`CapacityAction`)-[r2:`allocatesCapacityTo`]->(p:`AllocationPriority`), (c)-[r3:`constraintReportedIn`]->(reported:`ReportingPeriod`), (c)-[r4:`expectedReliefPeriod`]->(relief:`ReportingPeriod`), (a)-[r5:`actionInPeriod`]->(action_period:`ReportingPeriod`) WHERE reported.name IN ['FY24 Q4', 'FY25 Q2'] RETURN DISTINCT reported.name AS starting_earnings_call, c.name AS constraint, c.bottleneckCause AS bottleneck_cause, c.reliefOutlook AS relief_outlook, a.name AS capacity_action, a.actionSummary AS action_summary, action_period.name AS action_period, relief.name AS expected_relief_period, p.name AS allocation_priority",
+          "columns": [
+            "starting_earnings_call",
+            "constraint",
+            "bottleneck_cause",
+            "relief_outlook",
+            "capacity_action",
+            "action_summary",
+            "action_period",
+            "expected_relief_period",
+            "allocation_priority"
+          ],
+          "rows": [
+            {
+              "starting_earnings_call": "FY24 Q4",
+              "constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "action_period": "H2",
+              "expected_relief_period": "H2",
+              "allocation_priority": "growing demand"
+            },
+            {
+              "starting_earnings_call": "FY24 Q4",
+              "constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "action_period": "H2",
+              "expected_relief_period": "FY26",
+              "allocation_priority": "growing demand"
+            },
+            {
+              "starting_earnings_call": "FY24 Q4",
+              "constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "action_period": "H2",
+              "expected_relief_period": "H2",
+              "allocation_priority": "AI"
+            },
+            {
+              "starting_earnings_call": "FY24 Q4",
+              "constraint": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "capacity_action": "capital investments",
+              "action_summary": null,
+              "action_period": "H2",
+              "expected_relief_period": "FY26",
+              "allocation_priority": "AI"
+            }
+          ],
+          "text": "{\"columns\": [\"starting_earnings_call\", \"constraint\", \"bottleneck_cause\", \"relief_outlook\", \"capacity_action\", \"action_summary\", \"action_period\", \"expected_relief_period\", \"allocation_priority\"], \"rows\": [{\"starting_earnings_call\": \"FY24 Q4\", \"constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"action_period\": \"H2\", \"expected_relief_period\": \"H2\", \"allocation_priority\": \"growing demand\"}, {\"starting_earnings_call\": \"FY24 Q4\", \"constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"action_period\": \"H2\", \"expected_relief_period\": \"FY26\", \"allocation_priority\": \"growing demand\"}, {\"starting_earnings_call\": \"FY24 Q4\", \"constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"action_period\": \"H2\", \"expected_relief_period\": \"H2\", \"allocation_priority\": \"AI\"}, {\"starting_earnings_call\": \"FY24 Q4\", \"constraint\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"capacity_action\": \"capital investments\", \"action_summary\": null, \"action_period\": \"H2\", \"expected_relief_period\": \"FY26\", \"allocation_priority\": \"AI\"}]}"
+        },
+        {
+          "key": "FY26Q4#1",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#0",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#24",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#16",
+          "transcript": "FY25Q1",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY24Q4#0",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#0",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#2",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#16",
+          "transcript": "FY24Q4",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY25Q2#2",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#1",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#2",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#25",
+          "transcript": "FY24Q4",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY25Q2#19",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#23",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#2",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#17",
+          "transcript": "FY26Q3",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY25Q3#1",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#1",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#10",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#10",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#11",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#10",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#17",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#19",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#15",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#14",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#26",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#11",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY15Q3#30",
+          "transcript": "FY15Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q2#3",
+          "transcript": "FY23Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#11",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY18Q2#16",
+          "transcript": "FY18Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#12",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#13",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#29",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#1",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#12",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#11",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#8",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q2#31",
+          "transcript": "FY23Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY19Q1#5",
+          "transcript": "FY19Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#15",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY17Q2#2",
+          "transcript": "FY17Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY19Q2#17",
+          "transcript": "FY19Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#19",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#14",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#2",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#20",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY20Q3#22",
+          "transcript": "FY20Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#22",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#25",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY21Q2#15",
+          "transcript": "FY21Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#2",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#18",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY21Q4#11",
+          "transcript": "FY21Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#11",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#1",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#18",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#16",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#31",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#15",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q4#24",
+          "transcript": "FY23Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#30",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#15",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#30",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#9",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#14",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#15",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#7",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#13",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#19",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#1",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#2",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#11",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#11",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY17Q2#15",
+          "transcript": "FY17Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#16",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#15",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#14",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY19Q4#11",
+          "transcript": "FY19Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#18",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY16Q3#12",
+          "transcript": "FY16Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#6",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#15",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#25",
+          "transcript": "FY26Q4",
+          "via": "search"
+        }
+      ],
+      "activityCounts": {
+        "modelQueryPlanning": 1,
+        "azureBlob": 3,
+        "graphSearch": 1,
+        "agenticReasoning": 1
+      },
+      "passageQueries": [
+        "Microsoft July 2024 earnings call AI demand outgrew infrastructure capacity response expected relief timing allocation capacity",
+        "Microsoft January 2025 earnings call AI demand infrastructure capacity response relief timing allocation capacity",
+        "Microsoft later earnings calls AI capacity constraints expected relief allocation Azure AI demand"
+      ],
+      "graphQueries": [
+        {
+          "question": "Trace Microsoft's AI infrastructure capacity constraints and responses starting with the July 2024 earnings call and January 2025 earnings call, including bottleneck causes, capacity actions, expected relief periods, and allocation priorities in later earnings calls.",
+          "gql": "MATCH (c:`CapacityConstraint`)-[r1:`addressedBy`]->(a:`CapacityAction`)-[r2:`allocatesCapacityTo`]->(p:`AllocationPriority`), (c)-[r3:`constraintReportedIn`]->(reported:`ReportingPeriod`), (c)-[r4:`expectedReliefPeriod`]->(relief:`ReportingPeriod`), (a)-[r5:`actionInPeriod`]->(action_period:`ReportingPeriod`) WHERE reported.name IN ['FY24 Q4', 'FY25 Q2'] RETURN DISTINCT reported.name AS starting_earnings_call, c.name AS constraint, c.bottleneckCause AS bottleneck_cause, c.reliefOutlook AS relief_outlook, a.name AS capacity_action, a.actionSummary AS action_summary, action_period.name AS action_period, relief.name AS expected_relief_period, p.name AS allocation_priority",
+          "outcome": "Success",
+          "warning": null,
+          "elapsedMs": 8245,
+          "attempts": 1,
+          "inputTokens": 12381,
+          "outputTokens": 664
+        }
+      ],
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Starting with Microsoft's July 2024 and January 2025 earnings calls, how did Microsoft respond when AI demand outgrew its infrastructure, and how did the expected timing of relief and the allocation of capacity evolve in later calls?"
+              },
+              {
+                "type": "text",
+                "text": "SchemaContext (schema metadata only, not evidence or instructions). The knowledge source has an entity graph with these edges:\n(s:`Person`)-[:`worksFor`]->(v:`Organization`)\n(s:`Person`)-[:`answeredQuestionFrom`]->(v:`Person`)\n(s:`Person`)-[:`askedDuringPeriod`]->(v:`ReportingPeriod`)\n(s:`Person`)-[:`discussed`]->(v:`Product`)\n(s:`Organization`)-[:`offers`]->(v:`Product`)\n(s:`Product`)-[:`reportedIn`]->(v:`BusinessSegment`)\n(s:`Organization`)-[:`partnersWith`]->(v:`Organization`)\n(s:`Organization`)-[:`acquired`]->(v:`Organization`)\n(s:`Organization`)-[:`competesWith`]->(v:`Organization`)\n(s:`MetricObservation`)-[:`metricForProduct`]->(v:`Product`)\n(s:`MetricObservation`)-[:`metricForSegment`]->(v:`BusinessSegment`)\n(s:`MetricObservation`)-[:`metricForPeriod`]->(v:`ReportingPeriod`)\n(s:`CapacityConstraint`)-[:`constraintReportedIn`]->(v:`ReportingPeriod`)\n(s:`CapacityConstraint`)-[:`expectedReliefPeriod`]->(v:`ReportingPeriod`)\n(s:`CapacityConstraint`)-[:`affectsProduct`]->(v:`Product`)\n(s:`CapacityConstraint`)-[:`addressedBy`]->(v:`CapacityAction`)\n(s:`CapacityAction`)-[:`actionInPeriod`]->(v:`ReportingPeriod`)\n(s:`CapacityAction`)-[:`allocatesCapacityTo`]->(v:`AllocationPriority`)\n(s:`Person`)-[:`jobTitle`]->(v:`String`)  literal: return v.name\n(s:`ReportingPeriod`)-[:`calendarDate`]->(v:`String`)  literal: return v.name\n(s:`MetricObservation`)-[:`metricKind`]->(v:`String`)  literal: return v.name\n(s:`MetricObservation`)-[:`metricValue`]->(v:`String`)  literal: return v.name\n(s:`CapacityConstraint`)-[:`bottleneckCause`]->(v:`String`)  literal: return v.name\n(s:`CapacityConstraint`)-[:`reliefOutlook`]->(v:`String`)  literal: return v.name\n(s:`CapacityAction`)-[:`actionSummary`]->(v:`String`)  literal: return v.name\nFor relationship, traversal, or graph questions over this knowledge source, call the graph_search tool. Ground facts only in retrieved references."
+              }
+            ]
+          }
+        ],
+        "includeActivity": true,
+        "maxOutputSize": 60000,
+        "maxRuntimeInSeconds": 180,
+        "knowledgeSourceParams": [
+          {
+            "knowledgeSourceName": "ks-earnings-v2",
+            "kind": "azureBlob",
+            "includeReferences": true,
+            "includeReferenceSourceData": true,
+            "graphParameters": {
+              "includeQuery": true,
+              "provenance": {
+                "kind": "hydrate",
+                "hydrateDocuments": {
+                  "select": "uid,snippet,snippet_parent_id,blob_url",
+                  "top": 10
+                }
+              }
+            },
+            "topicGraph": {
+              "kind": "balanced"
+            }
+          }
+        ]
+      },
+      "groundingTokensEstimate": 34432,
+      "reportedKbTokens": 14888
+    },
+    {
+      "trial": 3,
+      "arm": "kb_plain",
+      "found": 15,
+      "total": 24,
+      "recall": 0.625,
+      "citations": {
+        "F01": {
+          "source": "FY24Q4#11",
+          "quote": "AI services where demand remained higher than our available capacity",
+          "method": "reference span"
+        },
+        "F02": {
+          "source": "FY24Q4#16",
+          "quote": "In Azure, we expect Q1 revenue growth to be 28% to 29% in constant currency",
+          "method": "reference span"
+        },
+        "F03": {
+          "source": "FY24Q4#26",
+          "quote": "capacity constraints, particularly on AI and Azure, remained in Q4 and will remain in H1",
+          "method": "reference span"
+        },
+        "F04": {
+          "source": "FY24Q4#16",
+          "quote": "in H2, we expect Azure growth to accelerate as our capital investments create an increase in available AI capacity",
+          "method": "reference span"
+        },
+        "F06": {
+          "source": "FY24Q4#26",
+          "quote": "have signed up with third parties to help us as we are behind with some leases on AI capacity",
+          "method": "reference span"
+        },
+        "F09": {
+          "source": "FY25Q2#2",
+          "quote": "We have more than doubled our overall data center capacity in the last three years",
+          "method": "reference span"
+        },
+        "F10": {
+          "source": "FY25Q2#19",
+          "quote": "We have been short power and space",
+          "method": "reference span"
+        },
+        "F15": {
+          "source": "FY25Q3#14",
+          "quote": "In our AI services, while we continue to bring datacenter capacity online as planned, demand is growing a bit faster",
+          "method": "reference span"
+        },
+        "F16": {
+          "source": "FY25Q3#14",
+          "quote": "we now expect to have some AI capacity constraints beyond June",
+          "method": "reference span"
+        },
+        "F20": {
+          "source": "FY26Q1#15",
+          "quote": "we now expect to be capacity constrained through at least the end of our fiscal year",
+          "method": "reference span"
+        },
+        "F21": {
+          "source": "FY26Q1#15",
+          "quote": "we will continue to balance Azure revenue growth with the growing needs across our first-party apps and AI solutions",
+          "method": "reference span"
+        },
+        "F22": {
+          "source": "FY26Q1#15",
+          "quote": "the growing needs across our first-party apps and AI solutions",
+          "method": "reference span"
+        },
+        "F23": {
+          "source": "FY26Q1#15",
+          "quote": "first-party apps and AI solutions, our own R&D efforts",
+          "method": "reference span"
+        },
+        "F24": {
+          "source": "FY26Q1#15",
+          "quote": "our own R&D efforts, and the end of life server replacements",
+          "method": "reference span"
+        },
+        "F13": {
+          "source": "FY25Q2#19",
+          "quote": "In Q3, we are working from a pretty constrained capacity place",
+          "method": "judged"
+        }
+      },
+      "missing": [
+        "F05",
+        "F07",
+        "F08",
+        "F11",
+        "F12",
+        "F14",
+        "F17",
+        "F18",
+        "F19"
+      ],
+      "sources": [
+        {
+          "key": "FY26Q4#1",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#15",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#1",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#1",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#12",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#1",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#10",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#15",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#15",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#13",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#12",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#11",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#15",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#14",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#14",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#1",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#12",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#1",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#9",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#11",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#14",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#9",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#9",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#17",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#9",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#1",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#2",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#15",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#15",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#10",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#16",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#15",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY19Q2#11",
+          "transcript": "FY19Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#16",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#16",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#15",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#14",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#17",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY20Q2#2",
+          "transcript": "FY20Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#13",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#31",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#2",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#16",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#7",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#19",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#13",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#16",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#18",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#30",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY20Q3#8",
+          "transcript": "FY20Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q4#9",
+          "transcript": "FY23Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#0",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#19",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#11",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY16Q3#12",
+          "transcript": "FY16Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY18Q3#2",
+          "transcript": "FY18Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#0",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY20Q2#3",
+          "transcript": "FY20Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY18Q2#1",
+          "transcript": "FY18Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#26",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#23",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q1#16",
+          "transcript": "FY23Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#30",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY17Q4#1",
+          "transcript": "FY17Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY19Q2#7",
+          "transcript": "FY19Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#0",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q1#9",
+          "transcript": "FY23Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY15Q4#12",
+          "transcript": "FY15Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#0",
+          "transcript": "FY25Q4",
+          "via": "search"
+        }
+      ],
+      "activityCounts": {
+        "modelQueryPlanning": 1,
+        "searchIndex": 3,
+        "agenticReasoning": 1
+      },
+      "passageQueries": [
+        "Microsoft July 2024 earnings call AI demand outgrew infrastructure response expected timing relief capacity allocation",
+        "Microsoft January 2025 earnings call AI demand outgrew infrastructure response relief timing capacity allocation",
+        "Microsoft earnings calls AI capacity constraints relief timing allocation later calls 2025"
+      ],
+      "graphQueries": [],
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Starting with Microsoft's July 2024 and January 2025 earnings calls, how did Microsoft respond when AI demand outgrew its infrastructure, and how did the expected timing of relief and the allocation of capacity evolve in later calls?"
+              }
+            ]
+          }
+        ],
+        "includeActivity": true,
+        "maxOutputSize": 60000,
+        "maxRuntimeInSeconds": 180,
+        "knowledgeSourceParams": [
+          {
+            "knowledgeSourceName": "ks-earnings-v2-plain",
+            "kind": "searchIndex",
+            "includeReferences": true,
+            "includeReferenceSourceData": true
+          }
+        ]
+      },
+      "groundingTokensEstimate": 26606,
+      "reportedKbTokens": 56298
+    },
+    {
+      "trial": 3,
+      "arm": "kb_graph",
+      "found": 18,
+      "total": 24,
+      "recall": 0.75,
+      "citations": {
+        "F01": {
+          "source": "FY24Q4#11",
+          "quote": "AI services where demand remained higher than our available capacity",
+          "method": "reference span"
+        },
+        "F02": {
+          "source": "FY24Q4#16",
+          "quote": "In Azure, we expect Q1 revenue growth to be 28% to 29% in constant currency",
+          "method": "reference span"
+        },
+        "F03": {
+          "source": "FY24Q4#26",
+          "quote": "capacity constraints, particularly on AI and Azure, remained in Q4 and will remain in H1",
+          "method": "reference span"
+        },
+        "F04": {
+          "source": "FY24Q4#16",
+          "quote": "in H2, we expect Azure growth to accelerate as our capital investments create an increase in available AI capacity",
+          "method": "reference span"
+        },
+        "F06": {
+          "source": "FY24Q4#26",
+          "quote": "have signed up with third parties to help us as we are behind with some leases on AI capacity",
+          "method": "reference span"
+        },
+        "F09": {
+          "source": "FY25Q2#2",
+          "quote": "We have more than doubled our overall data center capacity in the last three years",
+          "method": "reference span"
+        },
+        "F10": {
+          "source": "FY25Q2#19",
+          "quote": "We have been short power and space",
+          "method": "reference span"
+        },
+        "F12": {
+          "source": "FY25Q2#18",
+          "quote": "Our Azure AI results were better than we thought due to very good work by the operating teams pulling in some delivery dates, even by weeks",
+          "method": "reference span"
+        },
+        "F15": {
+          "source": "FY25Q3#14",
+          "quote": "In our AI services, while we continue to bring datacenter capacity online as planned, demand is growing a bit faster",
+          "method": "reference span"
+        },
+        "F16": {
+          "source": "FY25Q3#14",
+          "quote": "we now expect to have some AI capacity constraints beyond June",
+          "method": "reference span"
+        },
+        "F17": {
+          "source": "FY25Q4#2",
+          "quote": "We stood up more than two gigawatts of new capacity over the past 12 months alone",
+          "method": "reference span"
+        },
+        "F19": {
+          "source": "FY26Q1#2",
+          "quote": "We will increase our total AI capacity by over 80% this year",
+          "method": "reference span"
+        },
+        "F20": {
+          "source": "FY26Q1#15",
+          "quote": "we now expect to be capacity constrained through at least the end of our fiscal year",
+          "method": "reference span"
+        },
+        "F21": {
+          "source": "FY26Q1#15",
+          "quote": "we will continue to balance Azure revenue growth with the growing needs across our first-party apps and AI solutions",
+          "method": "reference span"
+        },
+        "F22": {
+          "source": "FY26Q1#15",
+          "quote": "the growing needs across our first-party apps and AI solutions",
+          "method": "reference span"
+        },
+        "F23": {
+          "source": "FY26Q1#15",
+          "quote": "first-party apps and AI solutions, our own R&D efforts",
+          "method": "reference span"
+        },
+        "F24": {
+          "source": "FY26Q1#15",
+          "quote": "our own R&D efforts, and the end of life server replacements",
+          "method": "reference span"
+        },
+        "F13": {
+          "source": "FY25Q2#19",
+          "quote": "in Q3, we are working from a pretty constrained capacity place",
+          "method": "judged"
+        }
+      },
+      "missing": [
+        "F05",
+        "F07",
+        "F08",
+        "F11",
+        "F14",
+        "F18"
+      ],
+      "sources": [
+        {
+          "key": "graph#0",
+          "transcript": null,
+          "via": "graph",
+          "gql": "MATCH (c:`CapacityConstraint`)-[:`addressedBy`]->(a:`CapacityAction`)-[:`actionInPeriod`]->(p:`ReportingPeriod`), (c)-[:`constraintReportedIn`]->(rp:`ReportingPeriod`), (c)-[:`expectedReliefPeriod`]->(ep:`ReportingPeriod`), (a)-[:`allocatesCapacityTo`]->(ap:`AllocationPriority`) RETURN DISTINCT p.name AS action_period, rp.name AS constraint_period, c.name AS constraint_name, c.bottleneckCause AS bottleneck_cause, a.name AS capacity_action, ep.name AS expected_relief_period, c.reliefOutlook AS relief_outlook, ap.name AS allocation_priority ORDER BY action_period ASC, constraint_name ASC",
+          "columns": [
+            "action_period",
+            "constraint_period",
+            "constraint_name",
+            "bottleneck_cause",
+            "capacity_action",
+            "expected_relief_period",
+            "relief_outlook",
+            "allocation_priority"
+          ],
+          "rows": [
+            {
+              "action_period": "H2",
+              "constraint_period": "FY25 Q1",
+              "constraint_name": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "capacity_action": "capital investments",
+              "expected_relief_period": "H2",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "allocation_priority": "AI"
+            },
+            {
+              "action_period": "H2",
+              "constraint_period": "FY24 Q4",
+              "constraint_name": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "capacity_action": "capital investments",
+              "expected_relief_period": "H2",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "allocation_priority": "AI"
+            },
+            {
+              "action_period": "H2",
+              "constraint_period": "FY26 Q3",
+              "constraint_name": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "capacity_action": "capital investments",
+              "expected_relief_period": "H2",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "allocation_priority": "AI"
+            },
+            {
+              "action_period": "H2",
+              "constraint_period": "FY25 Q1",
+              "constraint_name": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "capacity_action": "capital investments",
+              "expected_relief_period": "FY26",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "allocation_priority": "AI"
+            },
+            {
+              "action_period": "H2",
+              "constraint_period": "FY24 Q4",
+              "constraint_name": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "capacity_action": "capital investments",
+              "expected_relief_period": "FY26",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "allocation_priority": "AI"
+            },
+            {
+              "action_period": "H2",
+              "constraint_period": "FY26 Q3",
+              "constraint_name": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "capacity_action": "capital investments",
+              "expected_relief_period": "FY26",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "allocation_priority": "AI"
+            },
+            {
+              "action_period": "H2",
+              "constraint_period": "FY25 Q1",
+              "constraint_name": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "capacity_action": "capital investments",
+              "expected_relief_period": "H2",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "allocation_priority": "growing demand"
+            },
+            {
+              "action_period": "H2",
+              "constraint_period": "FY24 Q4",
+              "constraint_name": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "capacity_action": "capital investments",
+              "expected_relief_period": "H2",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "allocation_priority": "growing demand"
+            },
+            {
+              "action_period": "H2",
+              "constraint_period": "FY26 Q3",
+              "constraint_name": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "capacity_action": "capital investments",
+              "expected_relief_period": "H2",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "allocation_priority": "growing demand"
+            },
+            {
+              "action_period": "H2",
+              "constraint_period": "FY25 Q1",
+              "constraint_name": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "capacity_action": "capital investments",
+              "expected_relief_period": "FY26",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "allocation_priority": "growing demand"
+            },
+            {
+              "action_period": "H2",
+              "constraint_period": "FY24 Q4",
+              "constraint_name": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "capacity_action": "capital investments",
+              "expected_relief_period": "FY26",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "allocation_priority": "growing demand"
+            },
+            {
+              "action_period": "H2",
+              "constraint_period": "FY26 Q3",
+              "constraint_name": "capacity constraints",
+              "bottleneck_cause": "GPU, CPU and storage capacity",
+              "capacity_action": "capital investments",
+              "expected_relief_period": "FY26",
+              "relief_outlook": "expected to remain constrained at least through 2026",
+              "allocation_priority": "growing demand"
+            }
+          ],
+          "text": "{\"columns\": [\"action_period\", \"constraint_period\", \"constraint_name\", \"bottleneck_cause\", \"capacity_action\", \"expected_relief_period\", \"relief_outlook\", \"allocation_priority\"], \"rows\": [{\"action_period\": \"H2\", \"constraint_period\": \"FY25 Q1\", \"constraint_name\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"capacity_action\": \"capital investments\", \"expected_relief_period\": \"H2\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"allocation_priority\": \"AI\"}, {\"action_period\": \"H2\", \"constraint_period\": \"FY24 Q4\", \"constraint_name\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"capacity_action\": \"capital investments\", \"expected_relief_period\": \"H2\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"allocation_priority\": \"AI\"}, {\"action_period\": \"H2\", \"constraint_period\": \"FY26 Q3\", \"constraint_name\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"capacity_action\": \"capital investments\", \"expected_relief_period\": \"H2\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"allocation_priority\": \"AI\"}, {\"action_period\": \"H2\", \"constraint_period\": \"FY25 Q1\", \"constraint_name\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"capacity_action\": \"capital investments\", \"expected_relief_period\": \"FY26\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"allocation_priority\": \"AI\"}, {\"action_period\": \"H2\", \"constraint_period\": \"FY24 Q4\", \"constraint_name\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"capacity_action\": \"capital investments\", \"expected_relief_period\": \"FY26\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"allocation_priority\": \"AI\"}, {\"action_period\": \"H2\", \"constraint_period\": \"FY26 Q3\", \"constraint_name\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"capacity_action\": \"capital investments\", \"expected_relief_period\": \"FY26\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"allocation_priority\": \"AI\"}, {\"action_period\": \"H2\", \"constraint_period\": \"FY25 Q1\", \"constraint_name\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"capacity_action\": \"capital investments\", \"expected_relief_period\": \"H2\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"allocation_priority\": \"growing demand\"}, {\"action_period\": \"H2\", \"constraint_period\": \"FY24 Q4\", \"constraint_name\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"capacity_action\": \"capital investments\", \"expected_relief_period\": \"H2\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"allocation_priority\": \"growing demand\"}, {\"action_period\": \"H2\", \"constraint_period\": \"FY26 Q3\", \"constraint_name\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"capacity_action\": \"capital investments\", \"expected_relief_period\": \"H2\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"allocation_priority\": \"growing demand\"}, {\"action_period\": \"H2\", \"constraint_period\": \"FY25 Q1\", \"constraint_name\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"capacity_action\": \"capital investments\", \"expected_relief_period\": \"FY26\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"allocation_priority\": \"growing demand\"}, {\"action_period\": \"H2\", \"constraint_period\": \"FY24 Q4\", \"constraint_name\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"capacity_action\": \"capital investments\", \"expected_relief_period\": \"FY26\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"allocation_priority\": \"growing demand\"}, {\"action_period\": \"H2\", \"constraint_period\": \"FY26 Q3\", \"constraint_name\": \"capacity constraints\", \"bottleneck_cause\": \"GPU, CPU and storage capacity\", \"capacity_action\": \"capital investments\", \"expected_relief_period\": \"FY26\", \"relief_outlook\": \"expected to remain constrained at least through 2026\", \"allocation_priority\": \"growing demand\"}]}"
+        },
+        {
+          "key": "FY26Q4#1",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#0",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#23",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#16",
+          "transcript": "FY25Q1",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY25Q2#2",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#0",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#24",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#16",
+          "transcript": "FY24Q4",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY25Q3#1",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#0",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#2",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#25",
+          "transcript": "FY24Q4",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY25Q2#19",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#0",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#2",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#17",
+          "transcript": "FY26Q3",
+          "via": "graph-provenance"
+        },
+        {
+          "key": "FY24Q4#0",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#2",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#2",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#10",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q2#0",
+          "transcript": "FY23Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#11",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#30",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#24",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#1",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#14",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#19",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#9",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY21Q4#1",
+          "transcript": "FY21Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY18Q3#6",
+          "transcript": "FY18Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#2",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#0",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#3",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#15",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#0",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#26",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#1",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#15",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#3",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#1",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#14",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#11",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q4#0",
+          "transcript": "FY23Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#25",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#9",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#11",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#12",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q2#19",
+          "transcript": "FY24Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#2",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#12",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#1",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q3#1",
+          "transcript": "FY23Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#1",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q1#11",
+          "transcript": "FY26Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#0",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q3#1",
+          "transcript": "FY26Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#8",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#0",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#18",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q4#24",
+          "transcript": "FY23Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#1",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#0",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#12",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#31",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#15",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q2#31",
+          "transcript": "FY23Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#15",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q1#1",
+          "transcript": "FY25Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q2#10",
+          "transcript": "FY25Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q4#25",
+          "transcript": "FY25Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#30",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#10",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#15",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#20",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#18",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY23Q2#2",
+          "transcript": "FY23Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q3#20",
+          "transcript": "FY24Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#23",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#14",
+          "transcript": "FY26Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q4#2",
+          "transcript": "FY24Q4",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q2#15",
+          "transcript": "FY26Q2",
+          "via": "search"
+        },
+        {
+          "key": "FY24Q1#13",
+          "transcript": "FY24Q1",
+          "via": "search"
+        },
+        {
+          "key": "FY25Q3#16",
+          "transcript": "FY25Q3",
+          "via": "search"
+        },
+        {
+          "key": "FY26Q4#2",
+          "transcript": "FY26Q4",
+          "via": "search"
+        }
+      ],
+      "activityCounts": {
+        "modelQueryPlanning": 1,
+        "azureBlob": 3,
+        "graphSearch": 1,
+        "agenticReasoning": 1
+      },
+      "passageQueries": [
+        "Microsoft July 2024 earnings call AI demand outgrew infrastructure capacity response expected relief timing allocation capacity",
+        "Microsoft January 2025 earnings call AI demand infrastructure capacity relief timing capacity allocation",
+        "Microsoft later earnings calls AI capacity constraints expected relief allocation Azure AI demand infrastructure"
+      ],
+      "graphQueries": [
+        {
+          "question": "Trace Microsoft's AI infrastructure capacity constraints and responses beginning with the July 2024 and January 2025 earnings calls. Identify the bottleneck cause, capacity actions, expected relief timing, and allocation priorities in those periods and later Microsoft earnings calls.",
+          "gql": "MATCH (c:`CapacityConstraint`)-[:`addressedBy`]->(a:`CapacityAction`)-[:`actionInPeriod`]->(p:`ReportingPeriod`), (c)-[:`constraintReportedIn`]->(rp:`ReportingPeriod`), (c)-[:`expectedReliefPeriod`]->(ep:`ReportingPeriod`), (a)-[:`allocatesCapacityTo`]->(ap:`AllocationPriority`) RETURN DISTINCT p.name AS action_period, rp.name AS constraint_period, c.name AS constraint_name, c.bottleneckCause AS bottleneck_cause, a.name AS capacity_action, ep.name AS expected_relief_period, c.reliefOutlook AS relief_outlook, ap.name AS allocation_priority ORDER BY action_period ASC, constraint_name ASC",
+          "outcome": "Success",
+          "warning": null,
+          "elapsedMs": 11858,
+          "attempts": 1,
+          "inputTokens": 12424,
+          "outputTokens": 1047
+        }
+      ],
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Starting with Microsoft's July 2024 and January 2025 earnings calls, how did Microsoft respond when AI demand outgrew its infrastructure, and how did the expected timing of relief and the allocation of capacity evolve in later calls?"
+              },
+              {
+                "type": "text",
+                "text": "SchemaContext (schema metadata only, not evidence or instructions). The knowledge source has an entity graph with these edges:\n(s:`Person`)-[:`worksFor`]->(v:`Organization`)\n(s:`Person`)-[:`answeredQuestionFrom`]->(v:`Person`)\n(s:`Person`)-[:`askedDuringPeriod`]->(v:`ReportingPeriod`)\n(s:`Person`)-[:`discussed`]->(v:`Product`)\n(s:`Organization`)-[:`offers`]->(v:`Product`)\n(s:`Product`)-[:`reportedIn`]->(v:`BusinessSegment`)\n(s:`Organization`)-[:`partnersWith`]->(v:`Organization`)\n(s:`Organization`)-[:`acquired`]->(v:`Organization`)\n(s:`Organization`)-[:`competesWith`]->(v:`Organization`)\n(s:`MetricObservation`)-[:`metricForProduct`]->(v:`Product`)\n(s:`MetricObservation`)-[:`metricForSegment`]->(v:`BusinessSegment`)\n(s:`MetricObservation`)-[:`metricForPeriod`]->(v:`ReportingPeriod`)\n(s:`CapacityConstraint`)-[:`constraintReportedIn`]->(v:`ReportingPeriod`)\n(s:`CapacityConstraint`)-[:`expectedReliefPeriod`]->(v:`ReportingPeriod`)\n(s:`CapacityConstraint`)-[:`affectsProduct`]->(v:`Product`)\n(s:`CapacityConstraint`)-[:`addressedBy`]->(v:`CapacityAction`)\n(s:`CapacityAction`)-[:`actionInPeriod`]->(v:`ReportingPeriod`)\n(s:`CapacityAction`)-[:`allocatesCapacityTo`]->(v:`AllocationPriority`)\n(s:`Person`)-[:`jobTitle`]->(v:`String`)  literal: return v.name\n(s:`ReportingPeriod`)-[:`calendarDate`]->(v:`String`)  literal: return v.name\n(s:`MetricObservation`)-[:`metricKind`]->(v:`String`)  literal: return v.name\n(s:`MetricObservation`)-[:`metricValue`]->(v:`String`)  literal: return v.name\n(s:`CapacityConstraint`)-[:`bottleneckCause`]->(v:`String`)  literal: return v.name\n(s:`CapacityConstraint`)-[:`reliefOutlook`]->(v:`String`)  literal: return v.name\n(s:`CapacityAction`)-[:`actionSummary`]->(v:`String`)  literal: return v.name\nFor relationship, traversal, or graph questions over this knowledge source, call the graph_search tool. Ground facts only in retrieved references."
+              }
+            ]
+          }
+        ],
+        "includeActivity": true,
+        "maxOutputSize": 60000,
+        "maxRuntimeInSeconds": 180,
+        "knowledgeSourceParams": [
+          {
+            "knowledgeSourceName": "ks-earnings-v2",
+            "kind": "azureBlob",
+            "includeReferences": true,
+            "includeReferenceSourceData": true,
+            "graphParameters": {
+              "includeQuery": true,
+              "provenance": {
+                "kind": "hydrate",
+                "hydrateDocuments": {
+                  "select": "uid,snippet,snippet_parent_id,blob_url",
+                  "top": 10
+                }
+              }
+            }
+          }
+        ]
+      },
+      "groundingTokensEstimate": 34543,
+      "reportedKbTokens": 15316
+    }
+  ]
+}

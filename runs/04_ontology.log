@@ -1,0 +1,78 @@
+# 04_ontology: Validate earnings-v2.jsonld
+# started 2026-12-18T16:09:22+00:00
+
+== Load and validate ontology\earnings-v2.jsonld
+   -> Passed: flat @graph, single @type per entry, declared domains and ranges, xsd literal ranges, 34/128 declarations, 9,070/65,536 characters.
+
+== Entity types (owl:Class) - the kinds of node extraction may create
+   Person           A named individual speaking on or mentioned in an earnings call, such as a company executive, investor relations host, or analyst.
+   Organization     A company or institution, such as the reporting company, an analyst's firm, a customer, a partner, a competitor, or an acquisition target.
+   Product          A named product, cloud platform, service, or software offering discussed on an earnings call.
+   BusinessSegment  A financial reporting segment used to group revenue and operating results.
+   ReportingPeriod  A fiscal period, quarter, half-year, or fiscal year. Normalize labels to canonical form such as 'FY20 Q1', 'H1 FY21', or 'FY22', using the transcript tag [Earnings call transcript: Microsoft FYxxQy] to identify the call's period.
+   MetricObservation A reported financial figure or forward guidance statement, such as revenue, growth rate, margin, or capital expenditures.
+   CapacityConstraint A stated supply, infrastructure, datacenter, compute, or operational capacity constraint where customer demand exceeds available supply, along with any stated outlook for relief.
+   CapacityAction   A management response, capital investment, infrastructure expansion, lease arrangement, or operational initiative taken to add or manage capacity.
+   AllocationPriority A workload, product area, or internal priority competing for or receiving allocated infrastructure capacity.
+
+== Relationships (owl:ObjectProperty) - edges between two entities
+   (Person)-[worksFor]->(Organization)
+      why: Analyst firm and executive affiliation
+   (Person)-[answeredQuestionFrom]->(Person)
+      why: Executive-to-analyst Q&A pairings
+   (Person)-[askedDuringPeriod]->(ReportingPeriod)
+      why: Which reporting period an analyst asked a question in
+   (Person)-[discussed]->(Product)
+      why: Products and platforms discussed by speakers
+   (Organization)-[offers]->(Product)
+      why: Products operated or sold by each organization
+   (Product)-[reportedIn]->(BusinessSegment)
+      why: Product-to-reporting-segment mapping
+   (Organization)-[partnersWith]->(Organization)
+      why: Commercial, technology, and infrastructure partnerships
+   (Organization)-[acquired]->(Organization)
+      why: Acquisitions and wrong-premise checks
+   (Organization)-[competesWith]->(Organization)
+      why: Named competitors
+   (MetricObservation)-[metricForProduct]->(Product)
+      why: Financial metrics and guidance tied to a product
+   (MetricObservation)-[metricForSegment]->(BusinessSegment)
+      why: Financial metrics and guidance tied to a segment
+   (MetricObservation)-[metricForPeriod]->(ReportingPeriod)
+      why: Fiscal period a reported metric or guidance applies to
+   (CapacityConstraint)-[constraintReportedIn]->(ReportingPeriod)
+      why: Call period in which a capacity constraint was reported
+   (CapacityConstraint)-[expectedReliefPeriod]->(ReportingPeriod)
+      why: Forecast period for capacity relief or supply-demand balance
+   (CapacityConstraint)-[affectsProduct]->(Product)
+      why: Cloud or AI product affected by a capacity constraint
+   (CapacityConstraint)-[addressedBy]->(CapacityAction)
+      why: Capital investments, leases, or operational actions addressing a constraint
+   (CapacityAction)-[actionInPeriod]->(ReportingPeriod)
+      why: Fiscal period a capacity investment or action applies to
+   (CapacityAction)-[allocatesCapacityTo]->(AllocationPriority)
+      why: Competing workloads and priorities receiving new capacity
+
+== Attributes (owl:DatatypeProperty) - literal values stored on an entity
+   (Person).jobTitle : xsd:string
+      why: Distinguish executives from sell-side analysts
+   (ReportingPeriod).calendarDate : xsd:string
+      why: Map fiscal periods to calendar dates
+   (MetricObservation).metricKind : xsd:string
+      why: Separate reported actuals from forward guidance
+   (MetricObservation).metricValue : xsd:string
+      why: Reported figure or guidance range
+   (CapacityConstraint).bottleneckCause : xsd:string
+      why: Root cause behind a stated capacity constraint
+   (CapacityConstraint).reliefOutlook : xsd:string
+      why: Stated timeline for constraints or relief
+   (CapacityAction).actionSummary : xsd:string
+      why: Quantitative or operational summary of a capacity action
+
+== What Search receives as graphExtraction.ontology.value
+   -> A JSON *string*, not an object. Without a reprocessing cache it is fixed for the knowledge source's lifetime, so a new ontology means a new versioned source (see docs/walkthrough.md, step 04).
+   {"@context":{"owl":"http://www.w3.org/2002/07/owl#","rdfs":"http://www.w3.org/2000/01/rdf-schema#","xsd":"http://www.w3.org/2001/XMLSchema#","ex":"https://schema.search.azure.com/entities#"},"@graph":[{"@id":"ex:Person","@type":"owl:Class","rdfs:label":"Person","rdfs:comment":"A named individual spe...
+
+   Saved artifacts/ontology.json (earnings-v2).
+
+# finished OK in 0.0s

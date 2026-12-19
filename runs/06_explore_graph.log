@@ -1,0 +1,213 @@
+# 06_explore_graph: Explore the entity graph
+# started 2026-12-18T22:18:33+00:00
+
+== Read every triple from ks-earnings-v2-graph-index
+   POST /indexes('ks-earnings-v2-graph-index')/docs/search  (search=*, orderby=id, pages of 1000)
+   14,786 triples
+   -> Each document in the graph index is one extracted triple: subject, predicate, object, their types and IDs, and chunk_id - the exact chunk the model read when it extracted it.
+   {
+     "id": "eea8dbaa256d_aHR0cHM6Ly9zdGZpcWdyYXBoMDVlM2ZhLmJsb2IuY29yZS53aW5kb3dzLm5ldC9lYXJuaW5ncy1jYWxscy9GWTE0UTQudHh00_pages_0_raw_triples_0",
+     "subject": "Satya Nadella",
+     "subject_type": "Person",
+     "subject_id": "ungrounded:v2:95c888ab8d730ffb432543aa6971bb0f",
+     "predicate": "prop:jobTitle",
+     "object": "chief executive officer",
+     "object_type": "xsd:string",
+     "object_id": "ungrounded:v2:2a1c096c2b0e4cbaf926b60436bd96ac",
+     "object_string": "chief executive officer",
+     "chunk_id": "eea8dbaa256d_aHR0cHM6Ly9zdGZpcWdyYXBoMDVlM2ZhLmJsb2IuY29yZS53aW5kb3dzLm5ldC9lYXJuaW5ncy1jYWxscy9GWTE0UTQudHh00_pages_0",
+     "subject_id_display_name": "Satya Nadella",
+     "object_id_display_name": "chief executive officer"
+   }
+
+== Read every chunk from ks-earnings-v2-index
+   1,545 chunks across 49 transcripts
+
+== Group triples into entities and distinct relationships
+   2,651 entities, 4,552 distinct relationships, 1,238 attribute values
+   -> Entity IDs look like 'ungrounded:v2:<hash>': names are resolved within this graph, not linked to an external knowledge base. The same entity mentioned in 30 calls is one node with 30 transcripts.
+   -> Attributes come back as predicate 'prop:<name>' with an 'xsd:string' object. They are folded into the subject's attributes here instead of becoming nodes.
+
+   Entities by type
+     Product             1,073
+     MetricObservation     695
+     Organization          484
+     CapacityAction         99
+     ReportingPeriod        92
+     Person                 61
+     BusinessSegment        50
+     CapacityConstraint     50
+     AllocationPriority     47
+
+   Relationships          triples   distinct
+     offers                  4,348    1,056
+     discussed               2,935      834
+     worksFor                1,890       90
+     reportedIn                877      276
+     metricForPeriod           710      668
+     answeredQuestionFrom      647       80
+     askedDuringPeriod         618      439
+     partnersWith              608      386
+     metricValue               418        0
+     metricKind                320        0
+     metricForProduct          271      228
+     calendarDate              199        0
+     jobTitle                  196        0
+     acquired                  143       50
+     metricForSegment          142      125
+     actionInPeriod            113      104
+     affectsProduct             79       69
+     allocatesCapacityTo        70       65
+     actionSummary              65        0
+     constraintReportedIn       51       45
+     bottleneckCause            28        0
+     competesWith               20       14
+     expectedReliefPeriod       15       12
+     reliefOutlook              12        0
+     addressedBy                 6        6
+     offeredBy                   4        4
+     uses                        1        1
+   -> Extracted but not in the ontology: offeredBy, uses
+
+   Most connected entities
+     Microsoft                    Organization    degree 1363  in 49 calls
+     Satya Nadella                Person          degree  587  in 49 calls  (chief executive officer)
+     Amy Hood                     Person          degree  205  in 49 calls  (chief financial officer)
+     Azure                        Product         degree  111  in 49 calls
+     Intelligent Cloud            BusinessSegment degree   94  in 41 calls
+     More Personal Computing      BusinessSegment degree   92  in 39 calls
+     Productivity and Business Processes BusinessSegment degree   78  in 40 calls
+     Mark Moerdler                Person          degree   63  in 48 calls
+     Satya                        Person          degree   58  in 33 calls
+     KEITH WEISS                  Person          degree   57  in 47 calls
+     KARL KEIRSTEAD               Person          degree   50  in 43 calls
+     FY19 Q2                      ReportingPeriod degree   49  in  1 calls
+     FY26 Q4                      ReportingPeriod degree   47  in  1 calls
+     BRENT THILL                  Person          degree   45  in 38 calls
+     FY23 Q4                      ReportingPeriod degree   43  in  1 calls
+
+== How well did entity resolution work?
+   122 nodes absorbed more than one surface form, for example:
+     Satya Nadella                <- SATYA NADELLA
+     Amy Hood                     <- AMY HOOD
+     Intelligent Cloud            <- intelligent cloud
+     More Personal Computing      <- more personal computing
+     Mark Moerdler                <- MARK MOERDLER
+
+   356 pairs of nodes have near-identical names and were NOT merged, for example:
+     BusinessSegment 'Productivity and Business Processes' vs 'Productivity and business process' degrees [78, 5]
+     BusinessSegment 'Productivity and Business Processes' vs 'Productivity and Businesses Processes' degrees [78, 1]
+     Person        'KARL KEIRSTEAD'             vs 'Karl Kierstead'             degrees [50, 4]
+     Person        'BRENT THILL'                vs 'BRENT THIL'                 degrees [45, 3]
+     Person        'BRENT THILL'                vs 'Brett Thill'                degrees [45, 2]
+     ReportingPeriod 'FY25 Q4'                    vs 'FY25Q4'                     degrees [33, 5]
+     Product       'Dynamics 365'               vs 'Dynamic 365'                degrees [29, 1]
+     Product       'Windows 10'                 vs 'Windows 11'                 degrees [24, 4]
+   -> Resolution merges case and spelling variants it is confident about. Transcript artefacts such as a truncated speaker name can still become a separate node - the explorer lists these pairs.
+
+== Worked GQL queries with provenance
+
+   Analysts and their firms (Q2)
+   MATCH (p:Person)-[r:`worksFor`]->(o:Organization) RETURN p.name AS person, o.name AS organization LIMIT 200
+   -> 90 rows in 94 ms
+      {'person': 'RICK SHERLUND', 'organization': 'Nomura'}  evidence ['FY14Q4#21', 'FY15Q1#18']
+      {'person': 'Satya Nadella', 'organization': 'Microsoft'}  evidence ['FY14Q4#0', 'FY14Q4#10']
+      {'person': 'Mark Moerdler', 'organization': 'Bernstein Research'}  evidence ['FY15Q4#18', 'FY15Q4#20']
+      {'person': 'DANIEL IVES', 'organization': 'FBR Capital'}  evidence ['FY15Q4#32']
+      {'person': 'Amy', 'organization': 'Microsoft'}  evidence ['FY16Q3#16', 'FY18Q4#14']
+
+   Who answered whom (Q1, Q3)
+   MATCH (e:Person)-[r:`answeredQuestionFrom`]->(a:Person) RETURN e.name AS executive, a.name AS analyst LIMIT 300
+   -> 80 rows in 37 ms
+      {'executive': 'SATYA NADELLA', 'analyst': 'ED MAGUIRE'}  evidence ['FY14Q4#24', 'FY14Q4#25']
+      {'executive': 'AMY HOOD', 'analyst': 'JIM WARREN'}  evidence ['FY14Q4#27']
+      {'executive': 'Chris Suh', 'analyst': 'Karl Keirstead'}  evidence ['FY16Q3#23']
+      {'executive': 'Amy Hood', 'analyst': 'Walter Pritchard'}  evidence ['FY15Q2#20', 'FY15Q2#21']
+      {'executive': 'AMY HOOD', 'analyst': 'GREGG MOSKOWITZ'}  evidence ['FY16Q4#26', 'FY18Q2#26']
+
+   Two hops: executive -> analyst -> firm
+   MATCH (e:Person)-[:`answeredQuestionFrom`]->(a:Person)-[:`worksFor`]->(o:Organization) RETURN e.name AS executive, a.name AS analyst, o.name AS firm LIMIT 300
+   -> 170 rows in 107 ms
+      {'executive': 'SATYA NADELLA', 'analyst': 'ED MAGUIRE', 'firm': 'CLSA'}  evidence ['FY14Q4#24', 'FY14Q4#25']
+      {'executive': 'Chris Suh', 'analyst': 'Karl Keirstead', 'firm': 'Deutsche Bank'}  evidence ['FY15Q1#25', 'FY15Q4#26']
+      {'executive': 'Chris Suh', 'analyst': 'Karl Keirstead', 'firm': 'UBS'}  evidence ['FY16Q3#23', 'FY24Q1#25']
+      {'executive': 'Chris Suh', 'analyst': 'KARL KEIRSTEAD', 'firm': 'Bank of America Merrill Lynch'}  evidence ['FY16Q3#23', 'FY16Q2#26']
+      {'executive': 'Amy Hood', 'analyst': 'WALTER PRITCHARD', 'firm': 'Citi'}  evidence ['FY14Q4#22', 'FY15Q1#20']
+
+   What Satya Nadella discussed (Q4)
+   MATCH (p:Person)-[:`discussed`]->(x:Product) WHERE p.name = 'Satya Nadella' RETURN x.name AS product LIMIT 200
+   -> 200 rows in 124 ms
+      {'product': 'Windows OS'}  evidence ['FY14Q4#10']
+      {'product': 'Lumia 930'}  evidence ['FY14Q4#11']
+      {'product': 'Xbox'}  evidence ['FY14Q4#11', 'FY14Q4#12']
+      {'product': 'OneNote'}  evidence ['FY14Q4#11', 'FY14Q4#19']
+      {'product': 'Azure'}  evidence ['FY14Q4#15', 'FY14Q4#17']
+
+   Products by reporting segment
+   MATCH (x:Product)-[:`reportedIn`]->(s:BusinessSegment) RETURN s.name AS segment, x.name AS product LIMIT 300
+   -> 276 rows in 37 ms
+      {'segment': 'Intelligent Cloud', 'product': 'Azure IoT suite'}  evidence ['FY16Q3#4']
+      {'segment': 'Personal Computing', 'product': 'Gaming'}  evidence ['FY16Q2#26']
+      {'segment': 'Intelligent Cloud', 'product': 'Azure'}  evidence ['FY16Q1#5', 'FY16Q1#6']
+      {'segment': 'More Personal Computing', 'product': 'Windows 10'}  evidence ['FY16Q1#0', 'FY16Q1#7']
+      {'segment': 'Intelligent Cloud', 'product': 'Enterprise Services'}  evidence ['FY17Q1#11', 'FY17Q1#15']
+
+   Acquisitions
+   MATCH (a:Organization)-[:`acquired`]->(b:Organization) WHERE a.name = 'Microsoft' RETURN a.name AS acquirer, b.name AS acquired ORDER BY acquired ASC LIMIT 200
+   -> 44 rows in 11 ms
+      {'acquirer': 'Microsoft', 'acquired': 'Acompli'}  evidence ['FY15Q2#3']
+      {'acquirer': 'Microsoft', 'acquired': 'Activision'}  evidence ['FY24Q1#15', 'FY24Q1#18']
+      {'acquirer': 'Microsoft', 'acquired': 'Activision Blizzard'}  evidence ['FY24Q1#0', 'FY24Q2#0']
+      {'acquirer': 'Microsoft', 'acquired': 'Activision Blizzard King'}  evidence ['FY24Q1#8', 'FY24Q1#9']
+      {'acquirer': 'Microsoft', 'acquired': 'Adallom'}  evidence ['FY16Q1#4', 'FY16Q1#6']
+
+   Who acquired GitHub? (Q5 wrong premise)
+   MATCH (a:Organization)-[:`acquired`]->(b:Organization) WHERE b.name = 'GitHub' RETURN a.name AS acquirer LIMIT 20
+   -> 1 rows in 12 ms
+      {'acquirer': 'Microsoft'}  evidence ['FY18Q4#4', 'FY19Q1#13']
+
+   Capacity constraints and expected relief
+   MATCH (c:`CapacityConstraint`)-[:`constraintReportedIn`]->(reported:`ReportingPeriod`) RETURN c.name AS constraint, reported.name AS period, c.bottleneckCause AS cause, c.reliefOutlook AS outlook LIMIT 100
+   -> 45 rows in 22 ms
+      {'constraint': 'COVID-19 related supply chain constraints', 'period': 'FY20 Q3', 'cause': None, 'outlook': None}  evidence ['FY20Q3#10', 'FY20Q3#8']
+      {'constraint': 'AI services demand higher than available capacity', 'period': 'FY24 Q4', 'cause': 'demand remained higher than our available capacity', 'outlook': None}  evidence ['FY24Q4#11']
+      {'constraint': 'existing AI capacity constraints', 'period': 'FY24 Q4', 'cause': None, 'outlook': None}  evidence ['FY24Q4#15']
+      {'constraint': 'capacity constraint', 'period': 'FY25 Q2', 'cause': 'short power and space', 'outlook': 'spend will increase sequentially, and FY26 growth rate will be higher than FY25'}  evidence ['FY25Q2#19']
+      {'constraint': 'supply demand shape', 'period': 'FY25 Q4', 'cause': 'demand exceeding available supply', 'outlook': 'hoped to be in better shape by December'}  evidence ['FY25Q4#25']
+
+   Capacity relief timeline
+   MATCH (c:`CapacityConstraint`)-[:`expectedReliefPeriod`]->(relief:`ReportingPeriod`) RETURN c.name AS constraint, relief.name AS expected_relief, c.reliefOutlook AS outlook LIMIT 100
+   -> 12 rows in 9 ms
+      {'constraint': 'Capacity constraint', 'expected_relief': 'FY26', 'outlook': 'spend will increase sequentially, and FY26 growth rate will be higher than FY25'}  evidence ['FY26Q1#14', 'FY26Q1#15']
+      {'constraint': 'Azure capacity constraint', 'expected_relief': 'FY25', 'outlook': 'available capacity is below demand'}  evidence ['FY25Q2#14']
+      {'constraint': 'remain capacity constrained through the first half of our fiscal year', 'expected_relief': 'H1 FY26', 'outlook': 'capacity constrained through the first half of our fiscal year'}  evidence ['FY25Q4#15']
+      {'constraint': 'supply demand shape', 'expected_relief': 'FY25 Q4', 'outlook': 'hoped to be in better shape by December'}  evidence ['FY25Q4#25']
+      {'constraint': 'capacity constraints', 'expected_relief': 'H2', 'outlook': 'expected to remain constrained at least through 2026'}  evidence ['FY25Q1#16']
+
+   Capacity actions and allocation priorities
+   MATCH (a:`CapacityAction`)-[:`allocatesCapacityTo`]->(p:`AllocationPriority`) RETURN a.name AS action, p.name AS priority, a.actionSummary AS summary LIMIT 100
+   -> 65 rows in 12 ms
+      {'action': 'capital investment', 'priority': 'cloud solutions', 'summary': None}  evidence ['FY18Q1#14']
+      {'action': 'CapEx', 'priority': 'inference', 'summary': '2.9 billion in cash on property and equipment'}  evidence ['FY25Q2#24']
+      {'action': 'pulling even some of that space to be ready earlier', 'priority': 'customers', 'summary': None}  evidence ['FY25Q3#18']
+      {'action': 'more datacenter capacity online', 'priority': 'Azure', 'summary': None}  evidence ['FY25Q4#15']
+      {'action': 'capital expenditures', 'priority': 'Azure', 'summary': 'higher than FY24 to scale to meet the growing demand signal for our cloud and AI products'}  evidence ['FY26Q3#17']
+
+   Partners
+   MATCH (a:Organization)-[:`partnersWith`]->(b:Organization) RETURN a.name AS organization, b.name AS partner LIMIT 200
+   -> 200 rows in 27 ms
+      {'organization': 'Microsoft', 'partner': 'Startups'}  evidence ['FY15Q1#2']
+      {'organization': 'Microsoft', 'partner': 'Japan Airlines'}  evidence ['FY17Q1#8']
+      {'organization': 'Microsoft', 'partner': 'Schneider Electric'}  evidence ['FY16Q4#17', 'FY16Q4#6']
+      {'organization': 'Microsoft', 'partner': 'GE'}  evidence ['FY16Q4#17', 'FY16Q4#5']
+      {'organization': 'GE', 'partner': 'Microsoft'}  evidence ['FY18Q1#24', 'FY18Q1#25']
+
+== Save artifacts for the explorer
+   artifacts\graph\summary.json
+   artifacts\graph\entities.json
+   artifacts\graph\edges.json
+   artifacts\graph\gql.json
+   artifacts\chunks.json
+   artifacts/DATA-LICENSE.txt (CDLA-Permissive-2.0, travels with the chunk text)
+
+# finished OK in 51.0s

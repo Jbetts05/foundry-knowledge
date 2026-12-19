@@ -1,0 +1,41 @@
+{
+  "@odata.context": "https://srch-fiqgraph-05e3fa.search.windows.net/$metadata#indexers/$entity",
+  "@odata.etag": "\"0x8DF5D1C3FC13487\"",
+  "name": "ks-earnings-v2-indexer",
+  "description": "Indexer for knowledge source 'ks-earnings-v2'",
+  "dataSourceName": "ks-earnings-v2-datasource",
+  "skillsetName": "ks-earnings-v2-skillset",
+  "targetIndexName": "ks-earnings-v2-index",
+  "disabled": false,
+  "schedule": null,
+  "parameters": {
+    "batchSize": null,
+    "maxFailedItems": -1,
+    "maxFailedItemsPerBatch": -1,
+    "configuration": {
+      "dataToExtract": "contentAndMetadata",
+      "parsingMode": "default",
+      "allowSkillsetToReadFileData": true
+    }
+  },
+  "fieldMappings": [
+    {
+      "sourceFieldName": "metadata_storage_path",
+      "targetFieldName": "blob_url",
+      "mappingFunction": null
+    },
+    {
+      "sourceFieldName": "fiscal_year",
+      "targetFieldName": "fiscal_year",
+      "mappingFunction": null
+    },
+    {
+      "sourceFieldName": "call_id",
+      "targetFieldName": "call_id",
+      "mappingFunction": null
+    }
+  ],
+  "outputFieldMappings": [],
+  "cache": null,
+  "encryptionKey": null
+}

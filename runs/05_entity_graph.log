@@ -1,0 +1,230 @@
+# 05_entity_graph: Entity graph from earnings-v2
+# started 2026-12-18T22:19:42+00:00
+
+== Validate the ontology
+   9 entity types, 18 relationships, 7 attributes
+
+== Create knowledge source ks-earnings-v2
+   GET /knowledgesources('ks-earnings-v2')
+   <- HTTP 200
+   -> Already exists with this ontology; watching it instead of recreating it. Its definition:
+   {
+     "name": "ks-earnings-v2",
+     "kind": "azureBlob",
+     "description": "Isolated ontology experiment: earnings-v2",
+     "resultsProcessing": "none",
+     "encryptionKey": null,
+     "azureBlobParameters": {
+       "connectionString": "<redacted>",
+       "containerName": "earnings-calls",
+       "ingestionParameters": {
+         "disableImageVerbalization": true,
+         "ingestionPermissionOptions": [],
+         "contentExtractionMode": "minimal",
+         "networkAccessMode": "public",
+         "embeddingModel": {
+           "kind": "azureOpenAI",
+           "azureOpenAIParameters": {
+             "resourceUri": "https://ai-fiqgraph-05e3fa.openai.azure.com",
+             "deploymentId": "text-embedding-3-large",
+             "apiKey": null,
+             "modelName": "text-embedding-3-large",
+             "authIdentity": null
+           }
+         },
+         "chatCompletionModel": {
+           "kind": "azureOpenAI",
+           "azureOpenAIParameters": {
+             "resourceUri": "https://ai-fiqgraph-05e3fa.openai.azure.com",
+             "deploymentId": "gpt-5.6-luna",
+             "apiKey": null,
+             "modelName": "gpt-5.6-luna",
+             "authIdentity": null
+           }
+         }
+       },
+       "graphExtraction": {
+         "graphName": "earnings",
+         "pageDegreeOfParallelism": 8,
+         "ontology": {
+           "kind": "inline",
+           "name": "earnings-v2",
+           "value": "{\"@context\":{\"owl\":\"http://www.w3.org/2002/07/owl#\",\"rdfs\":\"http://www.w3.org/20... (9,070 chars)"
+         },
+         "grounding": null
+       },
+       "createdResources": {
+         "datasource": "ks-earnings-v2-datasource",
+         "indexer": "ks-earnings-v2-indexer",
+         "skillset": "ks-earnings-v2-skillset",
+         "index": "ks-earnings-v2-index",
+         "graphIndex": "ks-earnings-v2-graph-index"
+       }
+     }
+   }
+   GET /knowledgesources('ks-earnings-v2')
+   <- HTTP 200
+   GET /datasources('ks-earnings-v2-datasource')
+   <- HTTP 200
+   GET /skillsets('ks-earnings-v2-skillset')
+   <- HTTP 200
+   GET /indexers('ks-earnings-v2-indexer')
+   <- HTTP 200
+   GET /indexes('ks-earnings-v2-index')
+   <- HTTP 200
+   GET /indexes('ks-earnings-v2-graph-index')
+   <- HTTP 200
+
+== Configure metadata projection, call context, and indexer schedule
+   GET /indexers('ks-earnings-v2-indexer')
+   <- HTTP 200
+   GET /indexes('ks-earnings-v2-index')
+   <- HTTP 200
+   GET /indexers('ks-earnings-v2-indexer')
+   <- HTTP 200
+   GET /skillsets('ks-earnings-v2-skillset')
+   <- HTTP 200
+   GET /skillsets('ks-earnings-v2-skillset')
+   <- HTTP 200
+   GET /knowledgesources('ks-earnings-v2')
+   <- HTTP 200
+   GET /datasources('ks-earnings-v2-datasource')
+   <- HTTP 200
+   GET /skillsets('ks-earnings-v2-skillset')
+   <- HTTP 200
+   GET /indexers('ks-earnings-v2-indexer')
+   <- HTTP 200
+   GET /indexes('ks-earnings-v2-index')
+   <- HTTP 200
+   GET /indexes('ks-earnings-v2-graph-index')
+   <- HTTP 200
+
+== What Search generated (saved to artifacts/pipeline/)
+   datasource   ks-earnings-v2-datasource
+   indexer      ks-earnings-v2-indexer
+   skillset     ks-earnings-v2-skillset
+   index        ks-earnings-v2-index
+   graphIndex   ks-earnings-v2-graph-index
+   skill: SplitSkill                   Split document content into chunks
+   skill: AzureOpenAIEmbeddingSkill    Generate embeddings
+   skill: SplitSkill                   Wrap Blob call_id metadata in a single-item list for MergeSkill
+   skill: MergeSkill                   Append transcript call_id to each chunk for graph extraction only
+   skill: TripleExtractionSkill        Extract knowledge-graph triples from chunk text.
+   -> Split into pages, embed each page, extract triples from each page, then project pages into the chunk index and triples into the graph index.
+
+== Wait for extraction over 49 transcripts
+   Polling GET /knowledgesources('ks-earnings-v2')/status and GET /indexers('ks-earnings-v2-indexer')/status every 30s
+   [  0.0 min] indexer success: 0/49 transcripts, 0 failed
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   -> Verified fiscal_year and call_id on chunks from all 49 transcripts.
+   finished 2026-12-18T15:33:56.022Z: 0 processed, 0 failed
+   GET /indexers('ks-earnings-v2-indexer')/status
+   <- HTTP 200
+
+== Result
+   POST /indexes('ks-earnings-v2-index')/docs/search
+   <- HTTP 200
+   POST /indexes('ks-earnings-v2-graph-index')/docs/search
+   <- HTTP 200
+   1,545 chunks in ks-earnings-v2-index
+   14,786 triples in ks-earnings-v2-graph-index
+   -> Next: scripts/06_explore_graph.py exports entities and triples and runs GQL with provenance.
+
+# finished OK in 69.9s

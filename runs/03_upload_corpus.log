@@ -1,0 +1,59 @@
+# 03_upload_corpus: Upload and verify the corpus inside the VNet
+# started 2026-12-09T22:02:23+00:00
+   private container: upload-ed4a00a497b0
+Blob DNS: stfiqgraph05e3fa.blob.core.windows.net -> ['10.82.0.4']
+FY14Q4.txt: verified; metadata updated
+FY15Q1.txt: verified; metadata updated
+FY15Q2.txt: verified; metadata updated
+FY15Q3.txt: verified; metadata updated
+FY15Q4.txt: verified; metadata updated
+FY16Q1.txt: verified; metadata updated
+FY16Q2.txt: verified; metadata updated
+FY16Q3.txt: verified; metadata updated
+FY16Q4.txt: verified; metadata updated
+FY17Q1.txt: verified; metadata updated
+FY17Q2.txt: verified; metadata updated
+FY17Q3.txt: verified; metadata updated
+FY17Q4.txt: verified; metadata updated
+FY18Q1.txt: verified; metadata updated
+FY18Q2.txt: verified; metadata updated
+FY18Q3.txt: verified; metadata updated
+FY18Q4.txt: verified; metadata updated
+FY19Q1.txt: verified; metadata updated
+FY19Q2.txt: verified; metadata updated
+FY19Q3.txt: verified; metadata updated
+FY19Q4.txt: verified; metadata updated
+FY20Q1.txt: verified; metadata updated
+FY20Q2.txt: verified; metadata updated
+FY20Q3.txt: verified; metadata updated
+FY20Q4.txt: verified; metadata updated
+FY21Q1.txt: verified; metadata updated
+FY21Q2.txt: verified; metadata updated
+FY21Q3.txt: verified; metadata updated
+FY21Q4.txt: verified; metadata updated
+FY22Q1.txt: verified; metadata updated
+FY22Q2.txt: verified; metadata updated
+FY22Q3.txt: verified; metadata updated
+FY22Q4.txt: verified; metadata updated
+FY23Q1.txt: verified; metadata updated
+FY23Q2.txt: verified; metadata updated
+FY23Q3.txt: verified; metadata updated
+FY23Q4.txt: verified; metadata updated
+FY24Q1.txt: verified; metadata updated
+FY24Q2.txt: verified; metadata updated
+FY24Q3.txt: verified; metadata updated
+FY24Q4.txt: verified; metadata updated
+FY25Q1.txt: verified; metadata updated
+FY25Q2.txt: verified; metadata updated
+FY25Q3.txt: verified; metadata updated
+FY25Q4.txt: verified; metadata updated
+FY26Q1.txt: verified; metadata updated
+FY26Q2.txt: verified; metadata updated
+FY26Q3.txt: verified; metadata updated
+FY26Q4.txt: verified; metadata updated
+49 verified; 0 uploaded; 49 metadata updated
+
+
+   -> The uploader verified private DNS and every blob's SHA-256.
+
+# finished OK in 141.7s

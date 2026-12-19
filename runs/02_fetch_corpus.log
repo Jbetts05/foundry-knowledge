@@ -1,0 +1,77 @@
+# 02_fetch_corpus: Download and verify the earnings-call corpus
+# started 2026-12-08T16:02:14+00:00
+
+== Source
+   repository : https://github.com/Azure-Samples/azure-search-sample-data
+   license    : CDLA-Permissive-2.0
+   -> Every file is checked against a pinned SHA-256, so everyone runs the lab on identical text.
+
+== License
+   LICENSE  cached
+
+== Transcripts (49)
+   FY14Q4     51,120 bytes  cached
+   FY15Q1     47,612 bytes  cached
+   FY15Q2     56,045 bytes  cached
+   FY15Q3     55,820 bytes  cached
+   FY15Q4     59,089 bytes  cached
+   FY16Q1     55,290 bytes  cached
+   FY16Q2     55,182 bytes  cached
+   FY16Q3     55,391 bytes  cached
+   FY16Q4     55,241 bytes  cached
+   FY17Q1     52,216 bytes  cached
+   FY17Q2     56,779 bytes  cached
+   FY17Q3     58,915 bytes  cached
+   FY17Q4     54,313 bytes  cached
+   FY18Q1     56,949 bytes  cached
+   FY18Q2     54,764 bytes  cached
+   FY18Q3     58,988 bytes  cached
+   FY18Q4     47,913 bytes  cached
+   FY19Q1     50,051 bytes  cached
+   FY19Q2     52,666 bytes  cached
+   FY19Q3     52,628 bytes  cached
+   FY19Q4     51,581 bytes  cached
+   FY20Q1     48,076 bytes  cached
+   FY20Q2     49,870 bytes  cached
+   FY20Q3     57,967 bytes  cached
+   FY20Q4     53,317 bytes  cached
+   FY21Q1     55,873 bytes  cached
+   FY21Q2     53,609 bytes  cached
+   FY21Q3     54,547 bytes  cached
+   FY21Q4     52,723 bytes  cached
+   FY22Q1     53,703 bytes  cached
+   FY22Q2     54,595 bytes  cached
+   FY22Q3     56,382 bytes  cached
+   FY22Q4     54,448 bytes  cached
+   FY23Q1     56,202 bytes  cached
+   FY23Q2     54,172 bytes  cached
+   FY23Q3     53,505 bytes  cached
+   FY23Q4     57,735 bytes  cached
+   FY24Q1     53,407 bytes  cached
+   FY24Q2     55,512 bytes  cached
+   FY24Q3     54,523 bytes  cached
+   FY24Q4     52,584 bytes  cached
+   FY25Q1     56,210 bytes  cached
+   FY25Q2     52,484 bytes  cached
+   FY25Q3     48,922 bytes  cached
+   FY25Q4     48,746 bytes  cached
+   FY26Q1     53,160 bytes  cached
+   FY26Q2     51,932 bytes  cached
+   FY26Q3     55,497 bytes  cached
+   FY26Q4     58,553 bytes  cached
+
+== Sample
+   Microsoft FY26 Fourth Quarter Earnings Conference Call
+
+   Jonathan Neilson, Satya Nadella, Amy Hood
+
+   Wednesday July 29, 2026
+
+   JONATHAN NEILSON:
+
+   Good afternoon and thank you for joining us today. On the call with me are Satya Nadella, chairman and chief executive officer, Amy Hood, chief financial officer, Alice Jolla, chief accounting officer, and Brian DeFoe, deputy general counsel and corporate secretary.
+
+   On the Microsoft Investor Relations website, you can find our earnings press release and financial summary slide deck, which is intended to supplement our prepared remarks during today’s ca
+   -> 49 files, 2.65 MB of plain text. Step 03 uploads them to blob storage.
+
+# finished OK in 1.0s

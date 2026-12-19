@@ -1,0 +1,626 @@
+{
+  "generation": "bcd7e25f3f90",
+  "levels": 2,
+  "topics": [
+    {
+      "id": "topic:1",
+      "label": "Microsoft Cloud Growth and Economics",
+      "summary": "Microsoft’s cloud business spans Azure architecture and hybrid value, AI infrastructure investment, cloud billings and consumption, customer financing, and gross-margin effects from changing product mix.",
+      "level": 0,
+      "parent": null,
+      "memberCount": 347,
+      "coverage": 0.22459546925566343,
+      "keywords": []
+    },
+    {
+      "id": "topic:7",
+      "label": "Microsoft Quarterly Business Outlook",
+      "summary": "Quarterly guidance covers Devices and Consumer, Search and news advertising, Gaming, Office, LinkedIn, Dynamics, Intelligent Cloud, company revenue and expenses, foreign-exchange effects, other income and expense, taxes, capital expenditures, and shareholder returns.",
+      "level": 0,
+      "parent": null,
+      "memberCount": 160,
+      "coverage": 0.10355987055016182,
+      "keywords": []
+    },
+    {
+      "id": "topic:3",
+      "label": "Microsoft Cloud Growth and AI Investment",
+      "summary": "Discussion of Azure growth and AI contribution, Copilot productivity for knowledge workers, capex efficiency, revenue growth, operating margins, customer success, and Microsoft’s continued leadership in the AI platform wave.",
+      "level": 0,
+      "parent": null,
+      "memberCount": 154,
+      "coverage": 0.09967637540453074,
+      "keywords": []
+    },
+    {
+      "id": "topic:13",
+      "label": "Microsoft Productivity, Cloud, and Digital Services",
+      "summary": "Microsoft’s portfolio spans Teams collaboration, Power Platform apps and analytics, Dynamics 365 and mixed reality, integrated security, LinkedIn talent and advertising, and Bing, Edge, and Copilot search and browsing.",
+      "level": 0,
+      "parent": null,
+      "memberCount": 130,
+      "coverage": 0.08414239482200647,
+      "keywords": []
+    },
+    {
+      "id": "topic:15",
+      "label": "Microsoft Cloud Ecosystem and Growth",
+      "summary": "Microsoft’s cloud ecosystem spans Azure’s differentiated data services and diverse workloads, supporting AI projects, premium mix, margin improvement, Azure and Office 365 growth, and Windows 10-driven commercial PC demand.",
+      "level": 0,
+      "parent": null,
+      "memberCount": 116,
+      "coverage": 0.07508090614886731,
+      "keywords": []
+    },
+    {
+      "id": "topic:8",
+      "label": "Microsoft Cloud and Business Performance",
+      "summary": "Quarterly results cover Microsoft Cloud revenue and margins, Productivity and Business Processes performance across Office, Dynamics, and LinkedIn, commercial bookings and remaining performance obligations, and related consumer, operating expense, and company margin trends.",
+      "level": 0,
+      "parent": null,
+      "memberCount": 112,
+      "coverage": 0.07249190938511327,
+      "keywords": []
+    },
+    {
+      "id": "topic:10",
+      "label": "Microsoft Cloud, AI, and Developer Platforms",
+      "summary": "Microsoft expands Azure hybrid cloud, data and AI platforms, developer tools, Copilot products, and AI infrastructure, with growing customer and user adoption across industries.",
+      "level": 0,
+      "parent": null,
+      "memberCount": 103,
+      "coverage": 0.06666666666666667,
+      "keywords": []
+    },
+    {
+      "id": "topic:5",
+      "label": "Cloud and More Personal Computing Results",
+      "summary": "Revenue and performance across Intelligent Cloud and More Personal Computing, including Azure, server products, Enterprise Services, Windows, Search, Gaming, Devices, Surface, margins, expenses, operating income, and market demand.",
+      "level": 0,
+      "parent": null,
+      "memberCount": 101,
+      "coverage": 0.06537216828478964,
+      "keywords": []
+    },
+    {
+      "id": "topic:4",
+      "label": "Microsoft’s Cloud and Productivity Transformation",
+      "summary": "Microsoft’s strategy and results across productivity and business processes, Office 365, Dynamics, Azure, enterprise cloud, developer tools, analytics, security, mobile applications, and Windows 10, emphasizing innovation, customer usage, and commercial cloud growth.",
+      "level": 0,
+      "parent": null,
+      "memberCount": 73,
+      "coverage": 0.04724919093851133,
+      "keywords": []
+    },
+    {
+      "id": "topic:2",
+      "label": "Microsoft Business and Financial Performance",
+      "summary": "Quarterly results covering Microsoft’s commercial and consumer businesses, cloud and hybrid offerings, gaming subscriptions and content, digital transformation, and continued investment in AI platforms and services.",
+      "level": 0,
+      "parent": null,
+      "memberCount": 58,
+      "coverage": 0.037540453074433655,
+      "keywords": []
+    },
+    {
+      "id": "topic:12",
+      "label": "Company-Wide Growth and Investment Efficiency",
+      "summary": "Company-wide growth is paired with COGS discipline, revenue leverage, capital allocation, portfolio efficiency, organic reallocation, acquisitions, and broad commercial and consumer opportunities.",
+      "level": 0,
+      "parent": null,
+      "memberCount": 53,
+      "coverage": 0.0343042071197411,
+      "keywords": []
+    },
+    {
+      "id": "topic:9",
+      "label": "Microsoft Earnings Call Remarks",
+      "summary": "Earnings call remarks covering Microsoft’s results, revenue growth, Microsoft Cloud performance, digital technology, and forward-looking statements about future events.",
+      "level": 0,
+      "parent": null,
+      "memberCount": 53,
+      "coverage": 0.0343042071197411,
+      "keywords": []
+    },
+    {
+      "id": "topic:14",
+      "label": "Microsoft Quarterly Earnings Conference Calls",
+      "summary": "Microsoft earnings calls covering quarterly performance, GAAP and non-GAAP financial measures, financial results, and outlook commentary.",
+      "level": 0,
+      "parent": null,
+      "memberCount": 34,
+      "coverage": 0.022006472491909384,
+      "keywords": []
+    },
+    {
+      "id": "topic:0",
+      "label": "Quarterly Company Guidance",
+      "summary": "Quarterly outlook covering revenue expectations for Surface, Search ex-TAC, Gaming, Windows, Devices, and Xbox, alongside COGS, operating expenses, other income and expense, and tax rates.",
+      "level": 0,
+      "parent": null,
+      "memberCount": 19,
+      "coverage": 0.012297734627831717,
+      "keywords": []
+    },
+    {
+      "id": "topic:6",
+      "label": "Microsoft Gaming Growth and Strategy",
+      "summary": "Microsoft’s gaming strategy centers on Xbox, Game Pass, new consoles, and expansion beyond console to PC, targeting a broader global gaming audience while pursuing stronger growth and more recurring revenue.",
+      "level": 0,
+      "parent": null,
+      "memberCount": 17,
+      "coverage": 0.011003236245954692,
+      "keywords": []
+    },
+    {
+      "id": "topic:11",
+      "label": "Microsoft Earnings Conference Calls",
+      "summary": "Earnings conference calls featuring Satya Nadella, Amy Hood, Chris Suh, and other Microsoft executives, covering quarterly and fiscal-year performance, financial measures, and investor materials.",
+      "level": 0,
+      "parent": null,
+      "memberCount": 15,
+      "coverage": 0.009708737864077667,
+      "keywords": []
+    },
+    {
+      "id": "topic:21",
+      "label": "AI Infrastructure, Azure Demand, and Growth",
+      "summary": "Microsoft discusses sustained AI capital allocation, rising infrastructure investment, Azure consumption and commercial bookings, global digitization demand, cloud-native application growth, and fiscal-year guidance amid the current macroenvironment.",
+      "level": 1,
+      "parent": "topic:1",
+      "memberCount": 65,
+      "coverage": 0.04207119741100323,
+      "keywords": []
+    },
+    {
+      "id": "topic:22",
+      "label": "Microsoft’s Azure Architectural Advantage",
+      "summary": "Microsoft’s cloud approach combines hybrid cloud and edge computing, customer-focused consistency and productivity, differentiated Azure infrastructure and data services, and complete solutions that support digital transformation, growth, and margin expansion.",
+      "level": 1,
+      "parent": "topic:1",
+      "memberCount": 50,
+      "coverage": 0.032362459546925564,
+      "keywords": []
+    },
+    {
+      "id": "topic:23",
+      "label": "Commercial Cloud Growth and Execution",
+      "summary": "Strong bookings, renewals, consumption growth, and customer adoption across Azure, Microsoft 365, Dynamics, Power Platform, and LinkedIn, alongside improving execution, cloud synergies, utilization, and longer-term margin gains.",
+      "level": 1,
+      "parent": "topic:1",
+      "memberCount": 50,
+      "coverage": 0.032362459546925564,
+      "keywords": []
+    },
+    {
+      "id": "topic:17",
+      "label": "Azure Cloud Momentum and Use Cases",
+      "summary": "Microsoft’s cloud positioning across on-premises and cloud environments, with Azure adoption in advanced analytics, machine learning, digital offices, mobile and web application back ends, and broader hybrid-cloud workloads.",
+      "level": 1,
+      "parent": "topic:1",
+      "memberCount": 41,
+      "coverage": 0.026537216828478965,
+      "keywords": []
+    },
+    {
+      "id": "topic:24",
+      "label": "Microsoft Cloud Customer Enablement",
+      "summary": "Microsoft discusses cloud billings, usage and consumption-based growth, enterprise exposure, financing options, Azure and Microsoft 365 expansion, broader product attach, multiyear contracts, and helping customers retire, modernize, or build applications across its technology stack.",
+      "level": 1,
+      "parent": "topic:1",
+      "memberCount": 37,
+      "coverage": 0.02394822006472492,
+      "keywords": []
+    },
+    {
+      "id": "topic:18",
+      "label": "Quarterly Results, Cloud Growth, and Guidance",
+      "summary": "Quarterly earnings discussion covering company-level revenue and operating income growth, expense and tax-rate expectations, operating margins, and accelerating commercial cloud and Azure growth driven by new customers and workload transitions.",
+      "level": 1,
+      "parent": "topic:1",
+      "memberCount": 36,
+      "coverage": 0.02330097087378641,
+      "keywords": []
+    },
+    {
+      "id": "topic:19",
+      "label": "Commercial Bookings and Azure Demand",
+      "summary": "Amy Hood discusses strong commercial bookings growth driven by renewals, new Azure and Windows Commercial revenue, and larger long-term Azure contracts, while noting volatility from changing expiry bases, large commitments, and hybrid deals.",
+      "level": 1,
+      "parent": "topic:1",
+      "memberCount": 29,
+      "coverage": 0.018770226537216828,
+      "keywords": []
+    },
+    {
+      "id": "topic:20",
+      "label": "Azure Growth, Margins, and Cloud Strategy",
+      "summary": "Microsoft discusses Azure’s improving gross margins, growth in premium services, hybrid value proposition, distributed computing architecture, and a transformed field engagement model centered on cloud, data, security, and productivity specialists.",
+      "level": 1,
+      "parent": "topic:1",
+      "memberCount": 28,
+      "coverage": 0.018122977346278317,
+      "keywords": []
+    },
+    {
+      "id": "topic:16",
+      "label": "Microsoft’s Cloud Growth and Margin Mix",
+      "summary": "Microsoft describes double-digit server annuity growth and triple-digit cloud growth, with long-term margins shaped by a changing mix of IaaS, PaaS, SaaS, hybrid rights, premium services, and Azure scale.",
+      "level": 1,
+      "parent": "topic:1",
+      "memberCount": 11,
+      "coverage": 0.007119741100323625,
+      "keywords": []
+    },
+    {
+      "id": "topic:39",
+      "label": "Total Company Results and Outlook",
+      "summary": "Quarterly updates on capital expenditures, data center and AI infrastructure investments, cash flow, other income and expense, effective tax rates, shareholder returns, and foreign-exchange impacts on revenue, costs, and operating expenses.",
+      "level": 1,
+      "parent": "topic:7",
+      "memberCount": 54,
+      "coverage": 0.03495145631067961,
+      "keywords": []
+    },
+    {
+      "id": "topic:37",
+      "label": "Microsoft Cloud and Segment Guidance",
+      "summary": "Quarterly guidance covers revenue growth, commercial bookings, Microsoft Cloud gross margin, capital expenditures, foreign exchange effects, and segment performance across Productivity and Business Processes, Intelligent Cloud, and More Personal Computing.",
+      "level": 1,
+      "parent": "topic:7",
+      "memberCount": 43,
+      "coverage": 0.027831715210355983,
+      "keywords": []
+    },
+    {
+      "id": "topic:38",
+      "label": "Microsoft Segment Revenue Outlook",
+      "summary": "Quarterly outlook covers revenue expectations for Microsoft 365, LinkedIn, Dynamics, Azure, on-premises server businesses, Enterprise Services, and More Personal Computing, including growth drivers, moderation, and projected revenue ranges.",
+      "level": 1,
+      "parent": "topic:7",
+      "memberCount": 23,
+      "coverage": 0.01488673139158576,
+      "keywords": []
+    },
+    {
+      "id": "topic:40",
+      "label": "Quarterly Segment Revenue Guidance",
+      "summary": "Quarterly outlooks cover Devices and Consumer, Commercial, Intelligent Cloud, and More Personal Computing, including revenue ranges, foreign-exchange effects, product mix, subscriptions, cloud services, OEM trends, and expected performance in Search, Gaming, Phone, and hardware.",
+      "level": 1,
+      "parent": "topic:7",
+      "memberCount": 22,
+      "coverage": 0.01423948220064725,
+      "keywords": []
+    },
+    {
+      "id": "topic:41",
+      "label": "Microsoft Company Guidance and Revenue Outlook",
+      "summary": "Company guidance covering Devices, Windows OEM, Search and news advertising, Gaming, on-premises servers, Enterprise and partner services, COGS, operating expense, other income and expense, tax rates, and cash flow.",
+      "level": 1,
+      "parent": "topic:7",
+      "memberCount": 18,
+      "coverage": 0.011650485436893204,
+      "keywords": []
+    },
+    {
+      "id": "topic:26",
+      "label": "Microsoft Cloud and AI Demand",
+      "summary": "Discussion of Azure and Microsoft Cloud growth, AI workloads and adoption, customer optimization cycles, infrastructure leverage, and disciplined investment and cost management.",
+      "level": 1,
+      "parent": "topic:3",
+      "memberCount": 28,
+      "coverage": 0.018122977346278317,
+      "keywords": []
+    },
+    {
+      "id": "topic:25",
+      "label": "Microsoft Cloud Capex and Azure Growth",
+      "summary": "Discussion of elevated capital expense, infrastructure and AI workloads, Azure revenue growth, optimization, margins, and the breadth and diversification of Microsoft’s remaining performance obligation backlog.",
+      "level": 1,
+      "parent": "topic:3",
+      "memberCount": 27,
+      "coverage": 0.017475728155339806,
+      "keywords": []
+    },
+    {
+      "id": "topic:29",
+      "label": "Microsoft’s AI Cloud Infrastructure",
+      "summary": "Microsoft discusses Azure’s AI journey, growing generative AI contribution, cloud infrastructure, silicon and systems innovation, partnerships with Nvidia and AMD, and flexibility to optimize fleet TCO.",
+      "level": 1,
+      "parent": "topic:3",
+      "memberCount": 27,
+      "coverage": 0.017475728155339806,
+      "keywords": []
+    },
+    {
+      "id": "topic:30",
+      "label": "Microsoft Cloud and AI Investment Outlook",
+      "summary": "Discussion of Microsoft’s commercial cloud and AI platform leadership, including scaled capex, demand-driven investment, operating margins, disciplined profitability, and the relationship between infrastructure spending and future revenue growth.",
+      "level": 1,
+      "parent": "topic:3",
+      "memberCount": 24,
+      "coverage": 0.015533980582524271,
+      "keywords": []
+    },
+    {
+      "id": "topic:27",
+      "label": "Azure Growth, AI Demand, and Capacity",
+      "summary": "Azure growth reflects cloud migrations, workload starts and optimization, AI demand, and continued capacity investment in infrastructure, land, power, and space.",
+      "level": 1,
+      "parent": "topic:3",
+      "memberCount": 18,
+      "coverage": 0.011650485436893204,
+      "keywords": []
+    },
+    {
+      "id": "topic:31",
+      "label": "Microsoft Copilot Adoption and Use Cases",
+      "summary": "Microsoft Copilot adoption includes developer and knowledge-worker productivity, departmental enterprise deals, repeat purchases, usage growth, and use cases in sales, finance, and supply chain, supported by SharePoint and web data, model capabilities, and increasing capacity.",
+      "level": 1,
+      "parent": "topic:3",
+      "memberCount": 18,
+      "coverage": 0.011650485436893204,
+      "keywords": []
+    },
+    {
+      "id": "topic:28",
+      "label": "AI Capacity Investment and Fleet Management",
+      "summary": "Building capacity against booked business and rising demand while balancing short-lived GPUs and CPUs, long-lived leased assets, training and inference, geographic distribution, and software optimization. Spending is guided by usage patterns, bookings, backlog, and confidence in sustained demand.",
+      "level": 1,
+      "parent": "topic:3",
+      "memberCount": 12,
+      "coverage": 0.007766990291262136,
+      "keywords": []
+    },
+    {
+      "id": "topic:53",
+      "label": "Microsoft Teams, Windows, and Security Updates",
+      "summary": "Updates on Teams Rooms, Viva, Windows 11, Copilot+ PCs, and Microsoft security, including customer adoption, AI-powered experiences, commercial deployments, and Secure Future Initiative progress.",
+      "level": 1,
+      "parent": "topic:13",
+      "memberCount": 30,
+      "coverage": 0.019417475728155335,
+      "keywords": []
+    },
+    {
+      "id": "topic:51",
+      "label": "Microsoft Teams Collaboration Platform",
+      "summary": "Microsoft Teams is an organizing layer for communication, collaboration, meetings, calling, document work, business applications, hybrid work, frontline workers, and education.",
+      "level": 1,
+      "parent": "topic:13",
+      "memberCount": 25,
+      "coverage": 0.016181229773462782,
+      "keywords": []
+    },
+    {
+      "id": "topic:54",
+      "label": "Microsoft Cloud Business Applications",
+      "summary": "Microsoft’s cloud business portfolio spans Power Platform, Dynamics 365, Teams integrations, industry clouds, mixed reality, and industrial metaverse technologies, with reported growth and customer adoption; the excerpts also transition to LinkedIn engagement and talent products.",
+      "level": 1,
+      "parent": "topic:13",
+      "memberCount": 24,
+      "coverage": 0.015533980582524271,
+      "keywords": []
+    },
+    {
+      "id": "topic:52",
+      "label": "Power Platform Business Productivity Suite",
+      "summary": "Power Platform helps domain experts and citizen developers build low-code/no-code apps, automate workflows, create virtual agents, and analyze data with Power BI, supporting digital transformation and productivity across organizations.",
+      "level": 1,
+      "parent": "topic:13",
+      "memberCount": 20,
+      "coverage": 0.012944983818770227,
+      "keywords": []
+    },
+    {
+      "id": "topic:55",
+      "label": "Microsoft End-to-End Security",
+      "summary": "Integrated security, identity, compliance, device management, and privacy solutions protect data across heterogeneous, multi-cloud and client environments, supported by threat intelligence and security by design.",
+      "level": 1,
+      "parent": "topic:13",
+      "memberCount": 20,
+      "coverage": 0.012944983818770227,
+      "keywords": []
+    },
+    {
+      "id": "topic:56",
+      "label": "Microsoft’s LinkedIn, Search, Advertising, and News Businesses",
+      "summary": "Covers LinkedIn’s membership, professional knowledge-sharing, learning, hiring, Premium subscriptions, and B2B advertising, alongside Bing, Edge, and Copilot engagement, generative AI search, browsing, image creation, and advertising developments.",
+      "level": 1,
+      "parent": "topic:13",
+      "memberCount": 11,
+      "coverage": 0.007119741100323625,
+      "keywords": []
+    },
+    {
+      "id": "topic:58",
+      "label": "Microsoft Cloud Growth and Margins",
+      "summary": "Microsoft describes continued Azure and Office 365 growth, a growing mix to cloud and annuity revenue, and improving cloud margins supported by premium services, differentiated workloads, and higher-margin products.",
+      "level": 1,
+      "parent": "topic:15",
+      "memberCount": 37,
+      "coverage": 0.02394822006472492,
+      "keywords": []
+    },
+    {
+      "id": "topic:61",
+      "label": "Microsoft’s Unified Windows and Cloud Ecosystem",
+      "summary": "Microsoft describes Azure as a common fabric supporting diverse workloads, while Windows adopts a layered architecture, shared store and commerce system, universal apps, and device coverage from small screens to PCs and large screens.",
+      "level": 1,
+      "parent": "topic:15",
+      "memberCount": 26,
+      "coverage": 0.016828478964401296,
+      "keywords": []
+    },
+    {
+      "id": "topic:59",
+      "label": "Windows 10 Commercial Upgrade and OEM Demand",
+      "summary": "Enterprise Windows 10 deployment for security drives demand for new PCs and Surface devices, supporting Windows OEM and commercial growth. Upgrade momentum may extend beyond end-of-support deadlines, particularly among small and midsize businesses, with H1 expected to remain strong.",
+      "level": 1,
+      "parent": "topic:15",
+      "memberCount": 24,
+      "coverage": 0.015533980582524271,
+      "keywords": []
+    },
+    {
+      "id": "topic:60",
+      "label": "Office 365 Commercial Growth and Reach",
+      "summary": "Office 365 growth reflects E3 adoption, E5 and F1 expansion, positive mix shifts, and broader reach across businesses, first-line workers, mobile endpoints, collaboration, communications, and security scenarios.",
+      "level": 1,
+      "parent": "topic:15",
+      "memberCount": 19,
+      "coverage": 0.012297734627831717,
+      "keywords": []
+    },
+    {
+      "id": "topic:57",
+      "label": "Microsoft Cloud Growth and Outlook",
+      "summary": "Microsoft executives discuss cloud revenue and ARR growth, Azure usage and consumption, Office 365 mix shifts, install-base and RPU growth, gross-margin improvement, sequential volatility from service mix, and future bookings and IT-spending trends.",
+      "level": 1,
+      "parent": "topic:15",
+      "memberCount": 10,
+      "coverage": 0.006472491909385114,
+      "keywords": []
+    },
+    {
+      "id": "topic:46",
+      "label": "Office, Dynamics, and LinkedIn Growth",
+      "summary": "Performance across Office, Dynamics, and LinkedIn, driven by installed base growth, higher ARPU, subscription adoption, and continued engagement. Office 365 commercial seats and consumer subscribers increased, Dynamics 365 revenue grew strongly, LinkedIn revenue and sessions rose, and segment gross margin improved.",
+      "level": 1,
+      "parent": "topic:8",
+      "memberCount": 31,
+      "coverage": 0.020064724919093852,
+      "keywords": []
+    },
+    {
+      "id": "topic:43",
+      "label": "Cloud Commitments and Consumer Market Trends",
+      "summary": "Quarterly updates highlight Azure and hybrid-cloud demand, strong commercial bookings and remaining performance obligation growth, alongside changing PC, advertising, gaming, and small and medium business trends.",
+      "level": 1,
+      "parent": "topic:8",
+      "memberCount": 23,
+      "coverage": 0.01488673139158576,
+      "keywords": []
+    },
+    {
+      "id": "topic:44",
+      "label": "Microsoft Productivity and Business Processes Results",
+      "summary": "Quarterly Microsoft earnings excerpts covering Productivity and Business Processes revenue growth, Office commercial and Office 365 performance, company operating income and margins, gross margin pressures, accounting estimate effects, and investments in cloud engineering, LinkedIn, Nuance, and sales.",
+      "level": 1,
+      "parent": "topic:8",
+      "memberCount": 23,
+      "coverage": 0.01488673139158576,
+      "keywords": []
+    },
+    {
+      "id": "topic:45",
+      "label": "Commercial Cloud Financial Performance",
+      "summary": "Quarterly commercial cloud revenue growth, gross-margin improvement, company gross-margin performance, foreign-exchange effects, operating-expense growth, and operating-margin expansion across reported periods.",
+      "level": 1,
+      "parent": "topic:8",
+      "memberCount": 23,
+      "coverage": 0.01488673139158576,
+      "keywords": []
+    },
+    {
+      "id": "topic:42",
+      "label": "Microsoft Cloud Revenue and Margins",
+      "summary": "Microsoft Cloud revenue grew across reported periods, while gross margin remained strong but faced pressure from scaling AI infrastructure and sales mix shifts toward Azure. Improvements in Azure, Office 365, cloud services, and operating efficiencies partially offset those investments.",
+      "level": 1,
+      "parent": "topic:8",
+      "memberCount": 12,
+      "coverage": 0.007766990291262136,
+      "keywords": []
+    },
+    {
+      "id": "topic:50",
+      "label": "Microsoft Copilot and AI Agent Adoption",
+      "summary": "Microsoft’s Copilot products and AI platforms are expanding across software development, employee productivity, business workflows, and agent building, with accelerating customer adoption, growing user numbers, and broad enterprise deployment.",
+      "level": 1,
+      "parent": "topic:10",
+      "memberCount": 36,
+      "coverage": 0.02330097087378641,
+      "keywords": []
+    },
+    {
+      "id": "topic:48",
+      "label": "Data, AI, and Developer Platforms",
+      "summary": "Microsoft’s platform brings together operational databases, analytics, governance, machine learning, language and image models, and developer tools, helping organizations unify data, build and deploy AI, and create cloud-native software.",
+      "level": 1,
+      "parent": "topic:10",
+      "memberCount": 26,
+      "coverage": 0.016828478964401296,
+      "keywords": []
+    },
+    {
+      "id": "topic:49",
+      "label": "Azure Cloud and AI Infrastructure",
+      "summary": "Azure’s growth spans cloud migrations, Azure Arc, global datacenter expansion, AI infrastructure, diverse accelerators, foundation and open-source models, and Azure AI services for customers across industries.",
+      "level": 1,
+      "parent": "topic:10",
+      "memberCount": 22,
+      "coverage": 0.01423948220064725,
+      "keywords": []
+    },
+    {
+      "id": "topic:47",
+      "label": "Azure Hybrid Cloud and Edge",
+      "summary": "Azure extends hybrid cloud capabilities across on-premises, multi-cloud, sovereign workloads, and the network edge through Azure Arc, while supporting digital twins, connected vehicles, mission-critical applications, and data analytics with Azure Synapse.",
+      "level": 1,
+      "parent": "topic:10",
+      "memberCount": 19,
+      "coverage": 0.012297734627831717,
+      "keywords": []
+    },
+    {
+      "id": "topic:34",
+      "label": "More Personal Computing Performance",
+      "summary": "Revenue and performance across Gaming, Windows commercial products and cloud services, Search, OEM, and Surface, including growth drivers, declines, constant-currency results, gross margin, and inventory levels.",
+      "level": 1,
+      "parent": "topic:5",
+      "memberCount": 28,
+      "coverage": 0.018122977346278317,
+      "keywords": []
+    },
+    {
+      "id": "topic:35",
+      "label": "Azure, Server, and Enterprise Services",
+      "summary": "Revenue growth across Azure and other cloud services, on-premises server products, and Enterprise Services, alongside changes in installed bases, gross margins, operating expenses, and operating income.",
+      "level": 1,
+      "parent": "topic:5",
+      "memberCount": 22,
+      "coverage": 0.01423948220064725,
+      "keywords": []
+    },
+    {
+      "id": "topic:33",
+      "label": "Fiscal 2015 Fourth-Quarter Business Results",
+      "summary": "Results across Windows, Office, server, Dynamics, Xbox, and phones: Windows and transactional licensing declined after the XP refresh, while Office 365, server products, Dynamics, Xbox, and consumer services showed growth; Lumia margins and ASPs continued to decline.",
+      "level": 1,
+      "parent": "topic:5",
+      "memberCount": 19,
+      "coverage": 0.012297734627831717,
+      "keywords": []
+    },
+    {
+      "id": "topic:32",
+      "label": "Intelligent Cloud Segment Performance",
+      "summary": "Reports Intelligent Cloud revenue, server products and cloud services, Azure growth, enterprise mobility installed base, on-premises server business, Enterprise Services, margins, expenses, and operating income.",
+      "level": 1,
+      "parent": "topic:5",
+      "memberCount": 17,
+      "coverage": 0.011003236245954692,
+      "keywords": []
+    },
+    {
+      "id": "topic:36",
+      "label": "More Personal Computing Performance",
+      "summary": "Quarterly More Personal Computing results covering revenue, Windows OEM and commercial products, Devices, Search and news advertising, Gaming, PC market demand, acquisitions, and constant-currency changes.",
+      "level": 1,
+      "parent": "topic:5",
+      "memberCount": 15,
+      "coverage": 0.009708737864077667,
+      "keywords": []
+    }
+  ]
+}

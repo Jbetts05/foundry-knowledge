@@ -1,0 +1,310 @@
+{
+  "name": "microsoft-earnings-calls",
+  "source": {
+    "repository": "https://github.com/Azure-Samples/azure-search-sample-data",
+    "raw_base_url": "https://raw.githubusercontent.com/Azure-Samples/azure-search-sample-data/main/microsoft-earnings-calls",
+    "transcripts_path": "corpus"
+  },
+  "license": {
+    "id": "CDLA-Permissive-2.0",
+    "name": "Community Data License Agreement - Permissive - Version 2.0",
+    "file": "LICENSE",
+    "sha256": "4531a67d443284d93ffed0803df5b10634aff21c3d77e381f2d48af01d875868"
+  },
+  "transcripts": [
+    {
+      "id": "FY14Q4",
+      "file": "FY14Q4.txt",
+      "bytes": 51120,
+      "sha256": "b0481b5210dc5f155cc978571007e1c88915cfae5b00c730b4c35838d22affa4"
+    },
+    {
+      "id": "FY15Q1",
+      "file": "FY15Q1.txt",
+      "bytes": 47612,
+      "sha256": "5c63c445c5fbae2c2865f5345b5fc08cfa63bfa9c6f4799194dbfe18d37a6145"
+    },
+    {
+      "id": "FY15Q2",
+      "file": "FY15Q2.txt",
+      "bytes": 56045,
+      "sha256": "358aab0612961bdd17b81be84b9fe8e21da24d163a2c2f55dbb8133dfaf18566"
+    },
+    {
+      "id": "FY15Q3",
+      "file": "FY15Q3.txt",
+      "bytes": 55820,
+      "sha256": "c11fe73a2678ac9708635dadc88e22860cb2e335c7696f11d07a29e59c8fbb1b"
+    },
+    {
+      "id": "FY15Q4",
+      "file": "FY15Q4.txt",
+      "bytes": 59089,
+      "sha256": "fb2108fac8d576dbd4e4c8ab27d6764e39cf95e210ea19e7ce3cd6d5913f4e8b"
+    },
+    {
+      "id": "FY16Q1",
+      "file": "FY16Q1.txt",
+      "bytes": 55290,
+      "sha256": "167be8bd2187a273031705c0714f632d090b2ff7ea7ce923249e6183db6f00df"
+    },
+    {
+      "id": "FY16Q2",
+      "file": "FY16Q2.txt",
+      "bytes": 55182,
+      "sha256": "108f9f1487de608b41b1a1e83ccfdf9087ec47a8ff61e30e0c4ba87e0ed2a7c4"
+    },
+    {
+      "id": "FY16Q3",
+      "file": "FY16Q3.txt",
+      "bytes": 55391,
+      "sha256": "683f8cd07b1c4c5eafd6d159011f6c95feab7a504cc1fb93c96bf04017a7ffd8"
+    },
+    {
+      "id": "FY16Q4",
+      "file": "FY16Q4.txt",
+      "bytes": 55241,
+      "sha256": "ff7c216143bf73f56952ac8abf1b82d73208d1cc3863d491bedafb6f9baf7849"
+    },
+    {
+      "id": "FY17Q1",
+      "file": "FY17Q1.txt",
+      "bytes": 52216,
+      "sha256": "9ff3bffd28a5bd63d850f37392e81223e47dc52ad9776e1ace897fe0de3c700d"
+    },
+    {
+      "id": "FY17Q2",
+      "file": "FY17Q2.txt",
+      "bytes": 56779,
+      "sha256": "5f0b442347a783c60ecc3905e986dc5a532a97e8c415c02232dafcf6d7b3f534"
+    },
+    {
+      "id": "FY17Q3",
+      "file": "FY17Q3.txt",
+      "bytes": 58915,
+      "sha256": "f5c8ebca1cbfeeb239c5a73747dc25ed011c2019f066a930d750fec669732ec6"
+    },
+    {
+      "id": "FY17Q4",
+      "file": "FY17Q4.txt",
+      "bytes": 54313,
+      "sha256": "e94d34bb9372bf13de3169a5e939e0e699ee092d8ae55c43fc05b8b3ee50745c"
+    },
+    {
+      "id": "FY18Q1",
+      "file": "FY18Q1.txt",
+      "bytes": 56949,
+      "sha256": "2cb467535b241ca66b56b889327564863d54641eec6dbf39578fa9b1934fc993"
+    },
+    {
+      "id": "FY18Q2",
+      "file": "FY18Q2.txt",
+      "bytes": 54764,
+      "sha256": "048e107861127eb350d7eb8df0600ead26e5b78e59f1196b3bfb7ea598d6dff7"
+    },
+    {
+      "id": "FY18Q3",
+      "file": "FY18Q3.txt",
+      "bytes": 58988,
+      "sha256": "fedc57b75c6f7b9eeb96761bc95197afebf1b95672158dd7342d1fedef30b797"
+    },
+    {
+      "id": "FY18Q4",
+      "file": "FY18Q4.txt",
+      "bytes": 47913,
+      "sha256": "a69e29260c98eb2cb62bd158a7bc0f67e3b48927208070ddb493289674d257da"
+    },
+    {
+      "id": "FY19Q1",
+      "file": "FY19Q1.txt",
+      "bytes": 50051,
+      "sha256": "22d1e8314f9fda62163f10e691594cff4ce631de2e487296137fe112dce1c844"
+    },
+    {
+      "id": "FY19Q2",
+      "file": "FY19Q2.txt",
+      "bytes": 52666,
+      "sha256": "e7efd8466ca70233c95c29a39ff80ac16d9850ae7f982939965e40c4cecc9fd9"
+    },
+    {
+      "id": "FY19Q3",
+      "file": "FY19Q3.txt",
+      "bytes": 52628,
+      "sha256": "ed9795eb87de2305f36c22db396ae5b6d0c22e557954cbaf60e6bca9880c4fb2"
+    },
+    {
+      "id": "FY19Q4",
+      "file": "FY19Q4.txt",
+      "bytes": 51581,
+      "sha256": "2874f7e8c12fe3dcb532f74e1a3e612f12734156c661757942c8c044177d81eb"
+    },
+    {
+      "id": "FY20Q1",
+      "file": "FY20Q1.txt",
+      "bytes": 48076,
+      "sha256": "22643edce52aa60c7cd35f3f7997c01cb4a842016e00baf1722ee05f51b20bdd"
+    },
+    {
+      "id": "FY20Q2",
+      "file": "FY20Q2.txt",
+      "bytes": 49870,
+      "sha256": "b3e286927ab33aa5ca04312f7cc8d91f51cbd6bd62aadf399aca2a3150edcf15"
+    },
+    {
+      "id": "FY20Q3",
+      "file": "FY20Q3.txt",
+      "bytes": 57967,
+      "sha256": "3b8cf23dae4c06913539158b041b07ed9ca1187484bf1406e45ed0387b33ab8b"
+    },
+    {
+      "id": "FY20Q4",
+      "file": "FY20Q4.txt",
+      "bytes": 53317,
+      "sha256": "8e5c56be7e3ba99a0e216b8f6607e79d0b818ce01c1a76d45da6461324b7c36c"
+    },
+    {
+      "id": "FY21Q1",
+      "file": "FY21Q1.txt",
+      "bytes": 55873,
+      "sha256": "9eb177feac814731e4ca658fc0764eee032e050c22349671260fb7ecbfa44280"
+    },
+    {
+      "id": "FY21Q2",
+      "file": "FY21Q2.txt",
+      "bytes": 53609,
+      "sha256": "78ebbb51f0fcbaaf161423689d17087c6df1b0d4c99258a6e9cab36c4791e47d"
+    },
+    {
+      "id": "FY21Q3",
+      "file": "FY21Q3.txt",
+      "bytes": 54547,
+      "sha256": "e3bd01780cc28eefdc549aac0cf3ba59b92e14f7c5d71b71601d7ef298806fe5"
+    },
+    {
+      "id": "FY21Q4",
+      "file": "FY21Q4.txt",
+      "bytes": 52723,
+      "sha256": "badf7822acf8deca4a5f302038c52e87ec3b758fc964f58507c0ca4c0537acf3"
+    },
+    {
+      "id": "FY22Q1",
+      "file": "FY22Q1.txt",
+      "bytes": 53703,
+      "sha256": "605e97fcaff7a3424e1b5ee815c5a77aaf6679019df2b747ea2afaa93d387400"
+    },
+    {
+      "id": "FY22Q2",
+      "file": "FY22Q2.txt",
+      "bytes": 54595,
+      "sha256": "768816c5779d9c6d56191a76fc220e134f6d69231b50c86f92c5dbb25e1a4097"
+    },
+    {
+      "id": "FY22Q3",
+      "file": "FY22Q3.txt",
+      "bytes": 56382,
+      "sha256": "020c3099ac57887df09f5dabbc4f0f5cd8f67a2cd4eb4ff3993874bfc304a560"
+    },
+    {
+      "id": "FY22Q4",
+      "file": "FY22Q4.txt",
+      "bytes": 54448,
+      "sha256": "a5d539a11c528f2ffdef2b867b1cf658f620b7daa0c83b2456da9035bafcd574"
+    },
+    {
+      "id": "FY23Q1",
+      "file": "FY23Q1.txt",
+      "bytes": 56202,
+      "sha256": "1af106eebbb8e5f2c082d98e03e79393f58fdbe41e23d198cbae45ddee697264"
+    },
+    {
+      "id": "FY23Q2",
+      "file": "FY23Q2.txt",
+      "bytes": 54172,
+      "sha256": "71b88c117c24880e3c087aeffdb5265b8850fe4f07d1065f902767b6fd06cdf5"
+    },
+    {
+      "id": "FY23Q3",
+      "file": "FY23Q3.txt",
+      "bytes": 53505,
+      "sha256": "518b2664734fa52d4c8020b40b4824e219d3d78f8bf13af9f91fea40f15d5599"
+    },
+    {
+      "id": "FY23Q4",
+      "file": "FY23Q4.txt",
+      "bytes": 57735,
+      "sha256": "916be4b6b8acca0724cd16be01d747413d1de5bed79850a2e1e88071f75b2d7c"
+    },
+    {
+      "id": "FY24Q1",
+      "file": "FY24Q1.txt",
+      "bytes": 53407,
+      "sha256": "8cda3606d42c0935abf9245c3b1107e8b0c8df3548e5c93274efb36da4c7b669"
+    },
+    {
+      "id": "FY24Q2",
+      "file": "FY24Q2.txt",
+      "bytes": 55512,
+      "sha256": "11a965f43e5f0507deff45021ed3f33576edb0c8604a467c5ae8f454c08184e9"
+    },
+    {
+      "id": "FY24Q3",
+      "file": "FY24Q3.txt",
+      "bytes": 54523,
+      "sha256": "2483d412970e3de16f139ad0b71756c208ffd023a7f5279d98b673c1201db21c"
+    },
+    {
+      "id": "FY24Q4",
+      "file": "FY24Q4.txt",
+      "bytes": 52584,
+      "sha256": "de5ebef8bb0fd6d5f11a1448b92f81d9d2a7b7183b6f7d6a272997d5ddbaf2bc"
+    },
+    {
+      "id": "FY25Q1",
+      "file": "FY25Q1.txt",
+      "bytes": 56210,
+      "sha256": "74b1aa0d27165a2169d04b21e9fe7ae4ac22a1658ad60c8f4be716c82a0034c4"
+    },
+    {
+      "id": "FY25Q2",
+      "file": "FY25Q2.txt",
+      "bytes": 52484,
+      "sha256": "6e54efc06fe296fb208fad4d1dc3602db3ad947e375cf996862e01b55575b993"
+    },
+    {
+      "id": "FY25Q3",
+      "file": "FY25Q3.txt",
+      "bytes": 48922,
+      "sha256": "d3e538c14c8eafb12e6a113e5676e4256c6879064d3934b8c74e7b578422288d"
+    },
+    {
+      "id": "FY25Q4",
+      "file": "FY25Q4.txt",
+      "bytes": 48746,
+      "sha256": "c402e323a5735f7e571dc43b93490d4ef5874b5fa3b8fe54ab9140309d828334"
+    },
+    {
+      "id": "FY26Q1",
+      "file": "FY26Q1.txt",
+      "bytes": 53160,
+      "sha256": "3beaca21c4c6ffed3ec0562b11ea3df5d792493097f7249a2d8a6abdc26c1104"
+    },
+    {
+      "id": "FY26Q2",
+      "file": "FY26Q2.txt",
+      "bytes": 51932,
+      "sha256": "81a55df7814385ee4766e515ad3d4b82180a30ab8189c070d242805b292bf465"
+    },
+    {
+      "id": "FY26Q3",
+      "file": "FY26Q3.txt",
+      "bytes": 55497,
+      "sha256": "3820364ac0565c78d0dc88026e5e95b71314ceaed26202aeb06a2d541ee56067"
+    },
+    {
+      "id": "FY26Q4",
+      "file": "FY26Q4.txt",
+      "bytes": 58553,
+      "sha256": "24731f7e365ec69c1b2716f877f5e5674d6f2715db8c84392dd14a411605fbe5"
+    }
+  ]
+}

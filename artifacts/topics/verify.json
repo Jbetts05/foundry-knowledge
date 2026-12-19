@@ -1,0 +1,70 @@
+{
+  "approval_card": {
+    "changes": [
+      "Select the verified physical index topicgraph-earnings-bcd7e25f3f90 for new readers on this machine."
+    ],
+    "details": [
+      "The new topics are in index topicgraph-earnings-bcd7e25f3f90; older topic indexes stay until you retire them.",
+      "Other computers and readers that are already running keep their current topics until they get the new descriptor."
+    ],
+    "minutes": [
+      1,
+      2
+    ],
+    "one_time_usd": 0.0,
+    "ongoing": "none",
+    "plan_id": "bcd7e25f3f90",
+    "resource_group": "rg-foundry-iq-graph-lab (existing)",
+    "subscription": "<redacted>",
+    "text": "APPROVAL: use the new topics\nSubscription: <subscription> · Resource group: rg-foundry-iq-graph-lab (existing)\n- Make the new topics the ones this computer uses.\nTime: about 1–2 min\nCost: about $0.00 one-time; ongoing: none\nDetails: 2 more line(s) on how it works. Ask to see them.\nNo automatic retry or cleanup.\nApprove this card to go ahead. Nothing changes until you do.",
+    "what": "use the new topics"
+  },
+  "counts": {
+    "documents": 427,
+    "topics": 62
+  },
+  "generation_id": "bcd7e25f3f90",
+  "release": {
+    "clustered_count": 1545,
+    "content_id": "bcd7e25f3f90",
+    "coverage": 1.0,
+    "graph_document_count": 427,
+    "label_variant_id": "742eb354090b406bb275f8866798cbf997f7b4de3e850b808aa7603b46626a32",
+    "labeling": {
+      "attempts": 62,
+      "completedByVersion": "1.0.10",
+      "concurrency": {
+        "average": 16,
+        "final": 16,
+        "httpAttempts": 62,
+        "initial": 16,
+        "maximum": 16,
+        "minimum": 4,
+        "mode": "auto"
+      },
+      "inputTokens": 80636,
+      "labels": 62,
+      "outputTokens": 12627,
+      "producerVersion": "1.0.10",
+      "reasoningEffort": "omitted"
+    },
+    "ontology_file": ".\\.cache\\topicgraph-state\\topicgraph-output\\c4742757800cf9e5\\topicGraph\\releases\\048a4b663d84.ontology.jsonld",
+    "ontology_version": "2.3.0",
+    "release_id": "048a4b663d84",
+    "structure_id": "b2da60f41d47bc337c234ca0c806ddd6ff265e2c0dd86e296adf51128014abc5",
+    "topic_count": 62
+  },
+  "retrieval_setup": {
+    "live_queries": "not_run",
+    "next_step": "Building and publishing do not configure native Search/KB retrieval. For retrieval, run plan_command; for KB use, append --knowledge-source and --knowledge-base from the final Entity Graph descriptor for this content index. After separate approval, configure-retrieval and verify-retrieval must succeed before reporting retrieval setup complete. Keep live query validation separate.",
+    "plan_command": "topic-graph-build --state-dir .\\.cache\\topicgraph-state --json plan-retrieval --generation-id bcd7e25f3f90 --topic-diversity off",
+    "state": "not_checked"
+  },
+  "timings_ms": {
+    "build": 433298,
+    "upload_and_verify": 18076
+  },
+  "topicgraph_output": {
+    "directory": ".\\.cache\\topicgraph-state\\topicgraph-output\\c4742757800cf9e5"
+  }
+}

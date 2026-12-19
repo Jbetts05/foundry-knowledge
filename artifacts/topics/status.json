@@ -1,0 +1,16 @@
+{
+  "active": "unknown",
+  "browse_level": 0,
+  "build_health": "verified",
+  "generation_id": "bcd7e25f3f90",
+  "indexed_chunks": 1545,
+  "physical_index": "topicgraph-earnings-bcd7e25f3f90",
+  "schema_version": "topicgraph-release-v1",
+  "topics_per_level": {
+    "0": 16,
+    "1": 46
+  },
+  "unnamed_topics": 0,
+  "verification_scope": "release_index_readback",
+  "verified": true
+}
