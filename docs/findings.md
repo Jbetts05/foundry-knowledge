@@ -2,6 +2,15 @@
 
 Evaluation of Foundry IQ Entity Graphs and Topic Graphs on 49 Microsoft earnings-call transcripts (FY14 Q4–FY26 Q4, 1,545 chunks), using `gpt-5.6-luna` and `text-embedding-3-large` in Sweden Central.
 
+## When to use what
+
+| Question pattern | Recommended retrieval | Observed performance | Trade-off |
+| --- | --- | --- | --- |
+| Single period or named document | **Hybrid / RAG + metadata filter** | `kb_plain_scoped` **86.7% correct** (10.9 s); `hybrid_scoped` **73.3%** at **4.2K tokens** (8.3 s) | Needs a filterable period/document field |
+| Direct factual Q&A across calls | **RAG + Entities** | **8/9 correct** (0.944 recall, −25% query tokens vs. RAG) | Higher query latency (**24.0 s** vs. 8.4 s) + 50-min extraction build |
+| Broad cross-corpus thematic synthesis | **RAG + Entities + Topics** | **75.0% evidence recall** vs. 58.3% RAG (−41% query tokens) | Tested on 1 cross-call theme (3 trials); grounding tokens rise |
+| False-premise or negative checks | **Plain RAG (passages)** | **2/2 premises rejected** vs. 0/2 on graph arms | Graphs only assert positive relationships |
+
 ## Active setup (`earnings-v2`)
 
 - **Ontology (`ontology/earnings-v2.jsonld`):** 9 entity classes (`Person`, `Organization`, `Product`, `BusinessSegment`, `ReportingPeriod`, `MetricObservation`, `CapacityConstraint`, `CapacityAction`, `AllocationPriority`), 18 relationships, 7 attributes. All schema comments are generic domain definitions; `lab/ontology.py` enforces zero orphan classes.
@@ -21,9 +30,9 @@ Follows Microsoft's [Foundry IQ earnings-call experiment](https://techcommunity.
 | RAG + Entities | 18, 15, 18 | 17.0 | 70.8% | 63.9% | 3/3 (4–12) | 34,291 | 15,085 | 49,376 (−41%) |
 | RAG + Entities + Topics | 18, 19, 17 | **18.0** | **75.0%** | **66.7%** | 3/3 (4) | 34,411 | 14,895 | **49,306 (−41%)** |
 
-- **Monotonic improvement on recall and tokens:** Mean evidence recall rose **58.3% → 70.8% → 75.0%** while total measured tokens dropped **41%**, matching the direction of Microsoft's published `64.2% → 81.2% → 92.0%` (−52% tokens).
-- **Real graph contribution:** All 6 graph trials succeeded and returned structured `CapacityConstraint` rows plus 4 hydrated `graph-provenance` passages directly supplying 2 credited facts per trial.
-- **Measurement notes:** `eval/capacity_evidence.json` is a local 24-fact reference set; `kb_graph` (`azureBlob`) returned 85–86 total sources per trial vs. 66–71 for `kb_plain` (`searchIndex`).
+- **Directional match with Microsoft's blog:** Mean evidence recall rose **58.3% → 70.8% → 75.0%** while reported query tokens dropped **41%**, matching the direction of Microsoft's `64.2% → 81.2% → 92.0%` (−52%). Because this is a single cross-call theme across 3 trials (plain RAG ranged `10/24–17/24`), treat it as a directional validation rather than a statistical benchmark.
+- **Real graph contribution:** All 6 graph trials succeeded, returning structured `CapacityConstraint` rows plus 4 hydrated `graph-provenance` passages directly supplying 2 credited facts per trial.
+- **Cost & budget accounting:** `kb_graph` (`azureBlob`) returned 85–86 total sources per trial vs. 66–71 for `kb_plain` (`searchIndex`), and its grounding payload was larger (`34.3K` vs. `26.6K` tokens); the −41% query-token drop comes from lower reported KB reasoning tokens (`15K` vs. `56.7K`). Query tokens exclude the one-time **~50-minute LLM triple-extraction cost** across 1,545 chunks and the **~2.5× higher query latency** (`~24s` vs. `8–11s` in step 08).
 
 ---
 
@@ -86,3 +95,10 @@ Head-to-head comparison across all 29 main-suite questions (`artifacts/experimen
 3. **Inspect the Knowledge Base activity log.** Three service details matter in practice: set `hydrateDocuments.select` so provenance fits `maxOutputSize`; retry HTTP 206 partial responses when internal GQL generation hits 429; and sum nested `graphSearchArguments` tokens alongside top-level planner/reasoning counters.
 4. **Ignore nullable-column projection warnings, disable schedules on static corpora.** Both v1 and v2 indexers emit 400 capped `Projection.IndexProjections` warnings for null typed columns (`object_bool`, `object_double`, `object_datetime`); every warned triple is still indexed. Clearing the default daily `P1D` schedule prevents silent partial re-indexing.
 5. **Pair graphs with metadata filters for period-specific questions.** `filterAddOn` works on `searchIndex` sources (lifting scoped accuracy to 86.7% at 1.00 precision) and is rejected by `azureBlob` graph sources, requiring post-filtering on triple provenance (`graph_scoped`).
+
+## Known limits
+
+- **Entity resolution splits:** `06_explore_graph.py` flags **356 near-duplicate pairs** (`Satya` vs. `Satya Nadella`, `FY25 Q4` vs. `FY25Q4`, `BRENT THILL` vs. `BRENT THIL`), which distort exact counts and aggregations.
+- **Extraction direction errors:** Passive or noun-phrase phrasing occasionally flips subject and object (6 of 50 `acquired` rows in `ks-earnings-v2-graph-index` inverted `Microsoft` as the acquired target). Always verify graph rows via passage provenance.
+- **No negative claims:** Ontologies record asserted facts, not absences; graph arms failed both false-premise questions (`0/2`) where plain RAG succeeded (`2/2`).
+- **Rebuild cost on ontology changes:** Without an enrichment cache, changing the ontology requires recreating the knowledge source and re-running full LLM extraction (~50 min for 1,545 chunks at 8× parallelism).
