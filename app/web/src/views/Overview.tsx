@@ -160,11 +160,10 @@ export function Overview() {
         title="Foundry IQ graph lab"
         lede={
           <>
-            {corpus.total ? fmtInt(corpus.total) : "49"} Microsoft earnings-call transcripts indexed in Azure AI Search.
-            Managed ingestion extracts a{" "}
-            {o?.classes?.length ? `${o.classes.length}-class` : "structured"} <em>entity graph</em> with passage-level
-            provenance and clusters the same chunks into a <em>topic graph</em>. Each view inspects one stage of the
-            pipeline and compares retrieval with and without graphs.
+            Cross-call retrieval over {corpus.total ? fmtInt(corpus.total) : "49"} Microsoft earnings transcripts in
+            Azure AI Search. Compare plain RAG and metadata filters against a{" "}
+            {o?.classes?.length ? `${o.classes.length}-class` : "structured"} <em>entity graph</em> (with passage
+            provenance) and a bottom-up <em>topic graph</em>—from schema design through live GQL and benchmarks.
           </>
         }
       />

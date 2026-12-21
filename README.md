@@ -4,9 +4,11 @@
   <img src="docs/assets/pipeline.svg" alt="Pipeline: transcripts and an ontology flow through Azure AI Search managed ingestion into a chunk index and entity graph; a topic graph clusters the chunks; retrieval strategies are compared in the explorer app." width="100%">
 </p>
 
-End-to-end lab and interactive explorer for **Entity Graphs** and **Topic Graphs** in Foundry IQ (Azure AI Search), built over 49 Microsoft earnings-call transcripts (FY14 Q4–FY26 Q4).
+Plain RAG retrieves single passages well, but misses facts spread across dozens of time-stamped documents. This lab builds **Entity Graphs** and **Topic Graphs** in Foundry IQ (Azure AI Search) over 49 Microsoft earnings-call transcripts (FY14 Q4–FY26 Q4) and measures where graphs beat standard hybrid search and metadata filtering—and where they don't.
 
-Inspired by Microsoft's [Knowledge graphs in Foundry IQ](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/knowledge-graphs-in-foundry-iq-improve-evidence-recall-with-fewer-tokens/4573663) and [Foundry IQ skills plugin](https://github.com/microsoft/GitHub-Copilot-for-Azure/tree/main/plugins/foundry-iq-skills). All run logs (`runs/`) and snapshots (`artifacts/`) are committed with account identifiers masked, so the explorer works locally without an Azure subscription.
+On a cross-call AI-capacity narrative (24 claims), evidence recall rose **58.3% → 70.8% → 75.0%** while query tokens dropped **41%** (`83.3K → 49.3K`). On period-specific single-call lookups, **metadata-filtered RAG still wins** (`86.7%` accuracy at `10.9s` vs. `24s` for graph arms). All run logs (`runs/`) and JSON snapshots (`artifacts/`) are committed with identifiers masked, so the interactive explorer runs locally without Azure.
+
+Based on Microsoft's [Knowledge graphs in Foundry IQ](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/knowledge-graphs-in-foundry-iq-improve-evidence-recall-with-fewer-tokens/4573663) and [Foundry IQ skills plugin](https://github.com/microsoft/GitHub-Copilot-for-Azure/tree/main/plugins/foundry-iq-skills).
 
 ## Contents
 
@@ -118,7 +120,24 @@ AI-capacity question across all 49 calls, graded against 24 transcript-grounded 
 | Structured stress (20Q) | 5/20 (0.392 recall) | 2/20 (0.424 recall, −59% tok) | **5/20 (0.635 recall, −60% tok)** | — |
 | Call-scoped suite (15Q) | — | — | — | **13/15 (`kb_plain_scoped`, 0.966 recall)** |
 
-Full breakdown and ontology comparison (`v1` vs. `v2`): [docs/findings.md](docs/findings.md).
+### When to use what
+
+| Question pattern | Best approach here | Observed result |
+| --- | --- | --- |
+| Named period or document ("the January 2025 call") | **Hybrid / RAG + metadata filter** | **86.7% correct** (`kb_plain_scoped`, 10.9 s) · `hybrid_scoped` hits 73.3% at 4.2K tokens |
+| Direct cross-call factual Q&A (guidance, margins, drivers) | **RAG + Entities** | **8/9 correct** (0.944 recall, −25% query tokens vs. RAG, 24 s) |
+| Broad thematic synthesis across many documents | **RAG + Entities + Topics** | **75.0% evidence recall** vs. 58.3% RAG (−41% query tokens) |
+| Negative-premise verification ("did X acquire Y?") | **Plain RAG (passages)** | **2/2 premises caught** vs. 0/2 on graph arms |
+
+Full breakdown, latency/extraction trade-offs, and known limits: [docs/findings.md](docs/findings.md).
+
+## Adapt to your own corpus
+
+The same pattern applies to support tickets, customer/persona chat threads, contracts, or filings:
+
+1. **Corpus & metadata:** Upload `.txt`/`.md` files with a document-key Blob metadata field (e.g. `thread_id`, `filing_date`, `call_id`).
+2. **Ontology:** Define 8–12 connected classes with 1–2 hop relationships and generic descriptions (`lab/ontology.py` enforces zero orphan classes).
+3. **Extraction context:** Keep `MergeSkill` in step 05 so mid-document chunks carry their document/date tag into `TripleExtractionSkill` without changing chunk embeddings.
 
 ## Cost and clean-up
 
@@ -157,5 +176,6 @@ tests/        unit tests for ontology validation, metadata projection, and evalu
 
 ## Credits and licences
 
+- **Code:** MIT License ([LICENSE](LICENSE)).
 - **Corpus:** Microsoft earnings-call transcripts from [Azure-Samples/azure-search-sample-data](https://github.com/Azure-Samples/azure-search-sample-data) (CDLA-Permissive-2.0, `artifacts/DATA-LICENSE.txt`).
 - **Foundry IQ skills plugin:** [microsoft/GitHub-Copilot-for-Azure](https://github.com/microsoft/GitHub-Copilot-for-Azure/tree/main/plugins/foundry-iq-skills).
